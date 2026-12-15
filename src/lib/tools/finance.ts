@@ -14,6 +14,7 @@ export type Investment = {
   quantity: number;
   buy_price_cents: number;
   current_price_cents: number;
+  price_updated_at?: string | null;
 };
 
 export const EXPENSE_CATEGORIES = [
