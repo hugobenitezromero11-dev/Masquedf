@@ -47,7 +47,8 @@ describe("sesión simulada (modo de prueba)", () => {
     const [data, sig] = t.split(".");
     const forged = Buffer.from(JSON.stringify({ uid: "admin", exp: 9e9 })).toString("base64url");
     expect(verifyMockSessionToken(`${forged}.${sig}`)).toBeNull();
-    expect(verifyMockSessionToken(`${data}.x${sig.slice(1)}`)).toBeNull();
+    const flipped = (sig[0] === "x" ? "y" : "x") + sig.slice(1);
+    expect(verifyMockSessionToken(`${data}.${flipped}`)).toBeNull();
     expect(verifyMockSessionToken("basura")).toBeNull();
   });
 
