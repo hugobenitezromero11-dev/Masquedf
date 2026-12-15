@@ -28,7 +28,7 @@ function Text({ label, value, onChange, ...p }: { label: string; value: string; 
 
 export function QrTool() {
   const [kind, setKind] = useState<Kind>("url");
-  const [url, setUrl] = useState("masquedf.netlify.app");
+  const [url, setUrl] = useState("masquedf.es");
   const [wifi, setWifi] = useState<WifiInput>({ ssid: "", password: "", security: "WPA", hidden: false });
   const [contact, setContact] = useState({ name: "", phone: "", email: "", company: "", website: "" });
   const [wa, setWa] = useState({ phone: "", text: "" });

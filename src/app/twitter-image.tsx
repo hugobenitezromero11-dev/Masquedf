@@ -6,7 +6,7 @@ export const contentType = "image/png";
 
 export default function Image() {
   return ogCard({
-    kicker: "masquedf.netlify.app",
+    kicker: "masquedf.es",
     title: "Tu oficina de autónomo, en un solo sitio",
     chips: ["4,99 €/mes", "Asistente con IA", "Facturas", "+20 herramientas"],
   });
