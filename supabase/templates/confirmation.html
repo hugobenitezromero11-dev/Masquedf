@@ -1,19 +1,50 @@
 <!doctype html>
 <html lang="es">
-  <body style="margin:0;background:#f8fafc;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#0f172a">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:32px 16px">
-      <tr><td align="center">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:32px">
-          <tr><td>
-            <p style="margin:0 0 24px;font-size:18px;font-weight:700">Masquedf</p>
-            <h1 style="margin:0 0 12px;font-size:20px">Confirma tu email</h1>
-            <p style="margin:0 0 24px;font-size:15px;line-height:1.5;color:#334155">Gracias por registrarte. Pulsa el botón para activar tu cuenta y elegir tu suscripción.</p>
-            <p style="margin:0 0 24px"><a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&amp;type=email&amp;next=/suscribirse" style="display:inline-block;background:#4f46e5;color:#ffffff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:8px">Confirmar mi cuenta</a></p>
-            <p style="margin:0;font-size:13px;line-height:1.5;color:#64748b">Si no has sido tú, ignora este correo. El enlace caduca en 1 hora.</p>
-          </td></tr>
-        </table>
-        <p style="margin:16px 0 0;font-size:12px;color:#94a3b8">Masquedf · Málaga · España</p>
-      </td></tr>
-    </table>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>¡Te damos la bienvenida! 👋</title>
+</head>
+<body style="margin:0;padding:0;background:#eef0f7;-webkit-text-size-adjust:100%">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#eef0f7">Confirma tu email y empieza a usar Masquedf.&#8203;&nbsp;&#8203;&nbsp;&#8203;&nbsp;&#8203;&nbsp;</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#eef0f7">
+<tr><td align="center" style="padding:32px 12px">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+    <!-- Cabecera -->
+    <tr><td bgcolor="#312e81" style="background:#312e81;background-image:linear-gradient(135deg,#4f46e5 0%,#7c3aed 55%,#c026d3 100%);border-radius:20px 20px 0 0;padding:36px 32px 32px" align="center">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td style="padding-right:14px;vertical-align:middle"><img src="https://masquedf.netlify.app/icon.png" width="52" height="52" alt="" style="display:block;border:0;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.25)"></td>
+        <td style="vertical-align:middle;font-size:28px;font-weight:800;letter-spacing:-0.5px;color:#ffffff">Masquedf</td>
+      </tr></table>
+      <p style="margin:14px 0 0;font-size:14px;color:#e0e7ff">Más de 20 herramientas en una sola app</p>
+    </td></tr>
+    <!-- Cuerpo -->
+    <tr><td bgcolor="#ffffff" style="background:#ffffff;padding:40px 36px 12px;color:#0f172a">
+      <h1 style="margin:0 0 14px;font-size:26px;line-height:1.25;font-weight:800;letter-spacing:-0.3px;color:#0f172a">¡Te damos la bienvenida! 👋</h1>
+      <p style="margin:0 0 28px;font-size:16px;line-height:1.6;color:#334155">Gracias por registrarte en <strong>Masquedf</strong>. Solo falta un paso: confirma tu email para activar tu cuenta y elegir tu suscripción.</p>
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td align="center">
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+          <td bgcolor="#6d28d9" style="border-radius:14px;background:#6d28d9;background-image:linear-gradient(100deg,#4f46e5,#9333ea);box-shadow:0 10px 24px rgba(109,40,217,.35)">
+            <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&amp;type=email&amp;next=/suscribirse" style="display:inline-block;padding:16px 34px;font-size:17px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:14px">Confirmar mi cuenta &rarr;</a>
+          </td>
+        </tr></table>
+      </td></tr></table>
+      <p style="margin:36px 0 6px;font-size:13px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#7c3aed">Lo que te espera</p>
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#f8fafc;border-radius:14px;padding:6px 18px"><tr><td width="44" valign="top" style="padding:10px 0;font-size:22px;line-height:1">🧾</td><td style="padding:10px 0;font-size:15px;line-height:1.5;color:#334155"><strong style="color:#0f172a">Facturas profesionales</strong> con tu logo, tus colores y el IVA e IRPF calculados solos</td></tr><tr><td width="44" valign="top" style="padding:10px 0;font-size:22px;line-height:1">🔄</td><td style="padding:10px 0;font-size:15px;line-height:1.5;color:#334155"><strong style="color:#0f172a">Conversor de archivos</strong> PDF a Word y 26 formatos, sin subir nada a internet</td></tr><tr><td width="44" valign="top" style="padding:10px 0;font-size:22px;line-height:1">✅</td><td style="padding:10px 0;font-size:15px;line-height:1.5;color:#334155"><strong style="color:#0f172a">Tareas, citas y finanzas</strong> con avisos y gráficos claros</td></tr><tr><td width="44" valign="top" style="padding:10px 0;font-size:22px;line-height:1">✨</td><td style="padding:10px 0;font-size:15px;line-height:1.5;color:#334155"><strong style="color:#0f172a">Y mucho más</strong> voz a texto, calculadoras, QR, MP3, contraseñas…</td></tr></table>
+    </td></tr>
+    <tr><td bgcolor="#ffffff" style="background:#ffffff;padding:8px 36px 34px;border-radius:0 0 20px 20px">
+      <p style="margin:24px 0 6px;font-size:13px;line-height:1.5;color:#64748b">¿El botón no funciona? Copia y pega este enlace en tu navegador:</p>
+      <p style="margin:0 0 22px;font-size:12px;line-height:1.5;word-break:break-all"><a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&amp;type=email&amp;next=/suscribirse" style="color:#6d28d9">{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&amp;type=email&amp;next=/suscribirse</a></p>
+      <p style="margin:0;padding-top:18px;border-top:1px solid #e2e8f0;font-size:13px;line-height:1.55;color:#64748b">Si no has creado tú esta cuenta, ignora este correo y no pasará nada. El enlace caduca en 1 hora.</p>
+    </td></tr>
+    <!-- Pie -->
+    <tr><td align="center" style="padding:22px 12px 0;font-size:12px;line-height:1.6;color:#94a3b8">
+      <a href="https://masquedf.netlify.app" style="color:#6d28d9;font-weight:700;text-decoration:none">masquedf.netlify.app</a><br>
+      Masquedf · Málaga · España
+    </td></tr>
+  </table>
+</td></tr>
+</table>
+</body>
 </html>
