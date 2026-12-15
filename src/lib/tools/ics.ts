@@ -17,7 +17,7 @@ const utcStamp = (d: Date) =>
 const dateStamp = (d: Date) => `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}`;
 
 export function escapeIcsText(s: string): string {
-  return s.replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+  return s.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
 }
 
 /** Corta líneas a 75 octetos según el RFC (aprox. por caracteres). */
@@ -33,9 +33,9 @@ function fold(line: string): string {
 }
 
 export function buildIcs(events: CalendarEvent[], now = new Date()): string {
-  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Despacho//ES", "CALSCALE:GREGORIAN"];
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Masquedf//ES", "CALSCALE:GREGORIAN"];
   for (const e of events) {
-    lines.push("BEGIN:VEVENT", `UID:${e.uid}@despacho`, `DTSTAMP:${utcStamp(now)}`);
+    lines.push("BEGIN:VEVENT", `UID:${e.uid}@masquedf`, `DTSTAMP:${utcStamp(now)}`);
     if (e.allDay) {
       const next = new Date(e.start);
       next.setUTCDate(next.getUTCDate() + 1);

@@ -124,7 +124,7 @@ describe("calendario .ics", () => {
       new Date("2026-12-15T00:00:00Z"),
     );
     expect(ics).toContain("BEGIN:VCALENDAR");
-    expect(ics).toContain("SUMMARY:Reunión\\, cliente\; nuevo");
+    expect(ics).toContain("SUMMARY:Reunión\\, cliente\\; nuevo");
     expect(ics).toContain("DTSTART:20261220T090000Z");
     expect(ics).toContain("TRIGGER:-PT30M");
     expect(ics).toContain("\r\n");
