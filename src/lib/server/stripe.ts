@@ -10,6 +10,8 @@ export function getStripe(): Stripe {
     client = new Stripe(secrets.stripeSecretKey(), {
       appInfo: { name: "Masquedf" },
       maxNetworkRetries: 2,
+      // fetch funciona igual en Netlify Functions y detrás de proxies.
+      httpClient: Stripe.createFetchHttpClient(),
     });
   }
   return client;
