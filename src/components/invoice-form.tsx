@@ -1,9 +1,12 @@
 "use client";
 
-import { useActionState, useMemo, useState } from "react";
+import { useActionState, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { initialActionResult, type ActionResult } from "@/lib/action-result";
 import { formatCents, parseAmountToCents } from "@/lib/money";
 import { computeTotals, IRPF_RATES, VAT_RATES, type DocKind, type Party } from "@/lib/tools/invoice";
+import { brandOf, type Brand } from "@/lib/tools/invoice-brand";
+import { BrandFields, ScaledPreview } from "./invoice/brand-fields";
+import { InvoiceDocument } from "./invoice/invoice-document";
 import type { InvoiceFormDefaults } from "@/lib/tools/invoice-defaults";
 import { Alert, Button, Card, cx, inputClass } from "./ui";
 import { SubmitButton } from "./submit-button";
@@ -71,24 +74,49 @@ export function InvoiceForm({ action, defaults }: { action: Action; defaults: In
       key: nextKey++,
     })),
   );
+  const [brand, setBrand] = useState<Brand>(() => brandOf(defaults.issuer));
+  const formRef = useRef<HTMLFormElement>(null);
+  const [snap, setSnap] = useState(() => ({
+    number: defaults.number,
+    issue_date: defaults.issue_date,
+    due_date: defaults.due_date,
+    notes: defaults.notes,
+    issuer: defaults.issuer as Party,
+    client: defaults.client,
+  }));
+  // La vista previa lee el formulario cada vez que cambia algo
+  const readForm = useCallback(() => {
+    const f = formRef.current;
+    if (!f) return;
+    const fd = new FormData(f);
+    const g = (k: string) => String(fd.get(k) ?? "");
+    const party = (p: string): Party => ({ name: g(`${p}.name`), tax_id: g(`${p}.tax_id`), address: g(`${p}.address`), email: g(`${p}.email`) });
+    setSnap({ number: g("number"), issue_date: g("issue_date"), due_date: g("due_date"), notes: g("notes"), issuer: party("issuer"), client: party("client") });
+  }, []);
+  useEffect(() => {
+    const id = requestAnimationFrame(readForm);
+    return () => cancelAnimationFrame(id);
+  }, [readForm]);
   const [vat, setVat] = useState(defaults.vat_rate);
   const [irpf, setIrpf] = useState(defaults.irpf_rate);
   const errors = state.fieldErrors;
 
-  const totals = useMemo(() => {
-    const parsed = lines.map((l) => ({
-      description: l.description,
-      quantity: Number(l.quantity.replace(",", ".")) || 0,
-      unit_price_cents: parseAmountToCents(l.unit_price) ?? 0,
-    }));
-    return computeTotals(parsed, vat, irpf);
-  }, [lines, vat, irpf]);
+  const previewLines = useMemo(
+    () =>
+      lines.map((l) => ({
+        description: l.description,
+        quantity: Number(l.quantity.replace(",", ".")) || 0,
+        unit_price_cents: parseAmountToCents(l.unit_price) ?? 0,
+      })),
+    [lines],
+  );
+  const totals = useMemo(() => computeTotals(previewLines, vat, irpf), [previewLines, vat, irpf]);
 
   const update = (key: number, patch: Partial<LineDraft>) =>
     setLines((ls) => ls.map((l) => (l.key === key ? { ...l, ...patch } : l)));
 
   return (
-    <form action={formAction} className="space-y-6" noValidate>
+    <form ref={formRef} action={formAction} className="space-y-6" noValidate onInput={readForm} onChange={readForm}>
       {defaults.id && <input type="hidden" name="id" value={defaults.id} />}
       <input
         type="hidden"
@@ -123,6 +151,11 @@ export function InvoiceForm({ action, defaults }: { action: Action; defaults: In
           <PartyFields prefix="client" title="Cliente" value={defaults.client} errors={errors} />
         </Card>
       </div>
+
+      <Card>
+        <BrandFields brand={brand} onChange={setBrand} errors={errors} />
+        <a href="#vista-previa" className="mt-4 inline-block text-sm font-medium text-brand-700 hover:underline">Ver vista previa ↓</a>
+      </Card>
 
       <Card>
         <h2 className="font-semibold">Conceptos</h2>
@@ -209,6 +242,29 @@ export function InvoiceForm({ action, defaults }: { action: Action; defaults: In
           </SubmitButton>
         </Card>
       </div>
+      <section id="vista-previa" aria-labelledby="vp-title" className="rounded-2xl bg-slate-100 p-3 sm:p-5">
+        <div className="mb-3 flex items-center justify-between">
+          <h2 id="vp-title" className="font-semibold">Vista previa</h2>
+          <span className="text-xs text-slate-500">Así lo verá tu cliente</span>
+        </div>
+        <ScaledPreview>
+          <InvoiceDocument
+            d={{
+              kind,
+              number: snap.number,
+              issue_date: snap.issue_date,
+              due_date: snap.due_date || null,
+              issuer: { ...snap.issuer, ...brand },
+              client: snap.client,
+              lines: previewLines,
+              vat_rate: vat,
+              irpf_rate: irpf,
+              notes: snap.notes,
+              totals,
+            }}
+          />
+        </ScaledPreview>
+      </section>
     </form>
   );
 }

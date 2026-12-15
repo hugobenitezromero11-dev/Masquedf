@@ -4,7 +4,7 @@ import Link from "next/link";
 import { motion, useReducedMotion, type Variants } from "motion/react";
 import type { ReactNode } from "react";
 import { CountUp } from "@/components/landing/count-up";
-import { IconCalc, IconChart, IconCheck, IconConvert, IconInvoice, IconMic, IconNote } from "@/components/icons";
+import { IconCalc, IconChart, IconCheck, IconConvert, IconInvoice, IconMic, IconNote, IconSparkles } from "@/components/icons";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -78,7 +78,8 @@ const TOOLS = [
   { href: "/panel/convertir", label: "Convertir archivos", text: "PDF, Word, Excel, imágenes…", icon: IconConvert, color: "from-brand-500 to-fuchsia-500" },
   { href: "/panel/voz", label: "Voz a texto", text: "Dicta y guarda en notas", icon: IconMic, color: "from-fuchsia-500 to-sky-400" },
   { href: "/panel/calculadoras", label: "Calculadoras", text: "IVA, IRPF, tarifa por hora", icon: IconCalc, color: "from-amber-500 to-emerald-400" },
-  { href: "/panel/facturas/nueva", label: "Nueva factura", text: "Lista en un minuto", icon: IconInvoice, color: "from-sky-500 to-brand-500" },
+  { href: "/panel/facturas/nueva", label: "Nueva factura", text: "Con tu logo, en un minuto", icon: IconInvoice, color: "from-sky-500 to-brand-500" },
+  { href: "/panel/utilidades", label: "Utilidades", text: "QR, fotos, MP3, contraseñas…", icon: IconSparkles, color: "from-rose-500 to-amber-400" },
 ];
 
 export function Dashboard({ d }: { d: DashboardData }) {
@@ -175,7 +176,7 @@ export function Dashboard({ d }: { d: DashboardData }) {
 
       <section aria-labelledby="h-tools">
         <h2 id="h-tools" className="mb-3 font-display text-lg font-bold">Atajos</h2>
-        <motion.ul variants={parent} initial="hidden" animate="show" className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <motion.ul variants={parent} initial="hidden" animate="show" className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {TOOLS.map(({ href, label, text, icon: Icon, color }) => (
             <motion.li key={href} variants={child} whileHover={{ y: -3 }} whileTap={{ scale: 0.98 }}>
               <Link href={href} className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-200">

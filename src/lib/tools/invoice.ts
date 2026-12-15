@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { roundCents } from "@/lib/money";
+import { brandSchema, type Brand } from "./invoice-brand";
 
 export const VAT_RATES = [21, 10, 4, 0] as const;
 export const IRPF_RATES = [0, 7, 15, 19] as const;
@@ -18,6 +19,8 @@ export const STATUS_LABEL: Record<string, string> = {
 
 export type InvoiceLine = { description: string; quantity: number; unit_price_cents: number };
 export type Party = { name: string; tax_id: string; address: string; email: string };
+/** Emisor: sus datos fiscales y, opcionalmente, su marca (logo, color, plantilla…). */
+export type Issuer = Party & Brand;
 
 export type Totals = {
   subtotal_cents: number;
@@ -62,6 +65,8 @@ export const partySchema = z.object({
   email: z.union([z.literal(""), z.email({ error: "Email no válido." }).max(254)]),
 });
 
+export const issuerSchema = partySchema.extend(brandSchema.shape);
+
 export const lineSchema = z.object({
   description: text(300).min(1, { error: "Cada línea necesita una descripción." }),
   quantity: z
@@ -81,7 +86,7 @@ export const invoiceInputSchema = z
     number: text(40).min(1, { error: "El número es obligatorio." }),
     issue_date: z.iso.date({ error: "Fecha no válida." }),
     due_date: z.union([z.literal(""), z.iso.date({ error: "Fecha no válida." })]),
-    issuer: partySchema,
+    issuer: issuerSchema,
     client: partySchema,
     lines: z.array(lineSchema).min(1, { error: "Añade al menos una línea." }).max(100),
     vat_rate: z.coerce.number().refine((v) => (VAT_RATES as readonly number[]).includes(v), {

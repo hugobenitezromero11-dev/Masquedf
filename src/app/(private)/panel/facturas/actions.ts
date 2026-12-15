@@ -49,7 +49,15 @@ function invoiceInput(fd: FormData) {
     number: fd.get("number") ?? "",
     issue_date: fd.get("issue_date") ?? "",
     due_date: fd.get("due_date") ?? "",
-    issuer: party("issuer"),
+    issuer: {
+      ...party("issuer"),
+      ...Object.fromEntries(
+        ["trade_name", "phone", "website", "iban", "logo", "color", "template", "footer"].map((k) => [
+          k,
+          (fd.get(`issuer.${k}`) as string | null) ?? undefined,
+        ]),
+      ),
+    },
     client: party("client"),
     lines: parseLines(fd.get("lines")),
     vat_rate: fd.get("vat_rate"),

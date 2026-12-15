@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LayoutGroup, motion } from "motion/react";
-import { IconCalc, IconChart, IconCheck, IconConvert, IconHome, IconInvoice, IconMic, IconNote, IconTable } from "./icons";
+import { IconCalc, IconChart, IconCheck, IconConvert, IconHome, IconInvoice, IconMic, IconNote, IconSparkles, IconTable } from "./icons";
 import { cx } from "./ui";
 
 const items = [
@@ -15,6 +15,7 @@ const items = [
   { href: "/panel/convertir", label: "Convertir archivos", icon: IconConvert, isNew: true },
   { href: "/panel/voz", label: "Voz a texto", icon: IconMic, isNew: true },
   { href: "/panel/calculadoras", label: "Calculadoras", icon: IconCalc, isNew: true },
+  { href: "/panel/utilidades", label: "Utilidades", icon: IconSparkles, isNew: true },
   { href: "/panel/datos", label: "Limpiar datos", icon: IconTable },
 ];
 

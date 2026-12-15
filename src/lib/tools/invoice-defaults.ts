@@ -1,6 +1,7 @@
 import { centsToInput } from "@/lib/money";
 import { addDays } from "@/lib/time";
-import type { DocKind, InvoiceRow, Party } from "./invoice";
+import type { DocKind, InvoiceRow, Issuer, Party } from "./invoice";
+import { brandOf } from "./invoice-brand";
 
 export type InvoiceFormDefaults = {
   id?: string;
@@ -8,7 +9,7 @@ export type InvoiceFormDefaults = {
   number: string;
   issue_date: string;
   due_date: string;
-  issuer: Party;
+  issuer: Issuer;
   client: Party;
   lines: Array<{ description: string; quantity: string; unit_price: string }>;
   vat_rate: number;
@@ -18,6 +19,15 @@ export type InvoiceFormDefaults = {
 
 const emptyParty: Party = { name: "", tax_id: "", address: "", email: "" };
 
+/** Datos del emisor con la marca completada (los documentos antiguos no la tienen). */
+export const issuerOf = (p: Partial<Issuer> | null | undefined): Issuer => ({
+  name: p?.name ?? "",
+  tax_id: p?.tax_id ?? "",
+  address: p?.address ?? "",
+  email: p?.email ?? "",
+  ...brandOf(p),
+});
+
 /** Valores para editar un documento existente. */
 export function defaultsFromDoc(doc: InvoiceRow): InvoiceFormDefaults {
   return {
@@ -26,7 +36,7 @@ export function defaultsFromDoc(doc: InvoiceRow): InvoiceFormDefaults {
     number: doc.number,
     issue_date: doc.issue_date,
     due_date: doc.due_date ?? "",
-    issuer: doc.issuer,
+    issuer: issuerOf(doc.issuer),
     client: doc.client,
     lines: doc.lines.map((l) => ({
       description: l.description,
@@ -57,7 +67,7 @@ export function defaultsForNew(opts: {
     number,
     issue_date: today,
     due_date: addDays(today, 30),
-    issuer: copyFrom?.issuer ?? last?.issuer ?? { ...emptyParty, email: fallbackEmail },
+    issuer: issuerOf(copyFrom?.issuer ?? last?.issuer ?? { ...emptyParty, email: fallbackEmail }),
     client: copyFrom?.client ?? emptyParty,
     lines: copyFrom ? defaultsFromDoc(copyFrom).lines : [],
     vat_rate: copyFrom?.vat_rate ?? last?.vat_rate ?? 21,

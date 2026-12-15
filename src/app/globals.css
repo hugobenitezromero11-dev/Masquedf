@@ -92,10 +92,17 @@ body {
   body {
     background: white;
   }
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
   .print-area {
     box-shadow: none !important;
     border: none !important;
+    border-radius: 0 !important;
     margin: 0 !important;
-    padding: 0 !important;
+    max-width: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 }

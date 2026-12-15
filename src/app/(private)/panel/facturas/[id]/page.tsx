@@ -8,24 +8,14 @@ import { ButtonLink } from "@/components/ui";
 import { requireSubscriber } from "@/lib/auth/guards";
 import { getRepo } from "@/lib/data/repo";
 import { formatCents } from "@/lib/money";
-import { formatDate, todayISO } from "@/lib/time";
-import { lineTotalCents, STATUS_LABEL, STATUSES, type InvoiceRow, type Party } from "@/lib/tools/invoice";
+import { todayISO } from "@/lib/time";
+import { STATUS_LABEL, STATUSES, type InvoiceRow } from "@/lib/tools/invoice";
+import { issuerOf } from "@/lib/tools/invoice-defaults";
+import { InvoiceDocument } from "@/components/invoice/invoice-document";
 import { idSchema } from "@/lib/validation/common";
 import { convertQuoteToInvoice, deleteInvoice, setInvoiceStatus } from "../actions";
 
 export const metadata: Metadata = { title: "Documento" };
-
-function PartyBlock({ title, p }: { title: string; p: Party }) {
-  return (
-    <div>
-      <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{title}</p>
-      <p className="mt-1 font-semibold">{p.name}</p>
-      {p.tax_id && <p className="text-sm">NIF/CIF: {p.tax_id}</p>}
-      {p.address && <p className="whitespace-pre-line text-sm">{p.address}</p>}
-      {p.email && <p className="text-sm">{p.email}</p>}
-    </div>
-  );
-}
 
 export default async function InvoicePage({ params }: PageProps<"/panel/facturas/[id]">) {
   const { id } = await params;
@@ -40,7 +30,7 @@ export default async function InvoicePage({ params }: PageProps<"/panel/facturas
   const overdue = isInvoice && doc.status === "pendiente" && !!doc.due_date && doc.due_date < todayISO();
   const mailto = doc.client.email
     ? `mailto:${doc.client.email}?subject=${encodeURIComponent(`${title} ${doc.number}`)}&body=${encodeURIComponent(
-        `Hola,\n\nTe adjunto ${isInvoice ? "la factura" : "el presupuesto"} ${doc.number} por importe de ${formatCents(doc.total_cents)}.\n\nUn saludo,\n${doc.issuer.name}`,
+        `Hola,\n\nTe adjunto ${isInvoice ? "la factura" : "el presupuesto"} ${doc.number} por importe de ${formatCents(doc.total_cents)}.\n\nUn saludo,\n${doc.issuer.trade_name || doc.issuer.name}`,
       )}`
     : null;
 
@@ -88,67 +78,22 @@ export default async function InvoicePage({ params }: PageProps<"/panel/facturas
         )}
       </div>
 
-      <article className="print-area mx-auto max-w-3xl rounded-xl border border-slate-200 bg-white p-8 shadow-sm sm:p-10">
-        <header className="flex flex-wrap items-start justify-between gap-6 border-b border-slate-200 pb-6">
-          <div>
-            <h1 className="text-3xl font-bold tracking-tight">{title}</h1>
-            <p className="mt-1 text-lg font-medium text-slate-700">{doc.number}</p>
-          </div>
-          <dl className="text-sm">
-            <div className="flex gap-2"><dt className="text-slate-500">Fecha:</dt><dd>{formatDate(doc.issue_date)}</dd></div>
-            {doc.due_date && (
-              <div className="flex gap-2"><dt className="text-slate-500">{isInvoice ? "Vencimiento:" : "Válido hasta:"}</dt><dd>{formatDate(doc.due_date)}</dd></div>
-            )}
-          </dl>
-        </header>
-
-        <div className="grid gap-6 py-6 sm:grid-cols-2">
-          <PartyBlock title="Emisor" p={doc.issuer} />
-          <PartyBlock title="Cliente" p={doc.client} />
-        </div>
-
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="border-b-2 border-slate-300 text-left">
-              <th scope="col" className="py-2 pr-2 font-semibold">Concepto</th>
-              <th scope="col" className="px-2 py-2 text-right font-semibold">Cantidad</th>
-              <th scope="col" className="px-2 py-2 text-right font-semibold">Precio</th>
-              <th scope="col" className="py-2 pl-2 text-right font-semibold">Importe</th>
-            </tr>
-          </thead>
-          <tbody>
-            {doc.lines.map((l, i) => (
-              <tr key={i} className="border-b border-slate-100">
-                <td className="py-2 pr-2">{l.description}</td>
-                <td className="px-2 py-2 text-right tabular-nums">{String(l.quantity).replace(".", ",")}</td>
-                <td className="px-2 py-2 text-right tabular-nums">{formatCents(l.unit_price_cents)}</td>
-                <td className="py-2 pl-2 text-right tabular-nums">{formatCents(lineTotalCents(l))}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-
-        <dl className="ml-auto mt-6 w-full max-w-xs space-y-1 text-sm tabular-nums">
-          <div className="flex justify-between"><dt>Base imponible</dt><dd>{formatCents(doc.subtotal_cents)}</dd></div>
-          <div className="flex justify-between"><dt>IVA ({doc.vat_rate} %)</dt><dd>{formatCents(doc.vat_cents)}</dd></div>
-          {doc.irpf_rate > 0 && (
-            <div className="flex justify-between"><dt>Retención IRPF ({doc.irpf_rate} %)</dt><dd>−{formatCents(doc.irpf_cents)}</dd></div>
-          )}
-          <div className="flex justify-between border-t-2 border-slate-300 pt-2 text-base font-bold"><dt>Total</dt><dd>{formatCents(doc.total_cents)}</dd></div>
-        </dl>
-
-        {doc.vat_rate === 0 && (
-          <p className="mt-6 text-xs text-slate-500">
-            Operación sin IVA. Indica en las notas la causa de exención o no sujeción que corresponda.
-          </p>
-        )}
-        {doc.notes && (
-          <section className="mt-6 border-t border-slate-200 pt-4">
-            <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-500">Notas</h2>
-            <p className="mt-1 whitespace-pre-line text-sm">{doc.notes}</p>
-          </section>
-        )}
-      </article>
+      <InvoiceDocument
+        className="mx-auto max-w-3xl"
+        d={{
+          kind: doc.kind,
+          number: doc.number,
+          issue_date: doc.issue_date,
+          due_date: doc.due_date || null,
+          issuer: issuerOf(doc.issuer),
+          client: doc.client,
+          lines: doc.lines,
+          vat_rate: doc.vat_rate,
+          irpf_rate: doc.irpf_rate,
+          notes: doc.notes,
+          totals: doc,
+        }}
+      />
     </>
   );
 }
