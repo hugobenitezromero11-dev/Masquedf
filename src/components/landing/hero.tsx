@@ -98,7 +98,7 @@ export function Hero({ open, priceLabel }: { open: boolean; priceLabel: string }
               {TITLE.map((w, i) => (
                 <motion.span
                   key={i}
-                  className="mr-[0.22em] inline-block"
+                  className="inline-block"
                   initial={{ opacity: 0, y: "0.6em", filter: "blur(8px)" }}
                   animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                   transition={{ duration: 0.8, ease: EASE, delay: 0.1 + i * 0.06 }}
@@ -109,7 +109,7 @@ export function Hero({ open, priceLabel }: { open: boolean; priceLabel: string }
                     w
                   )}
                 </motion.span>
-              ))}
+              )).flatMap((el, i) => (i === 0 ? [el] : [" ", el]))}
             </h1>
 
             <motion.p
