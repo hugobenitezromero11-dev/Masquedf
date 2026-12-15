@@ -1,0 +1,109 @@
+import { z } from "zod";
+import { roundCents } from "@/lib/money";
+
+export const VAT_RATES = [21, 10, 4, 0] as const;
+export const IRPF_RATES = [0, 7, 15, 19] as const;
+export type DocKind = "factura" | "presupuesto";
+export const STATUSES: Record<DocKind, readonly string[]> = {
+  factura: ["pendiente", "pagada", "anulada"],
+  presupuesto: ["pendiente", "aceptado", "rechazado"],
+};
+export const STATUS_LABEL: Record<string, string> = {
+  pendiente: "Pendiente",
+  pagada: "Pagada",
+  anulada: "Anulada",
+  aceptado: "Aceptado",
+  rechazado: "Rechazado",
+};
+
+export type InvoiceLine = { description: string; quantity: number; unit_price_cents: number };
+export type Party = { name: string; tax_id: string; address: string; email: string };
+
+export type Totals = {
+  subtotal_cents: number;
+  vat_cents: number;
+  irpf_cents: number;
+  total_cents: number;
+};
+
+export function lineTotalCents(line: InvoiceLine): number {
+  return roundCents(line.quantity * line.unit_price_cents);
+}
+
+/**
+ * Base imponible = suma de líneas (cada una redondeada a céntimo).
+ * IVA y retención de IRPF se calculan sobre la base y se redondean.
+ * Total = base + IVA − IRPF.
+ */
+export function computeTotals(lines: InvoiceLine[], vatRate: number, irpfRate: number): Totals {
+  const subtotal = lines.reduce((acc, l) => acc + lineTotalCents(l), 0);
+  const vat = roundCents((subtotal * vatRate) / 100);
+  const irpf = roundCents((subtotal * irpfRate) / 100);
+  return { subtotal_cents: subtotal, vat_cents: vat, irpf_cents: irpf, total_cents: subtotal + vat - irpf };
+}
+
+/** Siguiente número correlativo: F-2026-0001 / P-2026-0001. */
+export function nextDocNumber(existing: string[], kind: DocKind, year: number): string {
+  const prefix = `${kind === "factura" ? "F" : "P"}-${year}-`;
+  const max = existing
+    .filter((n) => n.startsWith(prefix))
+    .map((n) => Number.parseInt(n.slice(prefix.length), 10))
+    .filter(Number.isFinite)
+    .reduce((a, b) => Math.max(a, b), 0);
+  return `${prefix}${String(max + 1).padStart(4, "0")}`;
+}
+
+const text = (max: number) => z.string().trim().max(max, { error: `Máximo ${max} caracteres.` });
+
+export const partySchema = z.object({
+  name: text(160).min(1, { error: "El nombre es obligatorio." }),
+  tax_id: text(30),
+  address: text(300),
+  email: z.union([z.literal(""), z.email({ error: "Email no válido." }).max(254)]),
+});
+
+export const lineSchema = z.object({
+  description: text(300).min(1, { error: "Cada línea necesita una descripción." }),
+  quantity: z
+    .number({ error: "Cantidad no válida." })
+    .positive({ error: "La cantidad debe ser mayor que 0." })
+    .max(1_000_000),
+  unit_price_cents: z
+    .number({ error: "Precio no válido." })
+    .int()
+    .min(-100_000_000)
+    .max(100_000_000),
+});
+
+export const invoiceInputSchema = z
+  .object({
+    kind: z.enum(["factura", "presupuesto"]),
+    number: text(40).min(1, { error: "El número es obligatorio." }),
+    issue_date: z.iso.date({ error: "Fecha no válida." }),
+    due_date: z.union([z.literal(""), z.iso.date({ error: "Fecha no válida." })]),
+    issuer: partySchema,
+    client: partySchema,
+    lines: z.array(lineSchema).min(1, { error: "Añade al menos una línea." }).max(100),
+    vat_rate: z.coerce.number().refine((v) => (VAT_RATES as readonly number[]).includes(v), {
+      error: "Tipo de IVA no válido.",
+    }),
+    irpf_rate: z.coerce.number().refine((v) => (IRPF_RATES as readonly number[]).includes(v), {
+      error: "Retención no válida.",
+    }),
+    notes: text(2000),
+  })
+  .refine((d) => !d.due_date || d.due_date >= d.issue_date, {
+    path: ["due_date"],
+    error: "El vencimiento no puede ser anterior a la fecha de emisión.",
+  });
+
+export type InvoiceInput = z.infer<typeof invoiceInputSchema>;
+
+export type InvoiceRow = InvoiceInput &
+  Totals & {
+    id: string;
+    user_id: string;
+    status: string;
+    created_at: string;
+    updated_at?: string;
+  };

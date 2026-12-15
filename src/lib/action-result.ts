@@ -8,6 +8,8 @@ export type ActionResult = {
   fieldErrors?: Record<string, string | undefined>;
   /** Valores enviados (no sensibles) para repoblar el formulario tras un error. */
   values?: Record<string, string>;
+  /** Solo servidor: ruta a la que redirigir tras una acción correcta. */
+  redirectTo?: string;
 };
 
 export const initialActionResult: ActionResult = { ok: false };
