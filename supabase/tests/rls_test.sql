@@ -45,3 +45,12 @@ select 'tarea de Ana intacta' as prueba, title from public.tasks;
 \echo '--- Borrar el usuario borra sus datos en cascada:'
 delete from auth.users where id='11111111-1111-4111-8111-111111111111';
 select 'filas de Ana tras borrar' as prueba, (select count(*) from public.tasks)+(select count(*) from public.habits)+(select count(*) from public.subscriptions where user_id='11111111-1111-4111-8111-111111111111') as total;
+
+-- Permisos efectivos por rol (deben ser: anon nada; authenticated sin TRUNCATE).
+select r.rol, t.tabla,
+  has_table_privilege(r.rol, 'public.' || t.tabla, 'SELECT') as leer,
+  has_table_privilege(r.rol, 'public.' || t.tabla, 'INSERT') as crear,
+  has_table_privilege(r.rol, 'public.' || t.tabla, 'TRUNCATE') as vaciar
+from (values ('anon'), ('authenticated'), ('service_role')) r(rol),
+     (values ('tasks'), ('subscriptions'), ('profiles'), ('stripe_events')) t(tabla)
+order by 1, 2;
