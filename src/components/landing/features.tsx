@@ -2,7 +2,8 @@
 
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type ComponentType, type PointerEvent, type ReactNode, type SVGProps } from "react";
-import { IconCalc, IconChart, IconCheck, IconConvert, IconInvoice, IconMic, IconNote, IconSparkles, IconTable } from "@/components/icons";
+import { IconCalc, IconChart, IconChat, IconCheck, IconConvert, IconInvoice, IconMic, IconNote, IconSparkles, IconTable } from "@/components/icons";
+import { LIMITE_DIA } from "@/lib/ia/shared";
 import { CountUp } from "./count-up";
 import { staggerChild, staggerParent } from "./reveal";
 
@@ -419,10 +420,188 @@ function UtilitiesDemo() {
   );
 }
 
+/* ---------- Asistente IA ---------- */
+
+const AI_CASES = [
+  {
+    ask: "Escribe un email a un cliente que aún no me ha pagado",
+    intro: "Aquí lo tienes, amable pero claro:",
+    lines: ["Hola, Marta: te escribo por la factura F-0012 de 450 €, que vencía el día 5.", "¿Podrías confirmarme cuándo podrás hacer el pago? ¡Gracias!"],
+    action: "📝 Guardar en notas",
+    list: false,
+  },
+  {
+    ask: "Hazme un plan para abrir mi tienda online",
+    intro: "¡Vamos! Estos son los pasos:",
+    lines: ["Elegir nombre y dominio", "Hacer fotos de los productos", "Configurar los pagos", "Anunciarlo en Instagram"],
+    action: "✅ Añadir 4 tareas",
+    list: true,
+  },
+  {
+    ask: "Tengo huevos, calabacín y queso. ¿Qué cocino?",
+    intro: "Tortilla de calabacín y queso · 15 min",
+    lines: ["Sofríe el calabacín en dados", "Bate 4 huevos con el queso", "Cuaja a fuego medio y dale la vuelta"],
+    action: "📝 Guardar en notas",
+    list: true,
+  },
+];
+
+function AiDemo() {
+  const ref = useRef<HTMLDivElement>(null);
+  const step = useLoop(AI_CASES.length * 5, 1300, ref);
+  const c = AI_CASES[Math.floor(step / 5)];
+  const phase = step % 5;
+  return (
+    <div ref={ref} aria-hidden="true" className="relative mx-auto w-full max-w-md">
+      <div className="absolute -inset-4 -z-10 rounded-[2rem] bg-gradient-to-br from-brand-400/25 via-fuchsia-400/20 to-amber-300/25 blur-2xl" />
+      <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-brand-900/10">
+        <div className="flex items-center gap-2 border-b border-slate-100 px-4 py-3">
+          <span className="grid h-7 w-7 place-items-center rounded-lg bg-gradient-to-br from-brand-500 to-fuchsia-500 text-white">
+            <IconChat className="h-4 w-4" />
+          </span>
+          <span className="text-sm font-bold text-slate-900">Asistente IA</span>
+          <span className="ml-auto rounded-full bg-fuchsia-50 px-2 py-0.5 text-[11px] font-semibold text-fuchsia-700">✨ incluido</span>
+        </div>
+        <div className="flex h-[17rem] flex-col gap-2.5 overflow-hidden bg-slate-50/60 p-4 text-sm">
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.div
+              key={c.ask}
+              initial={{ opacity: 0, y: 16, scale: 0.95 }}
+              animate={{ opacity: phase >= 1 ? 1 : 0, y: phase >= 1 ? 0 : 16, scale: phase >= 1 ? 1 : 0.95 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.4, ease: EASE }}
+              className="ml-auto max-w-[85%] origin-bottom-right rounded-2xl rounded-br-md bg-brand-600 px-3.5 py-2.5 font-medium text-white"
+            >
+              {c.ask}
+            </motion.div>
+          </AnimatePresence>
+          {phase === 2 && (
+            <div className="flex w-fit gap-1 rounded-2xl rounded-bl-md bg-white px-3.5 py-3 ring-1 ring-slate-200">
+              {[0, 1, 2].map((i) => (
+                <motion.span
+                  key={i}
+                  className="h-2 w-2 rounded-full bg-slate-400"
+                  animate={{ y: [0, -4, 0] }}
+                  transition={{ duration: 0.6, repeat: Infinity, delay: i * 0.12 }}
+                />
+              ))}
+            </div>
+          )}
+          {phase >= 3 && (
+            <motion.div
+              key={c.intro}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, ease: EASE }}
+              className="max-w-[92%] rounded-2xl rounded-bl-md bg-white px-3.5 py-2.5 text-slate-700 ring-1 ring-slate-200"
+            >
+              <p className="font-semibold text-slate-900">{c.intro}</p>
+              {c.list ? (
+                <ol className="mt-1.5 space-y-0.5">
+                  {c.lines.map((l, i) => (
+                    <motion.li key={l} initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 + i * 0.12 }}>
+                      {i + 1}. {l}
+                    </motion.li>
+                  ))}
+                </ol>
+              ) : (
+                c.lines.map((l, i) => (
+                  <motion.p key={l} className="mt-1.5" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 + i * 0.2 }}>
+                    {l}
+                  </motion.p>
+                ))
+              )}
+              <div className="mt-2.5 flex flex-wrap gap-1.5 text-[11px] font-semibold">
+                <span className="rounded-full bg-slate-100 px-2 py-1 text-slate-600">📋 Copiar</span>
+                <motion.span
+                  animate={phase === 4 ? { scale: [1, 1.12, 1], backgroundColor: "#d1fae5", color: "#047857" } : { scale: 1, backgroundColor: "#f1f5f9", color: "#475569" }}
+                  transition={{ duration: 0.4 }}
+                  className="rounded-full px-2 py-1"
+                >
+                  {phase === 4 ? "✓ Hecho" : c.action}
+                </motion.span>
+              </div>
+            </motion.div>
+          )}
+        </div>
+        <div className="flex items-center gap-2 border-t border-slate-100 px-3 py-2.5">
+          <span className="flex-1 truncate rounded-xl bg-slate-100 px-3 py-2 text-xs text-slate-400">Pregúntame lo que quieras…</span>
+          <span className="grid h-8 w-8 place-items-center rounded-full bg-slate-100 text-slate-500">
+            <IconMic className="h-4 w-4" />
+          </span>
+          <span className="grid h-8 w-8 place-items-center rounded-full bg-brand-600 text-white">➤</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const AI_USES = [
+  "✍️ Corregir textos",
+  "✉️ Escribir emails",
+  "🌍 Traducir",
+  "📝 Resumir",
+  "💬 Responder clientes",
+  "⭐ Responder reseñas",
+  "📱 Ideas para redes",
+  "✅ Plan paso a paso",
+  "🗓️ Organizar la semana",
+  "🍳 Recetas",
+  "🧒 Explícamelo fácil",
+  "🎁 Ideas de regalo",
+];
+
+function AiCard() {
+  return (
+    <div className="grid gap-8 md:grid-cols-[1.1fr_1fr] md:items-center">
+      <div>
+        <div className="flex items-center gap-3">
+          <span className="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-brand-500 to-fuchsia-500 text-white transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
+            <IconChat className="h-6 w-6" />
+          </span>
+          <span className="rounded-full bg-gradient-to-r from-brand-600 to-fuchsia-600 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">Nuevo</span>
+        </div>
+        <h3 className="mt-4 font-display text-2xl font-bold text-slate-900 sm:text-3xl">Asistente con inteligencia artificial</h3>
+        <p className="mt-2 leading-relaxed text-slate-600">
+          Pídele lo que necesites, escribiendo o con tu voz: te escribe emails, corrige y traduce textos, resume documentos y te organiza la semana.
+          Con un toque, su respuesta se convierte en tareas o se guarda en tus notas.
+        </p>
+        <ul className="mt-5 flex flex-wrap gap-2">
+          {AI_USES.map((u, i) => (
+            <motion.li
+              key={u}
+              initial={{ opacity: 0, y: 8 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 + i * 0.04, ease: EASE, duration: 0.4 }}
+              className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700"
+            >
+              {u}
+            </motion.li>
+          ))}
+        </ul>
+        <p className="mt-5 text-xs text-slate-500">
+          Incluido en tu suscripción, sin coste extra: hasta {LIMITE_DIA} mensajes al día. Tus conversaciones se quedan en tu dispositivo.
+        </p>
+      </div>
+      <AiDemo />
+    </div>
+  );
+}
+
 /* ---------- Rejilla ---------- */
 
 export function Features() {
   const cards = [
+    {
+      span: "lg:col-span-6",
+      icon: IconChat,
+      tint: "",
+      title: "Asistente con inteligencia artificial",
+      text: "",
+      demo: <AiCard />,
+      custom: true,
+    },
     {
       span: "lg:col-span-4",
       icon: IconInvoice,
@@ -508,8 +687,10 @@ export function Features() {
     >
       {cards.map((c) => (
         <motion.li key={c.title} variants={staggerChild} className={c.span}>
-          <Spotlight>
-            {c.wide ? (
+          <Spotlight className={c.custom ? "border-brand-200 bg-gradient-to-br from-white via-white to-brand-50/60 ring-1 ring-brand-100" : undefined}>
+            {c.custom ? (
+              c.demo
+            ) : c.wide ? (
               <div className="grid gap-6 md:grid-cols-2 md:items-center">
                 <div>
                   <Head icon={c.icon} tint={c.tint} title={c.title} text={c.text} />

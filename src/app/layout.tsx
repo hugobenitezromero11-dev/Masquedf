@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     template: `%s · ${BRAND.name}`,
   },
   description:
-    "Facturas con tu logo, tareas y hábitos, finanzas, notas y citas, conversor de 26 formatos, voz a texto, calculadoras y utilidades. Más de 20 herramientas en una sola suscripción.",
+    "Asistente con IA, facturas con tu logo, tareas y hábitos, finanzas, notas y citas, conversor de 26 formatos, voz a texto, calculadoras y utilidades. Más de 20 herramientas en una sola suscripción.",
 };
 
 export const viewport: Viewport = {

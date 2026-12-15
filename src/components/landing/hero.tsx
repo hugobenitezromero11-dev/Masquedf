@@ -88,7 +88,7 @@ export function Hero({ open, priceLabel }: { open: boolean; priceLabel: string }
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
               </span>
-              Para autónomos y pequeños negocios
+              Nuevo: asistente con IA incluido
             </motion.p>
 
             <h1
@@ -118,9 +118,9 @@ export function Hero({ open, priceLabel }: { open: boolean; priceLabel: string }
               transition={{ duration: 0.8, ease: EASE, delay: 0.65 }}
               className="mt-6 max-w-xl text-lg leading-relaxed text-brand-100/85"
             >
-              <span className="sr-only">Organiza tus tareas, facturas, finanzas, notas, citas, archivos y gastos sin saltar de una app a otra. Todo con una sola suscripción.</span>
+              <span className="sr-only">Organiza tus tareas, facturas, finanzas, notas, citas, archivos y gastos sin saltar de una app a otra. Más de 20 herramientas y un asistente con inteligencia artificial, con una sola suscripción.</span>
               <span aria-hidden="true">
-                Organiza tus <RotatingWord /> sin saltar de una app a otra. Más de 20 herramientas con una sola suscripción.
+                Organiza tus <RotatingWord /> sin saltar de una app a otra. Más de 20 herramientas y un asistente con IA, con una sola suscripción.
               </span>
             </motion.p>
 
@@ -160,7 +160,7 @@ export function Hero({ open, priceLabel }: { open: boolean; priceLabel: string }
               transition={{ duration: 1, delay: 1.05 }}
               className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm text-brand-100/75"
             >
-              {[priceLabel + " · IVA incluido", "Sin permanencia", "Pago seguro con Stripe"].map((t) => (
+              {[priceLabel + " · IVA incluido", "IA incluida", "Sin permanencia", "Pago seguro con Stripe"].map((t) => (
                 <li key={t} className="flex items-center gap-1.5">
                   <IconCheck className="h-4 w-4 text-emerald-300" />
                   {t}

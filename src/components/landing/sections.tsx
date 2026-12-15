@@ -4,6 +4,7 @@ import Link from "next/link";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import { useId, useRef, useState } from "react";
 import { IconCheck } from "@/components/icons";
+import { LIMITE_DIA } from "@/lib/ia/shared";
 import { Reveal } from "./reveal";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -11,6 +12,8 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 /* ---------- Cinta de ventajas en movimiento ---------- */
 
 const PERKS = [
+  "Asistente con IA incluido",
+  "Escribe, traduce y resume con IA",
   "Facturas con tu logo",
   "IVA e IRPF al céntimo",
   "Convierte 26 formatos",
@@ -100,6 +103,7 @@ export function PricingCard({ open, priceLabel, planName }: { open: boolean; pri
         <ul className="mt-7 space-y-3 text-sm text-slate-700">
           {[
             "Más de 20 herramientas, todas incluidas",
+            "Asistente con IA sin coste extra",
             "Tus datos, privados y exportables",
             "Pago seguro con Stripe",
             "Gestiona o cancela tu suscripción en un clic",
@@ -147,6 +151,10 @@ export function PricingCard({ open, priceLabel, planName }: { open: boolean; pri
 /* ---------- Preguntas frecuentes ---------- */
 
 const FAQ = [
+  {
+    q: "¿Qué puedo hacer con el asistente con IA?",
+    a: `Pedirle lo que necesites, escribiendo o dictando: emails, respuestas a clientes y reseñas, correcciones, traducciones, resúmenes, planes paso a paso, ideas para redes o recetas. Con un toque conviertes su respuesta en tareas o la guardas en tus notas. Está incluido en tu suscripción, sin coste extra, con hasta ${LIMITE_DIA} mensajes al día. Revisa siempre lo importante: la IA puede equivocarse.`,
+  },
   {
     q: "¿Puedo cancelar cuando quiera?",
     a: "Sí. Desde «Mi cuenta» abres el portal seguro de Stripe y cancelas en un clic. Sigues teniendo acceso hasta el final del mes que ya has pagado y no se te vuelve a cobrar.",
@@ -239,7 +247,7 @@ export function FinalCta({ open }: { open: boolean }) {
         </Reveal>
         <Reveal delay={0.15}>
           <p className="mx-auto mt-5 max-w-xl text-lg text-brand-100/80">
-            Empieza hoy y ten tus tareas, facturas, finanzas y notas en un solo sitio.
+            Empieza hoy y ten tus tareas, facturas, finanzas, notas y tu asistente con IA en un solo sitio.
           </p>
         </Reveal>
         <Reveal delay={0.3} className="mt-9 flex justify-center">

@@ -40,7 +40,7 @@ export default async function LandingPage() {
           id="modulos"
           kicker="Más de 20 herramientas"
           title="Todo lo que usas a diario, en una sola cuenta"
-          text={`Deja de saltar entre aplicaciones. ${BRAND.name} reúne lo esencial para tu negocio y para tu día a día, con un diseño claro y rápido.`}
+          text={`Deja de saltar entre aplicaciones. ${BRAND.name} reúne lo esencial para tu negocio y para tu día a día, y ahora con un asistente de inteligencia artificial incluido.`}
         />
         <Features />
       </section>
