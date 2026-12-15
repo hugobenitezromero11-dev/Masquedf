@@ -120,6 +120,7 @@ export function PricingCard({ open, priceLabel, planName }: { open: boolean; pri
         {open ? (
           <Link
             href="/registro"
+            data-track="Empezar (precio)"
             className="group relative mt-8 flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-brand-600 px-6 py-3.5 font-semibold text-white transition-colors hover:bg-brand-700"
           >
             <span className="animate-shimmer absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/30 to-transparent" aria-hidden="true" />
@@ -246,6 +247,7 @@ export function FinalCta({ open }: { open: boolean }) {
             <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
               <Link
                 href="/registro"
+                data-track="Empezar (final)"
                 className="relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-white px-7 py-4 text-base font-semibold text-brand-950 shadow-[0_10px_50px_-10px_rgba(236,72,153,0.7)] focus-visible:outline-white"
               >
                 <span className="animate-shimmer absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-fuchsia-200/70 to-transparent" aria-hidden="true" />

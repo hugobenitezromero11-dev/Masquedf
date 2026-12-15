@@ -5,6 +5,7 @@ import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { TestModeBanner } from "@/components/test-mode-banner";
 import { SiteFooter } from "@/components/site-footer";
+import { AnalyticsTracker } from "@/components/analytics-tracker";
 
 const sans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", display: "swap" });
@@ -38,6 +39,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <TestModeBanner />
         {children}
         <SiteFooter />
+        <AnalyticsTracker />
       </body>
     </html>
   );

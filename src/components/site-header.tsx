@@ -36,7 +36,7 @@ export async function SiteHeader() {
           ) : signupsOpen() ? (
             <>
               <ButtonLink href="/login" variant="ghost">Entrar</ButtonLink>
-              <ButtonLink href="/registro">Empezar</ButtonLink>
+              <ButtonLink href="/registro" data-track="Empezar (cabecera)">Empezar</ButtonLink>
             </>
           ) : (
             <ButtonLink href="/contacto" variant="secondary">Contacto</ButtonLink>

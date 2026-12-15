@@ -133,6 +133,7 @@ export function Hero({ open, priceLabel }: { open: boolean; priceLabel: string }
               {open ? (
                 <Link
                   href="/registro"
+                  data-track="Empezar (portada)"
                   className="group relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-white px-6 py-3.5 text-base font-semibold text-brand-950 shadow-[0_10px_40px_-10px_rgba(167,139,250,0.8)] transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-white"
                 >
                   <span className="animate-shimmer absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-brand-200/70 to-transparent" aria-hidden="true" />
@@ -146,6 +147,7 @@ export function Hero({ open, priceLabel }: { open: boolean; priceLabel: string }
               )}
               <a
                 href="#herramientas"
+                data-track="Ver las herramientas"
                 className="inline-flex items-center gap-2 rounded-xl px-5 py-3.5 text-base font-semibold text-white ring-1 ring-white/20 transition-colors hover:bg-white/10 focus-visible:outline-white"
               >
                 Ver las herramientas

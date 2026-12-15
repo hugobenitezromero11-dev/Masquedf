@@ -26,6 +26,7 @@ export default function PrivacyPage() {
         <li><strong>Datos que introduces en las herramientas:</strong> tareas, hábitos, facturas y presupuestos (incluidos los datos de tus clientes que añadas), movimientos e inversiones, notas y citas.</li>
         <li><strong>Datos de suscripción y pago:</strong> estado de la suscripción e identificadores de cliente de Stripe. Los datos de la tarjeta los trata directamente Stripe: nunca llegan a nuestros servidores.</li>
         <li><strong>Datos técnicos:</strong> dirección IP y registros técnicos necesarios para la seguridad del servicio.</li>
+        <li><strong>Estadísticas de visitas:</strong> contamos de forma anónima las páginas vistas, la web de procedencia, el tipo de dispositivo y los clics en los botones principales. No usamos cookies para ello ni guardamos tu IP: solo un código aleatorio que cambia cada día y no permite identificarte.</li>
       </ul>
       <p>
         Los ficheros que subes al limpiador de datos se procesan en el momento y no se guardan.

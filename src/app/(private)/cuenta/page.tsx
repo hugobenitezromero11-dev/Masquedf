@@ -7,6 +7,7 @@ import { requireUser } from "@/lib/auth/guards";
 import { describeSubscription, hasActiveAccess } from "@/lib/billing/access";
 import { getSubscriptionForUser } from "@/lib/billing/subscription";
 import { paymentsMode } from "@/lib/env";
+import { isAdminEmail } from "@/lib/analytics/store";
 import { openPortal } from "../suscribirse/actions";
 import { deleteAccount } from "./actions";
 
@@ -31,7 +32,13 @@ export default async function AccountPage({ searchParams }: PageProps<"/cuenta">
 
   return (
     <main id="contenido" className="mx-auto max-w-3xl space-y-6 px-4 py-10">
-      <PageHeader title="Mi cuenta" actions={active && <ButtonLink href="/panel">Ir al panel</ButtonLink>} />
+      <PageHeader title="Mi cuenta" actions={
+          <>
+            {isAdminEmail(user.email) && <ButtonLink href="/estadisticas" variant="secondary">📊 Estadísticas</ButtonLink>}
+            {active && <ButtonLink href="/panel">Ir al panel</ButtonLink>}
+          </>
+        }
+      />
       {sp.aviso === "contrasena" && <Alert kind="success">Contraseña actualizada.</Alert>}
 
       <Card>
