@@ -96,7 +96,7 @@ export function Alert({
 export function Card({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
-      className={cx("rounded-xl border border-slate-200 bg-white p-5 shadow-sm", className)}
+      className={cx("rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm", className)}
       {...props}
     />
   );
@@ -114,7 +114,7 @@ export function PageHeader({
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">{title}</h1>
+        <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900">{title}</h1>
         {description && <p className="mt-1 text-sm text-slate-600">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
