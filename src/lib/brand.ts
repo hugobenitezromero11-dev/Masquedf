@@ -9,5 +9,5 @@ export const BRAND = {
   country: "España",
   email: "thatre961@gmail.com",
   /** Precio mostrado si Stripe aún no está conectado (en céntimos). */
-  fallbackPriceCents: 750,
+  fallbackPriceCents: 499,
 } as const;
