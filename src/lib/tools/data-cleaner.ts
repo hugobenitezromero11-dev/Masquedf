@@ -345,3 +345,45 @@ export function linesToTable(text: string): Table {
       .map((l) => [l]),
   };
 }
+
+// ── Entrada → tabla ─────────────────────────────────────────────────────────
+
+export type InputFormat = "auto" | "csv" | "vcf" | "lines" | "contacts";
+export const MAX_ROWS = 50_000;
+
+/** Decide el formato a partir del nombre del fichero y del contenido. */
+export function detectFormat(text: string, filename = ""): Exclude<InputFormat, "auto"> {
+  const ext = filename.toLowerCase().split(".").pop() ?? "";
+  if (ext === "vcf" || /^\s*BEGIN:VCARD/i.test(text)) return "vcf";
+  if (ext === "csv" || ext === "tsv" || detectDelimiter(text)) return "csv";
+  return "lines";
+}
+
+/** Convierte el texto de entrada en tabla según el formato elegido. */
+export function readInputTable(
+  text: string,
+  opts: { format: InputFormat; filename?: string; hasHeader: boolean; delimiter: string | "auto" },
+): { table: Table; format: Exclude<InputFormat, "auto">; delimiter?: string; truncated: boolean } {
+  const format = opts.format === "auto" ? detectFormat(text, opts.filename) : opts.format;
+  let table: Table;
+  let delimiter: string | undefined;
+  if (format === "vcf") table = parseVcf(text);
+  else if (format === "contacts") table = extractContactsFromText(text);
+  else if (format === "lines") table = linesToTable(text);
+  else {
+    delimiter = opts.delimiter === "auto" ? (detectDelimiter(text) ?? ",") : opts.delimiter;
+    table = toTable(parseCsv(text, delimiter), opts.hasHeader);
+  }
+  const truncated = table.rows.length > MAX_ROWS;
+  if (truncated) table = { headers: table.headers, rows: table.rows.slice(0, MAX_ROWS) };
+  return { table, format, delimiter, truncated };
+}
+
+/** Exporta la tabla como lista de objetos JSON (cabecera → valor). */
+export function toJson(table: Table): string {
+  return JSON.stringify(
+    table.rows.map((r) => Object.fromEntries(table.headers.map((h, i) => [h, r[i] ?? ""]))),
+    null,
+    2,
+  );
+}

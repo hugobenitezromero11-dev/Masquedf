@@ -101,3 +101,24 @@ describe("vCard y PDF", () => {
     ]);
   });
 });
+
+describe("readInputTable", () => {
+  it("detecta CSV con punto y coma y cabecera", async () => {
+    const { readInputTable } = await import("@/lib/tools/data-cleaner");
+    const r = readInputTable("nombre;email\nAna;a@b.es\n", { format: "auto", hasHeader: true, delimiter: "auto" });
+    expect(r.format).toBe("csv");
+    expect(r.delimiter).toBe(";");
+    expect(r.table.headers).toEqual(["nombre", "email"]);
+    expect(r.table.rows).toEqual([["Ana", "a@b.es"]]);
+  });
+  it("detecta vCard por contenido", async () => {
+    const { readInputTable } = await import("@/lib/tools/data-cleaner");
+    const r = readInputTable("BEGIN:VCARD\nFN:Ana\nEMAIL:a@b.es\nEND:VCARD", { format: "auto", hasHeader: true, delimiter: "auto" });
+    expect(r.format).toBe("vcf");
+    expect(r.table.rows[0][0]).toBe("Ana");
+  });
+  it("toJson usa las cabeceras como claves", async () => {
+    const { toJson } = await import("@/lib/tools/data-cleaner");
+    expect(JSON.parse(toJson({ headers: ["a", "b"], rows: [["1", "2"]] }))).toEqual([{ a: "1", b: "2" }]);
+  });
+});
