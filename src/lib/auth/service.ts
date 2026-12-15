@@ -24,7 +24,8 @@ function ensureConfigured() {
 
 /** Usuario actual verificado en el servidor (memoizado por petición). */
 export const getCurrentUser = cache(async (): Promise<User | null> => {
-  ensureConfigured();
+  // Sin configurar (web pública en "Próximamente") nadie tiene sesión.
+  if (authMode() === "unconfigured") return null;
   if (authMode() === "mock") {
     const uid = verifyMockSessionToken((await cookies()).get(MOCK_SESSION_COOKIE)?.value);
     if (!uid) return null;

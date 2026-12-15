@@ -1,6 +1,8 @@
 import { ButtonLink, Card } from "@/components/ui";
 import { IconChart, IconCheck, IconInvoice, IconNote, IconTable } from "@/components/icons";
 import { formatPlanPrice, getPlanPrice } from "@/lib/billing/price";
+import { BRAND } from "@/lib/brand";
+import { signupsOpen } from "@/lib/env";
 
 const modules = [
   {
@@ -33,6 +35,7 @@ const modules = [
 export default async function LandingPage() {
   const price = await getPlanPrice();
   const priceLabel = price ? formatPlanPrice(price) : "Consultar";
+  const open = signupsOpen();
 
   return (
     <>
@@ -45,13 +48,19 @@ export default async function LandingPage() {
             Tu oficina de autónomo, en un solo sitio.
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-slate-600">
-            Deja de saltar entre cinco aplicaciones. Despacho reúne tus tareas,
+            Deja de saltar entre cinco aplicaciones. {BRAND.name} reúne tus tareas,
             facturas, datos, finanzas y notas con una única suscripción mensual.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <ButtonLink href="/registro" className="px-6 py-3 text-base">
-              Crear cuenta
-            </ButtonLink>
+            {open ? (
+              <ButtonLink href="/registro" className="px-6 py-3 text-base">
+                Crear cuenta
+              </ButtonLink>
+            ) : (
+              <span className="inline-flex items-center rounded-lg bg-brand-50 px-6 py-3 text-base font-semibold text-brand-700 ring-1 ring-brand-200">
+                Muy pronto disponible
+              </span>
+            )}
             <ButtonLink href="#precio" variant="secondary" className="px-6 py-3 text-base">
               Ver precio
             </ButtonLink>
@@ -82,9 +91,9 @@ export default async function LandingPage() {
             Un único plan, sin sorpresas
           </h2>
           <Card className="mt-8 max-w-md border-brand-200 ring-1 ring-brand-100">
-            <p className="text-sm font-semibold text-brand-700">Plan Despacho</p>
+            <p className="text-sm font-semibold text-brand-700">Plan {BRAND.name}</p>
             <p className="mt-2 text-4xl font-extrabold text-slate-900">{priceLabel}</p>
-            <p className="mt-1 text-sm text-slate-500">Impuestos incluidos según tu país. Cancela cuando quieras.</p>
+            <p className="mt-1 text-sm text-slate-500">Suscripción mensual en euros, IVA incluido. Sin permanencia: cancela cuando quieras.</p>
             <ul className="mt-6 space-y-2 text-sm text-slate-700">
               {[
                 "Las cinco herramientas completas",
@@ -98,9 +107,19 @@ export default async function LandingPage() {
                 </li>
               ))}
             </ul>
-            <ButtonLink href="/registro" className="mt-6 w-full">
-              Empezar ahora
-            </ButtonLink>
+            {open ? (
+              <ButtonLink href="/registro" className="mt-6 w-full">
+                Empezar ahora
+              </ButtonLink>
+            ) : (
+              <ButtonLink href="/contacto" variant="secondary" className="mt-6 w-full">
+                Avísame cuando abra
+              </ButtonLink>
+            )}
+            <p className="mt-4 text-xs text-slate-500">
+              El pago se procesa de forma segura con Stripe. Consulta los{" "}
+              <a href="/terminos#cancelacion" className="underline">términos de cancelación y reembolso</a>.
+            </p>
           </Card>
         </div>
       </section>

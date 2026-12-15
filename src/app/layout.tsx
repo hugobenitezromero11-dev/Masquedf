@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { BRAND } from "@/lib/brand";
 import { headers } from "next/headers";
 import "./globals.css";
 import { TestModeBanner } from "@/components/test-mode-banner";
@@ -6,8 +7,8 @@ import { SiteFooter } from "@/components/site-footer";
 
 export const metadata: Metadata = {
   title: {
-    default: "Despacho — tu oficina de autónomo en un solo sitio",
-    template: "%s · Despacho",
+    default: `${BRAND.name} — ${BRAND.tagline}`,
+    template: `%s · ${BRAND.name}`,
   },
   description:
     "Tareas y hábitos con recordatorios, facturas y presupuestos, limpieza de datos, control de gastos e inversiones y notas y citas. Todo en una sola suscripción.",

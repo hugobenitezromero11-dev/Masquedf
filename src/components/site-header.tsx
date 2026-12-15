@@ -1,7 +1,8 @@
 import Link from "next/link";
+import { BRAND } from "@/lib/brand";
 import { ButtonLink } from "./ui";
 import { getCurrentUser } from "@/lib/auth/service";
-import { authMode } from "@/lib/env";
+import { authMode, signupsOpen } from "@/lib/env";
 import { LogoutButton } from "./logout-button";
 
 export function Logo({ href = "/" }: { href?: string }) {
@@ -11,9 +12,9 @@ export function Logo({ href = "/" }: { href?: string }) {
         aria-hidden="true"
         className="grid h-8 w-8 place-items-center rounded-lg bg-brand-600 text-white"
       >
-        D
+        M
       </span>
-      <span>Despacho</span>
+      <span>{BRAND.name}</span>
     </Link>
   );
 }
@@ -31,11 +32,13 @@ export async function SiteHeader() {
               <ButtonLink href="/cuenta" variant="ghost">Cuenta</ButtonLink>
               <LogoutButton />
             </>
-          ) : (
+          ) : signupsOpen() ? (
             <>
               <ButtonLink href="/login" variant="ghost">Entrar</ButtonLink>
               <ButtonLink href="/registro">Empezar</ButtonLink>
             </>
+          ) : (
+            <ButtonLink href="/contacto" variant="secondary">Contacto</ButtonLink>
           )}
         </nav>
       </div>

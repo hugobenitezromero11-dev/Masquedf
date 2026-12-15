@@ -1,11 +1,12 @@
 import "server-only";
+import { BRAND } from "@/lib/brand";
 import { paymentsMode } from "@/lib/env";
 import { getStripe } from "@/lib/server/stripe";
 import { secrets } from "@/lib/server/secrets";
 
 export type PlanPrice = { amount: number; currency: string; interval: string };
 
-const MOCK_PRICE: PlanPrice = { amount: 900, currency: "eur", interval: "month" };
+const MOCK_PRICE: PlanPrice = { amount: BRAND.fallbackPriceCents, currency: "eur", interval: "month" };
 
 let cached: { value: PlanPrice; at: number } | null = null;
 const TTL_MS = 10 * 60 * 1000;

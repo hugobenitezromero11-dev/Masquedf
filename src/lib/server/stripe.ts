@@ -8,7 +8,7 @@ let client: Stripe | null = null;
 export function getStripe(): Stripe {
   if (!client) {
     client = new Stripe(secrets.stripeSecretKey(), {
-      appInfo: { name: "Despacho" },
+      appInfo: { name: "Masquedf" },
       maxNetworkRetries: 2,
     });
   }

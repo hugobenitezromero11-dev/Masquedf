@@ -63,3 +63,12 @@ export class ConfigError extends Error {
     this.name = "ConfigError";
   }
 }
+
+/**
+ * ¿Está la app abierta a registros? Solo si autenticación y pagos están
+ * configurados (o en modo de prueba). Si no, la web pública muestra
+ * "Próximamente" y no se puede entrar.
+ */
+export function signupsOpen(): boolean {
+  return authMode() !== "unconfigured" && paymentsMode() !== "unconfigured";
+}
