@@ -7,7 +7,7 @@ import { strToU8, zipSync } from "fflate";
 import type { Sheet } from "./table";
 
 // Caracteres no válidos en XML 1.0.
-// eslint-disable-next-line no-control-regex
+ 
 const INVALID_XML = /[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g;
 const xml = (s: string) =>
   s.replace(INVALID_XML, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

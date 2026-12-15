@@ -27,7 +27,7 @@ const HEADINGS = [
   HeadingLevel.HEADING_6,
 ] as const;
 
-// eslint-disable-next-line no-control-regex
+ 
 const safe = (s: string) => s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "");
 
 const runs = (text: string, bold = false) =>

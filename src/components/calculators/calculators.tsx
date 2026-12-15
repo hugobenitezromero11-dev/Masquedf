@@ -1,0 +1,457 @@
+"use client";
+
+import { AnimatePresence, LayoutGroup, animate, motion, useReducedMotion } from "motion/react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import {
+  addDays,
+  baseForNet,
+  daysBetween,
+  hourlyRate,
+  invoiceNet,
+  IRPF_RATES,
+  IVA_RATES,
+  loanPayment,
+  marginOf,
+  parseMoney,
+  parseNumber,
+  percentChange,
+  percentOf,
+  priceForMargin,
+  savingsGrowth,
+  vatFromBase,
+  vatFromTotal,
+  weekdayOf,
+  whatPercent,
+} from "@/lib/tools/calculators";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+const eur = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" });
+const num = (n: number, d = 2) => n.toLocaleString("es-ES", { maximumFractionDigits: d });
+const money = (c: number) => eur.format(c / 100);
+
+/* ---------- Piezas comunes ---------- */
+
+function AnimatedValue({ value, format }: { value: number; format: (n: number) => string }) {
+  const reduce = useReducedMotion();
+  const [shown, setShown] = useState(value);
+  const prev = useRef(value);
+  useEffect(() => {
+    if (reduce) {
+      const id = requestAnimationFrame(() => setShown(value));
+      prev.current = value;
+      return () => cancelAnimationFrame(id);
+    }
+    const c = animate(prev.current, value, { duration: 0.5, ease: EASE, onUpdate: setShown });
+    prev.current = value;
+    return () => c.stop();
+  }, [value, reduce]);
+  return <span style={{ fontVariantNumeric: "tabular-nums" }}>{format(shown)}</span>;
+}
+
+function Money({ cents }: { cents: number }) {
+  return <AnimatedValue value={cents} format={(n) => money(Math.round(n))} />;
+}
+
+function Input({ label, value, onChange, suffix, hint, type = "text" }: { label: string; value: string; onChange: (v: string) => void; suffix?: string; hint?: string; type?: string }) {
+  const id = useId();
+  return (
+    <div>
+      <label htmlFor={id} className="block text-sm font-medium text-slate-700">
+        {label}
+      </label>
+      <div className="relative mt-1">
+        <input
+          id={id}
+          type={type}
+          inputMode={type === "text" ? "decimal" : undefined}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          className="block w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 pr-12 text-base outline-none transition focus:border-brand-400 focus:ring-4 focus:ring-brand-100"
+        />
+        {suffix && <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-sm text-slate-400">{suffix}</span>}
+      </div>
+      {hint && <p className="mt-1 text-xs text-slate-500">{hint}</p>}
+    </div>
+  );
+}
+
+function Chips<T extends string | number>({ label, options, value, onChange, format = (v) => `${v} %` }: { label: string; options: readonly T[]; value: T; onChange: (v: T) => void; format?: (v: T) => string }) {
+  const group = useId();
+  return (
+    <fieldset>
+      <legend className="text-sm font-medium text-slate-700">{label}</legend>
+      <div className="mt-1 flex flex-wrap gap-1.5">
+        <LayoutGroup id={group}>
+          {options.map((o) => (
+            <button key={String(o)} type="button" aria-pressed={value === o} onClick={() => onChange(o)} className={`relative rounded-xl px-3 py-2 text-sm font-semibold ring-1 transition-colors ${value === o ? "text-white ring-brand-600" : "bg-white text-slate-700 ring-slate-200 hover:bg-slate-50"}`}>
+              {value === o && <motion.span layoutId="chip" className="absolute inset-0 rounded-xl bg-brand-600" transition={{ type: "spring", stiffness: 450, damping: 34 }} />}
+              <span className="relative">{format(o)}</span>
+            </button>
+          ))}
+        </LayoutGroup>
+      </div>
+    </fieldset>
+  );
+}
+
+function Result({ rows, big }: { rows: { label: string; value: ReactNode; tone?: "muted" | "good" | "bad" }[]; big?: { label: string; value: ReactNode } }) {
+  return (
+    <div className="rounded-2xl bg-gradient-to-br from-slate-50 to-brand-50/60 p-4 ring-1 ring-slate-200/70" aria-live="polite">
+      {big && (
+        <div className="mb-3 border-b border-slate-200 pb-3">
+          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">{big.label}</p>
+          <p className="font-display text-3xl font-bold text-slate-900 sm:text-4xl">{big.value}</p>
+        </div>
+      )}
+      <dl className="space-y-1.5 text-sm">
+        {rows.map((r) => (
+          <div key={r.label} className="flex items-baseline justify-between gap-3">
+            <dt className="text-slate-600">{r.label}</dt>
+            <dd className={`font-semibold ${r.tone === "good" ? "text-emerald-700" : r.tone === "bad" ? "text-rose-600" : r.tone === "muted" ? "text-slate-500" : "text-slate-900"}`}>{r.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
+const Invalid = ({ children = "Escribe importes válidos para ver el resultado." }: { children?: ReactNode }) => (
+  <p className="rounded-2xl bg-slate-50 p-4 text-sm text-slate-500 ring-1 ring-slate-200">{children}</p>
+);
+
+/* ---------- Calculadoras ---------- */
+
+function VatCalc() {
+  const [mode, setMode] = useState<"base" | "total">("base");
+  const [amount, setAmount] = useState("100");
+  const [rate, setRate] = useState<number>(21);
+  const cents = parseMoney(amount);
+  const r = cents === null ? null : mode === "base" ? vatFromBase(cents, rate) : vatFromTotal(cents, rate);
+  return (
+    <Grid>
+      <div className="space-y-4">
+        <Chips label="Tengo el precio…" options={["base", "total"] as const} value={mode} onChange={setMode} format={(v) => (v === "base" ? "sin IVA" : "con IVA incluido")} />
+        <Input label={mode === "base" ? "Precio sin IVA" : "Precio con IVA"} value={amount} onChange={setAmount} suffix="€" />
+        <Chips label="Tipo de IVA" options={IVA_RATES} value={rate as 21} onChange={setRate} />
+      </div>
+      {r ? (
+        <Result big={{ label: mode === "base" ? "Precio con IVA" : "Precio sin IVA", value: <Money cents={mode === "base" ? r.total : r.base} /> }} rows={[{ label: "Base imponible", value: <Money cents={r.base} /> }, { label: `IVA (${rate} %)`, value: <Money cents={r.vat} /> }, { label: "Total", value: <Money cents={r.total} /> }]} />
+      ) : (
+        <Invalid />
+      )}
+    </Grid>
+  );
+}
+
+function InvoiceCalc() {
+  const [mode, setMode] = useState<"base" | "neto">("base");
+  const [amount, setAmount] = useState("1000");
+  const [vat, setVat] = useState<number>(21);
+  const [irpf, setIrpf] = useState<number>(15);
+  const cents = parseMoney(amount);
+  const base = cents === null ? null : mode === "base" ? cents : baseForNet(cents, irpf);
+  const r = base === null ? null : invoiceNet(base, vat, irpf);
+  return (
+    <Grid>
+      <div className="space-y-4">
+        <Chips label="Quiero calcular…" options={["base", "neto"] as const} value={mode} onChange={setMode} format={(v) => (v === "base" ? "desde la base" : "cuánto facturar para cobrar X")} />
+        <Input label={mode === "base" ? "Base de la factura" : "Quiero que me quede limpio"} value={amount} onChange={setAmount} suffix="€" />
+        <Chips label="IVA" options={IVA_RATES} value={vat as 21} onChange={setVat} />
+        <Chips label="Retención IRPF" options={IRPF_RATES} value={irpf as 15} onChange={setIrpf} />
+      </div>
+      {r ? (
+        <Result
+          big={{ label: "Total de la factura (te pagan)", value: <Money cents={r.toReceive} /> }}
+          rows={[
+            { label: "Base imponible", value: <Money cents={r.base} /> },
+            { label: `+ IVA ${vat} %`, value: <Money cents={r.vat} /> },
+            { label: `− Retención IRPF ${irpf} %`, value: <>−<Money cents={r.irpf} /></>, tone: "bad" },
+            { label: "IVA que guardas para Hacienda", value: <Money cents={r.vat} />, tone: "muted" },
+            { label: "Lo que es tuyo de verdad", value: <Money cents={r.yours} />, tone: "good" },
+          ]}
+        />
+      ) : (
+        <Invalid />
+      )}
+    </Grid>
+  );
+}
+
+function RateCalc() {
+  const [net, setNet] = useState("2000");
+  const [exp, setExp] = useState("300");
+  const [quota, setQuota] = useState("300");
+  const [tax, setTax] = useState("20");
+  const [hours, setHours] = useState("25");
+  const [off, setOff] = useState("6");
+  const v = [parseMoney(net), parseMoney(exp), parseMoney(quota), parseNumber(tax), parseNumber(hours), parseNumber(off)];
+  const r = v.every((x) => x !== null && x >= 0)
+    ? hourlyRate({ netMonthly: v[0]!, expensesMonthly: v[1]!, quotaMonthly: v[2]!, taxRate: v[3]!, billableHoursWeek: v[4]!, weeksOff: v[5]! })
+    : null;
+  return (
+    <Grid>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Input label="Quiero ganar limpio al mes" value={net} onChange={setNet} suffix="€" />
+        <Input label="Gastos del negocio al mes" value={exp} onChange={setExp} suffix="€" hint="Software, local, gestoría…" />
+        <Input label="Cuota de autónomos al mes" value={quota} onChange={setQuota} suffix="€" />
+        <Input label="IRPF medio estimado" value={tax} onChange={setTax} suffix="%" />
+        <Input label="Horas facturables por semana" value={hours} onChange={setHours} suffix="h" hint="Solo las que cobras, no reuniones ni gestiones." />
+        <Input label="Semanas sin trabajar al año" value={off} onChange={setOff} suffix="sem." hint="Vacaciones, festivos, bajas." />
+      </div>
+      {r ? (
+        <Result
+          big={{ label: "Tu precio mínimo por hora (sin IVA)", value: <Money cents={r.perHour} /> }}
+          rows={[
+            { label: "Por jornada", value: <Money cents={r.perDay} /> },
+            { label: "Tienes que facturar al mes", value: <Money cents={r.revenueMonth} /> },
+            { label: "Facturación al año", value: <Money cents={r.revenueYear} /> },
+            { label: "Horas facturables al año", value: `${num(r.hoursYear, 0)} h`, tone: "muted" },
+            { label: "Impuestos estimados al año", value: <Money cents={r.taxesYear} />, tone: "muted" },
+          ]}
+        />
+      ) : (
+        <Invalid>Revisa los datos: necesitas al menos alguna hora facturable.</Invalid>
+      )}
+    </Grid>
+  );
+}
+
+function MarginCalc() {
+  const [mode, setMode] = useState<"precio" | "margen">("precio");
+  const [cost, setCost] = useState("60");
+  const [m, setM] = useState("40");
+  const [price, setPrice] = useState("100");
+  const c = parseMoney(cost);
+  const mm = parseNumber(m);
+  const p = parseMoney(price);
+  const r1 = mode === "precio" && c !== null && mm !== null ? priceForMargin(c, mm) : null;
+  const r2 = mode === "margen" && c !== null && p !== null ? marginOf(c, p) : null;
+  return (
+    <Grid>
+      <div className="space-y-4">
+        <Chips label="Quiero saber…" options={["precio", "margen"] as const} value={mode} onChange={setMode} format={(v) => (v === "precio" ? "a qué precio vender" : "qué margen tengo")} />
+        <Input label="Lo que me cuesta" value={cost} onChange={setCost} suffix="€" />
+        {mode === "precio" ? <Input label="Margen que quiero" value={m} onChange={setM} suffix="%" hint="Sobre el precio de venta." /> : <Input label="Precio de venta" value={price} onChange={setPrice} suffix="€" />}
+      </div>
+      {r1 ? (
+        <Result big={{ label: "Precio de venta (sin IVA)", value: <Money cents={r1.price} /> }} rows={[{ label: "Ganancia por unidad", value: <Money cents={r1.profit} />, tone: "good" }, { label: "Recargo sobre el coste", value: `${num(r1.markup, 1)} %` }]} />
+      ) : r2 ? (
+        <Result big={{ label: "Tu margen", value: <AnimatedValue value={r2.margin} format={(n) => `${num(n, 1)} %`} /> }} rows={[{ label: "Ganancia por unidad", value: <Money cents={r2.profit} />, tone: r2.profit >= 0 ? "good" : "bad" }, { label: "Recargo sobre el coste", value: `${num(r2.markup, 1)} %` }]} />
+      ) : (
+        <Invalid />
+      )}
+    </Grid>
+  );
+}
+
+function PercentCalc() {
+  const [a, setA] = useState("15");
+  const [b, setB] = useState("200");
+  const [c, setC] = useState("80");
+  const [d, setD] = useState("100");
+  const na = parseNumber(a), nb = parseNumber(b), nc = parseNumber(c), nd = parseNumber(d);
+  const ch = nc !== null && nd !== null ? percentChange(nc, nd) : null;
+  const wp = na !== null && nb !== null ? whatPercent(na, nb) : null;
+  return (
+    <div className="grid gap-5 md:grid-cols-2">
+      <div className="space-y-3 rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-200">
+        <div className="grid grid-cols-2 gap-3">
+          <Input label="Porcentaje" value={a} onChange={setA} suffix="%" />
+          <Input label="de la cantidad" value={b} onChange={setB} />
+        </div>
+        <p className="text-sm text-slate-600">
+          El {a || "…"} % de {b || "…"} es <b className="text-slate-900">{na !== null && nb !== null ? <AnimatedValue value={percentOf(na, nb)} format={(n) => num(n)} /> : "…"}</b>
+        </p>
+        <p className="text-sm text-slate-600">
+          {a || "…"} es el <b className="text-slate-900">{wp !== null ? <AnimatedValue value={wp} format={(n) => `${num(n)} %`} /> : "…"}</b> de {b || "…"}
+        </p>
+      </div>
+      <div className="space-y-3 rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-200">
+        <div className="grid grid-cols-2 gap-3">
+          <Input label="Antes" value={c} onChange={setC} />
+          <Input label="Después" value={d} onChange={setD} />
+        </div>
+        <p className="text-sm text-slate-600">
+          Variación:{" "}
+          <b className={ch !== null && ch < 0 ? "text-rose-600" : "text-emerald-700"}>{ch !== null ? <AnimatedValue value={ch} format={(n) => `${n > 0 ? "+" : ""}${num(n)} %`} /> : "…"}</b>
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function LoanCalc() {
+  const [amount, setAmount] = useState("10000");
+  const [rate, setRate] = useState("6");
+  const [years, setYears] = useState("3");
+  const p = parseMoney(amount), r = parseNumber(rate), y = parseNumber(years);
+  const res = p !== null && r !== null && y !== null && r >= 0 ? loanPayment(p, r, Math.round(y * 12)) : null;
+  const share = res ? (res.interest / res.total) * 100 : 0;
+  return (
+    <Grid>
+      <div className="space-y-4">
+        <Input label="Importe del préstamo" value={amount} onChange={setAmount} suffix="€" />
+        <Input label="Interés anual (TIN)" value={rate} onChange={setRate} suffix="%" />
+        <Input label="Plazo" value={years} onChange={setYears} suffix="años" />
+      </div>
+      {res ? (
+        <div className="space-y-3">
+          <Result big={{ label: "Cuota mensual", value: <Money cents={res.payment} /> }} rows={[{ label: "Total a devolver", value: <Money cents={res.total} /> }, { label: "Intereses", value: <Money cents={res.interest} />, tone: "bad" }]} />
+          <div className="h-3 overflow-hidden rounded-full bg-brand-100" aria-hidden="true">
+            <motion.div className="h-full bg-rose-400" animate={{ width: `${share}%` }} transition={{ duration: 0.6, ease: EASE }} />
+          </div>
+          <p className="text-xs text-slate-500">En rojo, la parte que son intereses ({num(share, 1)} %). Cálculo orientativo (sistema francés, sin comisiones).</p>
+        </div>
+      ) : (
+        <Invalid />
+      )}
+    </Grid>
+  );
+}
+
+function SavingsCalc() {
+  const [initial, setInitial] = useState("1000");
+  const [monthly, setMonthly] = useState("150");
+  const [rate, setRate] = useState("5");
+  const [years, setYears] = useState("10");
+  const i = parseMoney(initial), m = parseMoney(monthly), r = parseNumber(rate), y = parseNumber(years);
+  const res = i !== null && m !== null && r !== null && y !== null && y > 0 ? savingsGrowth(i, m, r, Math.round(y)) : null;
+  const max = res ? Math.max(...res.points.map((p) => p.value), 1) : 1;
+  return (
+    <Grid>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Input label="Dinero inicial" value={initial} onChange={setInitial} suffix="€" />
+        <Input label="Aportación mensual" value={monthly} onChange={setMonthly} suffix="€" />
+        <Input label="Rentabilidad anual" value={rate} onChange={setRate} suffix="%" />
+        <Input label="Años" value={years} onChange={setYears} suffix="años" />
+      </div>
+      {res ? (
+        <div className="space-y-3">
+          <Result big={{ label: `Tendrás en ${Math.round(y!)} años`, value: <Money cents={res.final} /> }} rows={[{ label: "Lo que aportas", value: <Money cents={res.contributed} /> }, { label: "Lo que ganan tus ahorros", value: <Money cents={res.gains} />, tone: "good" }]} />
+          <div className="flex h-32 items-end gap-1 rounded-2xl bg-white p-3 ring-1 ring-slate-200" role="img" aria-label={`Crecimiento año a año hasta ${money(res.final)}`}>
+            {res.points.slice(1).map((p, idx) => (
+              <div key={p.year} className="relative flex h-full flex-1 items-end" title={`Año ${p.year}: ${money(p.value)}`}>
+                <motion.span className="absolute bottom-0 w-full rounded-t bg-emerald-400" initial={{ height: 0 }} animate={{ height: `${(p.value / max) * 100}%` }} transition={{ duration: 0.6, delay: idx * 0.02, ease: EASE }} />
+                <motion.span className="absolute bottom-0 w-full rounded-t bg-brand-500" initial={{ height: 0 }} animate={{ height: `${(p.contributed / max) * 100}%` }} transition={{ duration: 0.6, delay: idx * 0.02, ease: EASE }} />
+              </div>
+            ))}
+          </div>
+          <p className="flex gap-4 text-xs text-slate-500">
+            <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-brand-500" />Aportado</span>
+            <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-emerald-400" />Rentabilidad</span>
+            <span>· Orientativo: la rentabilidad no está garantizada.</span>
+          </p>
+        </div>
+      ) : (
+        <Invalid />
+      )}
+    </Grid>
+  );
+}
+
+function DatesCalc() {
+  const today = new Date().toISOString().slice(0, 10);
+  const [start, setStart] = useState(today);
+  const [days, setDays] = useState("30");
+  const [business, setBusiness] = useState(false);
+  const [a, setA] = useState(today);
+  const [b, setB] = useState(addDays(today, 60));
+  const n = parseNumber(days);
+  const due = start && n !== null ? addDays(start, Math.round(n), business) : null;
+  const between = a && b ? daysBetween(a, b) : null;
+  const fmt = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
+  return (
+    <div className="grid gap-5 md:grid-cols-2">
+      <div className="space-y-3 rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-200">
+        <p className="font-semibold text-slate-900">Vencimiento de una factura</p>
+        <Input label="Fecha de la factura" value={start} onChange={setStart} type="date" />
+        <Chips label="Plazo" options={["15", "30", "45", "60", "90"] as const} value={days as "30"} onChange={setDays} format={(v) => `${v} días`} />
+        <label className="flex items-center gap-2 text-sm text-slate-700">
+          <input type="checkbox" checked={business} onChange={(e) => setBusiness(e.target.checked)} className="accent-brand-600" /> Contar solo días laborables
+        </label>
+        {due && (
+          <p className="text-sm text-slate-600" aria-live="polite">
+            Vence el <b className="text-slate-900">{weekdayOf(due)}, {fmt(due)}</b>
+          </p>
+        )}
+        <p className="text-xs text-slate-500">En España, el plazo máximo de pago entre empresas es de 60 días.</p>
+      </div>
+      <div className="space-y-3 rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-200">
+        <p className="font-semibold text-slate-900">Días entre dos fechas</p>
+        <div className="grid grid-cols-2 gap-3">
+          <Input label="Desde" value={a} onChange={setA} type="date" />
+          <Input label="Hasta" value={b} onChange={setB} type="date" />
+        </div>
+        {between && (
+          <p className="text-sm text-slate-600" aria-live="polite">
+            <b className="text-slate-900"><AnimatedValue value={between.natural} format={(x) => num(Math.round(x), 0)} /> días naturales</b> · <AnimatedValue value={between.business} format={(x) => num(Math.round(x), 0)} /> laborables (sin festivos)
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}
+
+const Grid = ({ children }: { children: ReactNode }) => <div className="grid gap-6 lg:grid-cols-2 lg:items-start">{children}</div>;
+
+/* ---------- Selector ---------- */
+
+const CALCS = [
+  { id: "iva", title: "IVA", text: "Añade o quita el IVA", emoji: "％", color: "from-brand-500 to-indigo-400", el: <VatCalc /> },
+  { id: "factura", title: "Factura con IRPF", text: "Cuánto cobras de verdad", emoji: "🧾", color: "from-fuchsia-500 to-pink-400", el: <InvoiceCalc /> },
+  { id: "tarifa", title: "Precio por hora", text: "Cuánto deberías cobrar", emoji: "⏱", color: "from-amber-500 to-orange-400", el: <RateCalc /> },
+  { id: "margen", title: "Margen y precio", text: "A cuánto vender", emoji: "🏷", color: "from-emerald-500 to-teal-400", el: <MarginCalc /> },
+  { id: "fechas", title: "Plazos y fechas", text: "Vencimientos y días", emoji: "📅", color: "from-sky-500 to-cyan-400", el: <DatesCalc /> },
+  { id: "porcentajes", title: "Porcentajes", text: "Descuentos y subidas", emoji: "↗", color: "from-violet-500 to-purple-400", el: <PercentCalc /> },
+  { id: "prestamo", title: "Préstamo", text: "Cuota mensual", emoji: "🏦", color: "from-rose-500 to-red-400", el: <LoanCalc /> },
+  { id: "ahorro", title: "Ahorro", text: "Interés compuesto", emoji: "🌱", color: "from-lime-500 to-green-400", el: <SavingsCalc /> },
+] as const;
+
+export function Calculators() {
+  const [active, setActive] = useState<(typeof CALCS)[number]["id"]>("iva");
+  const current = CALCS.find((c) => c.id === active)!;
+  return (
+    <div className="space-y-6">
+      <LayoutGroup id="calcs">
+        <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Calculadoras">
+          {CALCS.map((c, i) => (
+            <motion.li key={c.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04, ease: EASE, duration: 0.45 }}>
+              <button
+                type="button"
+                aria-pressed={active === c.id}
+                onClick={() => setActive(c.id)}
+                className={`group relative flex h-full w-full items-center gap-2.5 overflow-hidden rounded-2xl border p-2.5 sm:gap-3 sm:p-3 text-left transition-all ${active === c.id ? "border-transparent text-white shadow-lg" : "border-slate-200 bg-white hover:-translate-y-0.5 hover:shadow-md"}`}
+              >
+                {active === c.id && <motion.span layoutId="calc-active" className={`absolute inset-0 bg-gradient-to-br ${c.color}`} transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
+                <span className={`relative grid h-9 w-9 shrink-0 place-items-center rounded-xl text-base sm:h-10 sm:w-10 sm:text-lg ${active === c.id ? "bg-white/20" : `bg-gradient-to-br ${c.color} text-white`}`} aria-hidden="true">
+                  {c.emoji}
+                </span>
+                <span className="relative min-w-0">
+                  <span className="block text-sm font-bold leading-tight sm:truncate">{c.title}</span>
+                  <span className={`mt-0.5 block text-xs leading-snug line-clamp-2 sm:truncate ${active === c.id ? "text-white/85" : "text-slate-500"}`}>{c.text}</span>
+                </span>
+              </button>
+            </motion.li>
+          ))}
+        </ul>
+      </LayoutGroup>
+      <AnimatePresence mode="wait">
+        <motion.section
+          key={current.id}
+          initial={{ opacity: 0, y: 14, filter: "blur(4px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          exit={{ opacity: 0, y: -8, filter: "blur(4px)" }}
+          transition={{ duration: 0.35, ease: EASE }}
+          className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"
+          aria-labelledby="calc-titulo"
+        >
+          <h2 id="calc-titulo" className="mb-5 font-display text-2xl font-bold text-slate-900">
+            {current.title}
+          </h2>
+          {current.el}
+        </motion.section>
+      </AnimatePresence>
+      <p className="text-xs text-slate-500">Resultados orientativos. Para decisiones fiscales, consulta con tu gestoría.</p>
+    </div>
+  );
+}

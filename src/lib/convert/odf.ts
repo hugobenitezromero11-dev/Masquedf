@@ -8,7 +8,7 @@ import type { Block } from "./blocks";
 import { ConvertError, tidy, type Sheet } from "./table";
 import { asNumber, safeSheetNames } from "./xlsx-writer";
 
-// eslint-disable-next-line no-control-regex
+ 
 const INVALID_XML = /[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g;
 const x = (s: string) => s.replace(INVALID_XML, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 

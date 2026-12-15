@@ -180,7 +180,7 @@ ${chapters.map((_, i) => `<item id="cap${i + 1}" href="cap${i + 1}.xhtml" media-
 // ── XML / YAML / SQL ────────────────────────────────────────────────────────
 
 const xmlEsc = (s: string) =>
-  // eslint-disable-next-line no-control-regex
+   
   s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /** Nombre de etiqueta XML válido a partir de una cabecera. */
