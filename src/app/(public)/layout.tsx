@@ -4,7 +4,7 @@ export default function PublicLayout({ children }: LayoutProps<"/">) {
   return (
     <>
       <SiteHeader />
-      <main id="contenido" className="flex-1">
+      <main id="contenido" className="flex-1 overflow-x-clip">
         {children}
       </main>
     </>

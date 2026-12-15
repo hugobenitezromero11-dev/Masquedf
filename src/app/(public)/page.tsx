@@ -1,36 +1,28 @@
-import { ButtonLink, Card } from "@/components/ui";
-import { IconChart, IconCheck, IconInvoice, IconNote, IconTable } from "@/components/icons";
 import { formatPlanPrice, getPlanPrice } from "@/lib/billing/price";
 import { BRAND } from "@/lib/brand";
 import { signupsOpen } from "@/lib/env";
+import { Hero } from "@/components/landing/hero";
+import { Features } from "@/components/landing/features";
+import { LandingMotion, Reveal } from "@/components/landing/reveal";
+import { Faq, FinalCta, Marquee, PricingCard, Steps } from "@/components/landing/sections";
 
-const modules = [
-  {
-    icon: IconCheck,
-    title: "Tareas y hábitos",
-    text: "Organiza tu día con prioridades y fechas límite, marca hábitos diarios con rachas y recibe recordatorios en el navegador o en tu calendario (.ics).",
-  },
-  {
-    icon: IconInvoice,
-    title: "Facturas y presupuestos",
-    text: "Crea facturas y presupuestos con IVA y retención de IRPF calculados al céntimo, numeración automática y versión lista para imprimir o guardar en PDF.",
-  },
-  {
-    icon: IconTable,
-    title: "Limpieza de datos",
-    text: "Sube un CSV, una lista de contactos o un PDF: quita duplicados, normaliza emails y teléfonos, une columnas y descarga el resultado limpio en CSV o vCard.",
-  },
-  {
-    icon: IconChart,
-    title: "Gastos, ingresos e inversiones",
-    text: "Registra movimientos por categoría, mira el balance mes a mes y sigue la rentabilidad de tus inversiones en un panel claro.",
-  },
-  {
-    icon: IconNote,
-    title: "Notas y citas",
-    text: "Toma notas con etiquetas y búsqueda, agenda citas con recordatorio y exporta notas a Markdown o tus citas a tu calendario.",
-  },
-];
+function SectionTitle({ id, kicker, title, text }: { id: string; kicker: string; title: string; text?: string }) {
+  return (
+    <div className="mx-auto max-w-2xl text-center">
+      <Reveal as="p" className="text-sm font-bold uppercase tracking-[0.18em] text-brand-600">
+        {kicker}
+      </Reveal>
+      <Reveal as="h2" delay={0.08} className="mt-3 font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+        <span id={id}>{title}</span>
+      </Reveal>
+      {text && (
+        <Reveal as="p" delay={0.16} className="mt-4 text-lg text-slate-600">
+          {text}
+        </Reveal>
+      )}
+    </div>
+  );
+}
 
 export default async function LandingPage() {
   const price = await getPlanPrice();
@@ -38,91 +30,39 @@ export default async function LandingPage() {
   const open = signupsOpen();
 
   return (
-    <>
-      <section className="bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:py-24">
-          <p className="text-sm font-semibold uppercase tracking-wider text-brand-600">
-            Para autónomos y pequeños negocios
-          </p>
-          <h1 className="mt-3 max-w-3xl text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
-            Tu oficina de autónomo, en un solo sitio.
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg text-slate-600">
-            Deja de saltar entre cinco aplicaciones. {BRAND.name} reúne tus tareas,
-            facturas, datos, finanzas y notas con una única suscripción mensual.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            {open ? (
-              <ButtonLink href="/registro" className="px-6 py-3 text-base">
-                Crear cuenta
-              </ButtonLink>
-            ) : (
-              <span className="inline-flex items-center rounded-lg bg-brand-50 px-6 py-3 text-base font-semibold text-brand-700 ring-1 ring-brand-200">
-                Muy pronto disponible
-              </span>
-            )}
-            <ButtonLink href="#precio" variant="secondary" className="px-6 py-3 text-base">
-              Ver precio
-            </ButtonLink>
-          </div>
+    <LandingMotion>
+      <Hero open={open} priceLabel={priceLabel} />
+
+      <Marquee />
+
+      <section id="herramientas" aria-labelledby="modulos" className="mx-auto max-w-6xl scroll-mt-24 px-4 pb-24 pt-8">
+        <SectionTitle
+          id="modulos"
+          kicker="Cinco herramientas"
+          title="Todo lo que usas a diario, en una sola cuenta"
+          text={`Deja de saltar entre aplicaciones. ${BRAND.name} reúne lo esencial para llevar tu negocio, con un diseño claro y rápido.`}
+        />
+        <Features />
+      </section>
+
+      <section aria-labelledby="como" className="border-y border-slate-200 bg-white">
+        <div className="mx-auto max-w-6xl px-4 py-24">
+          <SectionTitle id="como" kicker="Cómo funciona" title="Empieza en menos de dos minutos" />
+          <Steps />
         </div>
       </section>
 
-      <section aria-labelledby="modulos" className="mx-auto max-w-6xl px-4 py-16">
-        <h2 id="modulos" className="text-2xl font-bold text-slate-900">
-          Cinco herramientas, una sola cuenta
-        </h2>
-        <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {modules.map(({ icon: Icon, title, text }) => (
-            <li key={title}>
-              <Card className="h-full">
-                <Icon className="h-8 w-8 text-brand-600" />
-                <h3 className="mt-3 font-semibold text-slate-900">{title}</h3>
-                <p className="mt-2 text-sm text-slate-600">{text}</p>
-              </Card>
-            </li>
-          ))}
-        </ul>
+      <section id="precio" aria-labelledby="precio-titulo" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-24">
+        <SectionTitle id="precio-titulo" kicker="Precio" title="Un único plan, sin sorpresas" />
+        <PricingCard open={open} priceLabel={priceLabel} planName={BRAND.name} />
       </section>
 
-      <section id="precio" aria-labelledby="precio-titulo" className="bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-16">
-          <h2 id="precio-titulo" className="text-2xl font-bold text-slate-900">
-            Un único plan, sin sorpresas
-          </h2>
-          <Card className="mt-8 max-w-md border-brand-200 ring-1 ring-brand-100">
-            <p className="text-sm font-semibold text-brand-700">Plan {BRAND.name}</p>
-            <p className="mt-2 text-4xl font-extrabold text-slate-900">{priceLabel}</p>
-            <p className="mt-1 text-sm text-slate-500">Suscripción mensual en euros, IVA incluido. Sin permanencia: cancela cuando quieras.</p>
-            <ul className="mt-6 space-y-2 text-sm text-slate-700">
-              {[
-                "Las cinco herramientas completas",
-                "Tus datos, privados y exportables",
-                "Pago seguro con Stripe",
-                "Gestiona o cancela tu suscripción en un clic",
-              ].map((f) => (
-                <li key={f} className="flex gap-2">
-                  <IconCheck className="h-5 w-5 shrink-0 text-emerald-600" />
-                  {f}
-                </li>
-              ))}
-            </ul>
-            {open ? (
-              <ButtonLink href="/registro" className="mt-6 w-full">
-                Empezar ahora
-              </ButtonLink>
-            ) : (
-              <ButtonLink href="/contacto" variant="secondary" className="mt-6 w-full">
-                Avísame cuando abra
-              </ButtonLink>
-            )}
-            <p className="mt-4 text-xs text-slate-500">
-              El pago se procesa de forma segura con Stripe. Consulta los{" "}
-              <a href="/terminos#cancelacion" className="underline">términos de cancelación y reembolso</a>.
-            </p>
-          </Card>
-        </div>
+      <section aria-labelledby="faq" className="mx-auto max-w-6xl px-4 pb-24">
+        <SectionTitle id="faq" kicker="Preguntas frecuentes" title="¿Tienes dudas?" />
+        <Faq />
       </section>
-    </>
+
+      <FinalCta open={open} />
+    </LandingMotion>
   );
 }

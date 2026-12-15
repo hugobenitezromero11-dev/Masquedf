@@ -7,10 +7,10 @@ import { LogoutButton } from "./logout-button";
 
 export function Logo({ href = "/" }: { href?: string }) {
   return (
-    <Link href={href} className="flex items-center gap-2 font-bold text-slate-900">
+    <Link href={href} className="group flex items-center gap-2 font-display text-lg font-bold tracking-tight text-slate-900">
       <span
         aria-hidden="true"
-        className="grid h-8 w-8 place-items-center rounded-lg bg-brand-600 text-white"
+        className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-brand-500 via-brand-700 to-fuchsia-600 text-white shadow-md shadow-brand-600/30 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105"
       >
         M
       </span>
@@ -22,7 +22,7 @@ export function Logo({ href = "/" }: { href?: string }) {
 export async function SiteHeader() {
   const user = authMode() === "unconfigured" ? null : await getCurrentUser();
   return (
-    <header className="no-print border-b border-slate-200 bg-white">
+    <header className="no-print sticky top-0 z-40 border-b border-slate-200/70 bg-white/75 backdrop-blur-xl supports-[backdrop-filter]:bg-white/65">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
         <Logo href={user ? "/panel" : "/"} />
         <nav aria-label="Principal" className="flex items-center gap-1 sm:gap-2">

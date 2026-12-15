@@ -1,9 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { BRAND } from "@/lib/brand";
 import { headers } from "next/headers";
+import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { TestModeBanner } from "@/components/test-mode-banner";
 import { SiteFooter } from "@/components/site-footer";
+
+const sans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
+const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", display: "swap" });
 
 export const metadata: Metadata = {
   title: {
@@ -23,7 +27,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   // Next.js aplique el nonce de la CSP generada en el proxy.
   await headers();
   return (
-    <html lang="es" className="h-full">
+    <html lang="es" className={`h-full ${sans.variable} ${display.variable}`}>
       <body className="flex min-h-full flex-col">
         <a
           href="#contenido"
