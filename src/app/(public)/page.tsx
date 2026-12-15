@@ -1,10 +1,17 @@
+import type { Metadata } from "next";
+import Link from "next/link";
 import { formatPlanPrice, getPlanPrice } from "@/lib/billing/price";
 import { BRAND } from "@/lib/brand";
-import { signupsOpen } from "@/lib/env";
+import { appUrl, signupsOpen } from "@/lib/env";
+import { FREE_TOOLS, FREE_TOOLS_PATH } from "@/lib/free-tools";
+import { LANDING_FAQ } from "@/lib/landing-faq";
+import { JsonLd } from "@/components/free-tools/json-ld";
 import { Hero } from "@/components/landing/hero";
 import { Features } from "@/components/landing/features";
 import { LandingMotion, Reveal } from "@/components/landing/reveal";
 import { Faq, FinalCta, Marquee, PricingCard, Steps } from "@/components/landing/sections";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 function SectionTitle({ id, kicker, title, text }: { id: string; kicker: string; title: string; text?: string }) {
   return (
@@ -29,8 +36,27 @@ export default async function LandingPage() {
   const priceLabel = price ? formatPlanPrice(price) : "Consultar";
   const open = signupsOpen();
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "Organization", name: BRAND.name, url: appUrl(), logo: `${appUrl()}/icon.png`, email: BRAND.email, address: { "@type": "PostalAddress", addressLocality: BRAND.city, addressCountry: "ES" } },
+      {
+        "@type": "SoftwareApplication",
+        name: BRAND.name,
+        url: appUrl(),
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web, Android, iOS",
+        inLanguage: "es-ES",
+        description: "Asistente con IA, facturas con tu logo, finanzas, tareas, notas, conversor de archivos, voz a texto y más de 20 herramientas en una sola suscripción.",
+        offers: { "@type": "Offer", price: price ? (price.amount / 100).toFixed(2) : "4.99", priceCurrency: (price?.currency ?? "eur").toUpperCase() },
+      },
+      { "@type": "FAQPage", mainEntity: LANDING_FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+    ],
+  };
+
   return (
     <LandingMotion>
+      <JsonLd data={jsonLd} />
       <Hero open={open} priceLabel={priceLabel} />
 
       <Marquee />
@@ -43,6 +69,34 @@ export default async function LandingPage() {
           text={`Deja de saltar entre aplicaciones. ${BRAND.name} reúne lo esencial para tu negocio y para tu día a día, y ahora con un asistente de inteligencia artificial incluido.`}
         />
         <Features />
+      </section>
+
+      <section aria-labelledby="gratis" className="mx-auto max-w-6xl px-4 pb-24">
+        <div className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-2xl">
+              <p className="text-sm font-bold uppercase tracking-[0.18em] text-emerald-600">Gratis · Sin registro</p>
+              <h2 id="gratis" className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Pruébalas ahora, sin crear cuenta</h2>
+              <p className="mt-2 text-slate-600">Calculadoras y utilidades que puedes usar gratis, ahora mismo, en el móvil o el ordenador.</p>
+            </div>
+            <Link href={FREE_TOOLS_PATH} data-track="Ver herramientas gratis" className="font-semibold text-brand-700 hover:underline">
+              Ver todas →
+            </Link>
+          </div>
+          <ul className="mt-7 flex flex-wrap gap-2.5">
+            {FREE_TOOLS.map((t) => (
+              <li key={t.slug}>
+                <Link
+                  href={`${FREE_TOOLS_PATH}/${t.slug}`}
+                  className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:border-brand-300 hover:bg-brand-50 hover:text-brand-800"
+                >
+                  <span aria-hidden="true">{t.emoji}</span>
+                  {t.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section aria-labelledby="como" className="border-y border-slate-200 bg-white">

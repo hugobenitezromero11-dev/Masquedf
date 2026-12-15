@@ -121,7 +121,7 @@ const Invalid = ({ children = "Escribe importes válidos para ver el resultado."
 
 /* ---------- Calculadoras ---------- */
 
-function VatCalc() {
+export function VatCalc() {
   const [mode, setMode] = useState<"base" | "total">("base");
   const [amount, setAmount] = useState("100");
   const [rate, setRate] = useState<number>(21);
@@ -143,7 +143,7 @@ function VatCalc() {
   );
 }
 
-function InvoiceCalc() {
+export function InvoiceCalc() {
   const [mode, setMode] = useState<"base" | "neto">("base");
   const [amount, setAmount] = useState("1000");
   const [vat, setVat] = useState<number>(21);
@@ -177,7 +177,7 @@ function InvoiceCalc() {
   );
 }
 
-function RateCalc() {
+export function RateCalc() {
   const [net, setNet] = useState("2000");
   const [exp, setExp] = useState("300");
   const [quota, setQuota] = useState("300");
@@ -216,7 +216,7 @@ function RateCalc() {
   );
 }
 
-function MarginCalc() {
+export function MarginCalc() {
   const [mode, setMode] = useState<"precio" | "margen">("precio");
   const [cost, setCost] = useState("60");
   const [m, setM] = useState("40");
@@ -244,7 +244,7 @@ function MarginCalc() {
   );
 }
 
-function PercentCalc() {
+export function PercentCalc() {
   const [a, setA] = useState("15");
   const [b, setB] = useState("200");
   const [c, setC] = useState("80");
@@ -280,7 +280,7 @@ function PercentCalc() {
   );
 }
 
-function LoanCalc() {
+export function LoanCalc() {
   const [amount, setAmount] = useState("10000");
   const [rate, setRate] = useState("6");
   const [years, setYears] = useState("3");
@@ -309,7 +309,7 @@ function LoanCalc() {
   );
 }
 
-function SavingsCalc() {
+export function SavingsCalc() {
   const [initial, setInitial] = useState("1000");
   const [monthly, setMonthly] = useState("150");
   const [rate, setRate] = useState("5");
@@ -349,7 +349,7 @@ function SavingsCalc() {
   );
 }
 
-function DatesCalc() {
+export function DatesCalc() {
   const today = new Date().toISOString().slice(0, 10);
   const [start, setStart] = useState(today);
   const [days, setDays] = useState("30");

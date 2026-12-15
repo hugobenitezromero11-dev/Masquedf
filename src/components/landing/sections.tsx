@@ -4,7 +4,7 @@ import Link from "next/link";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import { useId, useRef, useState } from "react";
 import { IconCheck } from "@/components/icons";
-import { LIMITE_DIA } from "@/lib/ia/shared";
+import { LANDING_FAQ as FAQ } from "@/lib/landing-faq";
 import { Reveal } from "./reveal";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -150,32 +150,7 @@ export function PricingCard({ open, priceLabel, planName }: { open: boolean; pri
 
 /* ---------- Preguntas frecuentes ---------- */
 
-const FAQ = [
-  {
-    q: "¿Qué puedo hacer con el asistente con IA?",
-    a: `Pedirle lo que necesites, escribiendo o dictando: emails, respuestas a clientes y reseñas, correcciones, traducciones, resúmenes, planes paso a paso, ideas para redes o recetas. Con un toque conviertes su respuesta en tareas o la guardas en tus notas. Está incluido en tu suscripción, sin coste extra, con hasta ${LIMITE_DIA} mensajes al día. Revisa siempre lo importante: la IA puede equivocarse.`,
-  },
-  {
-    q: "¿Puedo cancelar cuando quiera?",
-    a: "Sí. Desde «Mi cuenta» abres el portal seguro de Stripe y cancelas en un clic. Sigues teniendo acceso hasta el final del mes que ya has pagado y no se te vuelve a cobrar.",
-  },
-  {
-    q: "¿Qué pasa con mis datos?",
-    a: "Son tuyos y solo tú puedes verlos. Puedes descargarlos todos en cualquier momento y, si borras tu cuenta, se eliminan.",
-  },
-  {
-    q: "¿Necesito instalar algo?",
-    a: "No. Funciona en el navegador del ordenador, la tablet o el móvil. Solo necesitas tu email y contraseña.",
-  },
-  {
-    q: "¿Cómo se paga y dónde veo mis recibos?",
-    a: "Con tarjeta, a través de Stripe: nosotros nunca vemos los datos de tu tarjeta. En el portal de Stripe puedes cambiar la tarjeta y descargar el historial de facturas.",
-  },
-  {
-    q: "¿Las facturas que hago sirven para Hacienda?",
-    a: "La herramienta calcula IVA e IRPF y numera tus facturas de forma correlativa. Revisa con tu gestoría los requisitos que te apliquen (por ejemplo, Verifactu).",
-  },
-];
+
 
 export function Faq() {
   const [openIdx, setOpenIdx] = useState<number | null>(0);

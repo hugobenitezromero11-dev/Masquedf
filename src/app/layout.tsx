@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { BRAND } from "@/lib/brand";
+import { appUrl } from "@/lib/env";
 import { headers } from "next/headers";
 import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
@@ -10,13 +11,27 @@ import { AnalyticsTracker } from "@/components/analytics-tracker";
 const sans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", display: "swap" });
 
+const DESCRIPTION =
+  "Asistente con IA, facturas con tu logo, tareas y hábitos, finanzas, notas y citas, conversor de 26 formatos, voz a texto, calculadoras y utilidades. Más de 20 herramientas en una sola suscripción.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(appUrl()),
+  applicationName: BRAND.name,
+  openGraph: {
+    type: "website",
+    locale: "es_ES",
+    siteName: BRAND.name,
+    title: `${BRAND.name}: tu oficina de autónomo en un solo sitio`,
+    description: DESCRIPTION,
+  },
+  twitter: { card: "summary_large_image" },
+  // Verificación de Google Search Console (opcional, no es secreta).
+  ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
   title: {
     default: `${BRAND.name} — ${BRAND.tagline}`,
     template: `%s · ${BRAND.name}`,
   },
-  description:
-    "Asistente con IA, facturas con tu logo, tareas y hábitos, finanzas, notas y citas, conversor de 26 formatos, voz a texto, calculadoras y utilidades. Más de 20 herramientas en una sola suscripción.",
+  description: DESCRIPTION,
 };
 
 export const viewport: Viewport = {

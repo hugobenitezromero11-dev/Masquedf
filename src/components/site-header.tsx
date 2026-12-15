@@ -35,6 +35,9 @@ export async function SiteHeader() {
             </>
           ) : signupsOpen() ? (
             <>
+              <span className="hidden sm:block">
+                <ButtonLink href="/herramientas-gratis" variant="ghost">Herramientas gratis</ButtonLink>
+              </span>
               <ButtonLink href="/login" variant="ghost">Entrar</ButtonLink>
               <ButtonLink href="/registro" data-track="Empezar (cabecera)">Empezar</ButtonLink>
             </>
