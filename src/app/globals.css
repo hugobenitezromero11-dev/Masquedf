@@ -106,3 +106,10 @@ body {
     print-color-adjust: exact;
   }
 }
+
+/* Los campos de fecha/hora tienen un ancho mínimo propio en móvil: que no ensanchen la página. */
+input,
+select,
+textarea {
+  min-width: 0;
+}

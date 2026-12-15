@@ -18,9 +18,11 @@ export default async function TermsPage() {
 
       <h2>2. El servicio</h2>
       <p>
-        {BRAND.name} ofrece, mediante suscripción, cinco herramientas: tareas y hábitos con
+        {BRAND.name} ofrece, mediante suscripción, un conjunto de herramientas: tareas y hábitos con
         recordatorios, facturas y presupuestos, limpieza de datos (CSV, PDF y contactos), control de
-        gastos, ingresos e inversiones, y notas y citas.
+        gastos, ingresos e inversiones, notas y citas, conversor de archivos, voz a texto,
+        calculadoras y utilidades (códigos QR, optimización de imágenes, audio a MP3, generador de
+        contraseñas y reparto de gastos). Las funciones pueden mejorar o ampliarse con el tiempo.
       </p>
       <p>
         Las herramientas son de ayuda a la gestión y no sustituyen el asesoramiento fiscal,

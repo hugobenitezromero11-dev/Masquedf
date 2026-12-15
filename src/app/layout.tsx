@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     template: `%s · ${BRAND.name}`,
   },
   description:
-    "Tareas y hábitos con recordatorios, facturas y presupuestos, limpieza de datos, control de gastos e inversiones y notas y citas. Todo en una sola suscripción.",
+    "Facturas con tu logo, tareas y hábitos, finanzas, notas y citas, conversor de 26 formatos, voz a texto, calculadoras y utilidades. Más de 20 herramientas en una sola suscripción.",
 };
 
 export const viewport: Viewport = {

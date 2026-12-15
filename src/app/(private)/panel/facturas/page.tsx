@@ -82,7 +82,7 @@ export default async function InvoicesPage({ searchParams }: PageProps<"/panel/f
           Aún no tienes documentos. <Link href="/panel/facturas/nueva" className="text-brand-700 underline">Crea tu primera factura</Link>.
         </EmptyState>
       ) : (
-        <Card className="overflow-x-auto p-0">
+        <Card className="relative overflow-x-auto p-0">
           <table className="w-full text-sm">
             <caption className="sr-only">Listado de facturas y presupuestos</caption>
             <thead>

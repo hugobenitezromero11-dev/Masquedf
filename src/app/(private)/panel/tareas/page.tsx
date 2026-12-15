@@ -77,7 +77,7 @@ export default async function TasksPage({ searchParams }: PageProps<"/panel/tare
       <PageHeader title="Tareas y hábitos" description="Organiza tu día y construye rutinas." />
 
       <div className="grid gap-6 xl:grid-cols-5">
-        <section aria-labelledby="tareas-titulo" className="space-y-4 xl:col-span-3">
+        <section aria-labelledby="tareas-titulo" className="min-w-0 space-y-4 xl:col-span-3">
           <h2 id="tareas-titulo" className="text-lg font-semibold">Tareas</h2>
           <Card>
             <ActionForm action={createTask} className="grid gap-3 sm:grid-cols-6">
@@ -163,7 +163,7 @@ export default async function TasksPage({ searchParams }: PageProps<"/panel/tare
           )}
         </section>
 
-        <section aria-labelledby="habitos-titulo" className="space-y-4 xl:col-span-2">
+        <section aria-labelledby="habitos-titulo" className="min-w-0 space-y-4 xl:col-span-2">
           <h2 id="habitos-titulo" className="text-lg font-semibold">Hábitos</h2>
           <Card>
             <ActionForm action={createHabit} className="flex items-end gap-2">
@@ -174,7 +174,7 @@ export default async function TasksPage({ searchParams }: PageProps<"/panel/tare
           {habits.length === 0 ? (
             <EmptyState>Añade un hábito y márcalo cada día para crear tu racha.</EmptyState>
           ) : (
-            <Card className="overflow-x-auto p-0">
+            <Card className="relative overflow-x-auto p-0">
               <table className="w-full text-sm">
                 <caption className="sr-only">Hábitos de los últimos 7 días</caption>
                 <thead>

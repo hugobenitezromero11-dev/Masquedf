@@ -189,7 +189,7 @@ export function DataCleanerForm({ action }: { action: Action }) {
                 ))}
             </ul>
             {state.truncated && <Alert kind="warning">El archivo tenía más de 50.000 filas: solo se han procesado las primeras 50.000.</Alert>}
-            <div className="overflow-x-auto rounded-lg border border-slate-200">
+            <div className="relative overflow-x-auto rounded-lg border border-slate-200">
               <table className="w-full text-left text-sm">
                 <caption className="sr-only">Vista previa de los datos limpios</caption>
                 <thead className="bg-slate-50">

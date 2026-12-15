@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type ComponentType, type PointerEvent, type ReactNode, type SVGProps } from "react";
-import { IconChart, IconCheck, IconInvoice, IconNote, IconTable } from "@/components/icons";
+import { IconCalc, IconChart, IconCheck, IconConvert, IconInvoice, IconMic, IconNote, IconSparkles, IconTable } from "@/components/icons";
 import { CountUp } from "./count-up";
 import { staggerChild, staggerParent } from "./reveal";
 
@@ -280,6 +280,145 @@ function NotesDemo() {
   );
 }
 
+function ConverterDemo() {
+  const ref = useRef<HTMLDivElement>(null);
+  const step = useLoop(2, 1800, ref);
+  const word = step === 1;
+  const formats = ["PDF", "DOCX", "XLSX", "ODT", "CSV", "EPUB", "JPG", "PNG", "WEBP", "HEIC", "JSON", "vCard"];
+  return (
+    <div ref={ref} aria-hidden="true" className="mt-6 grid items-center gap-5 sm:grid-cols-[auto_1fr]">
+      <div className="mx-auto [perspective:600px]">
+        <motion.div
+          animate={{ rotateY: word ? 180 : 0 }}
+          transition={{ duration: 0.7, ease: EASE }}
+          className="relative h-28 w-24 [transform-style:preserve-3d]"
+        >
+          {[
+            { l: "PDF", c: "bg-rose-500", back: false },
+            { l: "WORD", c: "bg-blue-600", back: true },
+          ].map((f) => (
+            <div
+              key={f.l}
+              className="absolute inset-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-md [backface-visibility:hidden]"
+              style={f.back ? { transform: "rotateY(180deg)" } : undefined}
+            >
+              <div className="space-y-1.5 p-3">
+                <div className="h-1.5 w-12 rounded bg-slate-200" />
+                <div className="h-1.5 w-14 rounded bg-slate-200" />
+                <div className="h-1.5 w-10 rounded bg-slate-200" />
+              </div>
+              <div className={`absolute inset-x-0 bottom-0 py-1.5 text-center text-xs font-black text-white ${f.c}`}>{f.l}</div>
+            </div>
+          ))}
+        </motion.div>
+      </div>
+      <div>
+        <div className="flex items-center gap-2 rounded-full border border-brand-200 bg-white px-3 py-2 text-sm text-slate-700 shadow-sm">
+          <svg viewBox="0 0 24 24" className="h-4 w-4 text-slate-400" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+          pdf a word
+        </div>
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {formats.map((f, i) => (
+            <motion.span
+              key={f}
+              initial={{ opacity: 0, scale: 0.6 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 + i * 0.05, type: "spring", stiffness: 400, damping: 18 }}
+              className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-600"
+            >
+              {f}
+            </motion.span>
+          ))}
+          <span className="rounded-md bg-brand-50 px-2 py-0.5 text-[11px] font-bold text-brand-700">+14</span>
+        </div>
+        <p className="mt-3 text-xs font-semibold text-emerald-700">🔒 Se convierte en tu dispositivo</p>
+      </div>
+    </div>
+  );
+}
+
+function VoiceDemo() {
+  const ref = useRef<HTMLDivElement>(null);
+  const step = useLoop(4, 900, ref);
+  const parts = ["Hola Lucía,", " te confirmo", " el presupuesto."];
+  return (
+    <div ref={ref} aria-hidden="true" className="mt-6">
+      <div className="flex items-center gap-3">
+        <span className="relative grid h-12 w-12 shrink-0 place-items-center rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500 text-white">
+          <span className="absolute inset-0 animate-ping rounded-full bg-fuchsia-400/40" />
+          <IconMic className="relative h-6 w-6" />
+        </span>
+        <div className="flex h-10 flex-1 items-center gap-[3px]">
+          {Array.from({ length: 22 }).map((_, i) => (
+            <motion.span
+              key={i}
+              className="w-full rounded-full bg-gradient-to-t from-violet-500 to-sky-400"
+              animate={{ height: [6, 10 + ((i * 7) % 26), 6] }}
+              transition={{ duration: 0.9, repeat: Infinity, delay: (i % 6) * 0.1, ease: "easeInOut" }}
+            />
+          ))}
+        </div>
+      </div>
+      <p className="mt-4 min-h-12 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-700">
+        {parts.slice(0, step).join("")}
+        <span className="ml-0.5 inline-block h-4 w-0.5 animate-pulse bg-violet-500 align-middle" />
+      </p>
+    </div>
+  );
+}
+
+function CalcDemo() {
+  const chips = ["IVA", "IRPF", "Precio/hora", "Margen", "Plazos", "%", "Préstamo", "Ahorro"];
+  return (
+    <div aria-hidden="true" className="mt-6">
+      <div className="flex flex-wrap gap-1.5">
+        {chips.map((c, i) => (
+          <span key={c} className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${i === 0 ? "bg-brand-600 text-white" : "bg-slate-100 text-slate-600"}`}>
+            {c}
+          </span>
+        ))}
+      </div>
+      <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm">
+        <div className="flex justify-between text-slate-500"><span>Base</span><span>1000,00 €</span></div>
+        <div className="flex justify-between text-slate-500"><span>+ IVA 21 %</span><CountUp value={210} delay={0.3} /></div>
+        <div className="mt-2 flex items-end justify-between border-t border-slate-200 pt-2">
+          <span className="font-semibold text-slate-700">Total</span>
+          <CountUp value={1210} delay={0.5} className="font-display text-2xl font-bold text-slate-900" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function UtilitiesDemo() {
+  const ref = useRef<HTMLDivElement>(null);
+  const step = useLoop(5, 1200, ref);
+  const tiles = [
+    { e: "▦", t: "Código QR", d: "Wifi, web, contacto" },
+    { e: "🖼️", t: "Fotos ligeras", d: "Hasta un 90 % menos" },
+    { e: "🎵", t: "Audio y MP3", d: "De tus vídeos" },
+    { e: "🔑", t: "Contraseñas", d: "Seguras y fáciles" },
+    { e: "👥", t: "Dividir gastos", d: "Cuentas claras" },
+  ];
+  return (
+    <div ref={ref} aria-hidden="true" className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-5">
+      {tiles.map((x, i) => (
+        <motion.div
+          key={x.t}
+          animate={{ scale: step === i ? 1.05 : 1, y: step === i ? -3 : 0 }}
+          transition={{ type: "spring", stiffness: 300, damping: 18 }}
+          className={`rounded-2xl border p-3 transition-colors duration-500 ${step === i ? "border-amber-300 bg-amber-50 shadow-md" : "border-slate-200 bg-slate-50"}`}
+        >
+          <span className="text-2xl">{x.e}</span>
+          <p className="mt-1 text-xs font-bold text-slate-900">{x.t}</p>
+          <p className="text-[11px] text-slate-500">{x.d}</p>
+        </motion.div>
+      ))}
+    </div>
+  );
+}
+
 /* ---------- Rejilla ---------- */
 
 export function Features() {
@@ -289,7 +428,7 @@ export function Features() {
       icon: IconInvoice,
       tint: "bg-brand-50 text-brand-600",
       title: "Facturas y presupuestos",
-      text: "IVA y retención de IRPF calculados al céntimo, numeración automática y versión lista para imprimir o guardar en PDF.",
+      text: "Con tu logo y tus colores, en tres diseños profesionales. IVA e IRPF calculados al céntimo, numeración automática y PDF listo para enviar.",
       demo: <InvoiceDemo />,
     },
     {
@@ -315,6 +454,38 @@ export function Features() {
       title: "Gastos, ingresos e inversiones",
       text: "Registra movimientos por categoría, mira tu balance mes a mes y sigue la rentabilidad de tus inversiones.",
       demo: <FinanceDemo />,
+    },
+    {
+      span: "lg:col-span-4",
+      icon: IconConvert,
+      tint: "bg-violet-50 text-violet-600",
+      title: "Conversor de archivos",
+      text: "PDF a Word, Excel a CSV, fotos del iPhone a JPG… 26 formatos y un buscador. Tus archivos no salen de tu dispositivo.",
+      demo: <ConverterDemo />,
+    },
+    {
+      span: "lg:col-span-2",
+      icon: IconMic,
+      tint: "bg-fuchsia-50 text-fuchsia-600",
+      title: "Voz a texto",
+      text: "Dicta en vez de escribir y guárdalo en tus notas. También te lee los textos en voz alta.",
+      demo: <VoiceDemo />,
+    },
+    {
+      span: "lg:col-span-2",
+      icon: IconCalc,
+      tint: "bg-indigo-50 text-indigo-600",
+      title: "Calculadoras",
+      text: "IVA, factura con IRPF, precio por hora, margen, plazos, porcentajes, préstamo y ahorro.",
+      demo: <CalcDemo />,
+    },
+    {
+      span: "lg:col-span-4",
+      icon: IconSparkles,
+      tint: "bg-amber-50 text-amber-600",
+      title: "Utilidades para el día a día",
+      text: "Para tu negocio y para ti: QR de tu wifi, fotos que pesan menos, el MP3 de tus vídeos, contraseñas seguras y gastos compartidos con amigos.",
+      demo: <UtilitiesDemo />,
     },
     {
       span: "lg:col-span-6 xl:col-span-6",

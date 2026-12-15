@@ -100,7 +100,7 @@ export default async function FinanzasPage({ searchParams }: PageProps<"/panel/f
           {t.perf.length === 0 ? (
             <div className="mt-3"><EmptyState>Aún no has añadido inversiones.</EmptyState></div>
           ) : (
-            <div className="mt-3 overflow-x-auto">
+            <div className="relative mt-3 overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead className="border-b border-slate-200 text-slate-600">
                   <tr>
@@ -201,14 +201,14 @@ export default async function FinanzasPage({ searchParams }: PageProps<"/panel/f
           <Legend />
         </div>
         {/* En móvil el gráfico se desplaza en horizontal para que las etiquetas sigan legibles. */}
-        <div className="-mx-2 mt-3 overflow-x-auto px-2">
+        <div className="relative -mx-2 mt-3 overflow-x-auto px-2">
           <div className="min-w-[560px]">
             <MonthlyChart data={series} selected={mes} />
           </div>
         </div>
         <details className="mt-2 text-sm">
           <summary className="cursor-pointer text-brand-700">Ver como tabla</summary>
-          <div className="mt-2 overflow-x-auto">
+          <div className="relative mt-2 overflow-x-auto">
             <table className="w-full text-right tabular-nums">
               <thead className="text-slate-600">
                 <tr>

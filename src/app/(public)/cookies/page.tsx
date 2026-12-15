@@ -14,7 +14,7 @@ export default function CookiesPage() {
         artículo 22.2 de la LSSI-CE.
       </p>
       <h2>Cookies que utilizamos</h2>
-      <div className="overflow-x-auto">
+      <div className="relative overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead>
             <tr className="border-b border-slate-200">

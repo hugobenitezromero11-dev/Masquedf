@@ -95,7 +95,7 @@ export default async function NotasPage({ searchParams }: PageProps<"/panel/nota
         />
         {tabs}
         <div className="grid gap-6 lg:grid-cols-5">
-          <Card className="h-fit lg:col-span-2">
+          <Card className="h-fit min-w-0 lg:col-span-2">
             <h2 className="font-semibold">Nueva cita</h2>
             <ActionForm action={createAppointment} className="mt-3 space-y-3">
               <TextField name="title" label="Título" placeholder="Reunión con la gestoría" maxLength={200} required />
@@ -110,7 +110,7 @@ export default async function NotasPage({ searchParams }: PageProps<"/panel/nota
             </ActionForm>
           </Card>
 
-          <div className="space-y-6 lg:col-span-3">
+          <div className="min-w-0 space-y-6 lg:col-span-3">
             {upcoming.length === 0 ? (
               <Card><EmptyState>No tienes citas próximas.</EmptyState></Card>
             ) : (
@@ -190,7 +190,7 @@ export default async function NotasPage({ searchParams }: PageProps<"/panel/nota
       />
       {tabs}
       <div className="grid gap-6 lg:grid-cols-5">
-        <Card className="h-fit lg:col-span-2" id="editor">
+        <Card className="h-fit min-w-0 lg:col-span-2" id="editor">
           <h2 className="font-semibold">{editing ? "Editar nota" : "Nueva nota"}</h2>
           <ActionForm key={editing?.id ?? "new"} action={saveNote} className="mt-3 space-y-3">
             <input type="hidden" name="id" value={editing?.id ?? ""} />
@@ -205,7 +205,7 @@ export default async function NotasPage({ searchParams }: PageProps<"/panel/nota
           {editId && !editing && <p className="mt-3 text-sm text-red-700">Esa nota ya no existe.</p>}
         </Card>
 
-        <div className="space-y-4 lg:col-span-3">
+        <div className="min-w-0 space-y-4 lg:col-span-3">
           <form role="search" className="flex gap-2" action="/panel/notas">
             <label htmlFor="q" className="sr-only">Buscar notas</label>
             <input id="q" name="q" type="search" defaultValue={q} placeholder="Buscar en tus notas…" className={inputClass} maxLength={100} />

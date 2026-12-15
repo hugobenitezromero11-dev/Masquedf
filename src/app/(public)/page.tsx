@@ -38,9 +38,9 @@ export default async function LandingPage() {
       <section id="herramientas" aria-labelledby="modulos" className="mx-auto max-w-6xl scroll-mt-24 px-4 pb-24 pt-8">
         <SectionTitle
           id="modulos"
-          kicker="Cinco herramientas"
+          kicker="Más de 20 herramientas"
           title="Todo lo que usas a diario, en una sola cuenta"
-          text={`Deja de saltar entre aplicaciones. ${BRAND.name} reúne lo esencial para llevar tu negocio, con un diseño claro y rápido.`}
+          text={`Deja de saltar entre aplicaciones. ${BRAND.name} reúne lo esencial para tu negocio y para tu día a día, con un diseño claro y rápido.`}
         />
         <Features />
       </section>

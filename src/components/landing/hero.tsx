@@ -15,7 +15,7 @@ import { IconChart, IconCheck, IconHome, IconInvoice, IconNote, IconTable } from
 import { CountUp } from "./count-up";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-const WORDS = ["tareas", "facturas", "finanzas", "notas", "citas", "datos"];
+const WORDS = ["tareas", "facturas", "finanzas", "notas", "citas", "archivos", "gastos"];
 const TITLE = ["Tu", "oficina", "de", "autónomo,", "en", "un", "solo", "sitio."];
 
 function RotatingWord() {
@@ -118,9 +118,9 @@ export function Hero({ open, priceLabel }: { open: boolean; priceLabel: string }
               transition={{ duration: 0.8, ease: EASE, delay: 0.65 }}
               className="mt-6 max-w-xl text-lg leading-relaxed text-brand-100/85"
             >
-              <span className="sr-only">Organiza tus tareas, facturas, finanzas, notas, citas y datos sin saltar entre aplicaciones.</span>
+              <span className="sr-only">Organiza tus tareas, facturas, finanzas, notas, citas, archivos y gastos sin saltar de una app a otra. Todo con una sola suscripción.</span>
               <span aria-hidden="true">
-                Organiza tus <RotatingWord /> sin saltar entre cinco aplicaciones. Todo con una sola suscripción.
+                Organiza tus <RotatingWord /> sin saltar de una app a otra. Más de 20 herramientas con una sola suscripción.
               </span>
             </motion.p>
 

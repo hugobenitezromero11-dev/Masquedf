@@ -11,7 +11,11 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 /* ---------- Cinta de ventajas en movimiento ---------- */
 
 const PERKS = [
+  "Facturas con tu logo",
   "IVA e IRPF al céntimo",
+  "Convierte 26 formatos",
+  "Dicta en vez de escribir",
+  "QR, fotos ligeras y MP3",
   "Recordatorios en tu calendario",
   "Exporta a CSV, vCard, .ics y Markdown",
   "Funciona en móvil y ordenador",
@@ -47,7 +51,7 @@ export function Marquee() {
 const STEPS = [
   { n: "1", t: "Crea tu cuenta", d: "Solo email y contraseña. Confirmas tu correo y listo." },
   { n: "2", t: "Activa tu plan", d: "Pagas con tarjeta de forma segura con Stripe. Sin permanencia." },
-  { n: "3", t: "Organiza tu negocio", d: "Las cinco herramientas se abren al momento, en cualquier dispositivo." },
+  { n: "3", t: "Organiza tu negocio", d: "Todas las herramientas se abren al momento, en el móvil o en el ordenador." },
 ];
 
 export function Steps() {
@@ -95,7 +99,7 @@ export function PricingCard({ open, priceLabel, planName }: { open: boolean; pri
         <p className="mt-2 text-sm text-slate-500">Suscripción mensual en euros, IVA incluido. Sin permanencia: cancela cuando quieras.</p>
         <ul className="mt-7 space-y-3 text-sm text-slate-700">
           {[
-            "Las cinco herramientas completas",
+            "Más de 20 herramientas, todas incluidas",
             "Tus datos, privados y exportables",
             "Pago seguro con Stripe",
             "Gestiona o cancela tu suscripción en un clic",
