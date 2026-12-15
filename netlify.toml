@@ -1,0 +1,9 @@
+# Despliegue en Netlify (Next.js Runtime v5, detectado automáticamente).
+# Las variables de entorno y secretos NO van aquí: se configuran en el panel
+# de Netlify (Project configuration → Environment variables).
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
