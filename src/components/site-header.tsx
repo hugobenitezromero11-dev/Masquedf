@@ -10,9 +10,10 @@ export function Logo({ href = "/" }: { href?: string }) {
     <Link href={href} className="group flex items-center gap-2 font-display text-lg font-bold tracking-tight text-slate-900">
       <span
         aria-hidden="true"
-        className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-brand-500 via-brand-700 to-fuchsia-600 text-white shadow-md shadow-brand-600/30 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105"
+        className="relative grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-brand-500 via-brand-700 to-fuchsia-600 text-white shadow-md shadow-brand-600/30 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105"
       >
         M
+        <span className="absolute right-[4px] top-[4px] h-[7px] w-[7px] rounded-full bg-yellow-400 shadow-[0_0_6px_rgba(250,204,21,0.8)]" />
       </span>
       <span>{BRAND.name}</span>
     </Link>
