@@ -1,9 +1,34 @@
 import type { NextConfig } from "next";
 
+// Las cabeceras de seguridad estáticas van aquí. La Content-Security-Policy
+// (con nonce por petición) se genera en src/proxy.ts.
+const securityHeaders = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  {
+    key: "Permissions-Policy",
+    value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+  },
+  {
+    key: "Strict-Transport-Security",
+    value: "max-age=63072000; includeSubDomains; preload",
+  },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+];
+
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Toda la aplicación depende de la sesión del usuario, así que usamos
+  // renderizado dinámico clásico (sin Cache Components) para no arriesgarnos
+  // a cachear datos personales por error.
+  poweredByHeader: false,
+  serverExternalPackages: ["unpdf"],
+  experimental: {
+    serverActions: {
+      // Límite para subir ficheros al limpiador de datos (CSV/PDF).
+      bodySizeLimit: "5mb",
+    },
+  },
   turbopack: {
     rules: {
       "*.css": {
@@ -11,6 +36,9 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
   },
 };
 
