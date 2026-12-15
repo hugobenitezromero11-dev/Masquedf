@@ -1,0 +1,67 @@
+import { centsToInput } from "@/lib/money";
+import { addDays } from "@/lib/time";
+import type { DocKind, InvoiceRow, Party } from "./invoice";
+
+export type InvoiceFormDefaults = {
+  id?: string;
+  kind: DocKind;
+  number: string;
+  issue_date: string;
+  due_date: string;
+  issuer: Party;
+  client: Party;
+  lines: Array<{ description: string; quantity: string; unit_price: string }>;
+  vat_rate: number;
+  irpf_rate: number;
+  notes: string;
+};
+
+const emptyParty: Party = { name: "", tax_id: "", address: "", email: "" };
+
+/** Valores para editar un documento existente. */
+export function defaultsFromDoc(doc: InvoiceRow): InvoiceFormDefaults {
+  return {
+    id: doc.id,
+    kind: doc.kind,
+    number: doc.number,
+    issue_date: doc.issue_date,
+    due_date: doc.due_date ?? "",
+    issuer: doc.issuer,
+    client: doc.client,
+    lines: doc.lines.map((l) => ({
+      description: l.description,
+      quantity: String(l.quantity).replace(".", ","),
+      unit_price: centsToInput(l.unit_price_cents),
+    })),
+    vat_rate: doc.vat_rate,
+    irpf_rate: doc.irpf_rate,
+    notes: doc.notes,
+  };
+}
+
+/**
+ * Valores para un documento nuevo: número correlativo, fecha de hoy, datos de
+ * emisor del último documento y, si se duplica, el contenido del original.
+ */
+export function defaultsForNew(opts: {
+  kind: DocKind;
+  number: string;
+  today: string;
+  last?: InvoiceRow | null;
+  copyFrom?: InvoiceRow | null;
+  fallbackEmail: string;
+}): InvoiceFormDefaults {
+  const { kind, number, today, last, copyFrom, fallbackEmail } = opts;
+  return {
+    kind,
+    number,
+    issue_date: today,
+    due_date: addDays(today, 30),
+    issuer: copyFrom?.issuer ?? last?.issuer ?? { ...emptyParty, email: fallbackEmail },
+    client: copyFrom?.client ?? emptyParty,
+    lines: copyFrom ? defaultsFromDoc(copyFrom).lines : [],
+    vat_rate: copyFrom?.vat_rate ?? last?.vat_rate ?? 21,
+    irpf_rate: copyFrom?.irpf_rate ?? last?.irpf_rate ?? 15,
+    notes: copyFrom?.notes ?? last?.notes ?? "",
+  };
+}

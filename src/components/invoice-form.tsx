@@ -4,25 +4,13 @@ import { useActionState, useMemo, useState } from "react";
 import { initialActionResult, type ActionResult } from "@/lib/action-result";
 import { formatCents, parseAmountToCents } from "@/lib/money";
 import { computeTotals, IRPF_RATES, VAT_RATES, type DocKind, type Party } from "@/lib/tools/invoice";
+import type { InvoiceFormDefaults } from "@/lib/tools/invoice-defaults";
 import { Alert, Button, Card, cx, inputClass } from "./ui";
 import { SubmitButton } from "./submit-button";
 
 type Action = (prev: ActionResult, fd: FormData) => Promise<ActionResult>;
 type LineDraft = { key: number; description: string; quantity: string; unit_price: string };
 
-export type InvoiceFormDefaults = {
-  id?: string;
-  kind: DocKind;
-  number: string;
-  issue_date: string;
-  due_date: string;
-  issuer: Party;
-  client: Party;
-  lines: Array<{ description: string; quantity: string; unit_price: string }>;
-  vat_rate: number;
-  irpf_rate: number;
-  notes: string;
-};
 
 function Err({ id, msg }: { id: string; msg?: string }) {
   return msg ? (
