@@ -2,9 +2,9 @@
 export const BRAND = {
   name: "Masquedf",
   tagline: "tu oficina de autónomo en un solo sitio",
-  owner: "Hugo B.R",
+  owner: "Masquedf",
   /** NIF/CIF del titular: obligatorio en el aviso legal (LSSI). PENDIENTE. */
-  taxId: "",
+  taxId: "20606513P",
   city: "Málaga",
   country: "España",
   email: "thatre961@gmail.com",
