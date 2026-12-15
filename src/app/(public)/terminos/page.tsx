@@ -18,7 +18,8 @@ export default async function TermsPage() {
 
       <h2>2. El servicio</h2>
       <p>
-        {BRAND.name} ofrece, mediante suscripción, un conjunto de herramientas: tareas y hábitos con
+        {BRAND.name} ofrece, mediante suscripción, un conjunto de herramientas: asistente de
+        inteligencia artificial (con un límite de uso diario y mensual), tareas y hábitos con
         recordatorios, facturas y presupuestos, limpieza de datos (CSV, PDF y contactos), control de
         gastos, ingresos e inversiones, notas y citas, conversor de archivos, voz a texto,
         calculadoras y utilidades (códigos QR, optimización de imágenes, audio a MP3, generador de
@@ -26,7 +27,8 @@ export default async function TermsPage() {
       </p>
       <p>
         Las herramientas son de ayuda a la gestión y no sustituyen el asesoramiento fiscal,
-        contable ni legal. Eres responsable de revisar los documentos que generes (por ejemplo,
+        contable ni legal. Las respuestas del asistente de IA se generan automáticamente y pueden
+        contener errores: revísalas antes de usarlas. Eres responsable de revisar los documentos que generes (por ejemplo,
         facturas) y de que cumplan la normativa que te aplique.
       </p>
 

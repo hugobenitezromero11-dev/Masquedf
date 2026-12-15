@@ -4,7 +4,7 @@ import Link from "next/link";
 import { motion, useReducedMotion, type Variants } from "motion/react";
 import type { ReactNode } from "react";
 import { CountUp } from "@/components/landing/count-up";
-import { IconCalc, IconChart, IconCheck, IconConvert, IconInvoice, IconMic, IconNote, IconSparkles } from "@/components/icons";
+import { IconCalc, IconChart, IconChat, IconCheck, IconConvert, IconInvoice, IconMic, IconNote, IconSparkles } from "@/components/icons";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -75,6 +75,7 @@ function MonthChart({ series }: { series: DashboardData["month"]["series"] }) {
 }
 
 const TOOLS = [
+  { href: "/panel/asistente", label: "Asistente IA", text: "Emails, resúmenes, ideas…", icon: IconChat, color: "from-violet-500 to-fuchsia-500" },
   { href: "/panel/convertir", label: "Convertir archivos", text: "PDF, Word, Excel, imágenes…", icon: IconConvert, color: "from-brand-500 to-fuchsia-500" },
   { href: "/panel/voz", label: "Voz a texto", text: "Dicta y guarda en notas", icon: IconMic, color: "from-fuchsia-500 to-sky-400" },
   { href: "/panel/calculadoras", label: "Calculadoras", text: "IVA, IRPF, tarifa por hora", icon: IconCalc, color: "from-amber-500 to-emerald-400" },

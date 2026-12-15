@@ -5,6 +5,7 @@ import { requireUser } from "@/lib/auth/guards";
 import { getPlanPrice } from "@/lib/billing/price";
 import { appUrl } from "@/lib/env";
 import { getStats, isAdminEmail } from "@/lib/analytics/store";
+import { iaCostUsd, iaSummary } from "@/lib/ia/server";
 import type { Count } from "@/lib/analytics/events";
 import { Card, cx } from "@/components/ui";
 
@@ -83,7 +84,8 @@ export default async function EstadisticasPage({ searchParams }: PageProps<"/est
   const sp = await searchParams;
   const d = Number(sp.d);
   const dias = (PERIODS as readonly number[]).includes(d) ? d : 30;
-  const [s, price] = await Promise.all([getStats(dias), getPlanPrice()]);
+  const [s, price, ia] = await Promise.all([getStats(dias), getPlanPrice(), iaSummary(dias)]);
+  const iaCost = iaCostUsd(ia) * 0.95; // dólares → euros aprox.
 
   const clicsEmpezar = s.empezar;
   const ingresos = price ? (s.suscripciones.activas * price.amount) / 100 : null;
@@ -134,6 +136,12 @@ export default async function EstadisticasPage({ searchParams }: PageProps<"/est
           tone="emerald"
         />
         <Kpi label="Ingresos al mes" value={ingresos === null ? "—" : eur(ingresos)} hint="Suscriptores activos × precio, IVA incl." tone="slate" />
+        <Kpi
+          label={`Asistente IA (${dias} días)`}
+          value={`${nf.format(ia.mensajes)} mensajes`}
+          hint={`${nf.format(ia.personas)} ${ia.personas === 1 ? "persona" : "personas"} · coste ≈ ${new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", minimumFractionDigits: iaCost < 1 ? 3 : 2 }).format(iaCost)}`}
+          tone="fuchsia"
+        />
       </ul>
 
       <Card className="mt-6">

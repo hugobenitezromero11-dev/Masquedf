@@ -3,19 +3,20 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LayoutGroup, motion } from "motion/react";
-import { IconCalc, IconChart, IconCheck, IconConvert, IconHome, IconInvoice, IconMic, IconNote, IconSparkles, IconTable } from "./icons";
+import { IconCalc, IconChart, IconChat, IconCheck, IconConvert, IconHome, IconInvoice, IconMic, IconNote, IconSparkles, IconTable } from "./icons";
 import { cx } from "./ui";
 
 const items = [
   { href: "/panel", label: "Resumen", icon: IconHome, exact: true },
+  { href: "/panel/asistente", label: "Asistente IA", icon: IconChat, isNew: true },
   { href: "/panel/tareas", label: "Tareas y hábitos", icon: IconCheck },
   { href: "/panel/facturas", label: "Facturas", icon: IconInvoice },
   { href: "/panel/finanzas", label: "Finanzas", icon: IconChart },
   { href: "/panel/notas", label: "Notas y citas", icon: IconNote },
-  { href: "/panel/convertir", label: "Convertir archivos", icon: IconConvert, isNew: true },
-  { href: "/panel/voz", label: "Voz a texto", icon: IconMic, isNew: true },
-  { href: "/panel/calculadoras", label: "Calculadoras", icon: IconCalc, isNew: true },
-  { href: "/panel/utilidades", label: "Utilidades", icon: IconSparkles, isNew: true },
+  { href: "/panel/convertir", label: "Convertir archivos", icon: IconConvert },
+  { href: "/panel/voz", label: "Voz a texto", icon: IconMic },
+  { href: "/panel/calculadoras", label: "Calculadoras", icon: IconCalc },
+  { href: "/panel/utilidades", label: "Utilidades", icon: IconSparkles },
   { href: "/panel/datos", label: "Limpiar datos", icon: IconTable },
 ];
 
