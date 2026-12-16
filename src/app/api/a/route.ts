@@ -32,6 +32,7 @@ export async function POST(request: NextRequest) {
   if (!event) return none;
 
   const ip =
+    request.headers.get("cf-connecting-ip") ??
     request.headers.get("x-nf-client-connection-ip") ??
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
     "0.0.0.0";
