@@ -114,19 +114,18 @@ textarea {
   min-width: 0;
 }
 
-/* Generador de facturas gratis: al imprimir solo sale la factura. */
+/* Generador de facturas gratis: al imprimir solo sale la copia de la factura. */
+#factura-impresion {
+  display: none;
+}
 @media print {
-  body.solo-factura * {
-    visibility: hidden;
+  body.solo-factura > *:not(#factura-impresion) {
+    display: none !important;
   }
-  body.solo-factura .print-area,
-  body.solo-factura .print-area * {
-    visibility: visible;
+  body.solo-factura > #factura-impresion {
+    display: block;
   }
-  body.solo-factura .print-area {
-    position: absolute;
-    inset: 0 auto auto 0;
-    width: 100%;
+  #factura-impresion .print-area {
     min-width: 0 !important;
   }
 }

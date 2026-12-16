@@ -110,10 +110,18 @@ export function InvoiceGenerator() {
     totals: computeTotals(lines, s.vat, s.irpf),
   };
 
+  /** Imprime solo la factura: una copia suelta al final del body y el resto oculto. */
   function download() {
+    const source = document.querySelector<HTMLElement>("[data-factura] article.print-area");
+    if (!source) return window.print();
+    const holder = document.createElement("div");
+    holder.id = "factura-impresion";
+    holder.appendChild(source.cloneNode(true));
+    document.body.appendChild(holder);
     document.body.classList.add("solo-factura");
     const done = () => {
       document.body.classList.remove("solo-factura");
+      holder.remove();
       window.removeEventListener("afterprint", done);
     };
     window.addEventListener("afterprint", done);
@@ -224,7 +232,7 @@ export function InvoiceGenerator() {
 
       <div className="min-w-0">
         <p className="no-print mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">Vista previa</p>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" data-factura>
           <InvoiceDocument d={doc} className="min-w-[640px]" />
         </div>
       </div>

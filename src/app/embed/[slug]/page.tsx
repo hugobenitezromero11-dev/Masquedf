@@ -28,7 +28,7 @@ export default async function EmbedPage({ params }: PageProps<"/embed/[slug]">) 
   if (!tool || !(tool.slug in EMBEDDABLE)) notFound();
   const url = `${appUrl()}${FREE_TOOLS_PATH}/${tool.slug}?utm_source=embed&utm_medium=iframe`;
   return (
-    <main data-embed className="min-h-full bg-white p-3 sm:p-5">
+    <main data-embed className="flex-1 bg-white p-3 sm:p-5">
       <h1 className="mb-4 flex items-center gap-2 font-display text-lg font-bold text-slate-900">
         <span aria-hidden="true">{tool.emoji}</span> {tool.name}
       </h1>
