@@ -30,11 +30,15 @@ export function TrialVideo({ open, priceLabel }: { open: boolean; priceLabel: st
               autoPlay
               muted
               loop
+              controls
               playsInline
               preload="metadata"
               aria-label={`Vídeo: prueba Masquedf gratis durante ${TRIAL_DAYS} días`}
             />
           </div>
+          <p className="mt-3 text-center text-sm text-slate-500">
+            <span aria-hidden="true">🔊</span> Activa el sonido para escucharlo
+          </p>
         </Reveal>
 
         <div>
