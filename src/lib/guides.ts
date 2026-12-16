@@ -300,6 +300,239 @@ export const GUIDES: Guide[] = [
       },
     ],
   },
+  {
+    slug: "facturar-sin-ser-autonomo",
+    title: "¿Se puede facturar sin ser autónomo? Lo que dice la ley",
+    metaTitle: "¿Se puede facturar sin ser autónomo? Requisitos y alternativas",
+    description:
+      "Cuándo puedes emitir una factura sin darte de alta como autónomo, el mito del salario mínimo, las cooperativas de facturación y qué hacer para estar en regla.",
+    emoji: "🤔",
+    updated: "2026-12-16",
+    minutes: 5,
+    intro:
+      "Es una de las dudas más buscadas: has hecho un trabajo puntual y te piden factura. La respuesta corta es que para facturar necesitas estar dado de alta en Hacienda, pero no siempre tienes que pagar la cuota de autónomos. Te lo explicamos.",
+    sections: [
+      {
+        h: "Hacienda y Seguridad Social son dos cosas distintas",
+        p: [
+          "Para emitir facturas tienes que estar dado de alta en Hacienda con el modelo 036 (declaración censal), indicando tu actividad. Esto es gratis.",
+          "El alta en la Seguridad Social como autónomo (RETA), con su cuota mensual, es obligatoria cuando la actividad es habitual, personal y directa.",
+        ],
+      },
+      {
+        h: "El mito del salario mínimo",
+        p: [
+          "Seguramente has oído que si ganas menos que el salario mínimo no tienes que ser autónomo. Viene de sentencias del Tribunal Supremo que usaron esos ingresos como indicio de que una actividad no era habitual, pero no es una regla escrita ni te libra de darte de alta en Hacienda para facturar.",
+          "Si la Seguridad Social considera que tu actividad es habitual, puede darte de alta de oficio y reclamarte las cuotas con recargos. Si tienes dudas sobre tu caso, consúltalo antes.",
+        ],
+      },
+      {
+        h: "¿Y las cooperativas de facturación?",
+        p: [
+          "Son entidades que facturan en tu nombre a cambio de una comisión, dándote de alta como socio trabajador. La Seguridad Social y la Inspección de Trabajo las han perseguido cuando se usan para evitar el alta de autónomo, y muchas han sido sancionadas. Infórmate muy bien antes de usarlas.",
+        ],
+      },
+      {
+        h: "Qué hacer si es un trabajo puntual",
+        list: [
+          "Date de alta en Hacienda (036) antes de facturar y de baja cuando termines.",
+          "Valora si tu actividad es habitual: si lo es, toca el alta en la Seguridad Social (con la tarifa plana de 80 € si es tu primera vez).",
+          "Si eres trabajador por cuenta ajena y es algo muy esporádico, a veces puede encajar como rendimiento del trabajo sin factura. Pregunta a tu gestoría.",
+        ],
+      },
+    ],
+    cta: {
+      text: "Si ya estás dado de alta, haz tu factura gratis con el IVA y la retención bien calculados.",
+      href: "/herramientas-gratis/generador-facturas",
+      label: "Generador de facturas gratis",
+    },
+    faqs: [
+      {
+        q: "¿Puedo hacer una factura sin estar dado de alta en Hacienda?",
+        a: "No. Para emitir facturas tienes que estar dado de alta en el censo de empresarios y profesionales con el modelo 036.",
+      },
+      {
+        q: "¿Si gano menos del salario mínimo no tengo que ser autónomo?",
+        a: "No es una regla legal. Es un criterio que algunos tribunales han usado para valorar la habitualidad, y no evita el alta en Hacienda.",
+      },
+    ],
+  },
+  {
+    slug: "tarifa-plana-autonomos",
+    title: "Tarifa plana de autónomos en 2027: requisitos y cómo pedirla",
+    metaTitle: "Tarifa plana autónomos 2027: 80 € al mes, requisitos y cómo pedirla",
+    description:
+      "Cómo funciona la tarifa plana de 80 € para nuevos autónomos en 2027: quién puede pedirla, cuánto dura, la prórroga de 12 meses y qué pasa después.",
+    emoji: "🎟️",
+    updated: "2026-12-16",
+    minutes: 4,
+    intro:
+      "Si vas a hacerte autónomo, la tarifa plana te permite pagar 80 € al mes de cuota durante el primer año, en vez de la cuota de tu tramo. En 2027 se mantiene. Esto es lo que tienes que saber.",
+    sections: [
+      {
+        h: "Cuánto es y cuánto dura",
+        list: [
+          "80 € al mes durante los primeros 12 meses.",
+          "Otros 12 meses más (de nuevo a 80 €) si tus rendimientos netos del primer año quedan por debajo del salario mínimo interprofesional. Hay que pedir la prórroga.",
+          "Después pasas a cotizar por el tramo que corresponda a tus ingresos reales.",
+        ],
+      },
+      {
+        h: "Quién puede pedirla",
+        list: [
+          "Quien se da de alta como autónomo por primera vez.",
+          "O quien no ha estado de alta en los 2 años anteriores (3 años si ya disfrutó antes de la tarifa plana).",
+          "Los autónomos societarios y los colaboradores familiares tienen reglas propias: consúltalo.",
+        ],
+      },
+      {
+        h: "Cómo se pide",
+        p: [
+          "Se solicita en el mismo momento del alta en la Seguridad Social, en el portal Import@ss. Si no la marcas al darte de alta, no se aplica después.",
+          "Algunas comunidades autónomas tienen ayudas que devuelven la cuota del primer año («cuota cero»). Busca las de tu comunidad: pueden sumarse a la tarifa plana.",
+        ],
+      },
+      {
+        h: "Cuidado con la regularización",
+        p: [
+          "Mientras tienes la tarifa plana no hay regularización por tus ingresos de esos meses. Al terminar, eliges tramo según lo que prevés ganar, y luego se regulariza con tus ingresos reales.",
+        ],
+      },
+    ],
+    cta: {
+      text: "Calcula cuánto pagarás cuando termine la tarifa plana, según lo que ganes.",
+      href: "/herramientas-gratis/calculadora-cuota-autonomos",
+      label: "Calculadora de la cuota de autónomos",
+    },
+    faqs: [
+      {
+        q: "¿La tarifa plana sigue en 2027?",
+        a: "Sí: 80 € al mes durante 12 meses, ampliables otros 12 si los rendimientos netos del primer año quedan por debajo del salario mínimo.",
+      },
+      {
+        q: "¿Puedo pedirla si ya fui autónomo?",
+        a: "Sí, si no has estado de alta en los 2 años anteriores (3 si ya disfrutaste de la tarifa plana antes).",
+      },
+    ],
+  },
+  {
+    slug: "facturar-clientes-extranjeros",
+    title: "Cómo facturar a clientes de otros países: IVA dentro y fuera de la UE",
+    metaTitle: "Facturar a clientes extranjeros: IVA intracomunitario y fuera de la UE",
+    description:
+      "Qué IVA poner al facturar a empresas y particulares de otros países: inversión del sujeto pasivo, ROI, VIES, modelo 349 y clientes fuera de la UE.",
+    emoji: "🌍",
+    updated: "2026-12-16",
+    minutes: 6,
+    intro:
+      "Trabajar para clientes de fuera de España es cada vez más habitual, pero el IVA cambia según dónde está tu cliente y si es empresa o particular. Esta es la guía rápida para servicios.",
+    sections: [
+      {
+        h: "Empresas de la Unión Europea",
+        p: [
+          "Si prestas un servicio a una empresa o profesional de otro país de la UE, en general la factura va sin IVA español: el IVA lo declara tu cliente en su país. Es la llamada «inversión del sujeto pasivo».",
+        ],
+        list: [
+          "Tú tienes que estar dado de alta en el Registro de Operadores Intracomunitarios (ROI), marcándolo en el modelo 036.",
+          "Comprueba en el sistema VIES que el NIF-IVA de tu cliente es válido y guarda la captura.",
+          "En la factura, pon IVA 0 % y la mención «Inversión del sujeto pasivo».",
+          "Declara la operación en el modelo 349 y en el 303, en su casilla correspondiente.",
+        ],
+      },
+      {
+        h: "Particulares de la Unión Europea",
+        p: [
+          "Si tu cliente es un particular, en general aplicas el IVA español. Hay excepciones, como los servicios electrónicos, de telecomunicaciones o de radiodifusión: si superas 10.000 € al año de ventas a particulares de otros países de la UE, se aplica el IVA del país del cliente y se declara en la ventanilla única (OSS).",
+        ],
+      },
+      {
+        h: "Clientes fuera de la Unión Europea",
+        p: [
+          "Si prestas servicios a una empresa de fuera de la UE (Estados Unidos, Reino Unido, Suiza…), normalmente la operación no está sujeta a IVA español: la factura va sin IVA, indicando que es una operación no sujeta. Con particulares de fuera de la UE las reglas dependen del tipo de servicio.",
+        ],
+      },
+      {
+        h: "¿Y la retención de IRPF?",
+        p: [
+          "Los clientes extranjeros no aplican retención de IRPF española. Ese dinero no se te adelanta, así que tendrás que tenerlo en cuenta en tu modelo 130 o en la Renta.",
+        ],
+      },
+    ],
+    cta: {
+      text: "Haz tu factura en PDF con IVA 0 % y la mención en las notas.",
+      href: "/herramientas-gratis/generador-facturas",
+      label: "Generador de facturas gratis",
+    },
+    faqs: [
+      {
+        q: "¿Qué pasa si no estoy en el ROI?",
+        a: "Sin el alta en el ROI no deberías facturar sin IVA a empresas de la UE. Se solicita con el modelo 036 y Hacienda puede tardar unos días en concederla.",
+      },
+      {
+        q: "¿Facturo en euros o en la moneda del cliente?",
+        a: "Puedes facturar en otra moneda, pero la cuota de IVA (si la hay) debe indicarse en euros. Lo más sencillo es facturar en euros.",
+      },
+    ],
+  },
+  {
+    slug: "como-hacer-un-presupuesto",
+    title: "Cómo hacer un presupuesto profesional que te acepten",
+    metaTitle: "Cómo hacer un presupuesto profesional: partes, ejemplo y consejos",
+    description:
+      "Qué debe incluir un presupuesto, cómo presentar el precio, la validez y las condiciones, y 7 consejos para que tus clientes digan que sí.",
+    emoji: "📝",
+    updated: "2026-12-16",
+    minutes: 5,
+    intro:
+      "Un buen presupuesto no es solo un precio: es la primera prueba de que eres profesional. Estas son sus partes y los trucos que más aumentan las respuestas positivas.",
+    sections: [
+      {
+        h: "Qué debe incluir",
+        list: [
+          "Tus datos y los del cliente.",
+          "Número de presupuesto y fecha.",
+          "Descripción clara de lo que vas a hacer, separada en partes.",
+          "Precio de cada parte, base imponible, IVA y, si toca, retención.",
+          "Plazo de entrega y forma de pago.",
+          "Validez del presupuesto (por ejemplo, 30 días).",
+          "Qué no incluye: cambios extra, materiales, desplazamientos…",
+        ],
+      },
+      {
+        h: "7 consejos para que te digan que sí",
+        list: [
+          "Respóndelo rápido: el primero en enviar un presupuesto claro suele ganar.",
+          "Habla de resultados, no solo de tareas («web lista para vender», no «maquetación»).",
+          "Ofrece 2 o 3 opciones (básica, recomendada, completa): la mayoría elige la del medio.",
+          "Pon una fecha de validez para dar urgencia.",
+          "Pide una señal (por ejemplo, el 30 %) para empezar.",
+          "Incluye cuántas rondas de cambios entran en el precio.",
+          "Haz seguimiento a los 3 o 4 días si no te han contestado.",
+        ],
+      },
+      {
+        h: "Del presupuesto a la factura",
+        p: [
+          "Cuando el cliente acepta, conviertes el presupuesto en factura con los mismos conceptos. Un presupuesto no es una factura: no se declara ni lleva numeración de facturas.",
+        ],
+      },
+    ],
+    cta: {
+      text: "Crea tu presupuesto gratis en PDF: elige «Presupuesto» en el generador.",
+      href: "/herramientas-gratis/generador-facturas",
+      label: "Hacer un presupuesto gratis",
+    },
+    faqs: [
+      {
+        q: "¿Un presupuesto lleva IVA?",
+        a: "Debe indicar si el precio incluye IVA o no. Lo más claro es desglosar la base, el IVA y el total, como en una factura.",
+      },
+      {
+        q: "¿Es obligatorio respetar un presupuesto aceptado?",
+        a: "Sí: un presupuesto aceptado dentro de su plazo de validez funciona como un acuerdo con el cliente.",
+      },
+    ],
+  },
 ];
 
 export function guide(slug: string): Guide | undefined {

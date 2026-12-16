@@ -33,17 +33,19 @@ const KEY = "masquedf-factura-gratis";
 const today = () => new Date().toISOString().slice(0, 10);
 const plus30 = () => new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10);
 
-const initial = (): State => ({
+export type InvoicePreset = { key: string; vat: number; irpf: number; lines: Line[]; notes: string };
+
+const initial = (preset?: InvoicePreset): State => ({
   kind: "factura",
   number: `F-${new Date().getFullYear()}-0001`,
   issue_date: today(),
   due_date: plus30(),
   issuer: { name: "", tax_id: "", address: "", email: "", phone: "", iban: "" },
   client: { name: "", tax_id: "", address: "", email: "" },
-  lines: [{ description: "", quantity: "1", price: "" }],
-  vat: 21,
-  irpf: 15,
-  notes: "",
+  lines: preset?.lines ?? [{ description: "", quantity: "1", price: "" }],
+  vat: preset?.vat ?? 21,
+  irpf: preset?.irpf ?? 15,
+  notes: preset?.notes ?? "",
   color: ACCENTS[0].hex,
   template: "moderna",
 });
@@ -70,23 +72,27 @@ const qty = (s: string) => {
   return Number.isFinite(n) && n > 0 ? n : 0;
 };
 
-export function InvoiceGenerator() {
-  const [s, setS] = useState<State>(initial);
+export function InvoiceGenerator({ preset }: { preset?: InvoicePreset } = {}) {
+  const [s, setS] = useState<State>(() => initial(preset));
+  const key = preset ? `${KEY}-${preset.key}` : KEY;
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     try {
-      const raw = localStorage.getItem(KEY);
+      const raw = localStorage.getItem(key);
+      // Los datos del emisor se comparten entre modelos: no hay que escribirlos otra vez.
+      const issuer = !raw && preset ? JSON.parse(localStorage.getItem(KEY) ?? "null")?.issuer : null;
       // eslint-disable-next-line react-hooks/set-state-in-effect -- restaurar lo guardado tras montar
-      if (raw) setS({ ...initial(), ...JSON.parse(raw) });
+      if (raw) setS({ ...initial(preset), ...JSON.parse(raw) });
+      else if (issuer) setS((p) => ({ ...p, issuer: { ...p.issuer, ...issuer } }));
     } catch {
       /* nada guardado */
     }
     setLoaded(true);
-  }, []);
+  }, [key, preset]);
   useEffect(() => {
-    if (loaded) localStorage.setItem(KEY, JSON.stringify(s));
-  }, [s, loaded]);
+    if (loaded) localStorage.setItem(key, JSON.stringify(s));
+  }, [s, loaded, key]);
 
   const set = <K extends keyof State>(k: K, v: State[K]) => setS((p) => ({ ...p, [k]: v }));
   const setIssuer = (k: keyof State["issuer"], v: string) => setS((p) => ({ ...p, issuer: { ...p.issuer, [k]: v } }));
@@ -217,7 +223,7 @@ export function InvoiceGenerator() {
             ⬇ Descargar PDF
           </button>
           <p className="text-xs text-slate-500">En la ventana que se abre elige «Guardar como PDF». Tus datos se quedan en este navegador; no se envían a ningún servidor.</p>
-          <button type="button" onClick={() => { if (confirm("¿Empezar una factura nueva? Se borrarán los datos actuales.")) setS(initial()); }}
+          <button type="button" onClick={() => { if (confirm("¿Empezar una factura nueva? Se borrarán los datos actuales.")) setS(initial(preset)); }}
             className="text-xs font-medium text-slate-500 underline">Empezar de cero</button>
         </div>
 

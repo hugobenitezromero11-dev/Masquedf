@@ -98,6 +98,13 @@ export default async function FreeToolPage({ params }: PageProps<"/herramientas-
         <ToolWidget slug={tool.slug} />
       </section>
 
+      {tool.slug === "generador-facturas" && (
+        <p className="mt-5 text-sm text-slate-600">
+          📋 ¿Quieres un modelo para tu profesión, con el IVA y la retención ya puestos?{" "}
+          <Link href="/modelo-factura" className="font-semibold text-brand-700 underline">Modelos de factura por profesión</Link>
+        </p>
+      )}
+
       <div className="mt-5">
         <ShareButtons url={url} title={tool.h1} />
       </div>

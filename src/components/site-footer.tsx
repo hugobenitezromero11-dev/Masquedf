@@ -9,6 +9,7 @@ export function SiteFooter() {
         <nav aria-label="Enlaces del pie" className="flex flex-wrap gap-4">
           <Link href="/herramientas-gratis" className="hover:text-slate-900">Herramientas gratis</Link>
           <Link href="/guias" className="hover:text-slate-900">Guías</Link>
+          <Link href="/modelo-factura" className="hover:text-slate-900">Modelos de factura</Link>
           <Link href="/en" hrefLang="en" className="hover:text-slate-900">English</Link>
           <Link href="/privacidad" className="hover:text-slate-900">Privacidad</Link>
           <Link href="/terminos" className="hover:text-slate-900">Términos de uso</Link>
