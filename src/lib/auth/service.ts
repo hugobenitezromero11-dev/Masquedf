@@ -16,7 +16,7 @@ import {
 } from "@/lib/mock/session";
 
 export type User = { id: string; email: string };
-export type AuthResult = { ok: true; needsConfirmation?: boolean } | { ok: false; error: string };
+export type AuthResult = { ok: true; needsConfirmation?: boolean; userId?: string } | { ok: false; error: string };
 
 function ensureConfigured() {
   if (authMode() === "unconfigured") throw new ConfigError("Supabase");
@@ -75,7 +75,7 @@ export async function signUp(email: string, password: string): Promise<AuthResul
       (db.collections.profiles ??= []).push({ id, email, created_at: now });
     });
     await setMockSession(id);
-    return { ok: true, needsConfirmation: false };
+    return { ok: true, needsConfirmation: false, userId: id };
   }
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase.auth.signUp({
@@ -84,7 +84,7 @@ export async function signUp(email: string, password: string): Promise<AuthResul
     options: { emailRedirectTo: `${appUrl()}/auth/confirm?next=/suscribirse` },
   });
   if (error) return { ok: false, error: translateSupabaseError(error.message) };
-  return { ok: true, needsConfirmation: !data.session };
+  return { ok: true, needsConfirmation: !data.session, userId: data.user?.id };
 }
 
 export async function signIn(email: string, password: string): Promise<AuthResult> {

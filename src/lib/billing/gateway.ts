@@ -8,6 +8,7 @@ import { createMockCheckoutToken } from "./mock-stripe";
 import { getSubscriptionStore } from "./store";
 import { syncSubscription, type SyncDeps } from "./sync";
 import { TRIAL_DAYS, trialEligible } from "./trial";
+import { referralDiscounts, syncReferralReward } from "@/lib/referrals/service";
 
 /**
  * Pasarela de pago: Stripe de verdad o simulada (modo de prueba). Las páginas
@@ -56,8 +57,14 @@ function stripeGateway(): PaymentGateway {
       const firstTime =
         trialEligible(await store.getByUserId(user.id)) &&
         (await stripe.subscriptions.list({ customer, status: "all", limit: 1 })).data.length === 0;
+      // Premio de «invita a 3 amigos»: 50 % si ya lo ganó (no bloquea el pago si falla).
+      const discounts = await referralDiscounts(user.id).catch((err) => {
+        console.error("[invitaciones] checkout", err);
+        return [];
+      });
       const session = await stripe.checkout.sessions.create({
         mode: "subscription",
+        ...(discounts.length ? { discounts } : {}),
         customer,
         client_reference_id: user.id,
         line_items: [{ price: secrets.stripePriceId(), quantity: 1 }],
@@ -91,6 +98,7 @@ function stripeGateway(): PaymentGateway {
       if (session.client_reference_id !== user.id) return;
       const subId = typeof session.subscription === "string" ? session.subscription : session.subscription?.id;
       if (subId) await syncSubscription(subId, stripeSyncDeps(), user.id);
+      if (subId) await syncReferralReward(user.id).catch((err) => console.error("[invitaciones] tras pago", err));
     },
     async cancelNow(user) {
       const sub = await store.getByUserId(user.id);

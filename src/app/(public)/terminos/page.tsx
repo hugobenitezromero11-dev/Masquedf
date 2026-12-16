@@ -50,6 +50,14 @@ export default async function TermsPage() {
         Si un cobro falla, el acceso a las herramientas puede suspenderse hasta que actualices tu
         método de pago.
       </p>
+      <p id="invitaciones">
+        <strong>Invita a 3 amigos.</strong> Desde «Mi cuenta» tienes un enlace personal de invitación. Cuando 3
+        personas distintas se registran con tu enlace y confirman su email, se aplica un 50 % de descuento a tu
+        suscripción mientras siga activa. Invitarte a ti mismo con otros emails o alias, o crear cuentas falsas, no
+        cuenta y podemos retirar el descuento. El descuento no se canjea por dinero ni se acumula con otros
+        descuentos. Podemos cambiar o terminar el programa avisando con antelación; los descuentos ya conseguidos
+        se mantienen.
+      </p>
 
       <h2 id="cancelacion">5. Cancelación y reembolsos</h2>
       <ul>

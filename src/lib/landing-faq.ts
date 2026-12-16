@@ -12,6 +12,10 @@ export const LANDING_FAQ = [
     a: `Sí: ${TRIAL_DAYS} días gratis la primera vez que te suscribes. Pones tu tarjeta en el pago seguro de Stripe, pero no se cobra nada hasta que termina la prueba. Si cancelas antes desde «Mi cuenta», no pagas nada.`,
   },
   {
+    q: "¿Hay algún descuento?",
+    a: "Sí: invita a 3 amigos y llévate un 50 % de descuento en tu suscripción, para siempre. En «Mi cuenta» tienes tu enlace personal; cuenta cada amigo que se registre con él y confirme su email. Al llegar a 3, el descuento se aplica solo.",
+  },
+  {
     q: "¿Puedo cancelar cuando quiera?",
     a: "Sí. Desde «Mi cuenta» abres el portal seguro de Stripe y cancelas en un clic. Sigues teniendo acceso hasta el final del mes que ya has pagado y no se te vuelve a cobrar.",
   },

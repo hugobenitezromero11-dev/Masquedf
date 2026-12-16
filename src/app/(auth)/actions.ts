@@ -1,5 +1,6 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { fromZodError, pickValues, type ActionResult } from "@/lib/action-result";
 import {
@@ -17,6 +18,8 @@ import {
   signUp,
   updatePassword,
 } from "@/lib/auth/service";
+import { REFERRAL_COOKIE } from "@/lib/referrals/rules";
+import { recordReferral } from "@/lib/referrals/service";
 
 const GENERIC_ERROR = "Ha ocurrido un error inesperado. Inténtalo de nuevo en unos minutos.";
 
@@ -51,6 +54,7 @@ export async function registerAction(_: ActionResult, formData: FormData): Promi
     const res = await signUp(parsed.data.email, parsed.data.password);
     if (!res.ok) return { ok: false, error: res.error, values };
     needsConfirmation = Boolean(res.needsConfirmation);
+    if (res.userId) await saveReferral(res.userId, parsed.data.email);
   } catch (err) {
     console.error("[auth] registro", err);
     return { ok: false, error: GENERIC_ERROR };
@@ -63,6 +67,19 @@ export async function registerAction(_: ActionResult, formData: FormData): Promi
     };
   }
   redirect("/suscribirse");
+}
+
+/** Si llegó con un enlace de invitación, apunta quién le invitó (nunca bloquea el registro). */
+async function saveReferral(userId: string, email: string) {
+  const jar = await cookies();
+  const code = jar.get(REFERRAL_COOKIE)?.value;
+  if (!code) return;
+  try {
+    await recordReferral(userId, email, code);
+  } catch (err) {
+    console.error("[invitaciones] registrar", err);
+  }
+  jar.delete(REFERRAL_COOKIE);
 }
 
 export async function logoutAction(): Promise<void> {

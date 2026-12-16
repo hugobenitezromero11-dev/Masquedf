@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Dashboard, type DashboardData } from "@/components/panel/dashboard";
+import { REFERRAL_PERCENT_OFF, REFERRALS_NEEDED } from "@/lib/referrals/rules";
 import { requireSubscriber } from "@/lib/auth/guards";
 import { getRepo } from "@/lib/data/repo";
 import { APP_TIMEZONE, formatDate, todayISO } from "@/lib/time";
@@ -81,5 +83,19 @@ export default async function PanelPage({ searchParams }: PageProps<"/panel">) {
     },
   };
 
-  return <Dashboard d={data} />;
+  return (
+    <>
+      <Dashboard d={data} />
+      <Link
+        href="/cuenta#invita"
+        data-track="Panel → invitar"
+        className="mx-auto mt-6 flex max-w-6xl items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-5 py-4 text-white shadow-md transition hover:brightness-110"
+      >
+        <span className="font-semibold">
+          🎁 Invita a {REFERRALS_NEEDED} amigos y llévate un {REFERRAL_PERCENT_OFF} % de descuento en tu suscripción
+        </span>
+        <span aria-hidden="true" className="shrink-0 rounded-full bg-white/20 px-3 py-1 text-sm font-bold">Invitar →</span>
+      </Link>
+    </>
+  );
 }

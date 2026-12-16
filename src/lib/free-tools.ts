@@ -16,7 +16,11 @@ export type FreeToolSlug =
   | "calculadora-vencimiento-facturas"
   | "generador-qr"
   | "generador-contrasenas"
-  | "dividir-gastos";
+  | "dividir-gastos"
+  | "calculadora-modelo-303"
+  | "calculadora-modelo-130"
+  | "comprimir-imagenes"
+  | "video-a-mp3";
 
 export type FreeTool = {
   slug: FreeToolSlug;
@@ -459,6 +463,174 @@ export const FREE_TOOLS: FreeTool[] = [
       },
     ],
     related: ["calculadora-porcentajes", "generador-qr", "calculadora-interes-compuesto"],
+    category: "UtilitiesApplication",
+  },
+  {
+    slug: "calculadora-modelo-303",
+    name: "Calculadora modelo 303",
+    emoji: "🧮",
+    color: "from-indigo-500 to-blue-400",
+    h1: "Calculadora del modelo 303: el IVA de tu trimestre",
+    metaTitle: "Calculadora modelo 303 gratis: cuánto IVA pagar este trimestre",
+    description:
+      "Calcula el resultado de tu modelo 303 en segundos: IVA repercutido al 21, 10 y 4 %, menos el IVA soportado y lo que tengas a compensar. Gratis y sin registro.",
+    lead: "Sabe cuánto IVA vas a pagar este trimestre antes de presentar el 303.",
+    steps: [
+      "Escribe las bases (sin IVA) de lo que has facturado en el trimestre, según el tipo de IVA.",
+      "Añade el IVA de tus facturas de gastos del negocio.",
+      "Si tenías importes a compensar de otros trimestres, súmalos y verás el resultado.",
+    ],
+    body: [
+      {
+        h: "Cómo se calcula el modelo 303",
+        p: [
+          "El 303 es la declaración trimestral del IVA. Se resta el IVA que has pagado en tus gastos del negocio (soportado) al IVA que has cobrado a tus clientes (repercutido). Si sale positivo, lo ingresas a Hacienda; si sale negativo, lo compensas en los siguientes trimestres o pides la devolución en el último.",
+          "Se presenta del 1 al 20 de abril, julio y octubre, y del 1 al 30 de enero para el cuarto trimestre.",
+        ],
+      },
+      {
+        h: "Qué IVA puedes deducirte",
+        p: [
+          "Solo el de gastos relacionados con tu actividad y con factura completa a tu nombre: material, software, gestoría, suministros afectos, etc. Los tickets simplificados no sirven para deducir el IVA.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "¿Cuándo se presenta el modelo 303?",
+        a: "Del 1 al 20 de abril (1T), julio (2T) y octubre (3T), y del 1 al 30 de enero (4T). Si domicilias el pago, el plazo termina unos días antes.",
+      },
+      {
+        q: "¿Qué pasa si me sale negativo?",
+        a: "Puedes dejarlo a compensar en los siguientes trimestres. En el 4.º trimestre puedes elegir entre compensar o pedir la devolución.",
+      },
+      {
+        q: "¿Esta calculadora presenta el modelo?",
+        a: "No. Te da el resultado orientativo para que sepas cuánto apartar. La presentación se hace en la sede de la Agencia Tributaria o a través de tu gestoría.",
+      },
+    ],
+    related: ["calculadora-modelo-130", "calculadora-iva", "calculadora-factura-irpf"],
+    category: "FinanceApplication",
+  },
+  {
+    slug: "calculadora-modelo-130",
+    name: "Calculadora modelo 130",
+    emoji: "📑",
+    color: "from-teal-500 to-emerald-400",
+    h1: "Calculadora del modelo 130: tu pago trimestral de IRPF",
+    metaTitle: "Calculadora modelo 130 gratis: pago fraccionado del IRPF de autónomos",
+    description:
+      "Calcula tu modelo 130: el 20 % de tu rendimiento neto acumulado menos retenciones y pagos anteriores, con la deducción por rendimientos bajos. Gratis.",
+    lead: "Cuánto IRPF adelantas este trimestre, paso a paso y sin sustos.",
+    steps: [
+      "Escribe tus ingresos y gastos deducibles acumulados desde el 1 de enero.",
+      "Añade las retenciones que te han hecho y lo que pagaste en los 130 anteriores del año.",
+      "Si el año pasado ganaste menos de 12.000 €, elige tu tramo para aplicar la deducción.",
+    ],
+    body: [
+      {
+        h: "Cómo funciona el modelo 130",
+        p: [
+          "Los autónomos en estimación directa adelantan cada trimestre el 20 % de su beneficio (ingresos menos gastos deducibles). El cálculo es acumulado: siempre se tiene en cuenta todo el año hasta ese trimestre y se restan los pagos ya hechos en los anteriores y las retenciones de tus facturas.",
+          "Si al menos el 70 % de tus ingresos del año anterior llevaron retención, no estás obligado a presentarlo.",
+        ],
+      },
+      {
+        h: "Deducción por rendimientos bajos",
+        p: [
+          "Si tu rendimiento neto del año anterior fue de 12.000 € o menos, puedes restar hasta 100 € por trimestre (artículo 110.3.c del Reglamento del IRPF): 100 € hasta 9.000 €, 75 € hasta 10.000 €, 50 € hasta 11.000 € y 25 € hasta 12.000 €.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "¿Qué pasa si me sale negativo?",
+        a: "Lo presentas con resultado cero y no pagas nada. Esos importes negativos no se devuelven, pero el cálculo acumulado del siguiente trimestre ya los tiene en cuenta.",
+      },
+      {
+        q: "¿La cuota de autónomos es un gasto deducible?",
+        a: "Sí. La cuota de la Seguridad Social del autónomo se incluye en los gastos deducibles.",
+      },
+      {
+        q: "¿Cuándo se presenta?",
+        a: "En los mismos plazos que el 303: del 1 al 20 de abril, julio y octubre, y del 1 al 30 de enero.",
+      },
+    ],
+    related: ["calculadora-modelo-303", "calculadora-factura-irpf", "calculadora-precio-hora-autonomo"],
+    category: "FinanceApplication",
+  },
+  {
+    slug: "comprimir-imagenes",
+    name: "Comprimir imágenes",
+    emoji: "🖼",
+    color: "from-pink-500 to-rose-400",
+    h1: "Comprimir y redimensionar imágenes online",
+    metaTitle: "Comprimir imágenes gratis: reduce el peso de JPG, PNG y WebP",
+    description:
+      "Reduce el peso de tus fotos y conviértelas a JPG, WebP o PNG, de una en una o hasta 50 a la vez. Sin subirlas a ningún servidor, gratis y sin registro.",
+    lead: "Fotos más ligeras para tu web, tu tienda o para enviarlas por email, sin perder calidad visible.",
+    steps: [
+      "Arrastra tus imágenes (hasta 50 a la vez).",
+      "Elige el formato, la calidad y el tamaño máximo.",
+      "Descárgalas ya comprimidas.",
+    ],
+    body: [
+      {
+        h: "Imágenes ligeras, web más rápida",
+        p: [
+          "Las fotos del móvil pesan varios megas. Reducirlas a 1920 px y guardarlas en WebP suele bajar su peso más de un 80 % sin que se note la diferencia, y tu web carga mucho más rápido (algo que Google también tiene en cuenta).",
+          "Todo se hace en tu navegador: tus fotos no se suben a ningún servidor.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "¿Mis fotos se suben a internet?",
+        a: "No. Se procesan en tu propio dispositivo y nunca salen de él.",
+      },
+      {
+        q: "¿Qué formato elijo?",
+        a: "WebP para la web (el más ligero), JPG si lo vas a enviar o imprimir y PNG si necesitas transparencia.",
+      },
+    ],
+    related: ["video-a-mp3", "generador-qr", "generador-contrasenas"],
+    category: "UtilitiesApplication",
+  },
+  {
+    slug: "video-a-mp3",
+    name: "Vídeo a MP3",
+    emoji: "🎵",
+    color: "from-purple-500 to-violet-400",
+    h1: "Convertir vídeo a MP3 online",
+    metaTitle: "Convertir vídeo a MP3 gratis: saca el audio de MP4, MOV o WEBM",
+    description:
+      "Extrae el audio de un vídeo MP4, MOV o WEBM y descárgalo en MP3, recortando el trozo que quieras. También puedes grabar tu voz. Gratis y sin subir nada.",
+    lead: "Saca el audio de cualquier vídeo y recórtalo, sin instalar nada.",
+    steps: [
+      "Elige el vídeo (MP4, MOV, WEBM…) o graba con el micrófono.",
+      "Recorta el principio y el final si quieres.",
+      "Descarga el MP3.",
+    ],
+    body: [
+      {
+        h: "Sin subir tus vídeos a ningún sitio",
+        p: [
+          "La mayoría de conversores online suben tu vídeo a sus servidores. Aquí el audio se extrae en tu propio navegador, así que es más rápido y privado, y funciona con archivos de hasta 500 MB.",
+          "Es útil para quedarte con el audio de una reunión, un webinar, una entrevista o una nota de voz grabada en vídeo.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "¿Qué formatos de vídeo acepta?",
+        a: "Los que pueda leer tu navegador: normalmente MP4, MOV, WEBM, M4A, WAV y OGG.",
+      },
+      {
+        q: "¿Puedo bajar audio de YouTube?",
+        a: "No. La herramienta trabaja con archivos que tengas en tu dispositivo.",
+      },
+    ],
+    related: ["comprimir-imagenes", "generador-qr", "generador-contrasenas"],
     category: "UtilitiesApplication",
   },
 ];

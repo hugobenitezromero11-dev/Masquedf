@@ -10,6 +10,9 @@ import { paymentsMode } from "@/lib/env";
 import { isAdminEmail } from "@/lib/analytics/store";
 import { openPortal } from "../suscribirse/actions";
 import { deleteAccount } from "./actions";
+import { InviteCard } from "@/components/referrals/invite-card";
+import { REFERRAL_PERCENT_OFF, shareText } from "@/lib/referrals/rules";
+import { getReferralPanel } from "@/lib/referrals/service";
 
 export const metadata: Metadata = { title: "Mi cuenta" };
 
@@ -29,6 +32,10 @@ export default async function AccountPage({ searchParams }: PageProps<"/cuenta">
   const active = hasActiveAccess(sub);
   const isCustomer = Boolean(sub?.stripe_customer_id);
   const simulated = paymentsMode() === "mock";
+  const invite = await getReferralPanel(user.id).catch((err) => {
+    console.error("[invitaciones] panel", err);
+    return null;
+  });
 
   return (
     <main id="contenido" className="mx-auto max-w-3xl space-y-6 px-4 py-10">
@@ -68,6 +75,19 @@ export default async function AccountPage({ searchParams }: PageProps<"/cuenta">
           </p>
         )}
       </Card>
+
+      {invite && (
+        <section id="invita">
+          <InviteCard
+            url={invite.url}
+            text={shareText(invite.url)}
+            confirmed={invite.confirmed}
+            needed={invite.needed}
+            status={invite.status}
+            percent={REFERRAL_PERCENT_OFF}
+          />
+        </section>
+      )}
 
       <Card>
         <h2 className="font-semibold">Datos de acceso</h2>

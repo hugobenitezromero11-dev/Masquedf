@@ -186,3 +186,71 @@ export function daysBetween(a: string, b: string) {
 
 export const WEEKDAYS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
 export const weekdayOf = (isoDate: string) => WEEKDAYS[new Date(utc(isoDate)).getUTCDay()];
+
+// ── Modelo 303 (IVA trimestral) ─────────────────────────────────────────────
+
+export type Vat303Input = {
+  /** Bases imponibles de lo facturado en el trimestre, por tipo de IVA. */
+  sales: { base: number; rate: number }[];
+  /** IVA de tus facturas de gastos deducibles (cuota soportada). */
+  deductibleVat: number;
+  /** Cuotas a compensar de trimestres anteriores. */
+  carryOver: number;
+};
+
+export function vat303(i: Vat303Input) {
+  const lines = i.sales.map((s) => ({ ...s, vat: round((s.base * s.rate) / 100) }));
+  const charged = lines.reduce((a, l) => a + l.vat, 0);
+  const result = charged - i.deductibleVat - i.carryOver;
+  return {
+    lines,
+    /** IVA repercutido (el que has cobrado a tus clientes). */
+    charged,
+    deductible: i.deductibleVat,
+    carryOver: i.carryOver,
+    /** Positivo: a ingresar. Negativo: a compensar (o a devolver en el 4.º trimestre). */
+    result,
+  };
+}
+
+// ── Modelo 130 (pago fraccionado del IRPF) ─────────────────────────────────
+
+/** Deducción del art. 110.3.c del Reglamento del IRPF según el rendimiento neto del año anterior. */
+export const DEDUCTION_130 = [
+  { id: "no", label: "Más de 12.000 €", cents: 0 },
+  { id: "9000", label: "Hasta 9.000 €", cents: 10000 },
+  { id: "10000", label: "9.000–10.000 €", cents: 7500 },
+  { id: "11000", label: "10.000–11.000 €", cents: 5000 },
+  { id: "12000", label: "11.000–12.000 €", cents: 2500 },
+] as const;
+
+export type Irpf130Input = {
+  /** Ingresos desde el 1 de enero hasta el final del trimestre. */
+  income: number;
+  /** Gastos deducibles desde el 1 de enero (incluida la cuota de autónomos). */
+  expenses: number;
+  /** Retenciones que te han hecho tus clientes desde el 1 de enero. */
+  withholdings: number;
+  /** Suma de lo que pagaste en los 130 de trimestres anteriores de este año. */
+  previousPayments: number;
+  /** Deducción por rendimientos bajos (por trimestre). */
+  deduction?: number;
+};
+
+export function irpf130(i: Irpf130Input) {
+  const profit = i.income - i.expenses;
+  const twentyPct = profit > 0 ? round((profit * 20) / 100) : 0;
+  const beforeDeduction = twentyPct - i.withholdings - i.previousPayments;
+  const deduction = Math.max(0, Math.min(i.deduction ?? 0, Math.max(0, beforeDeduction)));
+  const result = beforeDeduction - deduction;
+  return {
+    profit,
+    twentyPct,
+    withholdings: i.withholdings,
+    previousPayments: i.previousPayments,
+    deduction,
+    /** Si sale negativo, se presenta con resultado 0 y no se paga nada. */
+    result,
+    toPay: Math.max(0, result),
+  };
+}

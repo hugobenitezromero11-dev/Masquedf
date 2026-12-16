@@ -108,6 +108,7 @@ export function PricingCard({ open, priceLabel, planName }: { open: boolean; pri
             "Tus datos, privados y exportables",
             "Pago seguro con Stripe",
             "Gestiona o cancela tu suscripción en un clic",
+            "Invita a 3 amigos y llévate un 50 % de descuento",
           ].map((f, i) => (
             <motion.li
               key={f}

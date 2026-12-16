@@ -6,8 +6,10 @@ import {
   addDays,
   baseForNet,
   daysBetween,
+  DEDUCTION_130,
   hourlyRate,
   invoiceNet,
+  irpf130,
   IRPF_RATES,
   IVA_RATES,
   loanPayment,
@@ -19,6 +21,7 @@ import {
   priceForMargin,
   savingsGrowth,
   vatFromBase,
+  vat303,
   vatFromTotal,
   weekdayOf,
   whatPercent,
@@ -392,6 +395,83 @@ export function DatesCalc() {
   );
 }
 
+export function Vat303Calc() {
+  const [b21, setB21] = useState("6000");
+  const [b10, setB10] = useState("0");
+  const [b4, setB4] = useState("0");
+  const [sop, setSop] = useState("420");
+  const [comp, setComp] = useState("0");
+  const vals = [b21, b10, b4, sop, comp].map((v) => (v.trim() === "" ? 0 : parseMoney(v)));
+  const ok = vals.every((v) => v !== null && v >= 0);
+  const [v21, v10, v4, vs, vc] = vals as number[];
+  const r = ok ? vat303({ sales: [{ base: v21, rate: 21 }, { base: v10, rate: 10 }, { base: v4, rate: 4 }], deductibleVat: vs, carryOver: vc }) : null;
+  return (
+    <Grid>
+      <div className="space-y-4">
+        <p className="text-sm font-semibold text-slate-900">Lo que has facturado en el trimestre (bases, sin IVA)</p>
+        <div className="grid grid-cols-3 gap-3">
+          <Input label="Al 21 %" value={b21} onChange={setB21} suffix="€" />
+          <Input label="Al 10 %" value={b10} onChange={setB10} suffix="€" />
+          <Input label="Al 4 %" value={b4} onChange={setB4} suffix="€" />
+        </div>
+        <Input label="IVA de tus gastos (soportado)" value={sop} onChange={setSop} suffix="€" hint="La suma del IVA de las facturas de tus compras y gastos del negocio del trimestre." />
+        <Input label="A compensar de trimestres anteriores" value={comp} onChange={setComp} suffix="€" hint="Si en otro 303 te salió negativo, ese importe se resta aquí." />
+      </div>
+      {r ? (
+        <Result
+          big={{ label: r.result > 0 ? "A ingresar a Hacienda" : r.result < 0 ? "A compensar (o devolver en el 4T)" : "Resultado", value: <Money cents={Math.abs(r.result)} /> }}
+          rows={[
+            ...r.lines.filter((l) => l.base > 0).map((l) => ({ label: `IVA repercutido ${l.rate} %`, value: <Money cents={l.vat} /> })),
+            { label: "Total IVA repercutido", value: <Money cents={r.charged} /> },
+            { label: "− IVA soportado deducible", value: <>−<Money cents={r.deductible} /></>, tone: "good" as const },
+            ...(r.carryOver ? [{ label: "− A compensar de antes", value: <>−<Money cents={r.carryOver} /></>, tone: "good" as const }] : []),
+          ]}
+        />
+      ) : (
+        <Invalid />
+      )}
+    </Grid>
+  );
+}
+
+export function Irpf130Calc() {
+  const [inc, setInc] = useState("15000");
+  const [exp, setExp] = useState("4000");
+  const [ret, setRet] = useState("0");
+  const [prev, setPrev] = useState("0");
+  const [ded, setDed] = useState<(typeof DEDUCTION_130)[number]["id"]>("no");
+  const vals = [inc, exp, ret, prev].map((v) => (v.trim() === "" ? 0 : parseMoney(v)));
+  const ok = vals.every((v) => v !== null && v >= 0);
+  const [vi, ve, vr, vp] = vals as number[];
+  const r = ok ? irpf130({ income: vi, expenses: ve, withholdings: vr, previousPayments: vp, deduction: DEDUCTION_130.find((d) => d.id === ded)!.cents }) : null;
+  return (
+    <Grid>
+      <div className="space-y-4">
+        <p className="text-sm font-semibold text-slate-900">Datos acumulados desde el 1 de enero hasta el final del trimestre</p>
+        <Input label="Ingresos (sin IVA)" value={inc} onChange={setInc} suffix="€" />
+        <Input label="Gastos deducibles (sin IVA)" value={exp} onChange={setExp} suffix="€" hint="Incluye la cuota de autónomos." />
+        <Input label="Retenciones de IRPF que te han hecho" value={ret} onChange={setRet} suffix="€" hint="Las de tus facturas con retención (15 % o 7 %)." />
+        <Input label="Pagado en los 130 anteriores de este año" value={prev} onChange={setPrev} suffix="€" />
+        <Chips label="Rendimiento neto del año pasado" options={DEDUCTION_130.map((d) => d.id)} value={ded} onChange={setDed} format={(v) => DEDUCTION_130.find((d) => d.id === v)!.label} />
+      </div>
+      {r ? (
+        <Result
+          big={{ label: r.toPay > 0 ? "A ingresar este trimestre" : "Resultado (no pagas nada)", value: <Money cents={r.toPay} /> }}
+          rows={[
+            { label: "Rendimiento neto (ingresos − gastos)", value: <Money cents={r.profit} />, tone: r.profit < 0 ? "bad" : undefined },
+            { label: "20 % del rendimiento", value: <Money cents={r.twentyPct} /> },
+            ...(r.withholdings ? [{ label: "− Retenciones", value: <>−<Money cents={r.withholdings} /></>, tone: "good" as const }] : []),
+            ...(r.previousPayments ? [{ label: "− Pagos de trimestres anteriores", value: <>−<Money cents={r.previousPayments} /></>, tone: "good" as const }] : []),
+            ...(r.deduction ? [{ label: "− Deducción por rendimientos bajos", value: <>−<Money cents={r.deduction} /></>, tone: "good" as const }] : []),
+          ]}
+        />
+      ) : (
+        <Invalid />
+      )}
+    </Grid>
+  );
+}
+
 const Grid = ({ children }: { children: ReactNode }) => <div className="grid gap-6 lg:grid-cols-2 lg:items-start">{children}</div>;
 
 /* ---------- Selector ---------- */
@@ -400,6 +480,8 @@ const CALCS = [
   { id: "iva", title: "IVA", text: "Añade o quita el IVA", emoji: "％", color: "from-brand-500 to-indigo-400", el: <VatCalc /> },
   { id: "factura", title: "Factura con IRPF", text: "Cuánto cobras de verdad", emoji: "🧾", color: "from-fuchsia-500 to-pink-400", el: <InvoiceCalc /> },
   { id: "tarifa", title: "Precio por hora", text: "Cuánto deberías cobrar", emoji: "⏱", color: "from-amber-500 to-orange-400", el: <RateCalc /> },
+  { id: "303", title: "Modelo 303", text: "IVA del trimestre", emoji: "🧮", color: "from-indigo-500 to-blue-400", el: <Vat303Calc /> },
+  { id: "130", title: "Modelo 130", text: "Pago de IRPF trimestral", emoji: "📑", color: "from-teal-500 to-emerald-400", el: <Irpf130Calc /> },
   { id: "margen", title: "Margen y precio", text: "A cuánto vender", emoji: "🏷", color: "from-emerald-500 to-teal-400", el: <MarginCalc /> },
   { id: "fechas", title: "Plazos y fechas", text: "Vencimientos y días", emoji: "📅", color: "from-sky-500 to-cyan-400", el: <DatesCalc /> },
   { id: "porcentajes", title: "Porcentajes", text: "Descuentos y subidas", emoji: "↗", color: "from-violet-500 to-purple-400", el: <PercentCalc /> },
