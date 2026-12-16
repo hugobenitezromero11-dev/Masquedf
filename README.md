@@ -52,7 +52,7 @@ El nombre del Worker tiene que ser `masquedf` (el de `wrangler.jsonc`).
    URLs con `https://masquedf.es` (y la URL `*.workers.dev` para probar antes).
 4. **Stripe** → *Webhooks*: el endpoint es `https://masquedf.es/api/stripe/webhook`.
    Si creas uno nuevo, actualiza el secreto `STRIPE_WEBHOOK_SECRET`.
-5. Cuando todo funcione en Cloudflare, borra el sitio de Netlify y `netlify.toml`.
+5. (Hecho) El sitio antiguo de Netlify está dado de baja.
 
 ### Probar el Worker en local
 
