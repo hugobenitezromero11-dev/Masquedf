@@ -156,3 +156,27 @@ describe("calendario .ics", () => {
     expect(ics).toContain("\r\n");
   });
 });
+
+describe("paquete para la gestoría", () => {
+  it("resume solo las facturas del trimestre", async () => {
+    const { quarterPack, quarterOf, previousQuarter } = await import("@/lib/tools/gestoria");
+    expect(quarterOf("2026-12-16")).toEqual({ year: 2026, q: 4 });
+    expect(previousQuarter({ year: 2027, q: 1 })).toEqual({ year: 2026, q: 4 });
+    const inv = (n: string, date: string, extra = {}) => ({
+      id: n, user_id: "u", kind: "factura", number: n, issue_date: date, due_date: "", status: "pendiente", created_at: date,
+      issuer: { name: "Ana", tax_id: "", address: "", email: "" }, client: { name: "Cliente; SL", tax_id: "B1", address: "", email: "" },
+      lines: [], vat_rate: 21, irpf_rate: 15, notes: "", subtotal_cents: 100000, vat_cents: 21000, irpf_cents: 15000, total_cents: 106000, ...extra,
+    }) as never;
+    const files = quarterPack(
+      [inv("F-1", "2026-10-05"), inv("F-2", "2026-11-01", { status: "anulada" }), inv("F-3", "2026-09-30"), inv("F-4", "2026-12-01", { tax: "igic", vat_rate: 7, vat_cents: 7000 })],
+      [{ id: "t", kind: "gasto", amount_cents: 5000, category: "Material", date: "2026-10-10", description: "Papel" }],
+      { year: 2026, q: 4 },
+    );
+    const rows = files["facturas-emitidas.csv"].trim().split("\r\n");
+    expect(rows).toHaveLength(3); // cabecera + F-1 + F-4
+    expect(rows[1]).toContain('"Cliente; SL"');
+    expect(files["LEEME-resumen.txt"]).toContain("IVA repercutido: 210,00 €");
+    expect(files["LEEME-resumen.txt"]).toContain("IGIC repercutido: 70,00 €");
+    expect(files["LEEME-resumen.txt"]).toContain("Gastos anotados en Finanzas: 50,00 €");
+  });
+});
