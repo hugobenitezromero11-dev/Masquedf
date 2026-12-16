@@ -24,9 +24,8 @@ Ese plan también da hasta 5 min de CPU por petición (configurado a 60 s en
 
 - **Build command:** `npx opennextjs-cloudflare build`
 - **Deploy command:** `npx opennextjs-cloudflare deploy`
-- **Build variables** (se incrustan al compilar, tienen que estar aquí):
-  `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-  y `NODE_VERSION=22`.
+- Las variables públicas (`NEXT_PUBLIC_*`) se leen de `.env.production` y la
+  versión de Node de `.node-version`: no hace falta configurar nada más.
 
 El nombre del Worker tiene que ser `masquedf` (el de `wrangler.jsonc`).
 
