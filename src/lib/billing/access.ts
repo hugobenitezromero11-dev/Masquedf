@@ -55,7 +55,11 @@ export function describeSubscription(sub: SubscriptionSnapshot | null | undefine
       return {
         label: sub.status === "trialing" ? "En periodo de prueba" : "Activa",
         tone: "good",
-        detail: end ? `Próxima renovación: ${end}.` : undefined,
+        detail: end
+          ? sub.status === "trialing"
+            ? `Prueba gratis hasta el ${end}. Ese día se hará el primer cobro, salvo que canceles antes.`
+            : `Próxima renovación: ${end}.`
+          : undefined,
       };
     case "past_due":
     case "unpaid":

@@ -10,6 +10,7 @@ import { formatPlanPrice, getPlanPrice } from "@/lib/billing/price";
 import { getSubscriptionForUser } from "@/lib/billing/subscription";
 import { paymentsMode } from "@/lib/env";
 import { startCheckout } from "./actions";
+import { TRIAL_DAYS, trialEligible } from "@/lib/billing/trial";
 
 export const metadata: Metadata = { title: "Suscribirse" };
 
@@ -29,10 +30,13 @@ export default async function SubscribePage({ searchParams }: PageProps<"/suscri
   const price = await getPlanPrice();
   const pendingPayment = ["past_due", "unpaid"].includes(sub?.status ?? "");
   const simulated = paymentsMode() === "mock";
+  const trial = !pendingPayment && !simulated && trialEligible(sub);
 
   return (
     <main id="contenido" className="mx-auto max-w-xl px-4 py-10">
-      <PageHeader title={pendingPayment ? "Tienes un pago pendiente" : "Activa tu suscripción"} />
+      <PageHeader
+        title={pendingPayment ? "Tienes un pago pendiente" : trial ? `Empieza tu prueba gratis de ${TRIAL_DAYS} días` : "Activa tu suscripción"}
+      />
       <div className="space-y-4">
         {sp.cancelado && <Alert kind="info">Has salido de la página de pago. No se ha cobrado nada.</Alert>}
         {sp.rechazado && <Alert kind="error">El pago ha sido rechazado. Prueba con otra tarjeta.</Alert>}
@@ -43,10 +47,20 @@ export default async function SubscribePage({ searchParams }: PageProps<"/suscri
         )}
         <Card className="p-6">
           <p className="text-sm font-medium text-brand-700">Plan único</p>
+          {trial && (
+            <p className="mt-2 inline-flex rounded-full bg-emerald-50 px-3 py-1 text-sm font-semibold text-emerald-700 ring-1 ring-emerald-200">
+              {TRIAL_DAYS} días gratis · después
+            </p>
+          )}
           <p className="mt-1 text-3xl font-bold">
             {price ? formatPlanPrice(price) : "—"}
           </p>
           <p className="text-sm text-slate-600">IVA incluido · Cancela cuando quieras</p>
+          {trial && (
+            <p className="mt-3 text-sm text-slate-700">
+              Hoy no se cobra nada. El primer cobro será dentro de {TRIAL_DAYS} días, salvo que canceles antes desde «Mi cuenta».
+            </p>
+          )}
           <ul className="mt-5 space-y-2 text-sm">
             {FEATURES.map((f) => (
               <li key={f} className="flex gap-2">
@@ -71,7 +85,13 @@ export default async function SubscribePage({ searchParams }: PageProps<"/suscri
             )}
             {pendingPayment && <input type="hidden" name="terms" value="on" />}
             <SubmitButton className="w-full" pendingText="Abriendo el pago seguro…">
-              {pendingPayment ? "Actualizar tarjeta" : simulated ? "Continuar al pago simulado" : "Continuar al pago seguro"}
+              {pendingPayment
+                ? "Actualizar tarjeta"
+                : simulated
+                  ? "Continuar al pago simulado"
+                  : trial
+                    ? `Empezar prueba gratis de ${TRIAL_DAYS} días`
+                    : "Continuar al pago seguro"}
             </SubmitButton>
             <p className="text-center text-xs text-slate-500">
               {simulated

@@ -7,6 +7,7 @@ import type { User } from "@/lib/auth/service";
 import { createMockCheckoutToken } from "./mock-stripe";
 import { getSubscriptionStore } from "./store";
 import { syncSubscription, type SyncDeps } from "./sync";
+import { TRIAL_DAYS, trialEligible } from "./trial";
 
 /**
  * Pasarela de pago: Stripe de verdad o simulada (modo de prueba). Las páginas
@@ -51,12 +52,19 @@ function stripeGateway(): PaymentGateway {
   return {
     async createCheckout(user) {
       const customer = await customerFor(user);
+      // Prueba gratis solo si nunca ha tenido suscripción (comprobado aquí y en Stripe).
+      const firstTime =
+        trialEligible(await store.getByUserId(user.id)) &&
+        (await stripe.subscriptions.list({ customer, status: "all", limit: 1 })).data.length === 0;
       const session = await stripe.checkout.sessions.create({
         mode: "subscription",
         customer,
         client_reference_id: user.id,
         line_items: [{ price: secrets.stripePriceId(), quantity: 1 }],
-        subscription_data: { metadata: { user_id: user.id } },
+        subscription_data: {
+          metadata: { user_id: user.id },
+          ...(firstTime ? { trial_period_days: TRIAL_DAYS } : {}),
+        },
         metadata: { user_id: user.id },
         locale: "es",
         customer_update: { address: "auto", name: "auto" },

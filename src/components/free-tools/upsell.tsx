@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BRAND } from "@/lib/brand";
+import { TRIAL_DAYS } from "@/lib/billing/trial";
 
 const PERKS = [
   "✨ Asistente con IA",
@@ -44,7 +45,7 @@ export function Upsell({ open, priceLabel, from }: { open: boolean; priceLabel: 
             Avísame cuando abra
           </Link>
         )}
-        <p className="text-sm text-brand-100/80">{priceLabel} · Sin permanencia</p>
+        <p className="text-sm text-brand-100/80">{TRIAL_DAYS} días gratis · Después {priceLabel} · Sin permanencia</p>
       </div>
     </aside>
   );

@@ -13,6 +13,7 @@ import {
 import { useEffect, useState, type PointerEvent } from "react";
 import { IconChart, IconCheck, IconHome, IconInvoice, IconNote, IconTable } from "@/components/icons";
 import { CountUp } from "./count-up";
+import { TRIAL_DAYS } from "@/lib/billing/trial";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const WORDS = ["tareas", "facturas", "finanzas", "notas", "citas", "archivos", "gastos"];
@@ -137,7 +138,7 @@ export function Hero({ open, priceLabel }: { open: boolean; priceLabel: string }
                   className="group relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-white px-6 py-3.5 text-base font-semibold text-brand-950 shadow-[0_10px_40px_-10px_rgba(167,139,250,0.8)] transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-white"
                 >
                   <span className="animate-shimmer absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-brand-200/70 to-transparent" aria-hidden="true" />
-                  <span className="relative">Crear cuenta</span>
+                  <span className="relative">Prueba {TRIAL_DAYS} días gratis</span>
                   <span className="relative transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
                 </Link>
               ) : (
@@ -160,7 +161,7 @@ export function Hero({ open, priceLabel }: { open: boolean; priceLabel: string }
               transition={{ duration: 1, delay: 1.05 }}
               className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm text-brand-100/75"
             >
-              {[priceLabel + " · IVA incluido", "IA incluida", "Sin permanencia", "Pago seguro con Stripe"].map((t) => (
+              {[`${TRIAL_DAYS} días gratis`, priceLabel + " · IVA incluido", "IA incluida", "Sin permanencia", "Pago seguro con Stripe"].map((t) => (
                 <li key={t} className="flex items-center gap-1.5">
                   <IconCheck className="h-4 w-4 text-emerald-300" />
                   {t}

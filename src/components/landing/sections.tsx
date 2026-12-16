@@ -6,6 +6,7 @@ import { useId, useRef, useState } from "react";
 import { IconCheck } from "@/components/icons";
 import { LANDING_FAQ as FAQ } from "@/lib/landing-faq";
 import { Reveal } from "./reveal";
+import { TRIAL_DAYS } from "@/lib/billing/trial";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -53,7 +54,7 @@ export function Marquee() {
 
 const STEPS = [
   { n: "1", t: "Crea tu cuenta", d: "Solo email y contraseña. Confirmas tu correo y listo." },
-  { n: "2", t: "Activa tu plan", d: "Pagas con tarjeta de forma segura con Stripe. Sin permanencia." },
+  { n: "2", t: "Empieza tu prueba", d: `${TRIAL_DAYS} días gratis. Pones la tarjeta en el pago seguro de Stripe y no se cobra nada hasta que acaba la prueba. Sin permanencia.` },
   { n: "3", t: "Organiza tu negocio", d: "Todas las herramientas se abren al momento, en el móvil o en el ordenador." },
 ];
 
@@ -99,7 +100,7 @@ export function PricingCard({ open, priceLabel, planName }: { open: boolean; pri
           <span className="font-display text-6xl font-bold tracking-tight text-slate-900">{amount}</span>
           {per && <span className="text-lg font-medium text-slate-500">/{per}</span>}
         </p>
-        <p className="mt-2 text-sm text-slate-500">Suscripción mensual en euros, IVA incluido. Sin permanencia: cancela cuando quieras.</p>
+        <p className="mt-2 text-sm text-slate-500">Los primeros {TRIAL_DAYS} días son gratis. Después, suscripción mensual en euros, IVA incluido. Sin permanencia: cancela cuando quieras.</p>
         <ul className="mt-7 space-y-3 text-sm text-slate-700">
           {[
             "Más de 20 herramientas, todas incluidas",
@@ -128,7 +129,7 @@ export function PricingCard({ open, priceLabel, planName }: { open: boolean; pri
             className="group relative mt-8 flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-brand-600 px-6 py-3.5 font-semibold text-white transition-colors hover:bg-brand-700"
           >
             <span className="animate-shimmer absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/30 to-transparent" aria-hidden="true" />
-            <span className="relative">Empezar ahora</span>
+            <span className="relative">Probar {TRIAL_DAYS} días gratis</span>
             <span className="relative transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
           </Link>
         ) : (

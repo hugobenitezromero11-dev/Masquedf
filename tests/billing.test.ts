@@ -1,6 +1,7 @@
 import Stripe from "stripe";
 import { describe, expect, it } from "vitest";
-import { hasActiveAccess } from "@/lib/billing/access";
+import { describeSubscription, hasActiveAccess } from "@/lib/billing/access";
+import { TRIAL_DAYS, trialEligible } from "@/lib/billing/trial";
 import { handleStripeEvent, subscriptionFields, type SyncDeps } from "@/lib/billing/sync";
 import type { SubscriptionRecord, SubscriptionStore } from "@/lib/billing/types";
 import { processStripeWebhook } from "@/lib/billing/webhook";
@@ -192,5 +193,19 @@ describe("verificación de firma del webhook", () => {
     const header = stripe.webhooks.generateTestHeaderString({ payload, secret });
     const res = await processStripeWebhook(payload, header, { secret, webhooks: stripe.webhooks, deps });
     expect(res.status).toBe(500);
+  });
+});
+
+describe("prueba gratuita", () => {
+  it("dura 3 días", () => expect(TRIAL_DAYS).toBe(3));
+  it("solo la primera vez", () => {
+    expect(trialEligible(null)).toBe(true);
+    expect(trialEligible({ stripe_subscription_id: null })).toBe(true);
+    expect(trialEligible({ stripe_subscription_id: "sub_123" })).toBe(false);
+  });
+  it("avisa del primer cobro durante la prueba", () => {
+    const v = describeSubscription({ status: "trialing", current_period_end: "2027-01-20T10:00:00Z", cancel_at_period_end: false });
+    expect(v.label).toBe("En periodo de prueba");
+    expect(v.detail).toContain("primer cobro");
   });
 });

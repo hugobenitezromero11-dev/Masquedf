@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal-page";
 import { formatPlanPrice, getPlanPrice } from "@/lib/billing/price";
+import { TRIAL_DAYS } from "@/lib/billing/trial";
 import { BRAND } from "@/lib/brand";
 
 export const metadata: Metadata = { title: "Términos de uso" };
@@ -52,6 +53,10 @@ export default async function TermsPage() {
 
       <h2 id="cancelacion">5. Cancelación y reembolsos</h2>
       <ul>
+        <li>
+          La primera vez que te suscribes tienes {TRIAL_DAYS} días de prueba gratis. El primer cobro se hace al terminar la
+          prueba; si cancelas antes, no se te cobra nada. La prueba se ofrece una sola vez por persona.
+        </li>
         <li>Puedes cancelar la suscripción en cualquier momento desde tu cuenta, sin permanencia ni penalización.</li>
         <li>Al cancelar, mantienes el acceso hasta el final del periodo ya pagado y no se te volverá a cobrar.</li>
         <li>No se reembolsan los periodos ya iniciados, salvo en los casos previstos por la ley o en el derecho de desistimiento descrito a continuación.</li>

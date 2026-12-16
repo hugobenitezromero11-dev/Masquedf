@@ -1,10 +1,15 @@
 import { LIMITE_DIA } from "@/lib/ia/shared";
+import { TRIAL_DAYS } from "@/lib/billing/trial";
 
 /** Preguntas frecuentes de la portada (también van a Google como datos estructurados). */
 export const LANDING_FAQ = [
   {
     q: "¿Qué puedo hacer con el asistente con IA?",
     a: `Pedirle lo que necesites, escribiendo o dictando: emails, respuestas a clientes y reseñas, correcciones, traducciones, resúmenes, planes paso a paso, ideas para redes o recetas. Con un toque conviertes su respuesta en tareas o la guardas en tus notas. Está incluido en tu suscripción, sin coste extra, con hasta ${LIMITE_DIA} mensajes al día. Revisa siempre lo importante: la IA puede equivocarse.`,
+  },
+  {
+    q: "¿Hay prueba gratis?",
+    a: `Sí: ${TRIAL_DAYS} días gratis la primera vez que te suscribes. Pones tu tarjeta en el pago seguro de Stripe, pero no se cobra nada hasta que termina la prueba. Si cancelas antes desde «Mi cuenta», no pagas nada.`,
   },
   {
     q: "¿Puedo cancelar cuando quiera?",
