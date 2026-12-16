@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { TRIAL_DAYS } from "@/lib/billing/trial";
+import { LazyVideo } from "./lazy-video";
 import { Reveal } from "./reveal";
 
 /** Todo lo que incluye la suscripción (y, por tanto, la prueba gratis). */
@@ -23,16 +24,15 @@ export function TrialVideo({ open, priceLabel }: { open: boolean; priceLabel: st
       <div className="grid items-center gap-12 lg:grid-cols-[auto_1fr] lg:gap-16">
         <Reveal className="mx-auto w-[15rem] sm:w-[18rem]">
           <div className="rounded-[2.6rem] bg-gradient-to-br from-slate-700 via-slate-900 to-slate-800 p-2.5 shadow-[0_40px_90px_-30px_rgba(192,38,211,0.55)] ring-1 ring-white/10">
-            <video
+            <LazyVideo
               className="aspect-[9/16] w-full rounded-[2.1rem] bg-black object-cover"
-              src="/video/masquedf-prueba-gratis.mp4"
+              src="/video/masquedf-prueba-gratis-web.mp4"
               poster="/video/masquedf-prueba-gratis-poster.jpg"
               autoPlay
               muted
               loop
               controls
               playsInline
-              preload="metadata"
               aria-label={`Vídeo: prueba Masquedf gratis durante ${TRIAL_DAYS} días`}
             />
           </div>
