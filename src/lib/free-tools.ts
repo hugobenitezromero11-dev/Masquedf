@@ -57,7 +57,7 @@ export const FREE_TOOLS: FreeTool[] = [
     h1: "Generador de facturas gratis para autónomos",
     metaTitle: "Hacer una factura gratis online: generador de facturas en PDF",
     description:
-      "Crea tu factura o presupuesto gratis y descárgalo en PDF: IVA, retención de IRPF, tres diseños y tus colores. Sin registro y sin marca de agua.",
+      "Crea tu factura o presupuesto gratis y descárgalo en PDF: IVA, retención de IRPF, tres diseños y tus colores. Gratis y sin registro.",
     lead: "Haz una factura o un presupuesto en 2 minutos y descárgalo en PDF. Gratis y sin registrarte.",
     steps: [
       "Rellena tus datos y los de tu cliente.",
