@@ -1,0 +1,39 @@
+{
+  // Despliegue en Cloudflare Workers (plan Workers Paid, 5 $/mes) con OpenNext.
+  // Los SECRETOS no van aquí: `npx wrangler secret put NOMBRE` o el panel de
+  // Cloudflare (Workers → masquedf → Settings → Variables and Secrets).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "masquedf",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      // Autorreferencia que usa OpenNext para la caché; debe coincidir con "name".
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "masquedf"
+    }
+  ],
+  // Plan de pago: hasta 5 min de CPU por petición (el asistente IA y la
+  // conversión de PDF/Word pueden ser pesados). El tiempo esperando a la API
+  // de Claude o a Supabase no cuenta como CPU.
+  "limits": {
+    "cpu_ms": 60000
+  },
+  "observability": {
+    "enabled": true
+  },
+  // Variables públicas (no secretas). Las NEXT_PUBLIC_* también tienen que
+  // estar disponibles al COMPILAR (Workers Builds → Build variables).
+  "vars": {
+    "APP_ENV": "production",
+    "NEXT_PUBLIC_APP_URL": "https://masquedf.es"
+  }
+  // Dominio: cuando masquedf.es esté en Cloudflare, añade aquí
+  //   "routes": [{ "pattern": "masquedf.es", "custom_domain": true }]
+  // o hazlo desde el panel (Workers → masquedf → Settings → Domains & Routes).
+}

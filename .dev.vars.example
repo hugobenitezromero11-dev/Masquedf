@@ -1,0 +1,3 @@
+# Para `npm run preview` (Worker en local). Copia a .dev.vars y rellena:
+# los mismos valores que .env.local (ver .env.example). NUNCA subas .dev.vars.
+NEXTJS_ENV=development

@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Masquedf
 
-## Getting Started
+App Next.js 16 (Supabase + Stripe + Claude) desplegada en **Cloudflare Workers**
+con el adaptador [OpenNext](https://opennext.js.org/cloudflare).
 
-First, run the development server:
+## Desarrollo
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local   # rellena las claves (o déjalas vacías: modo de prueba)
+npm run dev                  # http://localhost:3000
+npm run check                # lint + tipos + tests + build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Despliegue en Cloudflare (plan Workers Paid, 5 $/mes)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+El Worker comprimido ocupa ~4,5 MB, por encima de los 3 MB del plan gratuito:
+hace falta **Workers Paid** (Cloudflare → *Workers & Pages* → *Plans*).
+Ese plan también da hasta 5 min de CPU por petición (configurado a 60 s en
+`wrangler.jsonc`) y sin límite de tiempo esperando a Claude, Supabase o Stripe.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 1. Conectar el repositorio (Workers Builds)
 
-## Learn More
+*Workers & Pages* → *Create* → *Import a repository* → este repo, rama `main`.
 
-To learn more about Next.js, take a look at the following resources:
+- **Build command:** `npx opennextjs-cloudflare build`
+- **Deploy command:** `npx opennextjs-cloudflare deploy`
+- **Build variables** (se incrustan al compilar, tienen que estar aquí):
+  `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+  y `NODE_VERSION=22`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+El nombre del Worker tiene que ser `masquedf` (el de `wrangler.jsonc`).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 2. Secretos del Worker
 
-## Deploy on Vercel
+*Workers → masquedf → Settings → Variables and Secrets* (tipo **Secret**), o
+`npx wrangler secret put NOMBRE`:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`,
+`SUPABASE_SERVICE_ROLE_KEY`, `ANTHROPIC_API_KEY`, `STRIPE_SECRET_KEY`,
+`STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_ID`, `ADMIN_EMAILS`, `ANALYTICS_SALT`,
+`GOOGLE_SITE_VERIFICATION`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`APP_ENV=production` y `NEXT_PUBLIC_APP_URL` ya van en `wrangler.jsonc`
+(`APP_ENV=production` bloquea el modo de prueba).
+
+### 3. Dominio masquedf.es
+
+1. Añade `masquedf.es` a Cloudflare (*Add a domain*) y cambia los DNS en el
+   registrador a los que indique Cloudflare.
+2. *Workers → masquedf → Settings → Domains & Routes* → *Add custom domain*:
+   `masquedf.es` (y `www.masquedf.es` si se usa).
+3. **Supabase** → *Authentication → URL Configuration*: Site URL y Redirect
+   URLs con `https://masquedf.es` (y la URL `*.workers.dev` para probar antes).
+4. **Stripe** → *Webhooks*: el endpoint es `https://masquedf.es/api/stripe/webhook`.
+   Si creas uno nuevo, actualiza el secreto `STRIPE_WEBHOOK_SECRET`.
+5. Cuando todo funcione en Cloudflare, borra el sitio de Netlify y `netlify.toml`.
+
+### Probar el Worker en local
+
+```bash
+cp .dev.vars.example .dev.vars   # y añade las mismas claves que .env.local
+npm run preview                  # compila con OpenNext y arranca workerd
+```
+
+`npm run deploy` despliega desde tu máquina (`npx wrangler login` antes).

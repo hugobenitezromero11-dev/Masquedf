@@ -43,3 +43,8 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+// En `next dev`, da acceso a los bindings de Cloudflare (wrangler.jsonc).
+if (process.env.NODE_ENV === "development") {
+  import("@opennextjs/cloudflare").then((m) => m.initOpenNextCloudflareForDev());
+}

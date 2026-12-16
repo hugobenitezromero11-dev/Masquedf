@@ -14,6 +14,15 @@ describe("modo de prueba", () => {
     expect(paymentsMode()).toBe("unconfigured");
   });
 
+  it("nunca se activa en producción de Cloudflare, aunque se fuerce", () => {
+    vi.stubEnv("APP_ENV", "production");
+    vi.stubEnv("ALLOW_MOCK_MODE", "true");
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "");
+    vi.stubEnv("STRIPE_SECRET_KEY", "");
+    expect(mockAllowed()).toBe(false);
+    expect(authMode()).toBe("unconfigured");
+  });
+
   it("se activa en desarrollo si faltan claves", () => {
     vi.stubEnv("VERCEL_ENV", "");
     vi.stubEnv("NODE_ENV", "development");

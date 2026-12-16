@@ -8,9 +8,14 @@
 const has = (v: string | undefined): v is string =>
   typeof v === "string" && v.trim() !== "";
 
-/** El modo de prueba nunca puede activarse en producción (Netlify o Vercel). */
+/** El modo de prueba nunca puede activarse en producción (Cloudflare, Netlify o Vercel). */
 export function mockAllowed(): boolean {
-  if (process.env.VERCEL_ENV === "production" || process.env.CONTEXT === "production") return false;
+  if (
+    process.env.APP_ENV === "production" ||
+    process.env.VERCEL_ENV === "production" ||
+    process.env.CONTEXT === "production"
+  )
+    return false;
   return (
     process.env.NODE_ENV !== "production" ||
     process.env.ALLOW_MOCK_MODE === "true"
