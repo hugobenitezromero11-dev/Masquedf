@@ -88,7 +88,7 @@ export function Hero({ open, priceLabel }: { open: boolean; priceLabel: string }
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
               </span>
-              Nuevo: asistente con IA incluido
+              Actualización: asistente con IA ya disponible en tu panel
             </motion.p>
 
             <h1
