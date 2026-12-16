@@ -4,7 +4,7 @@
   // Cloudflare (Workers → masquedf → Settings → Variables and Secrets).
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "masquedf",
-  "main": ".open-next/worker.js",
+  "main": "worker.ts",
   // Solo se sirve en masquedf.es: sin dirección *.workers.dev ni URLs de vista previa.
   "workers_dev": false,
   "preview_urls": false,
@@ -26,6 +26,10 @@
   // de Claude o a Supabase no cuenta como CPU.
   "limits": {
     "cpu_ms": 60000
+  },
+  // Emails automáticos (bienvenida, recordatorios…): cada hora, en el minuto 17.
+  "triggers": {
+    "crons": ["17 * * * *"]
   },
   "observability": {
     "enabled": true

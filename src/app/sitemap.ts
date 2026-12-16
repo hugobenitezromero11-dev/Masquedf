@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { appUrl } from "@/lib/env";
 import { FREE_TOOLS, FREE_TOOLS_PATH } from "@/lib/free-tools";
+import { GUIDES, GUIDES_PATH } from "@/lib/guides";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = appUrl();
@@ -14,6 +15,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
+    { url: `${base}${GUIDES_PATH}`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
+    ...GUIDES.map((g) => ({
+      url: `${base}${GUIDES_PATH}/${g.slug}`,
+      lastModified: new Date(`${g.updated}T00:00:00Z`),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+    { url: `${base}/en`, lastModified: now, changeFrequency: "monthly", priority: 0.7, alternates: { languages: { es: `${base}/`, en: `${base}/en` } } },
     { url: `${base}/registro`, lastModified: now, changeFrequency: "yearly", priority: 0.5 },
     { url: `${base}/contacto`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     ...["privacidad", "terminos", "cookies", "aviso-legal"].map((p) => ({

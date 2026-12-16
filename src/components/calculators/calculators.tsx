@@ -26,6 +26,16 @@ import {
   weekdayOf,
   whatPercent,
 } from "@/lib/tools/calculators";
+import {
+  CUOTA_RATE,
+  CUOTA_YEAR,
+  cuotaAutonomos,
+  fiscalCalendar,
+  GASTOS_GENERICOS,
+  sueldoNetoAutonomo,
+  TARIFA_PLANA_CENTS,
+} from "@/lib/tools/autonomos";
+import { buildIcs } from "@/lib/tools/ics";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const eur = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" });
@@ -472,6 +482,121 @@ export function Irpf130Calc() {
   );
 }
 
+export function CuotaCalc() {
+  const [net, setNet] = useState("1500");
+  const cents = parseMoney(net);
+  const r = cents === null || cents < 0 ? null : cuotaAutonomos(cents);
+  const eurN = (n: number) => num(n, 2);
+  return (
+    <Grid>
+      <div className="space-y-4">
+        <Input label="Lo que ganas al mes (ingresos − gastos)" value={net} onChange={setNet} suffix="€" hint="Rendimiento neto medio mensual, sin restar la propia cuota de autónomos." />
+        <p className="text-xs text-slate-500">
+          Se resta un {GASTOS_GENERICOS} % por gastos genéricos y se busca tu tramo. Tipo de cotización {CUOTA_YEAR}: {num(CUOTA_RATE, 1)} % sobre la base mínima del tramo.
+        </p>
+        <p className="rounded-xl bg-amber-50 p-3 text-xs text-amber-900 ring-1 ring-amber-200">
+          🆕 Si te das de alta por primera vez (o no has sido autónomo en los últimos 2 años), pagas la tarifa plana de {money(TARIFA_PLANA_CENTS)} al mes durante 12 meses.
+        </p>
+      </div>
+      {r ? (
+        <Result
+          big={{ label: `Cuota mínima al mes en ${CUOTA_YEAR}`, value: <Money cents={r.cuota} /> }}
+          rows={[
+            { label: "Rendimiento computable", value: <Money cents={r.computable} /> },
+            { label: "Tu tramo", value: `${r.tramo} de 15 (tabla ${r.tabla})` },
+            { label: "Ingresos del tramo", value: r.hasta === Infinity ? `más de ${eurN(r.desde)} €` : `${eurN(r.desde)} – ${eurN(r.hasta)} €` },
+            { label: "Base mínima de cotización", value: <Money cents={r.base} /> },
+            { label: "Al año", value: <Money cents={r.anual} />, tone: "muted" },
+          ]}
+        />
+      ) : (
+        <Invalid />
+      )}
+    </Grid>
+  );
+}
+
+export function NetoCalc() {
+  const [inc, setInc] = useState("30000");
+  const [exp, setExp] = useState("5000");
+  const [cuota, setCuota] = useState("");
+  const vi = parseMoney(inc);
+  const ve = exp.trim() ? parseMoney(exp) : 0;
+  const auto = vi !== null && ve !== null ? cuotaAutonomos(Math.round((vi - ve) / 12)).cuota : null;
+  const vc = cuota.trim() ? parseMoney(cuota) : auto;
+  const r = vi !== null && ve !== null && vc !== null && vi >= 0 && ve >= 0 && vc >= 0 ? sueldoNetoAutonomo({ ingresos: vi, gastos: ve, cuotaMensual: vc }) : null;
+  return (
+    <Grid>
+      <div className="space-y-4">
+        <Input label="Lo que facturas al año (sin IVA)" value={inc} onChange={setInc} suffix="€" />
+        <Input label="Gastos del negocio al año (sin IVA)" value={exp} onChange={setExp} suffix="€" hint="Sin contar la cuota de autónomos." />
+        <Input label="Cuota de autónomos al mes" value={cuota} onChange={setCuota} suffix="€" hint={auto !== null ? `Vacío = la de tu tramo (${money(auto)}). Pon 80 si tienes tarifa plana.` : undefined} />
+      </div>
+      {r ? (
+        <Result
+          big={{ label: "Te queda limpio al mes (aprox.)", value: <Money cents={r.netoMensual} /> }}
+          rows={[
+            { label: "Ingresos − gastos", value: <Money cents={(vi ?? 0) - (ve ?? 0)} /> },
+            { label: "− Cuota de autónomos (año)", value: <>−<Money cents={r.cuotaAnual} /></>, tone: "bad" },
+            { label: "= Rendimiento neto", value: <Money cents={r.rendimiento} /> },
+            { label: `− IRPF estimado (${num(r.tipoEfectivo, 1)} % efectivo)`, value: <>−<Money cents={r.irpf} /></>, tone: "bad" },
+            { label: "Te queda limpio al año", value: <Money cents={r.netoAnual} />, tone: "good" },
+          ]}
+        />
+      ) : (
+        <Invalid />
+      )}
+    </Grid>
+  );
+}
+
+export function FiscalCalendar() {
+  const thisYear = new Date().getFullYear();
+  const [year, setYear] = useState(thisYear + (new Date().getMonth() === 11 ? 1 : 0));
+  const dates = fiscalCalendar(year);
+  const today = new Date().toISOString().slice(0, 10);
+  const fmt = new Intl.DateTimeFormat("es-ES", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+  function download() {
+    const ics = buildIcs(
+      dates.map((d, i) => ({
+        uid: `fiscal-${year}-${i}`,
+        title: d.title,
+        description: `${d.detail}\n\nCalcula tus modelos gratis en https://masquedf.es/herramientas-gratis`,
+        start: new Date(`${d.date}T00:00:00Z`),
+        allDay: true,
+        alarmMinutesBefore: 5 * 24 * 60,
+      })),
+    );
+    const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+    const a = Object.assign(document.createElement("a"), { href: url, download: `calendario-fiscal-autonomos-${year}.ics` });
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  return (
+    <div className="space-y-5">
+      <Chips label="Año" options={[thisYear, thisYear + 1] as const} value={year} onChange={setYear} format={(v) => String(v)} />
+      <ol className="space-y-3">
+        {dates.map((d) => (
+          <li key={d.date + d.title} className={`flex gap-4 rounded-2xl p-4 ring-1 ${d.date < today ? "bg-slate-50 text-slate-400 ring-slate-100" : "bg-white ring-slate-200"}`}>
+            <div className="w-14 shrink-0 text-center">
+              <p className="text-2xl font-bold leading-none text-brand-700">{Number(d.date.slice(8))}</p>
+              <p className="text-xs uppercase text-slate-500">{new Intl.DateTimeFormat("es-ES", { month: "short", timeZone: "UTC" }).format(new Date(`${d.date}T00:00:00Z`))}</p>
+            </div>
+            <div>
+              <p className="font-semibold text-slate-900">{d.title}</p>
+              <p className="text-sm text-slate-600">Hasta el {fmt.format(new Date(`${d.date}T00:00:00Z`))}. {d.detail}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <button type="button" onClick={download} data-track="Calendario fiscal (.ics)" className="w-full rounded-xl bg-brand-600 px-5 py-3 font-semibold text-white transition hover:bg-brand-700 sm:w-auto">
+        📅 Añadir a mi calendario (Google, Apple, Outlook)
+      </button>
+      <p className="text-xs text-slate-500">Descarga un archivo con todas las fechas y un aviso 5 días antes de cada una. Si un plazo acaba en fin de semana, pasa al lunes siguiente.</p>
+    </div>
+  );
+}
+
 const Grid = ({ children }: { children: ReactNode }) => <div className="grid gap-6 lg:grid-cols-2 lg:items-start">{children}</div>;
 
 /* ---------- Selector ---------- */
@@ -482,6 +607,8 @@ const CALCS = [
   { id: "tarifa", title: "Precio por hora", text: "Cuánto deberías cobrar", emoji: "⏱", color: "from-amber-500 to-orange-400", el: <RateCalc /> },
   { id: "303", title: "Modelo 303", text: "IVA del trimestre", emoji: "🧮", color: "from-indigo-500 to-blue-400", el: <Vat303Calc /> },
   { id: "130", title: "Modelo 130", text: "Pago de IRPF trimestral", emoji: "📑", color: "from-teal-500 to-emerald-400", el: <Irpf130Calc /> },
+  { id: "cuota", title: "Cuota de autónomos", text: `Tu tramo en ${CUOTA_YEAR}`, emoji: "🧾", color: "from-orange-500 to-amber-400", el: <CuotaCalc /> },
+  { id: "neto", title: "Sueldo neto", text: "Lo que te queda limpio", emoji: "💶", color: "from-green-600 to-emerald-400", el: <NetoCalc /> },
   { id: "margen", title: "Margen y precio", text: "A cuánto vender", emoji: "🏷", color: "from-emerald-500 to-teal-400", el: <MarginCalc /> },
   { id: "fechas", title: "Plazos y fechas", text: "Vencimientos y días", emoji: "📅", color: "from-sky-500 to-cyan-400", el: <DatesCalc /> },
   { id: "porcentajes", title: "Porcentajes", text: "Descuentos y subidas", emoji: "↗", color: "from-violet-500 to-purple-400", el: <PercentCalc /> },

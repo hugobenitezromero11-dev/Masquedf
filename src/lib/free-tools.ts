@@ -6,6 +6,7 @@
  */
 
 export type FreeToolSlug =
+  | "generador-facturas"
   | "calculadora-iva"
   | "calculadora-factura-irpf"
   | "calculadora-precio-hora-autonomo"
@@ -20,7 +21,10 @@ export type FreeToolSlug =
   | "calculadora-modelo-303"
   | "calculadora-modelo-130"
   | "comprimir-imagenes"
-  | "video-a-mp3";
+  | "video-a-mp3"
+  | "calculadora-cuota-autonomos"
+  | "calculadora-sueldo-neto-autonomo"
+  | "calendario-fiscal-autonomos";
 
 export type FreeTool = {
   slug: FreeToolSlug;
@@ -45,6 +49,58 @@ export type FreeTool = {
 };
 
 export const FREE_TOOLS: FreeTool[] = [
+  {
+    slug: "generador-facturas",
+    name: "Generador de facturas",
+    emoji: "🧾",
+    color: "from-fuchsia-500 to-pink-400",
+    h1: "Generador de facturas gratis para autónomos",
+    metaTitle: "Hacer una factura gratis online: generador de facturas en PDF",
+    description:
+      "Crea tu factura o presupuesto gratis y descárgalo en PDF: IVA, retención de IRPF, tres diseños y tus colores. Sin registro y sin marca de agua.",
+    lead: "Haz una factura o un presupuesto en 2 minutos y descárgalo en PDF. Gratis y sin registrarte.",
+    steps: [
+      "Rellena tus datos y los de tu cliente.",
+      "Añade los conceptos, el IVA y, si toca, la retención de IRPF.",
+      "Elige el diseño y pulsa «Descargar PDF».",
+    ],
+    body: [
+      {
+        h: "Qué debe llevar una factura en España",
+        p: [
+          "Número y serie correlativos, fecha de expedición, tus datos y los de tu cliente (nombre, NIF y dirección), la descripción de lo que facturas, la base imponible, el tipo y la cuota de IVA y, si facturas a una empresa o a otro autónomo con actividad profesional, la retención de IRPF.",
+          "El generador calcula el IVA y la retención al céntimo y te avisa de qué poner cuando facturas a particulares (sin retención).",
+        ],
+      },
+      {
+        h: "Gratis de verdad",
+        p: [
+          "No hace falta crear cuenta y tus datos no salen de tu navegador: se quedan guardados en tu dispositivo para la próxima vez.",
+          "Si haces facturas a menudo, en Masquedf tienes además tu logo, numeración automática, el historial de facturas cobradas y pendientes y el IVA del trimestre calculado solo.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "¿Es realmente gratis?",
+        a: "Sí. Puedes hacer y descargar todas las facturas que quieras sin registrarte.",
+      },
+      {
+        q: "¿Qué retención de IRPF pongo?",
+        a: "Normalmente el 15 %, o el 7 % durante el año de alta y los dos siguientes. A particulares no se les aplica retención.",
+      },
+      {
+        q: "¿Sirve para Verifactu?",
+        a: "Este generador gratuito hace el PDF de la factura, pero no envía registros a Hacienda. Revisa con tu gestoría los requisitos de Verifactu que te apliquen.",
+      },
+      {
+        q: "¿Se guardan mis datos?",
+        a: "Solo en tu navegador, para que no tengas que escribirlos otra vez. No se envían a ningún servidor.",
+      },
+    ],
+    related: ["calculadora-factura-irpf", "calculadora-iva", "calculadora-modelo-303"],
+    category: "BusinessApplication",
+  },
   {
     slug: "calculadora-iva",
     name: "Calculadora de IVA",
@@ -633,7 +689,144 @@ export const FREE_TOOLS: FreeTool[] = [
     related: ["comprimir-imagenes", "generador-qr", "generador-contrasenas"],
     category: "UtilitiesApplication",
   },
+  {
+    slug: "calculadora-cuota-autonomos",
+    name: "Cuota de autónomos 2027",
+    emoji: "🧾",
+    color: "from-orange-500 to-amber-400",
+    h1: "Calculadora de la cuota de autónomos 2027 por ingresos reales",
+    metaTitle: "Calculadora cuota de autónomos 2027: tu tramo según lo que ganas",
+    description:
+      "Calcula cuánto pagarás de cuota de autónomos en 2027 según tus ingresos reales: tu tramo, tu base mínima y la cuota mensual. Gratis y actualizada.",
+    lead: "Escribe lo que ganas al mes y te decimos tu tramo y tu cuota de 2027.",
+    steps: [
+      "Calcula lo que ganas al mes de media: ingresos menos gastos del negocio.",
+      "Escríbelo en la calculadora.",
+      "Verás tu tramo, la base mínima y la cuota que pagarás cada mes.",
+    ],
+    body: [
+      {
+        h: "Cómo se calcula la cuota de autónomos en 2027",
+        p: [
+          "Desde 2023 se cotiza según los rendimientos netos reales. Para 2027 se mantienen las bases de cotización de los 15 tramos de 2025 y 2026, y solo sube un poco el tipo por el Mecanismo de Equidad Intergeneracional (MEI), hasta el 31,6 %. Por eso las cuotas suben unos céntimos: la mínima pasa de 205,88 € a unos 206,53 € al mes.",
+          "Al rendimiento neto (ingresos menos gastos) se le resta un 7 % por gastos genéricos. Con ese importe se busca tu tramo, y la cuota es el 31,6 % de la base mínima de ese tramo. Puedes elegir una base más alta si quieres cotizar más.",
+        ],
+      },
+      {
+        h: "La regularización",
+        p: [
+          "Al principio eliges tu tramo con una previsión. Cuando Hacienda conoce tus ingresos reales del año, la Seguridad Social regulariza: te devuelve lo que pagaste de más o te reclama la diferencia. Puedes cambiar de tramo hasta 6 veces al año.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "¿Existe la tarifa plana en 2027?",
+        a: "Sí. Los nuevos autónomos pagan 80 € al mes durante los primeros 12 meses, ampliables otros 12 si sus ingresos quedan por debajo del salario mínimo.",
+      },
+      {
+        q: "¿Qué cuenta como rendimiento neto?",
+        a: "Tus ingresos de la actividad menos los gastos deducibles, sin contar la propia cuota de autónomos, y después se resta el 7 % de gastos genéricos (3 % si eres autónomo societario).",
+      },
+      {
+        q: "¿Es una cifra oficial?",
+        a: "Es una estimación con las bases mínimas y el tipo publicados. La cuota exacta la fija la Seguridad Social, y puede variar si eliges una base superior a la mínima.",
+      },
+    ],
+    related: ["calculadora-sueldo-neto-autonomo", "calculadora-modelo-130", "calendario-fiscal-autonomos"],
+    category: "FinanceApplication",
+  },
+  {
+    slug: "calculadora-sueldo-neto-autonomo",
+    name: "Sueldo neto de autónomo",
+    emoji: "💶",
+    color: "from-green-600 to-emerald-400",
+    h1: "Calculadora del sueldo neto de un autónomo",
+    metaTitle: "Calculadora sueldo neto autónomo: cuánto te queda limpio al mes",
+    description:
+      "Descubre cuánto te queda limpio como autónomo después de gastos, cuota de autónomos e IRPF. Introduce lo que facturas al año y lo verás al momento.",
+    lead: "De lo que facturas a lo que te queda en el bolsillo, paso a paso.",
+    steps: [
+      "Escribe lo que facturas al año, sin IVA.",
+      "Añade tus gastos del negocio.",
+      "La cuota de autónomos se calcula sola según tu tramo, o escribe la tuya.",
+    ],
+    body: [
+      {
+        h: "Del bruto al neto de un autónomo",
+        p: [
+          "A lo que facturas se le restan los gastos del negocio y la cuota de autónomos: eso es tu rendimiento neto. Sobre él se paga el IRPF, que se va adelantando con el modelo 130 o con las retenciones de tus facturas y se ajusta en la Renta.",
+          "La calculadora aplica la escala general del IRPF (estatal más una autonómica media), el mínimo personal y la reducción del 5 % de gastos de difícil justificación de la estimación directa simplificada. El resultado es orientativo: tu IRPF real depende de tu comunidad autónoma y tu situación familiar.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "¿El IVA cuenta como ingreso?",
+        a: "No. El IVA que cobras es de Hacienda: lo ingresas con el modelo 303. Por eso hay que poner los importes sin IVA.",
+      },
+      {
+        q: "¿Por qué mi IRPF real puede ser distinto?",
+        a: "Cada comunidad autónoma tiene su propia escala y hay deducciones por familia, vivienda o donativos. Aquí se usa una escala media y solo el mínimo personal.",
+      },
+    ],
+    related: ["calculadora-cuota-autonomos", "calculadora-precio-hora-autonomo", "calculadora-modelo-130"],
+    category: "FinanceApplication",
+  },
+  {
+    slug: "calendario-fiscal-autonomos",
+    name: "Calendario fiscal",
+    emoji: "📅",
+    color: "from-cyan-600 to-sky-400",
+    h1: "Calendario fiscal del autónomo",
+    metaTitle: "Calendario fiscal autónomos: fechas de los modelos 303, 130 y la Renta",
+    description:
+      "Todas las fechas clave del autónomo: modelos 303 y 130 de cada trimestre, el 390 y la Renta. Añádelas a tu calendario con aviso 5 días antes. Gratis.",
+    lead: "No vuelvas a pagar recargos: todas las fechas, con aviso en tu móvil.",
+    steps: [
+      "Elige el año.",
+      "Revisa los plazos de cada trimestre.",
+      "Pulsa «Añadir a mi calendario» y tendrás un aviso 5 días antes de cada fecha.",
+    ],
+    body: [
+      {
+        h: "Los plazos que no se te pueden pasar",
+        p: [
+          "Cada trimestre presentas el modelo 303 (IVA) y, si estás en estimación directa y no te retienen al menos el 70 % de tus ingresos, el modelo 130 (pago fraccionado del IRPF). Los plazos son del 1 al 20 de abril, julio y octubre, y del 1 al 30 de enero para el cuarto trimestre, junto con el resumen anual del IVA (390).",
+          "Presentarlos fuera de plazo sin requerimiento tiene un recargo que empieza en el 1 % y sube cada mes. Si el último día cae en fin de semana, el plazo pasa al lunes siguiente.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "¿Hay que presentar el 303 aunque no haya facturado?",
+        a: "Sí, mientras estés de alta en una actividad con IVA hay que presentarlo, aunque sea con resultado cero.",
+      },
+      {
+        q: "¿Y si tengo trabajadores o alquilo un local?",
+        a: "Además tendrás el 111 (retenciones de trabajadores y profesionales) y el 115 (retenciones del alquiler), en los mismos plazos trimestrales.",
+      },
+    ],
+    related: ["calculadora-modelo-303", "calculadora-modelo-130", "calculadora-cuota-autonomos"],
+    category: "BusinessApplication",
+  },
 ];
+
+/** Herramientas que otras webs pueden insertar (iframe) y alto recomendado en píxeles. */
+export const EMBEDDABLE: Partial<Record<FreeToolSlug, number>> = {
+  "calculadora-iva": 560,
+  "calculadora-factura-irpf": 640,
+  "calculadora-precio-hora-autonomo": 760,
+  "calculadora-margen-beneficio": 560,
+  "calculadora-porcentajes": 620,
+  "calculadora-modelo-303": 760,
+  "calculadora-modelo-130": 820,
+  "calculadora-cuota-autonomos": 620,
+  "calculadora-sueldo-neto-autonomo": 640,
+  "calendario-fiscal-autonomos": 760,
+};
+
+export const EMBED_PATH = "/embed";
 
 export function freeTool(slug: string): FreeTool | undefined {
   return FREE_TOOLS.find((t) => t.slug === slug);

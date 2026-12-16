@@ -46,3 +46,34 @@ describe("herramientas gratis", () => {
     for (const t of FREE_TOOLS) for (const r of t.related) expect(slugs).toContain(r);
   });
 });
+
+import { cuotaAutonomos, fiscalCalendar, nextBusinessDay, sueldoNetoAutonomo } from "@/lib/tools/autonomos";
+
+describe("cuota de autónomos 2027", () => {
+  it("tramo y cuota según el rendimiento neto", () => {
+    expect(cuotaAutonomos(50000)).toMatchObject({ tramo: 1, cuota: 20653 });
+    expect(cuotaAutonomos(100000)).toMatchObject({ tramo: 3, cuota: 26850 });
+    expect(cuotaAutonomos(150000)).toMatchObject({ tramo: 5 });
+    expect(cuotaAutonomos(700000)).toMatchObject({ tramo: 15, cuota: 60928 });
+  });
+});
+
+describe("sueldo neto del autónomo", () => {
+  it("resta gastos, cuota e IRPF", () => {
+    const r = sueldoNetoAutonomo({ ingresos: 3000000, gastos: 500000, cuotaMensual: 30000 });
+    expect(r.rendimiento).toBe(2140000);
+    expect(r.irpf).toBeGreaterThan(0);
+    expect(r.netoAnual).toBe(r.rendimiento - r.irpf);
+  });
+  it("sin beneficio no hay IRPF", () => {
+    expect(sueldoNetoAutonomo({ ingresos: 100000, gastos: 200000, cuotaMensual: 8000 }).irpf).toBe(0);
+  });
+});
+
+describe("calendario fiscal", () => {
+  it("los plazos en fin de semana pasan al lunes", () => {
+    expect(nextBusinessDay(2027, 1, 30)).toBe("2027-02-01");
+    expect(nextBusinessDay(2027, 4, 20)).toBe("2027-04-20");
+    expect(fiscalCalendar(2027)).toHaveLength(5);
+  });
+});

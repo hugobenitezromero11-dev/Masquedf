@@ -13,7 +13,7 @@ import { Features } from "@/components/landing/features";
 import { LandingMotion, Reveal } from "@/components/landing/reveal";
 import { Faq, FinalCta, Marquee, PricingCard, Steps } from "@/components/landing/sections";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const metadata: Metadata = { alternates: { canonical: "/", languages: { es: "/", en: "/en", "x-default": "/" } } };
 
 function SectionTitle({ id, kicker, title, text }: { id: string; kicker: string; title: string; text?: string }) {
   return (

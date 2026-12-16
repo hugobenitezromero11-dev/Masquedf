@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { formatPlanPrice, getPlanPrice } from "@/lib/billing/price";
 import { BRAND } from "@/lib/brand";
 import { appUrl, signupsOpen } from "@/lib/env";
-import { FREE_TOOLS, FREE_TOOLS_PATH, freeTool } from "@/lib/free-tools";
+import { EMBED_PATH, EMBEDDABLE, FREE_TOOLS, FREE_TOOLS_PATH, freeTool } from "@/lib/free-tools";
+import { EmbedCode } from "@/components/free-tools/embed-code";
 import { JsonLd } from "@/components/free-tools/json-ld";
 import { ShareButtons } from "@/components/free-tools/share-buttons";
 import { ToolWidget } from "@/components/free-tools/tool-widget";
@@ -66,7 +67,7 @@ export default async function FreeToolPage({ params }: PageProps<"/herramientas-
   };
 
   return (
-    <div className="mx-auto max-w-5xl px-4 pb-20 pt-8">
+    <div className={`mx-auto px-4 pb-20 pt-8 ${tool.slug === "generador-facturas" ? "max-w-7xl" : "max-w-5xl"}`}>
       <JsonLd data={jsonLd} />
       <nav aria-label="Migas de pan" className="text-sm text-slate-500">
         <ol className="flex flex-wrap items-center gap-1.5">
@@ -100,6 +101,12 @@ export default async function FreeToolPage({ params }: PageProps<"/herramientas-
       <div className="mt-5">
         <ShareButtons url={url} title={tool.h1} />
       </div>
+
+      {EMBEDDABLE[tool.slug] && (
+        <div className="mt-6">
+          <EmbedCode src={`${appUrl()}${EMBED_PATH}/${tool.slug}`} title={`${tool.name} · Masquedf`} height={EMBEDDABLE[tool.slug]!} />
+        </div>
+      )}
 
       <div className="mt-10">
         <Upsell open={signupsOpen()} priceLabel={priceLabel} from={tool.name} />

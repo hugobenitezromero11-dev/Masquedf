@@ -1,0 +1,233 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useId, useState } from "react";
+import { InvoiceDocument, type DocView } from "@/components/invoice/invoice-document";
+import { parseMoney } from "@/lib/tools/calculators";
+import { ACCENTS, EMPTY_BRAND, TEMPLATES, type TemplateId } from "@/lib/tools/invoice-brand";
+import { computeTotals, IRPF_RATES, VAT_RATES, type DocKind, type InvoiceLine } from "@/lib/tools/invoice";
+
+/**
+ * Generador de facturas GRATIS y sin registro. Todo ocurre en el navegador
+ * (se guarda en localStorage) y el PDF se hace con «Imprimir → Guardar como PDF».
+ * El logo y guardar el historial quedan para la versión de pago.
+ */
+
+type Line = { description: string; quantity: string; price: string };
+type State = {
+  kind: DocKind;
+  number: string;
+  issue_date: string;
+  due_date: string;
+  issuer: { name: string; tax_id: string; address: string; email: string; phone: string; iban: string };
+  client: { name: string; tax_id: string; address: string; email: string };
+  lines: Line[];
+  vat: number;
+  irpf: number;
+  notes: string;
+  color: string;
+  template: TemplateId;
+};
+
+const KEY = "masquedf-factura-gratis";
+const today = () => new Date().toISOString().slice(0, 10);
+const plus30 = () => new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10);
+
+const initial = (): State => ({
+  kind: "factura",
+  number: `F-${new Date().getFullYear()}-0001`,
+  issue_date: today(),
+  due_date: plus30(),
+  issuer: { name: "", tax_id: "", address: "", email: "", phone: "", iban: "" },
+  client: { name: "", tax_id: "", address: "", email: "" },
+  lines: [{ description: "", quantity: "1", price: "" }],
+  vat: 21,
+  irpf: 15,
+  notes: "",
+  color: ACCENTS[0].hex,
+  template: "moderna",
+});
+
+const input =
+  "block w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm outline-none transition focus:border-brand-400 focus:ring-4 focus:ring-brand-100";
+
+function F({ label, value, onChange, type = "text", placeholder, area }: { label: string; value: string; onChange: (v: string) => void; type?: string; placeholder?: string; area?: boolean }) {
+  const id = useId();
+  return (
+    <div>
+      <label htmlFor={id} className="block text-xs font-medium text-slate-600">{label}</label>
+      {area ? (
+        <textarea id={id} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} rows={2} className={`${input} mt-1`} />
+      ) : (
+        <input id={id} type={type} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} className={`${input} mt-1`} />
+      )}
+    </div>
+  );
+}
+
+const qty = (s: string) => {
+  const n = Number(s.replace(",", "."));
+  return Number.isFinite(n) && n > 0 ? n : 0;
+};
+
+export function InvoiceGenerator() {
+  const [s, setS] = useState<State>(initial);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(KEY);
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- restaurar lo guardado tras montar
+      if (raw) setS({ ...initial(), ...JSON.parse(raw) });
+    } catch {
+      /* nada guardado */
+    }
+    setLoaded(true);
+  }, []);
+  useEffect(() => {
+    if (loaded) localStorage.setItem(KEY, JSON.stringify(s));
+  }, [s, loaded]);
+
+  const set = <K extends keyof State>(k: K, v: State[K]) => setS((p) => ({ ...p, [k]: v }));
+  const setIssuer = (k: keyof State["issuer"], v: string) => setS((p) => ({ ...p, issuer: { ...p.issuer, [k]: v } }));
+  const setClient = (k: keyof State["client"], v: string) => setS((p) => ({ ...p, client: { ...p.client, [k]: v } }));
+  const setLine = (i: number, k: keyof Line, v: string) => setS((p) => ({ ...p, lines: p.lines.map((l, j) => (j === i ? { ...l, [k]: v } : l)) }));
+
+  const lines: InvoiceLine[] = s.lines
+    .filter((l) => l.description.trim() || l.price.trim())
+    .map((l) => ({ description: l.description.trim() || "—", quantity: qty(l.quantity), unit_price_cents: parseMoney(l.price) ?? 0 }));
+  const doc: DocView = {
+    kind: s.kind,
+    number: s.number,
+    issue_date: s.issue_date || today(),
+    due_date: s.due_date || null,
+    issuer: { ...EMPTY_BRAND, ...s.issuer, color: s.color, template: s.template, footer: "Documento creado gratis con Masquedf · masquedf.es" },
+    client: s.client,
+    lines: lines.length ? lines : [{ description: "Describe aquí tu servicio o producto", quantity: 1, unit_price_cents: 0 }],
+    vat_rate: s.vat,
+    irpf_rate: s.irpf,
+    notes: s.notes,
+    totals: computeTotals(lines, s.vat, s.irpf),
+  };
+
+  function download() {
+    document.body.classList.add("solo-factura");
+    const done = () => {
+      document.body.classList.remove("solo-factura");
+      window.removeEventListener("afterprint", done);
+    };
+    window.addEventListener("afterprint", done);
+    window.print();
+  }
+
+  const chip = (on: boolean) =>
+    `rounded-xl px-3 py-1.5 text-sm font-semibold ring-1 transition ${on ? "bg-brand-600 text-white ring-brand-600" : "bg-white text-slate-700 ring-slate-200 hover:bg-slate-50"}`;
+
+  return (
+    <div className="grid gap-6 xl:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
+      <div className="no-print space-y-5 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="flex flex-wrap gap-2">
+          {(["factura", "presupuesto"] as const).map((k) => (
+            <button key={k} type="button" aria-pressed={s.kind === k} className={chip(s.kind === k)}
+              onClick={() => setS((p) => ({ ...p, kind: k, number: p.number.replace(/^[FP]-/, k === "factura" ? "F-" : "P-") }))}>
+              {k === "factura" ? "Factura" : "Presupuesto"}
+            </button>
+          ))}
+        </div>
+        <div className="grid grid-cols-3 gap-2">
+          <F label="Número" value={s.number} onChange={(v) => set("number", v)} />
+          <F label="Fecha" type="date" value={s.issue_date} onChange={(v) => set("issue_date", v)} />
+          <F label={s.kind === "factura" ? "Vence" : "Válido hasta"} type="date" value={s.due_date} onChange={(v) => set("due_date", v)} />
+        </div>
+
+        <fieldset className="space-y-2">
+          <legend className="text-sm font-bold text-slate-900">Tus datos</legend>
+          <F label="Nombre o razón social" value={s.issuer.name} onChange={(v) => setIssuer("name", v)} placeholder="Ana García López" />
+          <div className="grid grid-cols-2 gap-2">
+            <F label="NIF" value={s.issuer.tax_id} onChange={(v) => setIssuer("tax_id", v)} placeholder="12345678Z" />
+            <F label="Teléfono" value={s.issuer.phone} onChange={(v) => setIssuer("phone", v)} />
+          </div>
+          <F label="Dirección" value={s.issuer.address} onChange={(v) => setIssuer("address", v)} placeholder="Calle, número, CP y ciudad" />
+          <div className="grid grid-cols-2 gap-2">
+            <F label="Email" type="email" value={s.issuer.email} onChange={(v) => setIssuer("email", v)} />
+            <F label="IBAN (para el pago)" value={s.issuer.iban} onChange={(v) => setIssuer("iban", v)} />
+          </div>
+        </fieldset>
+
+        <fieldset className="space-y-2">
+          <legend className="text-sm font-bold text-slate-900">Cliente</legend>
+          <F label="Nombre o razón social" value={s.client.name} onChange={(v) => setClient("name", v)} />
+          <div className="grid grid-cols-2 gap-2">
+            <F label="NIF / CIF" value={s.client.tax_id} onChange={(v) => setClient("tax_id", v)} />
+            <F label="Email" type="email" value={s.client.email} onChange={(v) => setClient("email", v)} />
+          </div>
+          <F label="Dirección" value={s.client.address} onChange={(v) => setClient("address", v)} />
+        </fieldset>
+
+        <fieldset className="space-y-2">
+          <legend className="text-sm font-bold text-slate-900">Conceptos</legend>
+          {s.lines.map((l, i) => (
+            <div key={i} className="grid grid-cols-[1fr_4rem_6rem_auto] items-end gap-2">
+              <F label={i === 0 ? "Descripción" : ""} value={l.description} onChange={(v) => setLine(i, "description", v)} placeholder="Diseño de logotipo" />
+              <F label={i === 0 ? "Cant." : ""} value={l.quantity} onChange={(v) => setLine(i, "quantity", v)} />
+              <F label={i === 0 ? "Precio (€)" : ""} value={l.price} onChange={(v) => setLine(i, "price", v)} placeholder="0,00" />
+              <button type="button" aria-label="Quitar línea" disabled={s.lines.length === 1}
+                onClick={() => setS((p) => ({ ...p, lines: p.lines.filter((_, j) => j !== i) }))}
+                className="mb-0.5 grid h-9 w-9 place-items-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-rose-600 disabled:opacity-30">✕</button>
+            </div>
+          ))}
+          {s.lines.length < 30 && (
+            <button type="button" onClick={() => setS((p) => ({ ...p, lines: [...p.lines, { description: "", quantity: "1", price: "" }] }))}
+              className="text-sm font-semibold text-brand-700 hover:underline">+ Añadir línea</button>
+          )}
+        </fieldset>
+
+        <div className="space-y-2">
+          <p className="text-sm font-bold text-slate-900">IVA</p>
+          <div className="flex flex-wrap gap-1.5">{VAT_RATES.map((r) => <button key={r} type="button" aria-pressed={s.vat === r} className={chip(s.vat === r)} onClick={() => set("vat", r)}>{r} %</button>)}</div>
+          <p className="pt-1 text-sm font-bold text-slate-900">Retención IRPF</p>
+          <div className="flex flex-wrap gap-1.5">{IRPF_RATES.map((r) => <button key={r} type="button" aria-pressed={s.irpf === r} className={chip(s.irpf === r)} onClick={() => set("irpf", r)}>{r} %</button>)}</div>
+          <p className="text-xs text-slate-500">Si facturas a particulares, no se aplica retención (0 %).</p>
+        </div>
+
+        <F label="Notas (forma de pago, condiciones…)" area value={s.notes} onChange={(v) => set("notes", v)} />
+
+        <div className="space-y-2">
+          <p className="text-sm font-bold text-slate-900">Diseño</p>
+          <div className="flex flex-wrap gap-1.5">{TEMPLATES.map((t) => <button key={t.id} type="button" aria-pressed={s.template === t.id} className={chip(s.template === t.id)} onClick={() => set("template", t.id)}>{t.label}</button>)}</div>
+          <div className="flex flex-wrap gap-2 pt-1">
+            {ACCENTS.map((a) => (
+              <button key={a.hex} type="button" aria-label={a.label} aria-pressed={s.color === a.hex} onClick={() => set("color", a.hex)}
+                className={`h-8 w-8 rounded-full ring-2 ring-offset-2 ${s.color === a.hex ? "ring-slate-900" : "ring-transparent"}`} style={{ background: a.hex }} />
+            ))}
+          </div>
+        </div>
+
+        <div className="space-y-2 border-t border-slate-100 pt-4">
+          <button type="button" onClick={download} data-track="Factura gratis (PDF)"
+            className="w-full rounded-xl bg-brand-600 px-5 py-3 font-semibold text-white transition hover:bg-brand-700">
+            ⬇ Descargar PDF
+          </button>
+          <p className="text-xs text-slate-500">En la ventana que se abre elige «Guardar como PDF». Tus datos se quedan en este navegador; no se envían a ningún servidor.</p>
+          <button type="button" onClick={() => { if (confirm("¿Empezar una factura nueva? Se borrarán los datos actuales.")) setS(initial()); }}
+            className="text-xs font-medium text-slate-500 underline">Empezar de cero</button>
+        </div>
+
+        <div className="rounded-2xl bg-gradient-to-br from-brand-50 to-fuchsia-50 p-4 ring-1 ring-brand-100">
+          <p className="text-sm font-bold text-slate-900">¿Quieres tu logo, numeración automática y guardar todas tus facturas?</p>
+          <p className="mt-1 text-sm text-slate-600">Con Masquedf llevas facturas, gastos, IVA del trimestre y mucho más. Pruébalo 3 días gratis.</p>
+          <Link href="/registro" data-track="Factura gratis → registro" className="mt-3 inline-block rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700">
+            Probar gratis 3 días →
+          </Link>
+        </div>
+      </div>
+
+      <div className="min-w-0">
+        <p className="no-print mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">Vista previa</p>
+        <div className="overflow-x-auto">
+          <InvoiceDocument d={doc} className="min-w-[640px]" />
+        </div>
+      </div>
+    </div>
+  );
+}

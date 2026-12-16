@@ -38,7 +38,12 @@ const nextConfig: NextConfig = {
     },
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      // Todo salvo /embed/…: no se puede meter en un iframe de otra web.
+      { source: "/:path((?!embed/).*)", headers: securityHeaders },
+      // Calculadoras para insertar en otras webs: sí se pueden enmarcar.
+      { source: "/embed/:path*", headers: securityHeaders.filter((h) => h.key !== "X-Frame-Options") },
+    ];
   },
 };
 

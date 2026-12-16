@@ -16,6 +16,8 @@ const eslintConfig = defineConfig([
     ".netlify/**",
     ".agents/**",
     ".claude/**",
+    ".open-next/**",
+    ".wrangler/**",
   ]),
 ]);
 

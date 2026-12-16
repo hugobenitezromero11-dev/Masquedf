@@ -14,7 +14,7 @@ import { authMode } from "@/lib/env";
 const PROTECTED_PREFIXES = ["/panel", "/cuenta", "/suscribirse", "/nueva-contrasena", "/prueba"];
 const MOCK_SESSION_COOKIE = "despacho_mock_session";
 
-export function buildCsp(nonce: string): string {
+export function buildCsp(nonce: string, embed = false): string {
   const isDev = process.env.NODE_ENV === "development";
   const supabase = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
   return [
@@ -28,7 +28,8 @@ export function buildCsp(nonce: string): string {
     `object-src 'none'`,
     `base-uri 'self'`,
     `form-action 'self' https://checkout.stripe.com https://billing.stripe.com`,
-    `frame-ancestors 'none'`,
+    // Las calculadoras de /embed/ se pueden insertar en cualquier web.
+    embed ? `frame-ancestors *` : `frame-ancestors 'none'`,
     ...((process.env.NEXT_PUBLIC_APP_URL ?? "").startsWith("https://")
       ? ["upgrade-insecure-requests"]
       : []),
@@ -65,8 +66,8 @@ async function refreshSupabaseSession(request: NextRequest) {
 
 export async function proxy(request: NextRequest) {
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
-  const csp = buildCsp(nonce);
   const { pathname, search } = request.nextUrl;
+  const csp = buildCsp(nonce, pathname.startsWith("/embed/"));
   const mode = authMode();
 
   let loggedIn = false;

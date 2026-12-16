@@ -39,6 +39,11 @@ export default function PrivacyPage() {
         <li>Cumplir obligaciones fiscales y contables sobre los pagos: obligación legal (art. 6.1.c RGPD).</li>
         <li>Garantizar la seguridad y prevenir el fraude o el abuso: interés legítimo (art. 6.1.f RGPD).</li>
         <li>Responder a tus consultas: tu consentimiento y nuestro interés legítimo en atenderte.</li>
+        <li>
+          Enviarte unos pocos emails sobre el propio servicio (bienvenida, recordatorio para empezar la prueba, aviso antes de
+          que termine y, si cancelas, uno al mes para contarte las novedades): interés legítimo y art. 21.2 de la LSSI, al
+          ser clientes o usuarios registrados. Cada email incluye un enlace para darte de baja en un clic.
+        </li>
       </ul>
       <p>No usamos tus datos para publicidad ni elaboramos perfiles comerciales.</p>
 

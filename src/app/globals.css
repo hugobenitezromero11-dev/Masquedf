@@ -113,3 +113,26 @@ select,
 textarea {
   min-width: 0;
 }
+
+/* Generador de facturas gratis: al imprimir solo sale la factura. */
+@media print {
+  body.solo-factura * {
+    visibility: hidden;
+  }
+  body.solo-factura .print-area,
+  body.solo-factura .print-area * {
+    visibility: visible;
+  }
+  body.solo-factura .print-area {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    min-width: 0 !important;
+  }
+}
+
+/* Calculadoras insertadas en otras webs (/embed/…): sin pie ni avisos de la web. */
+body:has(main[data-embed]) > footer,
+body:has(main[data-embed]) > a[href="#contenido"] {
+  display: none;
+}
