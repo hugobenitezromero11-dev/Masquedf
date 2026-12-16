@@ -7,6 +7,7 @@ import { FREE_TOOLS, FREE_TOOLS_PATH } from "@/lib/free-tools";
 import { LANDING_FAQ } from "@/lib/landing-faq";
 import { JsonLd } from "@/components/free-tools/json-ld";
 import { Hero } from "@/components/landing/hero";
+import { HomeVideo } from "@/components/landing/home-video";
 import { Features } from "@/components/landing/features";
 import { LandingMotion, Reveal } from "@/components/landing/reveal";
 import { Faq, FinalCta, Marquee, PricingCard, Steps } from "@/components/landing/sections";
@@ -60,6 +61,8 @@ export default async function LandingPage() {
       <Hero open={open} priceLabel={priceLabel} />
 
       <Marquee />
+
+      <HomeVideo />
 
       <section id="herramientas" aria-labelledby="modulos" className="mx-auto max-w-6xl scroll-mt-24 px-4 pb-24 pt-8">
         <SectionTitle
