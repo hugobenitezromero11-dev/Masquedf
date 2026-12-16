@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { appUrl } from "@/lib/env";
 import { FREE_TOOLS, FREE_TOOLS_PATH } from "@/lib/free-tools";
+import { COMPARISON_CHECKED, COMPARISON_PATH } from "@/lib/comparison";
 import { GUIDES, GUIDES_PATH } from "@/lib/guides";
 import { PROFESSIONS, PROFESSIONS_PATH } from "@/lib/invoice-professions";
 
@@ -30,6 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
+    { url: `${base}${COMPARISON_PATH}`, lastModified: new Date(`${COMPARISON_CHECKED}T00:00:00Z`), changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/en`, lastModified: now, changeFrequency: "monthly", priority: 0.7, alternates: { languages: { es: `${base}/`, en: `${base}/en` } } },
     { url: `${base}/registro`, lastModified: now, changeFrequency: "yearly", priority: 0.5 },
     { url: `${base}/contacto`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
