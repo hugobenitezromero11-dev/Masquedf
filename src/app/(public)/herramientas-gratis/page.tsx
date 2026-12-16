@@ -55,6 +55,28 @@ export default async function FreeToolsIndex() {
           </li>
         ))}
       </ul>
+
+      <section aria-labelledby="novedades" className="mt-16">
+        <h2 id="novedades" className="font-display text-2xl font-bold text-slate-900">Más para autónomos, gratis</h2>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            { href: "/modelo-factura", emoji: "🧾", title: "34 modelos de factura por profesión", text: "Peluqueros, entrenadores, reformas, psicólogos y más, con su IVA y retención." },
+            { href: "/herramientas-gratis/generador-facturas", emoji: "🏝️", title: "Facturas con IGIC para Canarias", text: "En el generador, elige IGIC y el tipo del 7 %, 3 % o 0 %." },
+            { href: "/guias", emoji: "📚", title: "Guías para autónomos", text: "IGIC en Canarias, la Renta, la factura rectificativa y la retención de IRPF." },
+            { href: "/alternativa-holded-quipu", emoji: "⚖️", title: "Masquedf frente a Holded y Quipu", text: "Comparativa de precios para autónomos, con el IVA incluido." },
+          ].map((n) => (
+            <li key={n.href}>
+              <Link href={n.href} className="group flex h-full gap-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-500/10">
+                <span aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-slate-50 text-xl">{n.emoji}</span>
+                <span>
+                  <span className="block font-semibold text-slate-900 group-hover:text-brand-700">{n.title}</span>
+                  <span className="mt-1 block text-sm text-slate-600">{n.text}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
       <div className="mt-14">
         <Upsell open={signupsOpen()} priceLabel={priceLabel} from="herramientas gratis" />
       </div>
