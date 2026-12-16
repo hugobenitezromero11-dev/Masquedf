@@ -1,6 +1,6 @@
 import { centsToInput } from "@/lib/money";
 import { addDays } from "@/lib/time";
-import type { DocKind, InvoiceRow, Issuer, Party } from "./invoice";
+import { taxOf, type DocKind, type InvoiceRow, type Issuer, type Party, type TaxKind } from "./invoice";
 import { brandOf } from "./invoice-brand";
 
 export type InvoiceFormDefaults = {
@@ -12,6 +12,7 @@ export type InvoiceFormDefaults = {
   issuer: Issuer;
   client: Party;
   lines: Array<{ description: string; quantity: string; unit_price: string }>;
+  tax: TaxKind;
   vat_rate: number;
   irpf_rate: number;
   notes: string;
@@ -43,6 +44,7 @@ export function defaultsFromDoc(doc: InvoiceRow): InvoiceFormDefaults {
       quantity: String(l.quantity).replace(".", ","),
       unit_price: centsToInput(l.unit_price_cents),
     })),
+    tax: taxOf(doc),
     vat_rate: doc.vat_rate,
     irpf_rate: doc.irpf_rate,
     notes: doc.notes,
@@ -70,6 +72,7 @@ export function defaultsForNew(opts: {
     issuer: issuerOf(copyFrom?.issuer ?? last?.issuer ?? { ...emptyParty, email: fallbackEmail }),
     client: copyFrom?.client ?? emptyParty,
     lines: copyFrom ? defaultsFromDoc(copyFrom).lines : [],
+    tax: taxOf(copyFrom ?? last ?? {}),
     vat_rate: copyFrom?.vat_rate ?? last?.vat_rate ?? 21,
     irpf_rate: copyFrom?.irpf_rate ?? last?.irpf_rate ?? 15,
     notes: copyFrom?.notes ?? last?.notes ?? "",

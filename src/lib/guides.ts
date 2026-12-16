@@ -604,9 +604,9 @@ export const GUIDES: Guide[] = [
       },
     ],
     cta: {
-      text: "El IRPF funciona igual en Canarias: calcula tu pago trimestral del modelo 130.",
-      href: "/herramientas-gratis/calculadora-modelo-130",
-      label: "Calculadora del modelo 130",
+      text: "Haz tu factura con IGIC en PDF: en el generador, elige «IGIC (Canarias)» y el tipo del 7 %, 3 % o 0 %.",
+      href: "/herramientas-gratis/generador-facturas",
+      label: "Generador de facturas con IGIC",
     },
     faqs: [
       {

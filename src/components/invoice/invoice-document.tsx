@@ -3,7 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { formatCents } from "@/lib/money";
 import { formatDate } from "@/lib/time";
 import { formatIban, inkFor, initials, textOn } from "@/lib/tools/invoice-brand";
-import { lineTotalCents, type DocKind, type InvoiceLine, type Issuer, type Party, type Totals } from "@/lib/tools/invoice";
+import { lineTotalCents, TAX_LABEL, taxOf, type DocKind, type InvoiceLine, type Issuer, type Party, type TaxKind, type Totals } from "@/lib/tools/invoice";
 
 /**
  * Documento de factura o presupuesto con tres plantillas profesionales.
@@ -18,6 +18,8 @@ export type DocView = {
   issuer: Issuer;
   client: Party;
   lines: InvoiceLine[];
+  /** IVA si se omite. */
+  tax?: TaxKind;
   vat_rate: number;
   irpf_rate: number;
   notes: string;
@@ -122,7 +124,7 @@ function TotalsBlock({ d, accent, variant }: { d: DocView; accent: string; varia
   return (
     <dl className="ml-auto w-full max-w-xs text-sm">
       {row("Base imponible", formatCents(t.subtotal_cents))}
-      {row(`IVA (${d.vat_rate} %)`, formatCents(t.vat_cents))}
+      {row(`${TAX_LABEL[taxOf(d)]} (${d.vat_rate} %)`, formatCents(t.vat_cents))}
       {d.irpf_rate > 0 && row(`Retención IRPF (${d.irpf_rate} %)`, `−${formatCents(t.irpf_cents)}`)}
       {variant === "band" ? (
         <div className="mt-2 flex items-center justify-between gap-6 rounded-lg px-3 py-2.5 text-base font-bold" style={{ background: accent, color: textOn(accent) }}>
@@ -171,7 +173,7 @@ function PaymentAndNotes({ d, ink, framed }: { d: DocView; ink: string; framed?:
           <h3 className="text-[10px] font-bold uppercase tracking-[0.18em]" style={{ color: ink }}>Notas</h3>
           {d.notes && <p className="mt-1.5 whitespace-pre-line text-slate-700">{d.notes}</p>}
           {d.vat_rate === 0 && (
-            <p className="mt-1.5 text-xs text-slate-500">Operación sin IVA. Indica en las notas la causa de exención o no sujeción.</p>
+            <p className="mt-1.5 text-xs text-slate-500">Operación sin {TAX_LABEL[taxOf(d)]}. Indica en las notas la causa de exención o no sujeción.</p>
           )}
         </section>
       )}

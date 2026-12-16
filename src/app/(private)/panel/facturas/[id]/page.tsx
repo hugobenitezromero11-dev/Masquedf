@@ -9,7 +9,7 @@ import { requireSubscriber } from "@/lib/auth/guards";
 import { getRepo } from "@/lib/data/repo";
 import { formatCents } from "@/lib/money";
 import { todayISO } from "@/lib/time";
-import { STATUS_LABEL, STATUSES, type InvoiceRow } from "@/lib/tools/invoice";
+import { STATUS_LABEL, STATUSES, taxOf, type InvoiceRow } from "@/lib/tools/invoice";
 import { issuerOf } from "@/lib/tools/invoice-defaults";
 import { InvoiceDocument } from "@/components/invoice/invoice-document";
 import { idSchema } from "@/lib/validation/common";
@@ -88,6 +88,7 @@ export default async function InvoicePage({ params }: PageProps<"/panel/facturas
           issuer: issuerOf(doc.issuer),
           client: doc.client,
           lines: doc.lines,
+          tax: taxOf(doc),
           vat_rate: doc.vat_rate,
           irpf_rate: doc.irpf_rate,
           notes: doc.notes,

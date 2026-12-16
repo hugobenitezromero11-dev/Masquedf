@@ -11,6 +11,7 @@ import {
   invoiceInputSchema,
   nextDocNumber,
   STATUSES,
+  taxOf,
   type InvoiceRow,
 } from "@/lib/tools/invoice";
 
@@ -60,6 +61,7 @@ function invoiceInput(fd: FormData) {
     },
     client: party("client"),
     lines: parseLines(fd.get("lines")),
+    tax: fd.get("tax") ?? "iva",
     vat_rate: fd.get("vat_rate"),
     irpf_rate: fd.get("irpf_rate"),
     notes: fd.get("notes") ?? "",
@@ -74,14 +76,20 @@ export async function saveInvoice(_: ActionResult, fd: FormData) {
       return { ok: false, error: "Ya existe un documento con ese número.", fieldErrors: { number: "Número repetido." } };
     }
     const totals = computeTotals(data.lines, data.vat_rate, data.irpf_rate);
-    const row = { ...data, due_date: data.due_date || null, ...totals, updated_at: new Date().toISOString() };
+    const { tax, ...rest } = data;
+    const row = { ...rest, due_date: data.due_date || null, ...totals, updated_at: new Date().toISOString() };
     if (typeof editingId === "string" && editingId) {
       const id = idSchema.parse(editingId);
+      const existing = await repo.get<InvoiceRow>("invoices", id);
+      if (!existing) return { ok: false, error: "El documento no existe." };
+      // La columna «tax» solo se escribe si hace falta: así las facturas con IVA
+      // siguen guardándose aunque la migración del IGIC aún no esté aplicada.
+      if (tax === "igic" || "tax" in existing) Object.assign(row, { tax });
       const updated = await repo.update<InvoiceRow>("invoices", id, row);
       if (!updated) return { ok: false, error: "El documento no existe." };
       return { ok: true, redirectTo: `/panel/facturas/${id}` };
     }
-    const created = await repo.insert<InvoiceRow>("invoices", { ...row, status: "pendiente" });
+    const created = await repo.insert<InvoiceRow>("invoices", { ...row, ...(tax === "igic" ? { tax } : {}), status: "pendiente" });
     return { ok: true, redirectTo: `/panel/facturas/${created.id}` };
   }, PATHS);
 }
@@ -119,6 +127,7 @@ export async function convertQuoteToInvoice(_: ActionResult, fd: FormData) {
       issuer: quote.issuer,
       client: quote.client,
       lines: quote.lines,
+      ...(taxOf(quote) === "igic" ? { tax: "igic" as const } : {}),
       vat_rate: quote.vat_rate,
       irpf_rate: quote.irpf_rate,
       notes: quote.notes ? `${quote.notes}\n\nSegún presupuesto ${quote.number}.` : `Según presupuesto ${quote.number}.`,

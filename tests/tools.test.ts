@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { computeTotals, invoiceInputSchema, nextDocNumber } from "@/lib/tools/invoice";
+import { computeTotals, invoiceInputSchema, nextDocNumber, taxOf } from "@/lib/tools/invoice";
 import { bestStreak, currentStreak, lastNDays } from "@/lib/tools/habits";
 import { byCategory, monthlySeries, portfolioTotals, shiftMonth, summarizeMonth, type Transaction } from "@/lib/tools/finance";
 import { buildIcs } from "@/lib/tools/ics";
@@ -47,6 +47,32 @@ describe("facturas", () => {
     expect(invoiceInputSchema.safeParse({ ...base, vat_rate: "18" }).success).toBe(false);
     expect(invoiceInputSchema.safeParse({ ...base, lines: [] }).success).toBe(false);
     expect(invoiceInputSchema.safeParse({ ...base, due_date: "2026-11-01" }).success).toBe(false);
+  });
+
+  it("admite IGIC de Canarias con sus propios tipos", () => {
+    const base = {
+      kind: "factura",
+      number: "F-2026-0001",
+      issue_date: "2026-12-01",
+      due_date: "",
+      issuer: { name: "Ana", tax_id: "12345678Z", address: "", email: "" },
+      client: { name: "Cliente SL", tax_id: "B12345678", address: "", email: "" },
+      lines: [{ description: "Trabajo", quantity: 1, unit_price_cents: 100000 }],
+      vat_rate: "21",
+      irpf_rate: "15",
+      notes: "",
+    };
+    // Sin impuesto indicado, es IVA (documentos antiguos).
+    const old = invoiceInputSchema.safeParse(base);
+    expect(old.success && old.data.tax).toBe("iva");
+    expect(invoiceInputSchema.safeParse({ ...base, tax: "igic", vat_rate: "7" }).success).toBe(true);
+    expect(invoiceInputSchema.safeParse({ ...base, tax: "igic", vat_rate: "21" }).success).toBe(false);
+    expect(invoiceInputSchema.safeParse({ ...base, tax: "iva", vat_rate: "7" }).success).toBe(false);
+    expect(invoiceInputSchema.safeParse({ ...base, tax: "otro" }).success).toBe(false);
+    // 1.000 € + IGIC 7 % − IRPF 15 % = 920 €.
+    expect(computeTotals(base.lines, 7, 15).total_cents).toBe(92000);
+    expect(taxOf({})).toBe("iva");
+    expect(taxOf({ tax: "igic" })).toBe("igic");
   });
 });
 
