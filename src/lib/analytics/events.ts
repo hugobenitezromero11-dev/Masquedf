@@ -102,6 +102,7 @@ export type Stats = {
   clics: Count[];
   /** Personas (por día) que pulsaron algún botón «Empezar». */
   empezar: number;
+  facturasGratis: number;
   dispositivos: Count[];
   registros: { total: number; confirmados: number; enPeriodo: number };
   suscripciones: { activas: number; seCancelan: number; impagadas: number; canceladas: number };
@@ -161,6 +162,8 @@ export function summarize(
     origenes: top(uniq(views, (e) => e.ref)),
     clics: top(uniq(clicks, (e) => e.name ?? "—")),
     empezar: new Set(clicks.filter((e) => e.name?.startsWith("Empezar")).map((e) => `${dayOf(e)}|${e.visitor}`)).size,
+    // Personas que descargan una factura gratis (botón «Factura gratis (PDF)»).
+    facturasGratis: new Set(clicks.filter((e) => e.name === "Factura gratis (PDF)").map((e) => `${dayOf(e)}|${e.visitor}`)).size,
     dispositivos: top(uniq(views, (e) => e.device)),
     registros: {
       total: users.length,
