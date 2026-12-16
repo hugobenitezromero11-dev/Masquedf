@@ -222,11 +222,14 @@ export function InvoiceGenerator() {
         </div>
 
         <div className="rounded-2xl bg-gradient-to-br from-brand-50 to-fuchsia-50 p-4 ring-1 ring-brand-100">
-          <p className="text-sm font-bold text-slate-900">¿Quieres tu logo, numeración automática y guardar todas tus facturas?</p>
-          <p className="mt-1 text-sm text-slate-600">Con Masquedf llevas facturas, gastos, IVA del trimestre y mucho más. Pruébalo 3 días gratis.</p>
+          <p className="text-sm font-bold text-slate-900">¿Quieres tus facturas sin la línea de Masquedf al pie?</p>
+          <p className="mt-1 text-sm text-slate-600">
+            Con Masquedf tus facturas salen limpias y con tu logo, con numeración automática y guardadas en tu cuenta. Además: gastos, IVA del trimestre, asistente con IA y mucho más.
+          </p>
           <Link href="/registro" data-track="Factura gratis → registro" className="mt-3 inline-block rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700">
-            Probar gratis 3 días →
+            🎁 Prueba 3 días gratis →
           </Link>
+          <p className="mt-2 text-xs text-slate-500">Hoy no pagas nada · cancela cuando quieras</p>
         </div>
       </div>
 
