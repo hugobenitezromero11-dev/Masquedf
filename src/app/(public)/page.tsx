@@ -8,6 +8,7 @@ import { LANDING_FAQ } from "@/lib/landing-faq";
 import { JsonLd } from "@/components/free-tools/json-ld";
 import { Hero } from "@/components/landing/hero";
 import { HomeVideo } from "@/components/landing/home-video";
+import { TrialVideo } from "@/components/landing/trial-video";
 import { Features } from "@/components/landing/features";
 import { LandingMotion, Reveal } from "@/components/landing/reveal";
 import { Faq, FinalCta, Marquee, PricingCard, Steps } from "@/components/landing/sections";
@@ -61,6 +62,8 @@ export default async function LandingPage() {
       <Hero open={open} priceLabel={priceLabel} />
 
       <Marquee />
+
+      <TrialVideo open={open} priceLabel={priceLabel} />
 
       <HomeVideo />
 
