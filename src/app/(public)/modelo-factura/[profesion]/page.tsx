@@ -133,6 +133,14 @@ export default async function ProfessionPage({ params }: PageProps<"/modelo-fact
               ))}
             </div>
           </section>
+          <p className="text-sm text-slate-600">
+            Te puede interesar:{" "}
+            <Link href="/guias/retencion-irpf-facturas" className="font-semibold text-brand-700 underline">retención de IRPF, ¿15 % o 7 %?</Link>
+            {" · "}
+            <Link href="/guias/factura-rectificativa" className="font-semibold text-brand-700 underline">cómo hacer una factura rectificativa</Link>
+            {" · "}
+            <Link href="/guias/igic-autonomos-canarias" className="font-semibold text-brand-700 underline">facturar con IGIC en Canarias</Link>
+          </p>
           <p className="text-xs text-slate-500">Información orientativa: comprueba tu caso con tu gestoría o en la Agencia Tributaria.</p>
         </article>
         <aside>
