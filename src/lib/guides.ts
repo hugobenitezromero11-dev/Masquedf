@@ -23,11 +23,11 @@ export const GUIDES: Guide[] = [
   {
     slug: "verifactu-autonomos",
     title: "Verifactu para autónomos: qué es, cuándo es obligatorio y qué tienes que hacer",
-    metaTitle: "Verifactu autónomos: qué es y cuándo es obligatorio (julio de 2027)",
+    metaTitle: "Verifactu autónomos: qué es, nueva fecha (2028) y cómo cumplir",
     description:
-      "Qué es Verifactu, a quién afecta, las fechas vigentes (1 de enero de 2027 para sociedades y 1 de julio de 2027 para autónomos) y cómo prepararte sin agobios.",
+      "Qué es Verifactu, a quién afecta, el nuevo aplazamiento al 6 de octubre de 2028 (Real Decreto-ley 43/2026) y cómo cumplir sin agobios con un programa preparado.",
     emoji: "🧾",
-    updated: "2026-12-16",
+    updated: "2026-12-18",
     minutes: 6,
     intro:
       "Verifactu es el nuevo sistema de Hacienda para que los programas de facturación no permitan manipular facturas. Si haces tus facturas con un programa, te afecta. Te contamos qué es, desde cuándo es obligatorio y qué tienes que hacer, sin tecnicismos.",
@@ -42,11 +42,13 @@ export const GUIDES: Guide[] = [
       {
         h: "Cuándo es obligatorio",
         p: [
-          "Tras el último aplazamiento (Real Decreto-ley 15/2025), las fechas vigentes a diciembre de 2026 son estas:",
+          "La obligación se ha aplazado otra vez. El Real Decreto-ley 43/2026 lleva la fecha al 6 de octubre de 2028. Ojo: un real decreto-ley tiene que convalidarlo el Congreso en 30 días hábiles; si no lo convalida, volverían las fechas anteriores.",
+          "Hasta ahora, con el Real Decreto-ley 15/2025, las fechas eran el 1 de enero de 2027 para sociedades y el 1 de julio de 2027 para autónomos. Consulta siempre la web de la Agencia Tributaria para confirmar la fecha vigente.",
         ],
         list: [
-          "1 de enero de 2027: empresas que tributan por el Impuesto sobre Sociedades.",
-          "1 de julio de 2027: autónomos que tributan por IRPF y el resto de obligados.",
+          "Fecha prevista ahora: 6 de octubre de 2028 (pendiente de convalidación).",
+          "Fechas anteriores: 1 de enero de 2027 (sociedades) y 1 de julio de 2027 (autónomos).",
+          "Puedes empezar antes de forma voluntaria: así llegas sin prisas.",
         ],
       },
       {
@@ -68,21 +70,22 @@ export const GUIDES: Guide[] = [
         h: "Qué tienes que hacer",
         list: [
           "Comprueba con tu proveedor de facturación que su programa cumplirá Verifactu antes de tu fecha.",
-          "Si cambias de programa, hazlo con margen para no tener que aprender a toda prisa en junio de 2027.",
+          "Si cambias de programa, hazlo con margen para no tener que aprender a toda prisa justo antes de la fecha.",
+          "Las facturas emitidas ya no se editan ni se borran: los errores se corrigen con una factura rectificativa.",
           "Revisa con tu gestoría si tu caso tiene alguna particularidad.",
           "Usar un programa que no cumpla puede suponer sanciones de hasta 50.000 € por ejercicio.",
         ],
       },
     ],
     cta: {
-      text: "Mientras tanto, haz tus facturas y presupuestos con IVA e IRPF calculados al céntimo.",
-      href: "/herramientas-gratis/generador-facturas",
-      label: "Generador de facturas gratis",
+      text: "Masquedf está preparado para VERI*FACTU: registro con huella encadenada, QR tributario en la cabecera, envío a la AEAT y rectificativas en un clic.",
+      href: "/verifactu",
+      label: "Ver cómo funciona en Masquedf",
     },
     faqs: [
       {
         q: "¿Verifactu es obligatorio en 2026?",
-        a: "No. Con el calendario vigente, es obligatorio desde el 1 de enero de 2027 para sociedades y desde el 1 de julio de 2027 para autónomos.",
+        a: "No. Con el Real Decreto-ley 43/2026 la fecha prevista es el 6 de octubre de 2028, pendiente de que el Congreso lo convalide. Antes era el 1 de enero de 2027 para sociedades y el 1 de julio de 2027 para autónomos.",
       },
       {
         q: "¿Tengo que enviar algo yo a Hacienda?",
@@ -90,7 +93,7 @@ export const GUIDES: Guide[] = [
       },
       {
         q: "¿Y si Hacienda vuelve a aplazarlo?",
-        a: "Ya se ha aplazado dos veces. Consulta siempre la web de la Agencia Tributaria para confirmar la fecha vigente.",
+        a: "Ya se ha aplazado varias veces. Consulta siempre la web de la Agencia Tributaria para confirmar la fecha vigente y, mientras, usa un programa que ya esté preparado."
       },
     ],
   },
