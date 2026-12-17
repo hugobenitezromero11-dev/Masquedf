@@ -13,6 +13,11 @@ import { deleteAccount } from "./actions";
 import { InviteCard } from "@/components/referrals/invite-card";
 import { REFERRAL_PERCENT_OFF, shareText } from "@/lib/referrals/rules";
 import { getReferralPanel } from "@/lib/referrals/service";
+import { VerifactuActivationForm } from "@/components/verifactu/activation-form";
+import { entorno, productor } from "@/lib/verifactu/config";
+import { envioDisponible } from "@/lib/verifactu/sender";
+import { verifactuDesde } from "@/lib/verifactu/store";
+import { formatDateTime } from "@/lib/time";
 
 export const metadata: Metadata = { title: "Mi cuenta" };
 
@@ -32,6 +37,8 @@ export default async function AccountPage({ searchParams }: PageProps<"/cuenta">
   const active = hasActiveAccess(sub);
   const isCustomer = Boolean(sub?.stripe_customer_id);
   const simulated = paymentsMode() === "mock";
+  const vfDesde = active ? await verifactuDesde(user.id).catch(() => null) : null;
+  const vfProd = productor();
   const invite = await getReferralPanel(user.id).catch((err) => {
     console.error("[invitaciones] panel", err);
     return null;
@@ -99,6 +106,31 @@ export default async function AccountPage({ searchParams }: PageProps<"/cuenta">
           Cambiar contraseña
         </Link>
       </Card>
+
+      {active && (
+        <Card id="verifactu">
+          <h2 className="font-semibold">🛡️ VERI*FACTU</h2>
+          <p className="mt-2 text-sm text-slate-600">
+            Con VERI*FACTU cada factura se registra con una huella encadenada, lleva el QR tributario y se envía al momento a la
+            Agencia Tributaria. Es la modalidad que exige el Reglamento de sistemas de facturación (RD 1007/2023).{" "}
+            <Link href="/verifactu" className="text-brand-700 underline">Más información y declaración responsable</Link>.
+          </p>
+          {vfDesde ? (
+            <div className="mt-3">
+              <Alert kind="success" title="VERI*FACTU activado">
+                Desde el {formatDateTime(vfDesde)}. Tus facturas se registran y se envían a la AEAT
+                {entorno() === "pruebas" ? " (entorno de pruebas)" : ""}.
+              </Alert>
+            </div>
+          ) : envioDisponible() ? (
+            <VerifactuActivationForm productor={vfProd.nombre ? `${vfProd.nombre} (NIF ${vfProd.nif})` : "Masquedf"} />
+          ) : (
+            <div className="mt-3">
+              <Alert kind="info" title="Muy pronto">Estamos terminando la conexión con la AEAT. Te avisaremos para activarlo con un clic.</Alert>
+            </div>
+          )}
+        </Card>
+      )}
 
       <Card>
         <h2 className="font-semibold">Tus datos</h2>

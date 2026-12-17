@@ -11,7 +11,10 @@ import type { Transaction } from "@/lib/tools/finance";
 import { parseQuarter, quarterLabel } from "@/lib/tools/fiscal";
 import { gestoriaEmailText } from "@/lib/tools/gestoria";
 import { buildQuarterZip } from "@/lib/tools/gestoria-zip";
+import { qrUrlsDeUsuario } from "@/lib/verifactu/view";
 import { newPublicToken } from "@/lib/quotes/token";
+import { activarVerifactu } from "@/lib/verifactu/store";
+import { comprobarAntesDeEmitir, estaRegistrada, MSG_INALTERABLE, trasAnular, trasEmitir } from "@/lib/verifactu/hooks";
 import {
   computeTotals,
   invoiceFromQuote,
@@ -71,23 +74,25 @@ function invoiceInput(fd: FormData) {
     vat_rate: fd.get("vat_rate"),
     irpf_rate: fd.get("irpf_rate"),
     notes: fd.get("notes") ?? "",
+    rectifica: fd.get("rectifica.number") ? { number: fd.get("rectifica.number"), issue_date: fd.get("rectifica.issue_date") ?? "" } : null,
   };
 }
 
 export async function saveInvoice(_: ActionResult, fd: FormData) {
   const editingId = fd.get("id");
-  return subscriberAction(fd, invoiceInputSchema, invoiceInput(fd), async (data, { repo }) => {
+  return subscriberAction(fd, invoiceInputSchema, invoiceInput(fd), async (data, { user, repo }) => {
     const all = await repo.list<Pick<InvoiceRow, "id" | "number">>("invoices");
     if (all.some((d) => d.number === data.number && d.id !== editingId)) {
       return { ok: false, error: "Ya existe un documento con ese número.", fieldErrors: { number: "Número repetido." } };
     }
     const totals = computeTotals(data.lines, data.vat_rate, data.irpf_rate);
-    const { tax, ...rest } = data;
-    const row = { ...rest, due_date: data.due_date || null, ...totals, updated_at: new Date().toISOString() };
+    const { tax, rectifica, ...rest } = data;
+    const row = { ...rest, ...(rectifica ? { rectifica } : {}), due_date: data.due_date || null, ...totals, updated_at: new Date().toISOString() };
     if (typeof editingId === "string" && editingId) {
       const id = idSchema.parse(editingId);
       const existing = await repo.get<InvoiceRow>("invoices", id);
       if (!existing) return { ok: false, error: "El documento no existe." };
+      if (existing.kind === "factura" && (await estaRegistrada(user.id, id))) return { ok: false, error: MSG_INALTERABLE };
       // La columna «tax» solo se escribe si hace falta: así las facturas con IVA
       // siguen guardándose aunque la migración del IGIC aún no esté aplicada.
       if (tax === "igic" || "tax" in existing) Object.assign(row, { tax });
@@ -95,23 +100,30 @@ export async function saveInvoice(_: ActionResult, fd: FormData) {
       if (!updated) return { ok: false, error: "El documento no existe." };
       return { ok: true, redirectTo: `/panel/facturas/${id}` };
     }
+    const problema = await comprobarAntesDeEmitir(user.id, { ...data, ...totals });
+    if (problema) return { ok: false, error: problema };
     const created = await repo.insert<InvoiceRow>("invoices", { ...row, ...(tax === "igic" ? { tax } : {}), status: "pendiente" });
+    await trasEmitir(user.id, created);
     return { ok: true, redirectTo: `/panel/facturas/${created.id}` };
   }, PATHS);
 }
 
 export async function setInvoiceStatus(_: ActionResult, fd: FormData) {
   const schema = z.object({ id: idSchema, status: z.string() });
-  return subscriberAction(fd, schema, { id: fd.get("id"), status: fd.get("status") }, async ({ id, status }, { repo }) => {
+  return subscriberAction(fd, schema, { id: fd.get("id"), status: fd.get("status") }, async ({ id, status }, { user, repo }) => {
     const doc = await repo.get<InvoiceRow>("invoices", id);
     if (!doc) return { ok: false, error: "El documento no existe." };
     if (!STATUSES[doc.kind].includes(status)) return { ok: false, error: "Estado no válido." };
+    const registrada = doc.kind === "factura" && (await estaRegistrada(user.id, id));
+    if (registrada && doc.status === "anulada") return { ok: false, error: "Esta factura está anulada en VERI*FACTU: no se puede reactivar. Emite una nueva." };
     await repo.update("invoices", id, { status, updated_at: new Date().toISOString() });
+    if (registrada && status === "anulada") await trasAnular(user.id, doc);
   }, PATHS);
 }
 
 export async function deleteInvoice(_: ActionResult, fd: FormData) {
-  return subscriberAction(fd, z.object({ id: idSchema }), { id: fd.get("id") }, async ({ id }, { repo }) => {
+  return subscriberAction(fd, z.object({ id: idSchema }), { id: fd.get("id") }, async ({ id }, { user, repo }) => {
+    if (await estaRegistrada(user.id, id)) return { ok: false, error: MSG_INALTERABLE };
     await repo.remove("invoices", id);
     return { ok: true, redirectTo: "/panel/facturas" };
   }, PATHS);
@@ -119,13 +131,16 @@ export async function deleteInvoice(_: ActionResult, fd: FormData) {
 
 /** Crea una factura nueva a partir de un presupuesto. */
 export async function convertQuoteToInvoice(_: ActionResult, fd: FormData) {
-  return subscriberAction(fd, z.object({ id: idSchema }), { id: fd.get("id") }, async ({ id }, { repo }) => {
+  return subscriberAction(fd, z.object({ id: idSchema }), { id: fd.get("id") }, async ({ id }, { user, repo }) => {
     const quote = await repo.get<InvoiceRow>("invoices", id);
     if (!quote || quote.kind !== "presupuesto") return { ok: false, error: "Presupuesto no encontrado." };
     const all = await repo.list<Pick<InvoiceRow, "number">>("invoices");
     const today = todayISO();
     const number = nextDocNumber(all.map((d) => d.number), "factura", Number(today.slice(0, 4)));
+    const problema = await comprobarAntesDeEmitir(user.id, { ...quote, kind: "factura", rectifica: null });
+    if (problema) return { ok: false, error: problema };
     const created = await repo.insert<InvoiceRow>("invoices", invoiceFromQuote(quote, number, today));
+    await trasEmitir(user.id, created);
     if (quote.status === "pendiente") await repo.update("invoices", id, { status: "aceptado" });
     // Si la columna existe (migración aplicada), se enlaza el presupuesto con su factura.
     if ("invoice_id" in quote) await repo.update("invoices", id, { invoice_id: created.id });
@@ -169,7 +184,9 @@ export async function sendToGestoria(_: ActionResult, fd: FormData) {
         return { ok: false, error: `Has hecho ${MAX_ENVIOS_DIA} envíos hoy. Mañana podrás enviar más (o descarga el ZIP).` };
       }
       const qt = parseQuarter(t)!;
-      const pack = await buildQuarterZip(await repo.list<InvoiceRow>("invoices"), await repo.list<Transaction>("transactions"), qt);
+      const invoices = await repo.list<InvoiceRow>("invoices");
+      const qrs = await qrUrlsDeUsuario(user.id, invoices.map((d) => d.id));
+      const pack = await buildQuarterZip(invoices, await repo.list<Transaction>("transactions"), qt, qrs);
       if (pack.zip.length > MAX_ZIP_BYTES) return { ok: false, error: "El paquete es demasiado grande para enviarlo por email. Descárgalo y compártelo con tu gestoría." };
       const label = quarterLabel(qt);
       await sendEmail({
@@ -186,4 +203,15 @@ export async function sendToGestoria(_: ActionResult, fd: FormData) {
       return { ok: true, message: `Enviado a ${email}.${user.email && user.email !== email ? " Te hemos mandado una copia." : ""}` };
     },
   );
+}
+
+/* ── VERI*FACTU ──────────────────────────────────────────────────────────── */
+
+/** Activa VERI*FACTU para el usuario (no se puede desactivar). */
+export async function enableVerifactu(_: ActionResult, fd: FormData) {
+  const schema = z.object({ ok: z.literal("on", { error: "Marca la casilla para confirmar." }) });
+  return subscriberAction(fd, schema, { ok: fd.get("ok") ?? undefined }, async (_d, { user }) => {
+    await activarVerifactu(user.id);
+    return { ok: true, message: "VERI*FACTU activado: tus próximas facturas se registrarán y enviarán a la AEAT." };
+  }, ["/cuenta", "/panel/facturas"]);
 }

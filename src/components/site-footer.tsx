@@ -14,6 +14,7 @@ export function SiteFooter() {
           <Link href="/en" hrefLang="en" className="hover:text-slate-900">English</Link>
           <Link href="/privacidad" className="hover:text-slate-900">Privacidad</Link>
           <Link href="/terminos" className="hover:text-slate-900">Términos de uso</Link>
+          <Link href="/verifactu" className="hover:text-slate-900">VERI*FACTU</Link>
           <Link href="/cookies" className="hover:text-slate-900">Cookies</Link>
           <Link href="/aviso-legal" className="hover:text-slate-900">Aviso legal</Link>
           <Link href="/contacto" className="hover:text-slate-900">Contacto</Link>

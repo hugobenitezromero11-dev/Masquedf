@@ -13,7 +13,7 @@ export type QuarterZip = { zip: Uint8Array; filename: string; files: number; fig
  * El paquete del trimestre: facturas en PDF, libro en Excel y resumen del
  * 303 y el 130 en PDF, todo en un ZIP.
  */
-export async function buildQuarterZip(invoices: InvoiceRow[], txs: Transaction[], qt: Quarter): Promise<QuarterZip> {
+export async function buildQuarterZip(invoices: InvoiceRow[], txs: Transaction[], qt: Quarter, qrUrls: Map<string, string> = new Map()): Promise<QuarterZip> {
   const figures = quarterFigures(invoices, txs, qt);
   const issued = issuedInQuarter(invoices, qt);
   const last = [...invoices].sort((a, b) => (b.created_at ?? "").localeCompare(a.created_at ?? ""))[0];
@@ -28,7 +28,7 @@ export async function buildQuarterZip(invoices: InvoiceRow[], txs: Transaction[]
     let name = pdfFileName(d);
     for (let k = 2; used.has(name); k++) name = pdfFileName(d).replace(/\.pdf$/, ` (${k}).pdf`);
     used.add(name);
-    files[`Facturas emitidas/${name}`] = await invoicePdf(d);
+    files[`Facturas emitidas/${name}`] = await invoicePdf(d, { qrUrl: qrUrls.get(d.id) });
   }
   // Los PDF y el Excel ya van comprimidos: nivel bajo para ir rápido.
   const zip = zipSync(files, { level: 1 });

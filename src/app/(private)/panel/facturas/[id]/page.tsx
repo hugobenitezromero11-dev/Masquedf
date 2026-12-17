@@ -18,6 +18,7 @@ import { ShareLink } from "@/components/quotes/share-link";
 import { appUrl } from "@/lib/env";
 import { quoteUrl } from "@/lib/quotes/token";
 import { formatDateTime } from "@/lib/time";
+import { verifactuDeFactura } from "@/lib/verifactu/view";
 
 export const metadata: Metadata = { title: "Documento" };
 
@@ -32,6 +33,8 @@ export default async function InvoicePage({ params }: PageProps<"/panel/facturas
   const isInvoice = doc.kind === "factura";
   const title = isInvoice ? "Factura" : "Presupuesto";
   const overdue = isInvoice && doc.status === "pendiente" && !!doc.due_date && doc.due_date < todayISO();
+  const vf = isInvoice ? await verifactuDeFactura(user.id, doc.id) : { regs: [], qr: null };
+  const registered = vf.regs.length > 0;
   const shared = !isInvoice && doc.public_token ? quoteUrl(appUrl(), doc.public_token) : null;
   const from = doc.issuer.trade_name || doc.issuer.name;
   const mailto = doc.client.email
@@ -53,7 +56,10 @@ export default async function InvoicePage({ params }: PageProps<"/panel/facturas
           <a href={`/api/facturas/${doc.id}/pdf`} download className="inline-flex items-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-100">
             ⬇ Descargar PDF
           </a>
-          <ButtonLink href={`/panel/facturas/${doc.id}/editar`} variant="secondary">Editar</ButtonLink>
+          {!registered && <ButtonLink href={`/panel/facturas/${doc.id}/editar`} variant="secondary">Editar</ButtonLink>}
+          {isInvoice && !doc.rectifica && (
+            <ButtonLink href={`/panel/facturas/nueva?rectificar=${doc.id}`} variant="secondary">Rectificar</ButtonLink>
+          )}
           <ButtonLink href={`/panel/facturas/nueva?duplicar=${doc.id}`} variant="secondary">Duplicar</ButtonLink>
           {mailto && (
             <a href={mailto} className="inline-flex items-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-100">
@@ -65,9 +71,9 @@ export default async function InvoicePage({ params }: PageProps<"/panel/facturas
               Convertir en factura
             </InlineAction>
           )}
-          <InlineAction action={deleteInvoice} fields={{ id: doc.id }} label={`Borrar ${doc.number}`} confirm={`¿Borrar ${doc.number}? No se puede deshacer.`} variant="ghost" className="text-red-700">
+          {!registered && <InlineAction action={deleteInvoice} fields={{ id: doc.id }} label={`Borrar ${doc.number}`} confirm={`¿Borrar ${doc.number}? No se puede deshacer.`} variant="ghost" className="text-red-700">
             Borrar
-          </InlineAction>
+          </InlineAction>}
         </div>
         <div className="flex flex-wrap items-center gap-2 text-sm">
           <span className="text-slate-600">Estado:</span>
@@ -82,6 +88,34 @@ export default async function InvoicePage({ params }: PageProps<"/panel/facturas
               </InlineAction>
             ))}
         </div>
+        {registered && (
+          <section className="rounded-2xl border border-slate-200 bg-white p-4 text-sm">
+            <h2 className="font-semibold text-slate-900">🛡️ Registro VERI*FACTU</h2>
+            <ul className="mt-2 space-y-1.5">
+              {vf.regs.map((r) => (
+                <li key={r.id} className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span className="font-medium">{r.tipo === "alta" ? "Alta" : "Anulación"}</span>
+                  <span
+                    className={
+                      r.estado === "correcto"
+                        ? "rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-800"
+                        : r.estado === "pendiente"
+                          ? "rounded-full bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-800"
+                          : "rounded-full bg-red-50 px-2 py-0.5 text-xs font-semibold text-red-800"
+                    }
+                  >
+                    {r.estado === "correcto" ? "Enviado a la AEAT" : r.estado === "pendiente" ? "Pendiente de envío" : r.estado === "aceptado_errores" ? "Aceptado con errores" : "Rechazado por la AEAT"}
+                  </span>
+                  <span className="text-xs text-slate-500">{formatDateTime(r.created_at)}</span>
+                  {r.csv && <span className="font-mono text-xs text-slate-500">CSV {r.csv}</span>}
+                  {r.error && <span className="w-full text-xs text-red-700">{r.error}</span>}
+                  <span className="w-full break-all font-mono text-[11px] text-slate-400">Huella {r.huella}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-xs text-slate-500">Las facturas registradas no se pueden editar ni borrar. Para corregirla, usa «Rectificar»; si no debió emitirse, márcala como anulada.</p>
+          </section>
+        )}
         {!isInvoice && (
           <section className="rounded-2xl border border-brand-200 bg-brand-50/50 p-4">
             {doc.accepted_at ? (
@@ -140,6 +174,8 @@ export default async function InvoicePage({ params }: PageProps<"/panel/facturas
           irpf_rate: doc.irpf_rate,
           notes: doc.notes,
           totals: doc,
+          verifactu: vf.qr,
+          rectifica: doc.rectifica ?? null,
         }}
       />
     </>

@@ -10,6 +10,7 @@ import { formatCents } from "@/lib/money";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { todayISO } from "@/lib/time";
 import { invoiceFromQuote, nextDocNumber, type InvoiceRow } from "@/lib/tools/invoice";
+import { comprobarAntesDeEmitir, trasEmitir } from "@/lib/verifactu/hooks";
 import { PUBLIC_TOKEN_RE } from "./token";
 
 /**
@@ -100,8 +101,10 @@ export async function acceptSharedQuote(token: string, name: string): Promise<Ac
   const repo = getSystemRepo(quote.user_id);
   const today = todayISO();
   let invoice: InvoiceRow | null = null;
+  // Con VERI*FACTU, si faltan datos (p. ej. el NIF) la factura la crea luego el emisor.
+  const problema = await comprobarAntesDeEmitir(quote.user_id, { ...quote, kind: "factura", rectifica: null });
   // Dos intentos por si justo a la vez se crea otra factura con el mismo número.
-  for (let attempt = 0; attempt < 2 && !invoice; attempt++) {
+  for (let attempt = 0; attempt < 2 && !invoice && !problema; attempt++) {
     try {
       const numbers = (await repo.list<Pick<InvoiceRow, "number">>("invoices")).map((d) => d.number);
       invoice = await repo.insert<InvoiceRow>("invoices", invoiceFromQuote(quote, nextDocNumber(numbers, "factura", Number(today.slice(0, 4))), today));
@@ -110,6 +113,11 @@ export async function acceptSharedQuote(token: string, name: string): Promise<Ac
     }
   }
   if (invoice) {
+    try {
+      await trasEmitir(quote.user_id, invoice);
+    } catch (err) {
+      console.error("[presupuesto] VERI*FACTU:", err);
+    }
     try {
       await repo.update("invoices", quote.id, { invoice_id: invoice.id });
     } catch (err) {

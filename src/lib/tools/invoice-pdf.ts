@@ -1,7 +1,8 @@
 /**
  * Factura o presupuesto → PDF (A4) con pdf-lib, en el servidor. Mismo aspecto
- * que la plantilla «Moderna» de la web: cabecera con el color y el logo del
- * emisor, partes, conceptos, totales, forma de pago y notas. Lo usan la
+ * que la plantilla «Moderna» de la web: emisor y logo arriba a la izquierda;
+ * título, datos del documento y QR VERI*FACTU arriba a la derecha; cliente,
+ * conceptos, totales, forma de pago, notas y pie con los datos legales. Lo usan la
  * descarga del documento, el enlace público de los presupuestos y el paquete
  * para la gestoría.
  */
@@ -12,6 +13,7 @@ import { formatDate } from "@/lib/time";
 import { lineTotalCents, TAX_LABEL, taxOf, type InvoiceLine, type InvoiceRow, type Issuer, type Party } from "./invoice";
 import { formatIban, initials, inkFor, textOn } from "./invoice-brand";
 import { issuerOf } from "./invoice-defaults";
+import { qrMatrix } from "@/lib/verifactu/qr";
 
 const A4 = { w: 595.28, h: 841.89 };
 const M = 48;
@@ -23,7 +25,10 @@ const RULE = rgb(0.89, 0.91, 0.94);
 export type PdfDoc = Pick<
   InvoiceRow,
   "kind" | "number" | "issue_date" | "due_date" | "client" | "lines" | "tax" | "vat_rate" | "irpf_rate" | "notes" | "subtotal_cents" | "vat_cents" | "irpf_cents" | "total_cents"
-> & { issuer: Partial<Issuer> & Party };
+> & { issuer: Partial<Issuer> & Party; rectifica?: { number: string; issue_date: string } | null };
+
+/** VERI*FACTU: URL del QR tributario que va al principio de la factura. */
+export type PdfOptions = { qrUrl?: string | null };
 
 const hex = (h: string): RGB => rgb(parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255);
 /** Mezcla el color con blanco (a = opacidad del color). */
@@ -47,10 +52,10 @@ function dataUrlBytes(url: string): { type: "png" | "jpeg"; bytes: Uint8Array } 
 
 const qty = (n: number) => String(n).replace(".", ",");
 
-export async function invoicePdf(d: PdfDoc): Promise<Uint8Array> {
+export async function invoicePdf(d: PdfDoc, opts: PdfOptions = {}): Promise<Uint8Array> {
   const issuer = issuerOf(d.issuer);
   const isInvoice = d.kind === "factura";
-  const title = isInvoice ? "Factura" : "Presupuesto";
+  const title = !isInvoice ? "Presupuesto" : d.rectifica ? "Factura rectificativa" : "Factura";
   const display = issuer.trade_name || issuer.name || "Tu negocio";
   const tax = TAX_LABEL[taxOf(d)];
 
@@ -91,83 +96,112 @@ export async function invoicePdf(d: PdfDoc): Promise<Uint8Array> {
   };
   const lines = (s: string, font: PDFFont, size: number, max: number) => wrap(S(font)(s), font, size, max);
   const ensure = (h: number) => {
-    if (y - h < M + 24) {
+    if (y - h < M + 36) {
       page = pdf.addPage([A4.w, A4.h]);
       y = A4.h - M;
     }
   };
 
-  /* ── Cabecera de color ─────────────────────────────────────────────── */
-  const headH = 104;
-  page.drawRectangle({ x: 0, y: A4.h - headH, width: A4.w, height: headH, color: accent });
-  let nameX = M;
-  const midY = A4.h - headH / 2;
+  /* ── Cabecera: emisor a la izquierda; título, datos y QR a la derecha ── */
+  page.drawRectangle({ x: 0, y: A4.h - 5, width: A4.w, height: 5, color: accent });
+  const top = A4.h - M + 4;
+
+  // QR tributario (VERI*FACTU): al principio de la factura, 30 mm.
+  let qrBottom = top;
+  const qrSize = opts.qrUrl ? 85 : 0;
+  if (opts.qrUrl) {
+    const m = qrMatrix(opts.qrUrl);
+    const cell = qrSize / m.length;
+    const qx = A4.w - M - qrSize;
+    text("QR tributario:", qx, top - 6, 7, B, INK);
+    const qTop = top - 12;
+    m.forEach((row, r) =>
+      row.forEach((on, c) => {
+        if (on) page.drawRectangle({ x: qx + c * cell, y: qTop - (r + 1) * cell, width: cell, height: cell, color: rgb(0, 0, 0) });
+      }),
+    );
+    const vf = "VERI*FACTU";
+    text(vf, qx + qrSize / 2 - B.widthOfTextAtSize(vf, 8) / 2, qTop - qrSize - 11, 8, B, INK);
+    qrBottom = qTop - qrSize - 14;
+  }
+
+  // Título y datos del documento.
+  const metaR = opts.qrUrl ? A4.w - M - qrSize - 18 : A4.w - M;
+  const metaW = 160;
+  let my = top - 18;
+  right(title.toUpperCase(), metaR, my, title.length > 12 ? 15 : 20, B, ink);
+  my -= 22;
+  const meta = (k: string, v: string, bold = false) => {
+    text(k, metaR - metaW, my, 8.5, R, MUTED);
+    right(v, metaR, my, bold ? 9.5 : 8.5, bold ? B : R, INK);
+    my -= 13.5;
+  };
+  meta(isInvoice ? "Nº de factura" : "Nº de presupuesto", d.number || "—", true);
+  meta("Fecha de emisión", formatDate(d.issue_date) || "—");
+  if (d.due_date) meta(isInvoice ? "Vencimiento" : "Válido hasta", formatDate(d.due_date));
+  if (d.rectifica) meta("Rectifica a", `${d.rectifica.number} (${formatDate(d.rectifica.issue_date)})`);
+
+  // Emisor.
+  const leftW = metaR - metaW - 24 - M;
+  let ly = top;
   if (logo) {
-    const box = 64;
-    const scale = Math.min((box - 12) / logo.width, (box - 12) / logo.height);
+    const scale = Math.min(150 / logo.width, 46 / logo.height, 1);
     const w = logo.width * scale;
     const h = logo.height * scale;
-    const boxW = Math.max(box, w + 12);
-    page.drawRectangle({ x: M, y: midY - box / 2, width: boxW, height: box, color: rgb(1, 1, 1) });
-    page.drawImage(logo, { x: M + (boxW - w) / 2, y: midY - h / 2, width: w, height: h });
-    nameX = M + boxW + 14;
+    page.drawImage(logo, { x: M, y: ly - h, width: w, height: h });
+    ly -= h + 16;
   } else {
-    const r = 24;
-    page.drawCircle({ x: M + r, y: midY, size: r, color: rgb(1, 1, 1), opacity: 0.2 });
+    page.drawRectangle({ x: M, y: ly - 36, width: 36, height: 36, color: accent });
     const ini = sb(initials(display));
-    page.drawText(ini, { x: M + r - B.widthOfTextAtSize(ini, 16) / 2, y: midY - 6, size: 16, font: B, color: on });
-    nameX = M + 2 * r + 14;
+    page.drawText(ini, { x: M + 18 - B.widthOfTextAtSize(ini, 13) / 2, y: ly - 22.5, size: 13, font: B, color: on });
+    ly -= 36 + 16;
   }
-  const rightW = 170;
-  const nameMax = A4.w - M - rightW - nameX - 10;
-  text(lines(display, B, 17, nameMax)[0] ?? "", nameX, midY + 2, 17, B, on);
-  const contact = [issuer.website, issuer.phone, issuer.email].filter(Boolean).join("  ·  ");
-  if (contact) text(lines(contact, R, 8, nameMax)[0] ?? "", nameX, midY - 13, 8, R, on);
-  right(title.toUpperCase().split("").join(" "), A4.w - M, midY + 14, 8, B, on);
-  right(d.number || "—", A4.w - M, midY - 8, 20, B, on);
-  y = A4.h - headH - 30;
-
-  /* ── Partes y fechas ───────────────────────────────────────────────── */
-  const colW = (width - 170 - 24) / 2;
-  const party = (label: string, p: Party | Issuer, x: number, withTrade: boolean) => {
-    let yy = y;
-    text(label.toUpperCase(), x, yy, 7.5, B, ink);
-    yy -= 15;
-    for (const l of lines(p.name || "—", B, 10.5, colW)) {
-      text(l, x, yy, 10.5, B, INK);
-      yy -= 13;
+  for (const l of lines(display, B, 12, leftW)) {
+    text(l, M, ly, 12, B, INK);
+    ly -= 14;
+  }
+  const issuerRows = [
+    issuer.trade_name && issuer.name && issuer.trade_name !== issuer.name ? issuer.name : "",
+    issuer.tax_id ? `NIF: ${issuer.tax_id}` : "",
+    ...(issuer.address ? issuer.address.split(/\r?\n/) : []),
+    [issuer.email, issuer.phone].filter(Boolean).join("  ·  "),
+    issuer.website,
+  ].filter(Boolean) as string[];
+  for (const r of issuerRows) {
+    for (const l of lines(r, R, 8.5, leftW)) {
+      text(l, M, ly, 8.5, R, BODY);
+      ly -= 11.5;
     }
-    const trade = withTrade && "trade_name" in p && p.trade_name && p.trade_name !== p.name ? p.trade_name : "";
-    const rows = [trade, p.tax_id ? `NIF/CIF: ${p.tax_id}` : "", ...(p.address ? p.address.split(/\r?\n/) : []), withTrade ? "" : p.email].filter(Boolean);
-    for (const r of rows) {
-      for (const l of lines(r, R, 9, colW)) {
-        text(l, x, yy, 9, R, BODY);
-        yy -= 12;
-      }
-    }
-    return yy;
-  };
-  const yA = party("De", issuer, M, true);
-  const yB = party(isInvoice ? "Facturar a" : "Para", d.client, M + colW + 12, false);
-  // Caja con fechas y total.
-  const boxX = A4.w - M - 170;
-  const boxTop = y + 10;
-  const boxH = d.due_date ? 92 : 78;
-  page.drawRectangle({ x: boxX, y: boxTop - boxH, width: 170, height: boxH, color: tint(issuer.color, 0.08) });
-  let by = boxTop - 18;
-  const dateRow = (k: string, v: string) => {
-    text(k, boxX + 12, by, 8.5, R, MUTED);
-    right(v, boxX + 158, by, 8.5, B, INK);
-    by -= 13;
-  };
-  dateRow("Fecha", formatDate(d.issue_date) || "—");
-  if (d.due_date) dateRow(isInvoice ? "Vencimiento" : "Válido hasta", formatDate(d.due_date));
-  by -= 4;
-  right(isInvoice ? "TOTAL A PAGAR" : "TOTAL", boxX + 158, by, 7.5, B, ink);
-  right(formatCents(d.total_cents), boxX + 158, by - 20, 17, B, INK);
-  y = Math.min(yA, yB, boxTop - boxH) - 18;
+  }
+  y = Math.min(ly, my, qrBottom) - 14;
   page.drawLine({ start: { x: M, y }, end: { x: A4.w - M, y }, thickness: 0.6, color: RULE });
-  y -= 22;
+  y -= 24;
+
+  /* ── Cliente e importe ─────────────────────────────────────────────── */
+  const cliW = width * 0.56;
+  const sumX = M + cliW + 20;
+  const sumW = A4.w - M - sumX;
+  let cy = y;
+  text((isInvoice ? "Facturar a" : "Presupuesto para").toUpperCase(), M, cy, 7.5, B, ink);
+  cy -= 16;
+  for (const l of lines(d.client.name || "—", B, 10.5, cliW)) {
+    text(l, M, cy, 10.5, B, INK);
+    cy -= 13;
+  }
+  const clientRows = [d.client.tax_id ? `NIF: ${d.client.tax_id}` : "", ...(d.client.address ? d.client.address.split(/\r?\n/) : []), d.client.email].filter(Boolean);
+  for (const r of clientRows) {
+    for (const l of lines(r, R, 9, cliW)) {
+      text(l, M, cy, 9, R, BODY);
+      cy -= 12;
+    }
+  }
+  const boxH = 62;
+  page.drawRectangle({ x: sumX, y: y + 10 - boxH, width: sumW, height: boxH, color: tint(issuer.color, 0.07) });
+  page.drawRectangle({ x: sumX, y: y + 10 - boxH, width: 3, height: boxH, color: accent });
+  text((isInvoice ? "Total a pagar" : "Importe total").toUpperCase(), sumX + 14, y - 4, 7.5, B, ink);
+  text(formatCents(d.total_cents), sumX + 14, y - 26, 18, B, INK);
+  if (d.due_date) text(`${isInvoice ? "Vence el" : "Válido hasta el"} ${formatDate(d.due_date)}`, sumX + 14, y - 41, 8, R, MUTED);
+  y = Math.min(cy, y + 10 - boxH) - 26;
 
   /* ── Conceptos ─────────────────────────────────────────────────────── */
   const cQty = A4.w - M - 210;
@@ -175,18 +209,19 @@ export async function invoicePdf(d: PdfDoc): Promise<Uint8Array> {
   const cAmount = A4.w - M - 8;
   const descMax = cQty - 40 - (M + 8);
   const tableHead = () => {
-    page.drawRectangle({ x: M, y: y - 8, width, height: 24, color: tint(issuer.color, 0.1) });
-    text("CONCEPTO", M + 8, y, 7.5, B, ink);
-    right("CANT.", cQty, y, 7.5, B, ink);
-    right("PRECIO", cPrice, y, 7.5, B, ink);
-    right("IMPORTE", cAmount, y, 7.5, B, ink);
-    y -= 28;
+    page.drawLine({ start: { x: M, y: y + 12 }, end: { x: A4.w - M, y: y + 12 }, thickness: 1.2, color: accent });
+    text("DESCRIPCIÓN", M + 8, y, 7.5, B, MUTED);
+    right("CANTIDAD", cQty, y, 7.5, B, MUTED);
+    right("PRECIO UNIT.", cPrice, y, 7.5, B, MUTED);
+    right("IMPORTE", cAmount, y, 7.5, B, MUTED);
+    page.drawLine({ start: { x: M, y: y - 8 }, end: { x: A4.w - M, y: y - 8 }, thickness: 0.6, color: RULE });
+    y -= 26;
   };
   tableHead();
   for (const l of d.lines as InvoiceLine[]) {
     const desc = lines(l.description || "Sin descripción", R, 9.5, descMax);
     const h = (desc.length - 1) * 12.5 + 22;
-    if (y - h < M + 24) {
+    if (y - h < M + 36) {
       ensure(h + 40);
       tableHead();
     }
@@ -210,12 +245,16 @@ export async function invoicePdf(d: PdfDoc): Promise<Uint8Array> {
   };
   totRow("Base imponible", formatCents(d.subtotal_cents));
   totRow(`${tax} (${d.vat_rate} %)`, formatCents(d.vat_cents));
-  if (d.irpf_rate > 0) totRow(`Retención IRPF (${d.irpf_rate} %)`, `-${formatCents(d.irpf_cents)}`);
-  y -= 10;
-  page.drawRectangle({ x: tX - 8, y: y - 10, width: A4.w - M - tX + 8, height: 28, color: accent });
-  text(isInvoice ? "Total a pagar" : "Total", tX, y, 11, B, on);
-  right(formatCents(d.total_cents), A4.w - M - 8, y, 12, B, on);
-  y -= 44;
+  if (d.irpf_rate > 0) {
+    totRow("Total factura", formatCents(d.subtotal_cents + d.vat_cents));
+    totRow(`Retención IRPF (${d.irpf_rate} %)`, formatCents(-d.irpf_cents));
+  }
+  y -= 4;
+  page.drawLine({ start: { x: tX, y: y + 6 }, end: { x: A4.w - M, y: y + 6 }, thickness: 1, color: accent });
+  y -= 12;
+  text((isInvoice ? "Total a pagar" : "Total").toUpperCase(), tX, y, 9, B, INK);
+  right(formatCents(d.total_cents), A4.w - M - 8, y - 1, 15, B, INK);
+  y -= 46;
 
   /* ── Forma de pago y notas ─────────────────────────────────────────── */
   const block = (label: string, body: string[]) => {
@@ -244,17 +283,20 @@ export async function invoicePdf(d: PdfDoc): Promise<Uint8Array> {
   ];
   block("Notas", notes);
 
-  /* ── Pie y numeración de páginas ───────────────────────────────────── */
+  /* ── Pie: datos legales del emisor y numeración ───────────────────── */
   const pages = pdf.getPages();
+  const legal = [issuer.name || display, issuer.tax_id ? `NIF ${issuer.tax_id}` : "", issuer.address.split(/\r?\n/).filter(Boolean).join(", ")].filter(Boolean).join(" · ");
   pages.forEach((p, i) => {
     if (issuer.footer) {
       const f = wrap(sr(issuer.footer), R, 7.5, width)[0] ?? "";
-      p.drawText(f, { x: (A4.w - R.widthOfTextAtSize(f, 7.5)) / 2, y: M - 8, size: 7.5, font: R, color: MUTED });
+      p.drawText(f, { x: (A4.w - R.widthOfTextAtSize(f, 7.5)) / 2, y: M - 4, size: 7.5, font: R, color: MUTED });
     }
-    if (pages.length > 1) {
-      const n = `${i + 1} / ${pages.length}`;
-      p.drawText(n, { x: A4.w - M - R.widthOfTextAtSize(n, 7.5), y: M - 22, size: 7.5, font: R, color: MUTED });
-    }
+    p.drawLine({ start: { x: M, y: M - 12 }, end: { x: A4.w - M, y: M - 12 }, thickness: 0.5, color: RULE });
+    const n = `Página ${i + 1} de ${pages.length}`;
+    const nw = R.widthOfTextAtSize(n, 7);
+    const l = wrap(sr(legal), R, 7, width - nw - 20)[0] ?? "";
+    p.drawText(l, { x: M, y: M - 24, size: 7, font: R, color: MUTED });
+    p.drawText(n, { x: A4.w - M - nw, y: M - 24, size: 7, font: R, color: MUTED });
   });
 
   return pdf.save();

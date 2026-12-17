@@ -35,7 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/en`, lastModified: now, changeFrequency: "monthly", priority: 0.7, alternates: { languages: { es: `${base}/`, en: `${base}/en` } } },
     { url: `${base}/registro`, lastModified: now, changeFrequency: "yearly", priority: 0.5 },
     { url: `${base}/contacto`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
-    ...["privacidad", "terminos", "cookies", "aviso-legal"].map((p) => ({
+    ...["privacidad", "terminos", "cookies", "aviso-legal", "verifactu"].map((p) => ({
       url: `${base}/${p}`,
       lastModified: now,
       changeFrequency: "yearly" as const,

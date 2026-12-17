@@ -124,19 +124,28 @@ export function InvoiceForm({ action, defaults }: { action: Action; defaults: In
         name="lines"
         value={JSON.stringify(lines.map(({ description, quantity, unit_price }) => ({ description, quantity, unit_price })))}
       />
+      {defaults.rectifica && (
+        <>
+          <input type="hidden" name="rectifica.number" value={defaults.rectifica.number} />
+          <input type="hidden" name="rectifica.issue_date" value={defaults.rectifica.issue_date} />
+          <Alert kind="info" title={`Factura rectificativa de ${defaults.rectifica.number}`}>
+            Las líneas en negativo anulan los importes de la factura original. Añade debajo los conceptos correctos: la rectificativa recoge solo la diferencia.
+          </Alert>
+        </>
+      )}
       {state.error && <Alert kind="error">{state.error}</Alert>}
 
       <Card className="grid gap-4 sm:grid-cols-4">
-        <fieldset className="sm:col-span-4">
+        <fieldset className="sm:col-span-4" hidden={Boolean(defaults.rectifica)}>
           <legend className="text-sm font-medium text-slate-700">Tipo de documento</legend>
           <div className="mt-2 flex gap-4">
             {(["factura", "presupuesto"] as const).map((k) => (
               <label key={k} className="flex items-center gap-2 text-sm">
-                <input type="radio" name="kind" value={k} checked={kind === k} onChange={() => setKind(k)} disabled={Boolean(defaults.id)} />
+                <input type="radio" name="kind" value={k} checked={kind === k} onChange={() => setKind(k)} disabled={Boolean(defaults.id || defaults.rectifica)} />
                 {k === "factura" ? "Factura" : "Presupuesto"}
               </label>
             ))}
-            {defaults.id && <input type="hidden" name="kind" value={kind} />}
+            {(defaults.id || defaults.rectifica) && <input type="hidden" name="kind" value={kind} />}
           </div>
         </fieldset>
         <Input name="number" label="Número" defaultValue={defaults.number} errors={errors} maxLength={40} required />
@@ -253,7 +262,7 @@ export function InvoiceForm({ action, defaults }: { action: Action; defaults: In
           <dl className="space-y-2 text-sm tabular-nums" aria-live="polite">
             <div className="flex justify-between"><dt>Base imponible</dt><dd>{formatCents(totals.subtotal_cents)}</dd></div>
             <div className="flex justify-between"><dt>{TAX_LABEL[tax]} ({vat} %)</dt><dd>{formatCents(totals.vat_cents)}</dd></div>
-            {irpf > 0 && <div className="flex justify-between"><dt>Retención IRPF ({irpf} %)</dt><dd>−{formatCents(totals.irpf_cents)}</dd></div>}
+            {irpf > 0 && <div className="flex justify-between"><dt>Retención IRPF ({irpf} %)</dt><dd>{formatCents(-totals.irpf_cents)}</dd></div>}
             <div className="flex justify-between border-t border-slate-200 pt-2 text-lg font-bold"><dt>Total</dt><dd>{formatCents(totals.total_cents)}</dd></div>
           </dl>
           <SubmitButton className="mt-4 w-full" pendingText="Guardando…">

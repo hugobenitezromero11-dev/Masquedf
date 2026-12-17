@@ -21,15 +21,18 @@ export default async function NewInvoicePage({ searchParams }: PageProps<"/panel
 
   const dup = idSchema.safeParse(sp.duplicar);
   const copyFrom = dup.success ? (all.find((d) => d.id === dup.data) ?? null) : null;
-  const kind: DocKind = copyFrom?.kind ?? (sp.tipo === "presupuesto" ? "presupuesto" : "factura");
+  const rect = idSchema.safeParse(sp.rectificar);
+  const rectifies = rect.success ? (all.find((d) => d.id === rect.data && d.kind === "factura") ?? null) : null;
+  const kind: DocKind = rectifies ? "factura" : (copyFrom?.kind ?? (sp.tipo === "presupuesto" ? "presupuesto" : "factura"));
 
   const defaults = defaultsForNew({
     kind,
-    number: nextDocNumber(all.map((d) => d.number), kind, Number(today.slice(0, 4))),
+    number: nextDocNumber(all.map((d) => d.number), kind, Number(today.slice(0, 4)), rectifies ? "R" : undefined),
     today,
     last: all[0] ?? null,
     copyFrom,
     fallbackEmail: user.email,
+    rectifies,
   });
 
   return (
@@ -38,7 +41,7 @@ export default async function NewInvoicePage({ searchParams }: PageProps<"/panel
         <Link href="/panel/facturas" className="text-brand-700 underline">← Facturas y presupuestos</Link>
       </p>
       <PageHeader
-        title={copyFrom ? `Duplicar ${copyFrom.number}` : kind === "factura" ? "Nueva factura" : "Nuevo presupuesto"}
+        title={rectifies ? `Rectificar ${rectifies.number}` : copyFrom ? `Duplicar ${copyFrom.number}` : kind === "factura" ? "Nueva factura" : "Nuevo presupuesto"}
         description="Los totales se calculan solos. Tus datos de emisor se recuerdan para la próxima vez."
       />
       <InvoiceForm action={saveInvoice} defaults={defaults} />

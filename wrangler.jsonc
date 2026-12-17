@@ -28,9 +28,14 @@
     "cpu_ms": 60000
   },
   // Emails automáticos (bienvenida, recordatorios…): cada hora, en el minuto 17.
+  // VERI*FACTU: reintento de registros pendientes cada 5 minutos.
   "triggers": {
-    "crons": ["17 * * * *"]
+    "crons": ["17 * * * *", "*/5 * * * *"]
   },
+  // VERI*FACTU: certificado electrónico para hablar con la AEAT. Súbelo con
+  // `npx wrangler mtls-certificate upload --cert cert.pem --key key.pem --name aeat`
+  // y descomenta esto con el id que te devuelva:
+  // "mtls_certificates": [{ "binding": "AEAT_CERT", "certificate_id": "<id>" }],
   "observability": {
     "enabled": true
   },

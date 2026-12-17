@@ -4,6 +4,7 @@ import { getRepo } from "@/lib/data/repo";
 import { invoicePdf, pdfFileName } from "@/lib/tools/invoice-pdf";
 import type { InvoiceRow } from "@/lib/tools/invoice";
 import { idSchema } from "@/lib/validation/common";
+import { verifactuDeFactura } from "@/lib/verifactu/view";
 
 /** PDF de una factura o presupuesto propio. */
 export async function GET(_: Request, { params }: RouteContext<"/api/facturas/[id]/pdf">) {
@@ -13,7 +14,8 @@ export async function GET(_: Request, { params }: RouteContext<"/api/facturas/[i
   if (!id.success) return NextResponse.json({ error: "not_found" }, { status: 404 });
   const doc = await (await getRepo(access.user.id)).get<InvoiceRow>("invoices", id.data);
   if (!doc) return NextResponse.json({ error: "not_found" }, { status: 404 });
-  return new NextResponse((await invoicePdf(doc)) as unknown as BodyInit, {
+  const { qr } = await verifactuDeFactura(access.user.id, doc.id);
+  return new NextResponse((await invoicePdf(doc, { qrUrl: qr?.url })) as unknown as BodyInit, {
     headers: {
       "Content-Type": "application/pdf",
       "Content-Disposition": `attachment; filename="${pdfFileName(doc)}"`,

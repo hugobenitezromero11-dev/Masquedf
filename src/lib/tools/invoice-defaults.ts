@@ -16,6 +16,8 @@ export type InvoiceFormDefaults = {
   vat_rate: number;
   irpf_rate: number;
   notes: string;
+  /** Solo en rectificativas: la factura que se corrige. */
+  rectifica?: { number: string; issue_date: string } | null;
 };
 
 const emptyParty: Party = { name: "", tax_id: "", address: "", email: "" };
@@ -62,8 +64,11 @@ export function defaultsForNew(opts: {
   last?: InvoiceRow | null;
   copyFrom?: InvoiceRow | null;
   fallbackEmail: string;
+  /** Rectificativa de esta factura: copia sus datos y niega sus líneas. */
+  rectifies?: InvoiceRow | null;
 }): InvoiceFormDefaults {
-  const { kind, number, today, last, copyFrom, fallbackEmail } = opts;
+  const { kind, number, today, last, fallbackEmail, rectifies } = opts;
+  const copyFrom = rectifies ?? opts.copyFrom;
   return {
     kind,
     number,
@@ -71,10 +76,19 @@ export function defaultsForNew(opts: {
     due_date: addDays(today, 30),
     issuer: issuerOf(copyFrom?.issuer ?? last?.issuer ?? { ...emptyParty, email: fallbackEmail }),
     client: copyFrom?.client ?? emptyParty,
-    lines: copyFrom ? defaultsFromDoc(copyFrom).lines : [],
+    lines: rectifies
+      ? rectifies.lines.map((l) => ({
+          description: `Anula: ${l.description}`.slice(0, 300),
+          quantity: String(l.quantity).replace(".", ","),
+          unit_price: centsToInput(-l.unit_price_cents),
+        }))
+      : copyFrom
+        ? defaultsFromDoc(copyFrom).lines
+        : [],
     tax: taxOf(copyFrom ?? last ?? {}),
     vat_rate: copyFrom?.vat_rate ?? last?.vat_rate ?? 21,
     irpf_rate: copyFrom?.irpf_rate ?? last?.irpf_rate ?? 15,
-    notes: copyFrom?.notes ?? last?.notes ?? "",
+    notes: rectifies ? `Rectifica la factura ${rectifies.number} del ${rectifies.issue_date.split("-").reverse().join("/")}. Motivo: ` : (copyFrom?.notes ?? last?.notes ?? ""),
+    rectifica: rectifies ? { number: rectifies.number, issue_date: rectifies.issue_date } : null,
   };
 }

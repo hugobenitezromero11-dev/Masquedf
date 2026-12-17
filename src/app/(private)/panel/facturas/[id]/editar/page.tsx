@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { estaRegistrada } from "@/lib/verifactu/hooks";
 import { InvoiceForm } from "@/components/invoice-form";
 import { PageHeader } from "@/components/ui";
 import { requireSubscriber } from "@/lib/auth/guards";
@@ -19,6 +20,8 @@ export default async function EditInvoicePage({ params }: PageProps<"/panel/fact
   if (!parsed.success) notFound();
   const doc = await (await getRepo(user.id)).get<InvoiceRow>("invoices", parsed.data);
   if (!doc) notFound();
+  // Las facturas registradas en VERI*FACTU son inalterables.
+  if (doc.kind === "factura" && (await estaRegistrada(user.id, doc.id))) redirect(`/panel/facturas/${doc.id}`);
   return (
     <>
       <p className="mb-2 text-sm">

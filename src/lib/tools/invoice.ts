@@ -57,9 +57,9 @@ export function computeTotals(lines: InvoiceLine[], vatRate: number, irpfRate: n
   return { subtotal_cents: subtotal, vat_cents: vat, irpf_cents: irpf, total_cents: subtotal + vat - irpf };
 }
 
-/** Siguiente número correlativo: F-2026-0001 / P-2026-0001. */
-export function nextDocNumber(existing: string[], kind: DocKind, year: number): string {
-  const prefix = `${kind === "factura" ? "F" : "P"}-${year}-`;
+/** Siguiente número correlativo: F-2026-0001 / P-2026-0001 (y R-2026-0001 para rectificativas). */
+export function nextDocNumber(existing: string[], kind: DocKind, year: number, serie?: "R"): string {
+  const prefix = `${serie ?? (kind === "factura" ? "F" : "P")}-${year}-`;
   const max = existing
     .filter((n) => n.startsWith(prefix))
     .map((n) => Number.parseInt(n.slice(prefix.length), 10))
@@ -109,6 +109,11 @@ export const invoiceInputSchema = z
       error: "Retención no válida.",
     }),
     notes: text(2000),
+    /** Factura rectificativa: número y fecha de la factura que corrige. */
+    rectifica: z
+      .object({ number: text(40).min(1), issue_date: z.iso.date() })
+      .nullable()
+      .default(null),
   })
   .refine((d) => TAX_RATES[d.tax].includes(d.vat_rate), {
     path: ["vat_rate"],
@@ -121,7 +126,9 @@ export const invoiceInputSchema = z
 
 export type InvoiceInput = z.infer<typeof invoiceInputSchema>;
 
-export type InvoiceRow = Omit<InvoiceInput, "tax"> & {
+export type InvoiceRow = Omit<InvoiceInput, "tax" | "rectifica"> & {
+    /** Solo en facturas rectificativas. */
+    rectifica?: InvoiceInput["rectifica"];
     /** Falta en los documentos creados antes de añadir el IGIC: usa taxOf(). */
     tax?: TaxKind;
     /** Presupuestos: enlace público, aceptación y factura creada al aceptarlo. */
