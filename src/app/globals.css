@@ -135,3 +135,10 @@ body:has(main[data-embed]) > footer,
 body:has(main[data-embed]) > a[href="#contenido"] {
   display: none;
 }
+
+/* Barra fija «Prueba gratis» en el móvil: hueco abajo para que no tape el pie. */
+@media (max-width: 639px) {
+  body:has(#barra-prueba) {
+    padding-bottom: 7rem;
+  }
+}
