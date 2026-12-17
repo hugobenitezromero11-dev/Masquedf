@@ -4,6 +4,7 @@ import { ButtonLink } from "./ui";
 import { getCurrentUser } from "@/lib/auth/service";
 import { authMode, signupsOpen } from "@/lib/env";
 import { LogoutButton } from "./logout-button";
+import { AnnouncementBar } from "./announcement-bar";
 
 export function Logo({ href = "/" }: { href?: string }) {
   return (
@@ -23,6 +24,8 @@ export function Logo({ href = "/" }: { href?: string }) {
 export async function SiteHeader() {
   const user = authMode() === "unconfigured" ? null : await getCurrentUser();
   return (
+    <>
+    <AnnouncementBar />
     <header className="no-print sticky top-0 z-40 border-b border-slate-200/70 bg-white/75 backdrop-blur-xl supports-[backdrop-filter]:bg-white/65">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
         <Logo href={user ? "/panel" : "/"} />
@@ -47,5 +50,6 @@ export async function SiteHeader() {
         </nav>
       </div>
     </header>
+    </>
   );
 }

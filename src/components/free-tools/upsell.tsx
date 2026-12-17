@@ -3,8 +3,11 @@ import { BRAND } from "@/lib/brand";
 import { TRIAL_DAYS } from "@/lib/billing/trial";
 
 const PERKS = [
+  "🛡️ Preparado para VERI*FACTU",
   "✨ Asistente con IA",
   "🧾 Facturas con tu logo en PDF",
+  "✍️ Presupuestos que se aceptan con un clic",
+  "📦 Envío a tu gestoría",
   "📊 Gastos e ingresos",
   "✅ Tareas y hábitos",
   "🔁 Conversor de 26 formatos",
@@ -22,7 +25,7 @@ export function Upsell({ open, priceLabel, from }: { open: boolean; priceLabel: 
       <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-200">{BRAND.name}</p>
       <h2 className="mt-2 font-display text-2xl font-bold sm:text-3xl">Esto y más de 20 herramientas, en un solo sitio</h2>
       <p className="mt-2 max-w-2xl text-brand-100/85">
-        Guarda tus cálculos, haz facturas, controla tus gastos y pídele lo que quieras al asistente con IA. En el móvil y en el ordenador.
+        Guarda tus cálculos, haz facturas preparadas para VERI*FACTU, controla tus gastos y pídele lo que quieras al asistente con IA. En el móvil y en el ordenador.
       </p>
       <ul className="mt-5 flex flex-wrap gap-2">
         {PERKS.map((p) => (

@@ -4,6 +4,10 @@ import { TRIAL_DAYS } from "@/lib/billing/trial";
 /** Preguntas frecuentes de la portada (también van a Google como datos estructurados). */
 export const LANDING_FAQ = [
   {
+    q: "¿Masquedf cumple con VERI*FACTU?",
+    a: "Sí, está preparado: cada factura se registra con una huella encadenada, lleva el código QR tributario en la cabecera y queda listo para enviarse a la Agencia Tributaria (lo activas desde «Mi cuenta»), como pide el Reglamento de sistemas de facturación (RD 1007/2023). Las facturas emitidas no se pueden cambiar: se corrigen con una factura rectificativa en un clic. En la página VERI*FACTU tienes la declaración responsable del sistema.",
+  },
+  {
     q: "¿Qué puedo hacer con el asistente con IA?",
     a: `Pedirle lo que necesites, escribiendo o dictando: emails, respuestas a clientes y reseñas, correcciones, traducciones, resúmenes, planes paso a paso, ideas para redes o recetas. Con un toque conviertes su respuesta en tareas o la guardas en tus notas. Está incluido en tu suscripción, sin coste extra, con hasta ${LIMITE_DIA} mensajes al día. Revisa siempre lo importante: la IA puede equivocarse.`,
   },

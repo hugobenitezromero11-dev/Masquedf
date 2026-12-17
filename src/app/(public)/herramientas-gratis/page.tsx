@@ -60,6 +60,8 @@ export default async function FreeToolsIndex() {
         <h2 id="novedades" className="font-display text-2xl font-bold text-slate-900">Más para autónomos, gratis</h2>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
+            { href: "/verifactu", emoji: "🛡️", title: "Preparado para VERI*FACTU", text: "Registro con huella, QR tributario y envío a Hacienda en tus facturas, con la suscripción." },
+            { href: "/novedades", emoji: "🆕", title: "Novedades de Masquedf", text: "Presupuestos que se aceptan con un clic, envío a la gestoría y asistente con tus datos." },
             { href: "/modelo-factura", emoji: "🧾", title: "34 modelos de factura por profesión", text: "Peluqueros, entrenadores, reformas, psicólogos y más, con su IVA y retención." },
             { href: "/herramientas-gratis/generador-facturas", emoji: "🏝️", title: "Facturas con IGIC para Canarias", text: "En el generador, elige IGIC y el tipo del 7 %, 3 % o 0 %." },
             { href: "/guias", emoji: "📚", title: "Guías para autónomos", text: "IGIC en Canarias, la Renta, la factura rectificativa y la retención de IRPF." },

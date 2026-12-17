@@ -13,6 +13,9 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 /* ---------- Cinta de ventajas en movimiento ---------- */
 
 const PERKS = [
+  "Preparado para VERI*FACTU",
+  "Presupuestos que se aceptan con un clic",
+  "Envío a tu gestoría",
   "Asistente con IA incluido",
   "Escribe, traduce y resume con IA",
   "Facturas con tu logo",

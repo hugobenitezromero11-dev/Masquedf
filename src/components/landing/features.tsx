@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type ComponentType, type PointerEvent, type ReactNode, type SVGProps } from "react";
-import { IconCalc, IconChart, IconChat, IconCheck, IconConvert, IconInvoice, IconMic, IconNote, IconSparkles, IconTable } from "@/components/icons";
+import { IconBox, IconCalc, IconChart, IconChat, IconCheck, IconConvert, IconInvoice, IconMic, IconNote, IconShield, IconSparkles, IconTable } from "@/components/icons";
 import { LIMITE_DIA } from "@/lib/ia/shared";
 import { CountUp } from "./count-up";
 import { staggerChild, staggerParent } from "./reveal";
@@ -589,9 +589,79 @@ function AiCard() {
   );
 }
 
+/* ---------- VERI*FACTU ---------- */
+
+function VerifactuDemo() {
+  const ref = useRef<HTMLDivElement>(null);
+  const step = useLoop(4, 1300, ref);
+  const regs = [
+    { n: "F-2026-0041", h: "3C46…2F60" },
+    { n: "F-2026-0042", h: "F7B9…2B97" },
+    { n: "R-2026-0001", h: "1775…0C68" },
+  ];
+  // Patrón fijo con aspecto de QR (decorativo).
+  const qr = "1110111010100111011101001010110011100111101010010110111011101011001010111001011101011";
+  return (
+    <div ref={ref} aria-hidden="true" className="mt-6 grid gap-4 sm:grid-cols-[auto_1fr] sm:items-center">
+      <div className="mx-auto w-28 rounded-xl border border-slate-200 bg-white p-2.5 text-center shadow-sm">
+        <p className="text-left text-[9px] font-semibold text-slate-600">QR tributario:</p>
+        <div className="mt-1 grid grid-cols-9 gap-px">
+          {qr.slice(0, 81).split("").map((c, i) => (
+            <span key={i} className={`aspect-square ${c === "1" ? "bg-slate-900" : "bg-white"}`} />
+          ))}
+        </div>
+        <p className="mt-1 text-[10px] font-bold tracking-wide text-slate-900">VERI*FACTU</p>
+      </div>
+      <ol className="space-y-2">
+        {regs.map((r, i) => {
+          const sent = step > i;
+          return (
+            <li key={r.n} className="flex items-center justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50 px-3 py-2 text-xs">
+              <span className="min-w-0">
+                <span className="block font-semibold text-slate-800">{r.n}</span>
+                <span className="block font-mono text-[10px] text-slate-400">huella {r.h}</span>
+              </span>
+              <motion.span
+                initial={false}
+                animate={{ backgroundColor: sent ? "#d1fae5" : "#f1f5f9", color: sent ? "#047857" : "#64748b" }}
+                className="shrink-0 rounded-full px-2 py-0.5 font-semibold"
+              >
+                {sent ? "✓ Enviado a la AEAT" : "Registrando…"}
+              </motion.span>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  );
+}
+
+/* ---------- Gestoría ---------- */
+
+function GestoriaDemo() {
+  const ref = useRef<HTMLDivElement>(null);
+  const step = useLoop(5, 900, ref);
+  const files = ["📄 Facturas emitidas (12 PDF)", "📊 Ingresos y gastos.xlsx", "🧮 Resumen 303 y 130.pdf"];
+  return (
+    <div ref={ref} aria-hidden="true" className="mt-6 rounded-2xl border border-slate-100 bg-slate-50 p-3 text-xs">
+      <p className="font-semibold text-slate-800">📦 4T 2026.zip</p>
+      <ul className="mt-2 space-y-1.5">
+        {files.map((f, i) => (
+          <motion.li key={f} initial={false} animate={{ opacity: step > i ? 1 : 0.25, x: step > i ? 0 : -6 }} className="rounded-lg bg-white px-2 py-1.5 text-slate-700 shadow-sm">
+            {f}
+          </motion.li>
+        ))}
+      </ul>
+      <motion.p initial={false} animate={{ opacity: step >= 4 ? 1 : 0 }} className="mt-2 font-semibold text-emerald-700">
+        ✓ Enviado a tu gestoría
+      </motion.p>
+    </div>
+  );
+}
+
 /* ---------- Rejilla ---------- */
 
-export function Features() {
+export function Features({ verifactuListo = false }: { verifactuListo?: boolean }) {
   const cards = [
     {
       span: "lg:col-span-6",
@@ -607,7 +677,7 @@ export function Features() {
       icon: IconInvoice,
       tint: "bg-brand-50 text-brand-600",
       title: "Facturas y presupuestos",
-      text: "Con tu logo y tus colores, en tres diseños profesionales. IVA e IRPF calculados al céntimo, numeración automática y PDF listo para enviar.",
+      text: "Con tu logo y tus colores, en tres diseños profesionales. IVA e IRPF al céntimo, numeración automática y PDF. Tus presupuestos, tu cliente los acepta con un clic y se convierten solos en factura.",
       demo: <InvoiceDemo />,
     },
     {
@@ -665,6 +735,22 @@ export function Features() {
       title: "Utilidades para el día a día",
       text: "Para tu negocio y para ti: QR de tu wifi, fotos que pesan menos, el MP3 de tus vídeos, contraseñas seguras y gastos compartidos con amigos.",
       demo: <UtilitiesDemo />,
+    },
+    {
+      span: "lg:col-span-4",
+      icon: IconShield,
+      tint: "bg-slate-900 text-white",
+      title: verifactuListo ? "VERI*FACTU incluido" : "Preparado para VERI*FACTU",
+      text: `Cada factura con su registro y huella encadenada, el QR tributario y el envío a Hacienda. Sin editar a escondidas: se corrige con una rectificativa en un clic.${verifactuListo ? "" : " Activación muy pronto."}`,
+      demo: <VerifactuDemo />,
+    },
+    {
+      span: "lg:col-span-2",
+      icon: IconBox,
+      tint: "bg-teal-50 text-teal-600",
+      title: "Envíalo a la gestoría",
+      text: "Facturas en PDF, Excel de ingresos y gastos y resumen del 303 y el 130, en un ZIP o por email.",
+      demo: <GestoriaDemo />,
     },
     {
       span: "lg:col-span-6 xl:col-span-6",

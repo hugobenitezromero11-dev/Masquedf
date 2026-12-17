@@ -10,6 +10,7 @@ import { Hero } from "@/components/landing/hero";
 import { HomeVideo } from "@/components/landing/home-video";
 import { TrialVideo } from "@/components/landing/trial-video";
 import { Features } from "@/components/landing/features";
+import { envioDisponible } from "@/lib/verifactu/sender";
 import { LandingMotion, Reveal } from "@/components/landing/reveal";
 import { Faq, FinalCta, Marquee, PricingCard, Steps } from "@/components/landing/sections";
 
@@ -73,9 +74,9 @@ export default async function LandingPage() {
           id="modulos"
           kicker="Más de 20 herramientas"
           title="Todo lo que usas a diario, en una sola cuenta"
-          text={`Deja de saltar entre aplicaciones. ${BRAND.name} reúne lo esencial para tu negocio y para tu día a día, y ahora con un asistente de inteligencia artificial incluido.`}
+          text={`Deja de saltar entre aplicaciones. ${BRAND.name} reúne lo esencial para tu negocio y para tu día a día: facturas preparadas para VERI*FACTU, envío a tu gestoría y un asistente de inteligencia artificial incluido.`}
         />
-        <Features />
+        <Features verifactuListo={envioDisponible()} />
       </section>
 
       <section aria-labelledby="gratis" className="mx-auto max-w-6xl px-4 pb-24">

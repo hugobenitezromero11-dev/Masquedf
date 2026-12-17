@@ -86,6 +86,30 @@ export default async function PanelPage({ searchParams }: PageProps<"/panel">) {
   return (
     <>
       <Dashboard d={data} />
+      <section aria-labelledby="novedades-panel" className="mx-auto mt-6 max-w-6xl rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="novedades-panel" className="font-display text-lg font-bold text-slate-900">🆕 Novedades</h2>
+          <Link href="/novedades" className="text-sm font-semibold text-brand-700 hover:underline">Ver todas →</Link>
+        </div>
+        <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { href: "/cuenta#verifactu", emoji: "🛡️", t: "VERI*FACTU", d: "Registro, QR tributario y envío a Hacienda." },
+            { href: "/panel/facturas", emoji: "✍️", t: "Presupuestos con un clic", d: "Comparte el enlace y tu cliente lo acepta." },
+            { href: "/panel/facturas#gestoria", emoji: "📦", t: "Envíalo a la gestoría", d: "ZIP con facturas, Excel y 303/130." },
+            { href: "/panel/asistente", emoji: "📊", t: "Asistente con tus datos", d: "Pregunta por tu IVA o tus cobros." },
+          ].map((n) => (
+            <li key={n.t}>
+              <Link href={n.href} className="flex h-full gap-3 rounded-xl bg-slate-50 p-3 transition hover:bg-brand-50">
+                <span aria-hidden="true" className="text-xl">{n.emoji}</span>
+                <span>
+                  <span className="block text-sm font-semibold text-slate-900">{n.t}</span>
+                  <span className="block text-xs text-slate-600">{n.d}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
       <Link
         href="/cuenta#invita"
         data-track="Panel → invitar"
