@@ -18,7 +18,7 @@ export default async function AsistentePage() {
           Asistente IA <span className="align-middle text-base font-semibold text-fuchsia-600">✨ incluido</span>
         </h1>
         <p className="mt-1 text-slate-600">
-          Escribe emails, corrige textos, resume documentos, saca ideas y planes… y guárdalo en tus notas o tareas con un toque.
+          Pregúntale por tus números («¿cuánto IVA llevo?», «¿quién me debe dinero?») o pídele emails, resúmenes e ideas… y guárdalo en tus notas o tareas con un toque.
         </p>
       </div>
       {iaConfigured() || iaSimulated() ? (

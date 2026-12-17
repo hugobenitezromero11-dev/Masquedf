@@ -9,6 +9,8 @@ export const MAX_CHARS = 6000;
 export const MAX_HISTORIAL = 8;
 
 export const chatSchema = z.object({
+  /** «Con mis datos»: el asistente recibe un resumen de facturas y gastos. */
+  datos: z.boolean().optional(),
   messages: z
     .array(
       z.object({
@@ -49,6 +51,16 @@ export const PRESETS = [
   { emoji: "🍳", label: "Receta con lo que tengo", text: "Dame una receta fácil con estos ingredientes: " },
   { emoji: "🗓️", label: "Organizar mi semana", text: "Ayúdame a organizar mi semana. Esto es lo que tengo que hacer: " },
   { emoji: "🎁", label: "Ideas de regalo", text: "Dame ideas de regalo para (edad, gustos y presupuesto): " },
+] as const;
+
+/** Preguntas sobre tus números (con «Con mis datos» activado). */
+export const DATA_PRESETS = [
+  { emoji: "🧾", label: "¿Cuánto IVA llevo este trimestre?", text: "¿Cuánto IVA llevo este trimestre y cuánto me tocaría pagar en el 303?" },
+  { emoji: "💸", label: "¿Quién me debe dinero?", text: "¿Quién me debe dinero? Ordénalo por lo más urgente." },
+  { emoji: "📈", label: "¿Gané más que el año pasado?", text: "¿Estoy ganando más que el año pasado a estas alturas?" },
+  { emoji: "🏛️", label: "¿Cuánto pagaré del 130?", text: "¿Cuánto me saldría el modelo 130 este trimestre y por qué?" },
+  { emoji: "⭐", label: "Mis mejores clientes", text: "¿Cuáles son mis mejores clientes este año?" },
+  { emoji: "📅", label: "Mi mejor mes", text: "¿Cuál ha sido mi mejor mes este año y cuál el peor?" },
 ] as const;
 
 /**

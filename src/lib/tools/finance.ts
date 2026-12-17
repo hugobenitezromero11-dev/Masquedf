@@ -5,6 +5,8 @@ export type Transaction = {
   category: string;
   date: string; // YYYY-MM-DD
   description: string;
+  /** Tipo de IVA incluido en el importe de un gasto (0 o ausente: sin IVA indicado). */
+  vat_rate?: number | null;
 };
 
 export type Investment = {
@@ -28,6 +30,9 @@ export const EXPENSE_CATEGORIES = [
   "Comidas",
   "Otros",
 ];
+/** Tipos de IVA que se pueden indicar en un gasto (0 = sin IVA o no lo sé). */
+export const EXPENSE_VAT_RATES = [0, 21, 10, 4] as const;
+
 export const INCOME_CATEGORIES = ["Ventas", "Servicios", "Intereses y dividendos", "Otros"];
 
 export type MonthSummary = { month: string; income: number; expenses: number; balance: number };

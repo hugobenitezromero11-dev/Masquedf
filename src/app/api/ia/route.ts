@@ -2,6 +2,11 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getSubscriberOrNull } from "@/lib/auth/guards";
 import { appUrl } from "@/lib/env";
 import { chatSchema, LIMITE_DIA, LIMITE_MES, trimHistory } from "@/lib/ia/shared";
+import { getRepo } from "@/lib/data/repo";
+import { buildFiscalContext } from "@/lib/ia/fiscal-context";
+import { todayISO } from "@/lib/time";
+import type { Transaction } from "@/lib/tools/finance";
+import type { InvoiceRow } from "@/lib/tools/invoice";
 import { iaConfigured, iaSimulated, recordUsage, reserveMessage, streamAnswer } from "@/lib/ia/server";
 
 export const maxDuration = 60;
@@ -51,11 +56,20 @@ export async function POST(request: NextRequest) {
   }
 
   const messages = trimHistory(parsed.data.messages);
+  let context: string | undefined;
+  if (parsed.data.datos) {
+    try {
+      const repo = await getRepo(userId);
+      context = buildFiscalContext(await repo.list<InvoiceRow>("invoices"), await repo.list<Transaction>("transactions"), todayISO());
+    } catch (e) {
+      console.error("[ia] no se pudieron leer los datos:", e);
+    }
+  }
   const encoder = new TextEncoder();
   const body = new ReadableStream<Uint8Array>({
     async start(controller) {
       try {
-        const res = await streamAnswer(messages, (t) => controller.enqueue(encoder.encode(t)));
+        const res = await streamAnswer(messages, (t) => controller.enqueue(encoder.encode(t)), context);
         // Si falló, el mensaje no cuenta para el tope.
         await recordUsage(userId, res.input, res.output, res.failed);
       } catch (e) {

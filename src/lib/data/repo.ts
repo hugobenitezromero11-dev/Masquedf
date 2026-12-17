@@ -2,6 +2,7 @@ import "server-only";
 import crypto from "node:crypto";
 import { authMode, ConfigError } from "@/lib/env";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { mockCollection, mockWrite, type Row } from "@/lib/mock/db";
 
 /**
@@ -116,8 +117,9 @@ function mockRepo(userId: string): Repo {
   };
 }
 
-async function supabaseRepo(userId: string): Promise<Repo> {
-  const db = await createSupabaseServerClient();
+type Db = Awaited<ReturnType<typeof createSupabaseServerClient>> | ReturnType<typeof createSupabaseAdminClient>;
+
+function supabaseRepo(userId: string, db: Db): Repo {
   const fail = (table: string, error: { message: string }) => {
     throw new Error(`[repo] ${table}: ${error.message}`);
   };
@@ -172,7 +174,19 @@ async function supabaseRepo(userId: string): Promise<Repo> {
 
 export async function getRepo(userId: string): Promise<Repo> {
   const mode = authMode();
-  if (mode === "supabase") return supabaseRepo(userId);
+  if (mode === "supabase") return supabaseRepo(userId, await createSupabaseServerClient());
+  if (mode === "mock") return mockRepo(userId);
+  throw new ConfigError("Supabase");
+}
+
+/**
+ * Repositorio del sistema para un usuario, sin su sesión (salta el RLS con la
+ * clave de servicio). Solo para acciones públicas muy acotadas, como aceptar
+ * un presupuesto desde su enlace. Sigue filtrando siempre por user_id.
+ */
+export function getSystemRepo(userId: string): Repo {
+  const mode = authMode();
+  if (mode === "supabase") return supabaseRepo(userId, createSupabaseAdminClient());
   if (mode === "mock") return mockRepo(userId);
   throw new ConfigError("Supabase");
 }

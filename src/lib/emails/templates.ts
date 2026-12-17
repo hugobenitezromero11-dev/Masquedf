@@ -14,7 +14,7 @@ const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-function layout(o: { base: string; pre: string; title: string; paras: string[]; btn: string; url: string; unsubscribe: string; extra?: string; note?: string }) {
+function layout(o: { base: string; pre: string; title: string; paras: string[]; btn: string; url: string; unsubscribe?: string; extra?: string; note?: string }) {
   const body = o.paras.map((p) => `<p style="margin:0 0 14px;font-size:16px;line-height:1.6;color:#374151">${p}</p>`).join("");
   const note = o.note
     ? `<tr><td style="padding:18px 40px 0"><p style="margin:0;padding:14px 16px;background:#f5f3ff;border-radius:10px;font-size:13px;line-height:1.5;color:#4c1d95">${o.note}</p></td></tr>`
@@ -39,7 +39,7 @@ ${note}
 <tr><td align="center" style="padding:26px 20px 0;font-size:12px;line-height:1.7;color:#9ca3af">
 <strong style="color:#6b7280">Masquedf</strong> · tu oficina de autónomo en un solo sitio<br>Málaga, España<br>
 <a href="${o.base}" style="color:#6366f1;text-decoration:none">masquedf.es</a> &nbsp;·&nbsp; <a href="${o.base}/contacto" style="color:#6366f1;text-decoration:none">Contacto</a> &nbsp;·&nbsp; <a href="${o.base}/privacidad" style="color:#6366f1;text-decoration:none">Privacidad</a><br>
-<span style="color:#b0b4bd">Recibes este correo porque tienes una cuenta en Masquedf. <a href="${o.unsubscribe}" style="color:#9ca3af;text-decoration:underline">No quiero recibir más emails como este</a>.</span></td></tr>
+<span style="color:#b0b4bd">${o.unsubscribe ? `Recibes este correo porque tienes una cuenta en Masquedf. <a href="${o.unsubscribe}" style="color:#9ca3af;text-decoration:underline">No quiero recibir más emails como este</a>.` : "Recibes este aviso porque usas Masquedf."}</span></td></tr>
 </table></td></tr></table></body></html>`;
 }
 
@@ -112,3 +112,15 @@ export function renderEmail(kind: EmailKind, o: { base: string; unsubscribe: str
   const text = [title, "", ...paras.map((p) => plain(p.replace(/<br>/g, "\n"))), "", `${btn}: ${url}`, "", `Darte de baja de estos emails: ${unsubscribe}`].join("\n");
   return { subject, html, text };
 }
+
+/**
+ * Avisos puntuales (un presupuesto aceptado…). Mismo diseño que los
+ * automáticos; el texto llega ya escapado por quien llama (usa esc()).
+ */
+export function renderNotice(o: { base: string; subject: string; pre: string; title: string; paras: string[]; btn: string; url: string; note?: string }): RenderedEmail {
+  const html = layout({ base: o.base, pre: o.pre, title: o.title, paras: o.paras, btn: o.btn, url: o.url, note: o.note });
+  const text = [plain(o.title), "", ...o.paras.map((p) => plain(p.replace(/<br>/g, "\n"))), "", `${o.btn}: ${o.url}`].join("\n");
+  return { subject: o.subject, html, text };
+}
+
+export { esc as escapeHtml };

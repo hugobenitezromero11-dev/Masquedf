@@ -14,9 +14,9 @@ const GRID = rgb(0.8, 0.83, 0.88);
 const HEAD_BG = rgb(0.95, 0.96, 0.98);
 
 /** Cambia por equivalentes los caracteres que la fuente no puede dibujar. */
-function makeSanitizer(font: PDFFont) {
+export function makeSanitizer(font: PDFFont) {
   const cache = new Map<string, string>();
-  const MAP: Record<string, string> = { "‘": "'", "’": "'", "“": '"', "”": '"', "–": "-", "—": "-", "…": "...", "•": "-", "\t": "    ", " ": " " };
+  const MAP: Record<string, string> = { "‘": "'", "’": "'", "“": '"', "”": '"', "–": "-", "—": "-", "…": "...", "•": "-", "\t": "    ", "\u202f": " ", " ": " " };
   return (s: string) =>
     Array.from(s.normalize("NFC"))
       .map((ch) => {

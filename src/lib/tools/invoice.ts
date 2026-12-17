@@ -124,6 +124,11 @@ export type InvoiceInput = z.infer<typeof invoiceInputSchema>;
 export type InvoiceRow = Omit<InvoiceInput, "tax"> & {
     /** Falta en los documentos creados antes de añadir el IGIC: usa taxOf(). */
     tax?: TaxKind;
+    /** Presupuestos: enlace público, aceptación y factura creada al aceptarlo. */
+    public_token?: string | null;
+    accepted_at?: string | null;
+    accepted_name?: string | null;
+    invoice_id?: string | null;
   } &
   Totals & {
     id: string;
@@ -132,3 +137,29 @@ export type InvoiceRow = Omit<InvoiceInput, "tax"> & {
     created_at: string;
     updated_at?: string;
   };
+
+/**
+ * Factura nueva (pendiente) con los datos de un presupuesto. La usan el botón
+ * «Convertir en factura» y la aceptación del cliente desde el enlace público.
+ */
+export function invoiceFromQuote(quote: InvoiceRow, number: string, today: string): Record<string, unknown> {
+  return {
+    kind: "factura",
+    number,
+    issue_date: today,
+    due_date: null,
+    issuer: quote.issuer,
+    client: quote.client,
+    lines: quote.lines,
+    ...(taxOf(quote) === "igic" ? { tax: "igic" as const } : {}),
+    vat_rate: quote.vat_rate,
+    irpf_rate: quote.irpf_rate,
+    notes: quote.notes ? `${quote.notes}\n\nSegún presupuesto ${quote.number}.` : `Según presupuesto ${quote.number}.`,
+    subtotal_cents: quote.subtotal_cents,
+    vat_cents: quote.vat_cents,
+    irpf_cents: quote.irpf_cents,
+    total_cents: quote.total_cents,
+    status: "pendiente",
+    updated_at: new Date().toISOString(),
+  };
+}

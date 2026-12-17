@@ -5,7 +5,7 @@ import type { ActionResult } from "@/lib/action-result";
 import { parseAmountToCents } from "@/lib/money";
 import { subscriberAction } from "@/lib/server/action-helpers";
 import { isISODate } from "@/lib/time";
-import { EXPENSE_CATEGORIES, INCOME_CATEGORIES } from "@/lib/tools/finance";
+import { EXPENSE_CATEGORIES, EXPENSE_VAT_RATES, INCOME_CATEGORIES } from "@/lib/tools/finance";
 import { idSchema, str } from "@/lib/validation/common";
 
 const PATHS = ["/panel/finanzas", "/panel"];
@@ -25,12 +25,20 @@ const txSchema = z
     category: str(60),
     date: z.string().refine(isISODate, { error: "Fecha no válida." }),
     description: str(200),
+    vat_rate: z.coerce
+      .number()
+      .refine((v) => (EXPENSE_VAT_RATES as readonly number[]).includes(v), { error: "Tipo de IVA no válido." }),
   })
   .refine((t) => (t.kind === "ingreso" ? INCOME_CATEGORIES : EXPENSE_CATEGORIES).includes(t.category), {
     path: ["category"],
     error: "Elige una categoría de la lista.",
   })
-  .transform(({ amount, ...t }) => ({ ...t, amount_cents: amount }));
+  .transform(({ amount, vat_rate, ...t }) => ({
+    ...t,
+    amount_cents: amount,
+    // Solo se guarda si hay IVA: así funciona aunque falte la columna en la base de datos.
+    ...(t.kind === "gasto" && vat_rate > 0 ? { vat_rate } : {}),
+  }));
 
 export async function createTransaction(_: ActionResult, fd: FormData) {
   return subscriberAction(
@@ -42,6 +50,7 @@ export async function createTransaction(_: ActionResult, fd: FormData) {
       category: fd.get("category") ?? "",
       date: fd.get("date") ?? "",
       description: fd.get("description") ?? "",
+      vat_rate: fd.get("vat_rate") || 0,
     },
     async (data, { repo }) => {
       await repo.insert("transactions", data);

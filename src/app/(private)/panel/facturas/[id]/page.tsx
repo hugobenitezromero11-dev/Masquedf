@@ -13,7 +13,11 @@ import { STATUS_LABEL, STATUSES, taxOf, type InvoiceRow } from "@/lib/tools/invo
 import { issuerOf } from "@/lib/tools/invoice-defaults";
 import { InvoiceDocument } from "@/components/invoice/invoice-document";
 import { idSchema } from "@/lib/validation/common";
-import { convertQuoteToInvoice, deleteInvoice, setInvoiceStatus } from "../actions";
+import { convertQuoteToInvoice, deleteInvoice, setInvoiceStatus, shareQuote } from "../actions";
+import { ShareLink } from "@/components/quotes/share-link";
+import { appUrl } from "@/lib/env";
+import { quoteUrl } from "@/lib/quotes/token";
+import { formatDateTime } from "@/lib/time";
 
 export const metadata: Metadata = { title: "Documento" };
 
@@ -28,9 +32,13 @@ export default async function InvoicePage({ params }: PageProps<"/panel/facturas
   const isInvoice = doc.kind === "factura";
   const title = isInvoice ? "Factura" : "Presupuesto";
   const overdue = isInvoice && doc.status === "pendiente" && !!doc.due_date && doc.due_date < todayISO();
+  const shared = !isInvoice && doc.public_token ? quoteUrl(appUrl(), doc.public_token) : null;
+  const from = doc.issuer.trade_name || doc.issuer.name;
   const mailto = doc.client.email
     ? `mailto:${doc.client.email}?subject=${encodeURIComponent(`${title} ${doc.number}`)}&body=${encodeURIComponent(
-        `Hola,\n\nTe adjunto ${isInvoice ? "la factura" : "el presupuesto"} ${doc.number} por importe de ${formatCents(doc.total_cents)}.\n\nUn saludo,\n${doc.issuer.trade_name || doc.issuer.name}`,
+        shared
+          ? `Hola,\n\nTe envío el presupuesto ${doc.number} por importe de ${formatCents(doc.total_cents)}. Puedes verlo, descargarlo y aceptarlo aquí:\n${shared}\n\nUn saludo,\n${from}`
+          : `Hola,\n\nTe adjunto ${isInvoice ? "la factura" : "el presupuesto"} ${doc.number} por importe de ${formatCents(doc.total_cents)}.\n\nUn saludo,\n${from}`,
       )}`
     : null;
 
@@ -42,6 +50,9 @@ export default async function InvoicePage({ params }: PageProps<"/panel/facturas
         </p>
         <div className="flex flex-wrap items-center gap-2">
           <PrintButton />
+          <a href={`/api/facturas/${doc.id}/pdf`} download className="inline-flex items-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-100">
+            ⬇ Descargar PDF
+          </a>
           <ButtonLink href={`/panel/facturas/${doc.id}/editar`} variant="secondary">Editar</ButtonLink>
           <ButtonLink href={`/panel/facturas/nueva?duplicar=${doc.id}`} variant="secondary">Duplicar</ButtonLink>
           {mailto && (
@@ -71,7 +82,43 @@ export default async function InvoicePage({ params }: PageProps<"/panel/facturas
               </InlineAction>
             ))}
         </div>
-        {mailto && (
+        {!isInvoice && (
+          <section className="rounded-2xl border border-brand-200 bg-brand-50/50 p-4">
+            {doc.accepted_at ? (
+              <p className="text-sm text-slate-800">
+                ✅ <strong>Aceptado por el cliente</strong>
+                {doc.accepted_name ? ` (${doc.accepted_name})` : ""} el {formatDateTime(doc.accepted_at)}.{" "}
+                {doc.invoice_id && (
+                  <Link href={`/panel/facturas/${doc.invoice_id}`} className="font-semibold text-brand-700 underline">Ver la factura creada</Link>
+                )}
+              </p>
+            ) : shared ? (
+              <>
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="font-semibold text-slate-900">🔗 Enlace para tu cliente</h2>
+                  <InlineAction action={shareQuote} fields={{ id: doc.id, on: "0" }} label="Desactivar el enlace" confirm="El enlace dejará de funcionar. ¿Seguro?" className="text-xs text-slate-500 underline">
+                    Desactivar enlace
+                  </InlineAction>
+                </div>
+                <ShareLink url={shared} number={doc.number} clientEmail={doc.client.email} from={from} />
+                <p className="mt-2 text-xs text-slate-600">
+                  Tu cliente lo ve con tu logo, lo descarga en PDF y lo acepta con un clic. Te avisamos por email y la factura se crea sola.
+                </p>
+              </>
+            ) : (
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="font-semibold text-slate-900">🔗 Que tu cliente lo acepte con un clic</h2>
+                  <p className="text-sm text-slate-600">Crea un enlace: lo ve con tu logo, lo descarga y pulsa «Aceptar». Te avisamos y se convierte en factura.</p>
+                </div>
+                <InlineAction action={shareQuote} fields={{ id: doc.id, on: "1" }} label="Crear enlace para el cliente" variant="primary">
+                  Crear enlace
+                </InlineAction>
+              </div>
+            )}
+          </section>
+        )}
+        {mailto && !shared && (
           <p className="text-xs text-slate-500">
             Para enviarlo, pulsa “Imprimir / Guardar PDF”, guárdalo como PDF y adjúntalo al email.
           </p>

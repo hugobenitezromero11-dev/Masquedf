@@ -6,12 +6,18 @@ import { subscriberAction } from "@/lib/server/action-helpers";
 import { idSchema } from "@/lib/validation/common";
 import { parseAmountToCents } from "@/lib/money";
 import { todayISO } from "@/lib/time";
+import { canSendEmail, logSend, recentSends, sendEmail } from "@/lib/emails/transactional";
+import type { Transaction } from "@/lib/tools/finance";
+import { parseQuarter, quarterLabel } from "@/lib/tools/fiscal";
+import { gestoriaEmailText } from "@/lib/tools/gestoria";
+import { buildQuarterZip } from "@/lib/tools/gestoria-zip";
+import { newPublicToken } from "@/lib/quotes/token";
 import {
   computeTotals,
+  invoiceFromQuote,
   invoiceInputSchema,
   nextDocNumber,
   STATUSES,
-  taxOf,
   type InvoiceRow,
 } from "@/lib/tools/invoice";
 
@@ -119,26 +125,65 @@ export async function convertQuoteToInvoice(_: ActionResult, fd: FormData) {
     const all = await repo.list<Pick<InvoiceRow, "number">>("invoices");
     const today = todayISO();
     const number = nextDocNumber(all.map((d) => d.number), "factura", Number(today.slice(0, 4)));
-    const created = await repo.insert<InvoiceRow>("invoices", {
-      kind: "factura",
-      number,
-      issue_date: today,
-      due_date: null,
-      issuer: quote.issuer,
-      client: quote.client,
-      lines: quote.lines,
-      ...(taxOf(quote) === "igic" ? { tax: "igic" as const } : {}),
-      vat_rate: quote.vat_rate,
-      irpf_rate: quote.irpf_rate,
-      notes: quote.notes ? `${quote.notes}\n\nSegún presupuesto ${quote.number}.` : `Según presupuesto ${quote.number}.`,
-      subtotal_cents: quote.subtotal_cents,
-      vat_cents: quote.vat_cents,
-      irpf_cents: quote.irpf_cents,
-      total_cents: quote.total_cents,
-      status: "pendiente",
-      updated_at: new Date().toISOString(),
-    });
+    const created = await repo.insert<InvoiceRow>("invoices", invoiceFromQuote(quote, number, today));
     if (quote.status === "pendiente") await repo.update("invoices", id, { status: "aceptado" });
+    // Si la columna existe (migración aplicada), se enlaza el presupuesto con su factura.
+    if ("invoice_id" in quote) await repo.update("invoices", id, { invoice_id: created.id });
     return { ok: true, redirectTo: `/panel/facturas/${created.id}` };
   }, PATHS);
+}
+
+/* ── Presupuestos con enlace para el cliente ─────────────────────────────── */
+
+/** Crea (o retira) el enlace público de un presupuesto. */
+export async function shareQuote(_: ActionResult, fd: FormData) {
+  const schema = z.object({ id: idSchema, on: z.enum(["1", "0"]) });
+  return subscriberAction(fd, schema, { id: fd.get("id"), on: fd.get("on") ?? "1" }, async ({ id, on }, { repo }) => {
+    const quote = await repo.get<InvoiceRow>("invoices", id);
+    if (!quote || quote.kind !== "presupuesto") return { ok: false, error: "Presupuesto no encontrado." };
+    if (on === "1" && quote.public_token) return { ok: true };
+    const updated = await repo.update<InvoiceRow>("invoices", id, { public_token: on === "1" ? newPublicToken() : null });
+    if (!updated) return { ok: false, error: "Presupuesto no encontrado." };
+    return { ok: true, message: on === "1" ? "Enlace creado." : "El enlace ya no funciona." };
+  }, [...PATHS, `/panel/facturas/${String(fd.get("id"))}`]);
+}
+
+/* ── «Envíalo a la gestoría» por email ───────────────────────────────────── */
+
+const MAX_ENVIOS_DIA = 5;
+/** Resend admite 40 MB por email; en base64 ocupa un tercio más. */
+const MAX_ZIP_BYTES = 25 * 1024 * 1024;
+
+export async function sendToGestoria(_: ActionResult, fd: FormData) {
+  const schema = z.object({
+    email: z.email({ error: "Escribe el email de tu gestoría." }).max(254),
+    t: z.string().refine((v) => parseQuarter(v) !== null, { error: "Trimestre no válido." }),
+  });
+  return subscriberAction(
+    fd,
+    schema,
+    { email: String(fd.get("email") ?? "").trim().toLowerCase(), t: fd.get("t") ?? "" },
+    async ({ email, t }, { user, repo }) => {
+      if (!canSendEmail()) return { ok: false, error: "El envío por email no está disponible ahora mismo. Descarga el ZIP y adjúntalo a tu correo." };
+      if ((await recentSends(user.id, "gestoria", 24)) >= MAX_ENVIOS_DIA) {
+        return { ok: false, error: `Has hecho ${MAX_ENVIOS_DIA} envíos hoy. Mañana podrás enviar más (o descarga el ZIP).` };
+      }
+      const qt = parseQuarter(t)!;
+      const pack = await buildQuarterZip(await repo.list<InvoiceRow>("invoices"), await repo.list<Transaction>("transactions"), qt);
+      if (pack.zip.length > MAX_ZIP_BYTES) return { ok: false, error: "El paquete es demasiado grande para enviarlo por email. Descárgalo y compártelo con tu gestoría." };
+      const label = quarterLabel(qt);
+      await sendEmail({
+        to: [email],
+        cc: user.email && user.email !== email ? [user.email] : undefined,
+        replyTo: user.email || undefined,
+        fromName: pack.who || user.email,
+        subject: `Documentación del ${label}${pack.who ? ` · ${pack.who}` : ""}`,
+        text: gestoriaEmailText(pack.figures, pack.who, pack.files),
+        attachments: [{ filename: pack.filename, content: pack.zip }],
+        tag: "gestoria",
+      });
+      await logSend(user.id, "gestoria", email);
+      return { ok: true, message: `Enviado a ${email}.${user.email && user.email !== email ? " Te hemos mandado una copia." : ""}` };
+    },
+  );
 }

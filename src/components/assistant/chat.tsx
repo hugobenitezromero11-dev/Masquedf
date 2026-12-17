@@ -3,12 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { initialActionResult } from "@/lib/action-result";
-import { extractListItems, LIMITE_DIA, MAX_CHARS, PRESETS, type ChatMessage } from "@/lib/ia/shared";
+import { DATA_PRESETS, extractListItems, LIMITE_DIA, MAX_CHARS, PRESETS, type ChatMessage } from "@/lib/ia/shared";
 import { addAnswerAsTasks, saveAnswerAsNote } from "@/app/(private)/panel/asistente/actions";
 import { cx } from "@/components/ui";
 import { Markdown } from "./markdown";
 
 const STORE_KEY = "masquedf:asistente";
+const DATA_KEY = "masquedf:asistente-datos";
 
 type Msg = ChatMessage & { id: string; error?: boolean };
 const uid = () => Math.random().toString(36).slice(2, 10);
@@ -24,6 +25,8 @@ export function AssistantChat({ initialLeft }: { initialLeft: number }) {
   const [toast, setToast] = useState<{ ok: boolean; text: string } | null>(null);
   const [listening, setListening] = useState(false);
   const [canDictate, setCanDictate] = useState(false);
+  // «Con mis datos»: activado por defecto; la elección se recuerda en este dispositivo.
+  const [useData, setUseData] = useState(true);
   const recRef = useRef<Rec | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const taRef = useRef<HTMLTextAreaElement>(null);
@@ -38,6 +41,7 @@ export function AssistantChat({ initialLeft }: { initialLeft: number }) {
       } catch {}
       const w = window as unknown as { SpeechRecognition?: RecCtor; webkitSpeechRecognition?: RecCtor };
       setCanDictate(Boolean(w.SpeechRecognition ?? w.webkitSpeechRecognition));
+      setUseData(localStorage.getItem(DATA_KEY) !== "0");
       loadedRef.current = true;
     });
     return () => cancelAnimationFrame(id);
@@ -80,7 +84,7 @@ export function AssistantChat({ initialLeft }: { initialLeft: number }) {
       const res = await fetch("/api/ia", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: history.map(({ role, content }) => ({ role, content })) }),
+        body: JSON.stringify({ datos: useData, messages: history.map(({ role, content }) => ({ role, content })) }),
       });
       if (!res.ok || !res.body) {
         const data = await res.json().catch(() => ({}));
@@ -162,9 +166,27 @@ export function AssistantChat({ initialLeft }: { initialLeft: number }) {
   return (
     <div className="flex flex-col rounded-3xl border border-slate-200/80 bg-white shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-4 py-3 sm:px-5">
+        <div className="flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          role="switch"
+          aria-checked={useData}
+          onClick={() => {
+            localStorage.setItem(DATA_KEY, useData ? "0" : "1");
+            setUseData(!useData);
+          }}
+          title="El asistente usa un resumen de tus facturas y gastos para responder con tus números"
+          className={cx("inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-semibold ring-1 transition", useData ? "bg-brand-50 text-brand-800 ring-brand-200" : "bg-white text-slate-600 ring-slate-200 hover:bg-slate-50")}
+        >
+          <span aria-hidden="true" className={cx("relative h-4 w-7 rounded-full transition", useData ? "bg-brand-600" : "bg-slate-300")}>
+            <span className={cx("absolute top-0.5 h-3 w-3 rounded-full bg-white transition-all", useData ? "left-3.5" : "left-0.5")} />
+          </span>
+          📊 Con mis datos
+        </button>
         <p className="text-sm text-slate-600" aria-live="polite">
           <span className={cx("font-semibold", left <= 5 ? "text-amber-700" : "text-brand-700")}>{left}</span> de {LIMITE_DIA} mensajes disponibles hoy
         </p>
+        </div>
         {!empty && (
           <button type="button" onClick={newChat} disabled={busy} className="rounded-lg px-3 py-1.5 text-sm font-semibold text-slate-600 hover:bg-slate-100 disabled:opacity-50">
             ＋ Nueva conversación
@@ -182,6 +204,27 @@ export function AssistantChat({ initialLeft }: { initialLeft: number }) {
                 <p className="text-sm text-slate-600">Escribe lo que necesites o empieza con un atajo.</p>
               </div>
             </div>
+            {useData && (
+              <div className="mt-5">
+                <p className="text-xs font-bold uppercase tracking-wider text-brand-700">Pregunta por tus números</p>
+                <ul className="mt-2 flex flex-wrap gap-2">
+                  {DATA_PRESETS.map((p) => (
+                    <li key={p.label}>
+                      <button
+                        type="button"
+                        onClick={() => send(p.text)}
+                        disabled={busy || left <= 0}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-brand-50/60 px-3 py-1.5 text-sm font-medium text-brand-900 transition hover:bg-white hover:shadow-sm disabled:opacity-50"
+                      >
+                        <span aria-hidden="true">{p.emoji}</span>
+                        {p.label}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-2 text-xs text-slate-500">Responde con tus facturas y gastos de Masquedf. La información fiscal es orientativa: confírmala con tu gestoría.</p>
+              </div>
+            )}
             <ul className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
               {PRESETS.map((p, i) => (
                 <motion.li key={p.label} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.03 }}>
@@ -265,6 +308,7 @@ export function AssistantChat({ initialLeft }: { initialLeft: number }) {
         </div>
         <p className="mt-2 px-1 text-xs text-slate-500">
           La IA puede equivocarse: revisa lo importante. Tus conversaciones se guardan solo en este dispositivo.
+          {useData && " Con «Con mis datos», las cifras de impuestos son orientativas."}
         </p>
       </form>
 

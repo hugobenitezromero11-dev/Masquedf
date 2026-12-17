@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { ActionResult } from "@/lib/action-result";
-import { EXPENSE_CATEGORIES, INCOME_CATEGORIES } from "@/lib/tools/finance";
+import { EXPENSE_CATEGORIES, EXPENSE_VAT_RATES, INCOME_CATEGORIES } from "@/lib/tools/finance";
 import { ActionForm, SelectField, TextField } from "./forms";
 import { SubmitButton } from "./submit-button";
 import { cx } from "./ui";
@@ -34,7 +34,16 @@ export function TransactionForm({ action, defaultDate }: { action: Action; defau
       <TextField name="amount" label="Importe (€)" inputMode="decimal" placeholder="49,90" className="sm:col-span-2" required />
       <SelectField key={kind} name="category" label="Categoría" className="sm:col-span-2" options={cats.map((c) => ({ value: c, label: c }))} />
       <TextField name="date" label="Fecha" type="date" defaultValue={defaultDate} className="sm:col-span-2" required />
-      <TextField name="description" label="Descripción (opcional)" placeholder="Cuota mensual del software" className="sm:col-span-4" maxLength={200} />
+      {kind === "gasto" && (
+        <SelectField
+          name="vat_rate"
+          label="IVA incluido"
+          className="sm:col-span-2"
+          hint="Para el resumen del modelo 303"
+          options={EXPENSE_VAT_RATES.map((r) => ({ value: String(r), label: r === 0 ? "Sin IVA / no lo sé" : `${r} %` }))}
+        />
+      )}
+      <TextField name="description" label="Descripción (opcional)" placeholder="Cuota mensual del software" className={kind === "gasto" ? "sm:col-span-2" : "sm:col-span-4"} maxLength={200} />
       <div className="flex items-end sm:col-span-2">
         <SubmitButton className="w-full" pendingText="Guardando…">Añadir</SubmitButton>
       </div>

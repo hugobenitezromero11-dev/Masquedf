@@ -4,6 +4,7 @@ import { authMode } from "@/lib/env";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { mockCollection, mockWrite } from "@/lib/mock/db";
 import { madridDay } from "@/lib/analytics/events";
+import { FISCAL_RULES } from "./fiscal-context";
 import { LIMITE_DIA, LIMITE_MES, type ChatMessage } from "./shared";
 
 export const IA_MODEL = "claude-haiku-5-5";
@@ -144,14 +145,15 @@ export type StreamResult = { input: number; output: number; failed: boolean };
  * Pide la respuesta a Claude y va llamando a `onText` con cada trozo.
  * Ajustes para gastar poco: Haiku 5.5, esfuerzo bajo y respuesta acotada.
  */
-export async function streamAnswer(messages: ChatMessage[], onText: (t: string) => void): Promise<StreamResult> {
-  if (iaSimulated()) return simulate(messages, onText);
+export async function streamAnswer(messages: ChatMessage[], onText: (t: string) => void, context?: string): Promise<StreamResult> {
+  if (iaSimulated()) return simulate(messages, onText, context);
 
   const stream = getClient().messages.stream({
     model: IA_MODEL,
     max_tokens: 2000,
     output_config: { effort: "low" },
-    system: SYSTEM,
+    // Con «Con mis datos», el resumen de facturas y gastos va como segundo bloque del sistema.
+    system: context ? [{ type: "text", text: SYSTEM }, { type: "text", text: `${FISCAL_RULES}${context}` }] : SYSTEM,
     messages: messages.map((m) => ({ role: m.role, content: m.content })),
   });
   try {
@@ -185,9 +187,15 @@ export async function streamAnswer(messages: ChatMessage[], onText: (t: string) 
   }
 }
 
-async function simulate(messages: ChatMessage[], onText: (t: string) => void): Promise<StreamResult> {
+async function simulate(messages: ChatMessage[], onText: (t: string) => void, context?: string): Promise<StreamResult> {
   const last = messages[messages.length - 1].content;
-  const reply = `**Modo de prueba** — esta respuesta es simulada (no hay clave de IA configurada).
+  const reply = context
+    ? `**Modo de prueba** — respuesta simulada con tus datos.
+
+${context.split("\n").slice(0, 8).join("\n")}
+
+*Información orientativa: confírmala con tu gestoría.*`
+    : `**Modo de prueba** — esta respuesta es simulada (no hay clave de IA configurada).
 
 Me has escrito: «${last.slice(0, 120)}${last.length > 120 ? "…" : ""}»
 

@@ -4,8 +4,11 @@ import { Alert, ButtonLink, Card, cx, EmptyState, PageHeader } from "@/component
 import { requireSubscriber } from "@/lib/auth/guards";
 import { getRepo } from "@/lib/data/repo";
 import { formatCents } from "@/lib/money";
-import { formatDate, todayISO } from "@/lib/time";
-import { previousQuarter, quarterLabel, quarterOf } from "@/lib/tools/gestoria";
+import { addDays, formatDate, todayISO } from "@/lib/time";
+import { GestoriaCard } from "@/components/gestoria/gestoria-card";
+import { canSendEmail } from "@/lib/emails/transactional";
+import type { Transaction } from "@/lib/tools/finance";
+import { filingDeadline, previousQuarter, quarterFigures, quarterLabel, quarterOf } from "@/lib/tools/fiscal";
 import type { InvoiceRow } from "@/lib/tools/invoice";
 import { StatusBadge } from "@/components/invoice-status";
 
@@ -27,6 +30,21 @@ export default async function InvoicesPage({ searchParams }: PageProps<"/panel/f
   const today = todayISO();
   const year = today.slice(0, 4);
 
+  const weekAgo = addDays(today, -7);
+  const accepted = all.filter((d) => d.kind === "presupuesto" && d.accepted_at && d.accepted_at.slice(0, 10) >= weekAgo);
+  const txs = await repo.list<Transaction>("transactions");
+  const quarters = [previousQuarter(quarterOf(today)), quarterOf(today)].map((qt) => {
+    const f = quarterFigures(all, txs, qt);
+    return {
+      value: `${qt.year}-${qt.q}`,
+      label: quarterLabel(qt),
+      facturas: f.facturas,
+      iva: formatCents(f.m303.resultado_cents),
+      m130: formatCents(f.m130.resultado_cents),
+      deadline: formatDate(filingDeadline(qt)),
+    };
+  });
+
   const pending = all.filter((d) => d.kind === "factura" && d.status === "pendiente");
   const pendingTotal = pending.reduce((a, d) => a + d.total_cents, 0);
   const overdueCount = pending.filter((d) => d.due_date && d.due_date < today).length;
@@ -47,20 +65,24 @@ export default async function InvoicesPage({ searchParams }: PageProps<"/panel/f
         }
       />
 
-      <Card className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="font-semibold text-slate-900">📦 Envíalo a la gestoría</h2>
-          <p className="text-sm text-slate-600">Un ZIP con el libro de facturas emitidas, tus ingresos y gastos y el resumen de IVA/IGIC y retenciones del trimestre.</p>
+      {accepted.length > 0 && (
+        <div className="mb-6">
+          <Alert kind="success" title={accepted.length === 1 ? "🎉 Un cliente ha aceptado tu presupuesto" : `🎉 ${accepted.length} presupuestos aceptados esta semana`}>
+            <ul className="mt-1 space-y-0.5">
+              {accepted.map((d) => (
+                <li key={d.id}>
+                  {d.number} · {d.client.name} · {formatCents(d.total_cents)}
+                  {d.invoice_id ? (
+                    <> → <Link href={`/panel/facturas/${d.invoice_id}`} className="font-semibold underline">ver la factura</Link></>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </Alert>
         </div>
-        <div className="flex flex-wrap gap-2">
-          {[previousQuarter(quarterOf(today)), quarterOf(today)].map((qt) => (
-            <a key={quarterLabel(qt)} href={`/api/gestoria?t=${qt.year}-${qt.q}`} download data-track="Gestoría (ZIP)"
-              className="rounded-lg bg-brand-600 px-3 py-2 text-sm font-semibold text-white hover:bg-brand-700">
-              ⬇ {quarterLabel(qt)}
-            </a>
-          ))}
-        </div>
-      </Card>
+      )}
+
+      <GestoriaCard quarters={quarters} initial={quarters[today <= filingDeadline(previousQuarter(quarterOf(today))) ? 0 : 1].value} canEmail={canSendEmail()} />
 
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
         <Card>
