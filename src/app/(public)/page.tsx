@@ -41,7 +41,8 @@ export default async function LandingPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Organization", name: BRAND.name, url: appUrl(), logo: `${appUrl()}/icon.png`, email: BRAND.email, address: { "@type": "PostalAddress", addressLocality: BRAND.city, addressCountry: "ES" } },
+      { "@type": "Organization", name: BRAND.name, alternateName: ["Masquedf", "Masquedf.es"], url: appUrl(), logo: `${appUrl()}/icon.png`, description: "Oficina digital para autónomos en España: facturas, finanzas, impuestos y calculadoras gratis.", email: BRAND.email, address: { "@type": "PostalAddress", addressLocality: BRAND.city, addressCountry: "ES" } },
+      { "@type": "WebSite", name: BRAND.name, alternateName: "Masquedf", url: appUrl(), inLanguage: "es-ES" },
       {
         "@type": "SoftwareApplication",
         name: BRAND.name,
