@@ -5,7 +5,7 @@ import { useEffect, useId, useState } from "react";
 import { InvoiceDocument, type DocView } from "@/components/invoice/invoice-document";
 import { parseMoney } from "@/lib/tools/calculators";
 import { ACCENTS, EMPTY_BRAND, TEMPLATES, type TemplateId } from "@/lib/tools/invoice-brand";
-import { computeTotals, IRPF_RATES, VAT_RATES, type DocKind, type InvoiceLine } from "@/lib/tools/invoice";
+import { computeTotals, IRPF_RATES, TAX_DEFAULT_RATE, TAX_LABEL, TAX_RATES, type DocKind, type InvoiceLine, type TaxKind } from "@/lib/tools/invoice";
 
 /**
  * Generador de facturas GRATIS y sin registro. Todo ocurre en el navegador
@@ -22,6 +22,7 @@ type State = {
   issuer: { name: string; tax_id: string; address: string; email: string; phone: string; iban: string };
   client: { name: string; tax_id: string; address: string; email: string };
   lines: Line[];
+  tax: TaxKind;
   vat: number;
   irpf: number;
   notes: string;
@@ -33,7 +34,7 @@ const KEY = "masquedf-factura-gratis";
 const today = () => new Date().toISOString().slice(0, 10);
 const plus30 = () => new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10);
 
-export type InvoicePreset = { key: string; vat: number; irpf: number; lines: Line[]; notes: string };
+export type InvoicePreset = { key: string; tax?: TaxKind; vat: number; irpf: number; lines: Line[]; notes: string };
 
 const initial = (preset?: InvoicePreset): State => ({
   kind: "factura",
@@ -43,6 +44,7 @@ const initial = (preset?: InvoicePreset): State => ({
   issuer: { name: "", tax_id: "", address: "", email: "", phone: "", iban: "" },
   client: { name: "", tax_id: "", address: "", email: "" },
   lines: preset?.lines ?? [{ description: "", quantity: "1", price: "" }],
+  tax: preset?.tax ?? "iva",
   vat: preset?.vat ?? 21,
   irpf: preset?.irpf ?? 15,
   notes: preset?.notes ?? "",
@@ -110,6 +112,7 @@ export function InvoiceGenerator({ preset }: { preset?: InvoicePreset } = {}) {
     issuer: { ...EMPTY_BRAND, ...s.issuer, color: s.color, template: s.template, footer: "Documento creado gratis con Masquedf · masquedf.es" },
     client: s.client,
     lines: lines.length ? lines : [{ description: "Describe aquí tu servicio o producto", quantity: 1, unit_price_cents: 0 }],
+    tax: s.tax,
     vat_rate: s.vat,
     irpf_rate: s.irpf,
     notes: s.notes,
@@ -197,8 +200,17 @@ export function InvoiceGenerator({ preset }: { preset?: InvoicePreset } = {}) {
         </fieldset>
 
         <div className="space-y-2">
-          <p className="text-sm font-bold text-slate-900">IVA</p>
-          <div className="flex flex-wrap gap-1.5">{VAT_RATES.map((r) => <button key={r} type="button" aria-pressed={s.vat === r} className={chip(s.vat === r)} onClick={() => set("vat", r)}>{r} %</button>)}</div>
+          <p className="text-sm font-bold text-slate-900">Impuesto</p>
+          <div className="flex flex-wrap gap-1.5">
+            {(["iva", "igic"] as const).map((t) => (
+              <button key={t} type="button" aria-pressed={s.tax === t} className={chip(s.tax === t)}
+                onClick={() => setS((p) => (p.tax === t ? p : { ...p, tax: t, vat: TAX_DEFAULT_RATE[t] }))}>
+                {t === "iva" ? "IVA" : "IGIC (Canarias)"}
+              </button>
+            ))}
+          </div>
+          <p className="pt-1 text-sm font-bold text-slate-900">Tipo de {TAX_LABEL[s.tax]}</p>
+          <div className="flex flex-wrap gap-1.5">{TAX_RATES[s.tax].map((r) => <button key={r} type="button" aria-pressed={s.vat === r} className={chip(s.vat === r)} onClick={() => set("vat", r)}>{r} %</button>)}</div>
           <p className="pt-1 text-sm font-bold text-slate-900">Retención IRPF</p>
           <div className="flex flex-wrap gap-1.5">{IRPF_RATES.map((r) => <button key={r} type="button" aria-pressed={s.irpf === r} className={chip(s.irpf === r)} onClick={() => set("irpf", r)}>{r} %</button>)}</div>
           <p className="text-xs text-slate-500">Si facturas a particulares, no se aplica retención (0 %).</p>

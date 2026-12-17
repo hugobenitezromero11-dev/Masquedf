@@ -3,7 +3,7 @@
 import { useActionState, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { initialActionResult, type ActionResult } from "@/lib/action-result";
 import { formatCents, parseAmountToCents } from "@/lib/money";
-import { computeTotals, IRPF_RATES, VAT_RATES, type DocKind, type Party } from "@/lib/tools/invoice";
+import { computeTotals, IRPF_RATES, TAX_DEFAULT_RATE, TAX_LABEL, TAX_RATES, type DocKind, type Party, type TaxKind } from "@/lib/tools/invoice";
 import { brandOf, type Brand } from "@/lib/tools/invoice-brand";
 import { BrandFields, ScaledPreview } from "./invoice/brand-fields";
 import { InvoiceDocument } from "./invoice/invoice-document";
@@ -97,6 +97,7 @@ export function InvoiceForm({ action, defaults }: { action: Action; defaults: In
     const id = requestAnimationFrame(readForm);
     return () => cancelAnimationFrame(id);
   }, [readForm]);
+  const [tax, setTax] = useState<TaxKind>(defaults.tax);
   const [vat, setVat] = useState(defaults.vat_rate);
   const [irpf, setIrpf] = useState(defaults.irpf_rate);
   const errors = state.fieldErrors;
@@ -210,12 +211,30 @@ export function InvoiceForm({ action, defaults }: { action: Action; defaults: In
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card className="space-y-3">
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             <div>
-              <label htmlFor="vat_rate" className="block text-sm font-medium text-slate-700">IVA</label>
-              <select id="vat_rate" name="vat_rate" className={cx(inputClass, "mt-1")} value={vat} onChange={(e) => setVat(Number(e.target.value))}>
-                {VAT_RATES.map((r) => <option key={r} value={r}>{r} %</option>)}
+              <label htmlFor="tax" className="block text-sm font-medium text-slate-700">Impuesto</label>
+              <select
+                id="tax"
+                name="tax"
+                className={cx(inputClass, "mt-1")}
+                value={tax}
+                onChange={(e) => {
+                  const t = e.target.value as TaxKind;
+                  setTax(t);
+                  setVat(TAX_DEFAULT_RATE[t]);
+                }}
+              >
+                <option value="iva">IVA</option>
+                <option value="igic">IGIC (Canarias)</option>
               </select>
+            </div>
+            <div>
+              <label htmlFor="vat_rate" className="block text-sm font-medium text-slate-700">Tipo de {TAX_LABEL[tax]}</label>
+              <select id="vat_rate" name="vat_rate" className={cx(inputClass, "mt-1")} value={vat} onChange={(e) => setVat(Number(e.target.value))}>
+                {TAX_RATES[tax].map((r) => <option key={r} value={r}>{r} %</option>)}
+              </select>
+              <Err id="vat_rate-error" msg={errors?.vat_rate} />
             </div>
             <div>
               <label htmlFor="irpf_rate" className="block text-sm font-medium text-slate-700">Retención IRPF</label>
@@ -233,7 +252,7 @@ export function InvoiceForm({ action, defaults }: { action: Action; defaults: In
         <Card>
           <dl className="space-y-2 text-sm tabular-nums" aria-live="polite">
             <div className="flex justify-between"><dt>Base imponible</dt><dd>{formatCents(totals.subtotal_cents)}</dd></div>
-            <div className="flex justify-between"><dt>IVA ({vat} %)</dt><dd>{formatCents(totals.vat_cents)}</dd></div>
+            <div className="flex justify-between"><dt>{TAX_LABEL[tax]} ({vat} %)</dt><dd>{formatCents(totals.vat_cents)}</dd></div>
             {irpf > 0 && <div className="flex justify-between"><dt>Retención IRPF ({irpf} %)</dt><dd>−{formatCents(totals.irpf_cents)}</dd></div>}
             <div className="flex justify-between border-t border-slate-200 pt-2 text-lg font-bold"><dt>Total</dt><dd>{formatCents(totals.total_cents)}</dd></div>
           </dl>
@@ -257,6 +276,7 @@ export function InvoiceForm({ action, defaults }: { action: Action; defaults: In
               issuer: { ...snap.issuer, ...brand },
               client: snap.client,
               lines: previewLines,
+              tax,
               vat_rate: vat,
               irpf_rate: irpf,
               notes: snap.notes,

@@ -90,6 +90,10 @@ export const FREE_TOOLS: FreeTool[] = [
         a: "Normalmente el 15 %, o el 7 % durante el año de alta y los dos siguientes. A particulares no se les aplica retención.",
       },
       {
+        q: "¿Puedo hacer facturas con IGIC (Canarias)?",
+        a: "Sí. En «Impuesto» elige «IGIC (Canarias)» y el tipo: 7 % (general), 3 % (reducido) o 0 %. La factura mostrará el IGIC en lugar del IVA.",
+      },
+      {
         q: "¿Sirve para Verifactu?",
         a: "Este generador gratuito hace el PDF de la factura, pero no envía registros a Hacienda. Revisa con tu gestoría los requisitos de Verifactu que te apliquen.",
       },

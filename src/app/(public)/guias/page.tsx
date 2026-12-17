@@ -5,7 +5,7 @@ import { GUIDES, GUIDES_PATH } from "@/lib/guides";
 import { JsonLd } from "@/components/free-tools/json-ld";
 
 const TITLE = "Guías para autónomos: impuestos, facturas y trámites";
-const DESCRIPTION = "Guías claras y actualizadas para autónomos: Verifactu, gastos deducibles, modelo 303, alta de autónomo y más.";
+const DESCRIPTION = "Guías claras y actualizadas para autónomos: Verifactu, gastos deducibles, modelo 303, la Renta, el IGIC de Canarias, la retención de IRPF y más.";
 
 export const metadata: Metadata = {
   title: TITLE,

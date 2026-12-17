@@ -533,6 +533,335 @@ export const GUIDES: Guide[] = [
       },
     ],
   },
+  {
+    slug: "igic-autonomos-canarias",
+    title: "IGIC para autónomos en Canarias: tipos, facturas y modelo 420",
+    metaTitle: "IGIC autónomos Canarias: tipos, cómo facturar y modelo 420 (2027)",
+    description:
+      "El IVA de Canarias explicado: tipo general del 7 %, cómo poner el IGIC en tus facturas, el modelo 420 y el régimen del pequeño empresario, que deja sin IGIC a quien factura hasta 50.000 € al año.",
+    emoji: "🏝️",
+    updated: "2026-12-16",
+    minutes: 7,
+    intro:
+      "Si eres autónomo en Canarias, en tus facturas no pones IVA, sino IGIC: el Impuesto General Indirecto Canario. Funciona de forma parecida, pero con tipos más bajos, otro modelo y otra administración. Te explicamos lo que cambia y lo que no.",
+    sections: [
+      {
+        h: "Qué es el IGIC",
+        p: [
+          "Es el impuesto indirecto que se aplica en Canarias en lugar del IVA. Lo gestiona la Agencia Tributaria Canaria (ATC), no la Agencia Tributaria estatal (AEAT). Como con el IVA, lo cobras a tus clientes en tus facturas, restas el que te han cobrado en tus compras y le pagas la diferencia a la ATC cada trimestre.",
+        ],
+      },
+      {
+        h: "Los tipos del IGIC",
+        list: [
+          "7 %: tipo general. Es el que aplica la mayoría de autónomos de servicios (diseño, consultoría, reformas, peluquería…).",
+          "3 %: tipo reducido, para algunos bienes y servicios concretos.",
+          "0 %: tipo cero, para productos y servicios de primera necesidad, como ciertos alimentos básicos o el agua.",
+          "Tipos incrementados para algunos bienes, como determinados vehículos, joyería o tabaco.",
+          "Las exenciones son parecidas a las del IVA: la asistencia sanitaria, la enseñanza reglada o las clases particulares tampoco llevan IGIC.",
+        ],
+      },
+      {
+        h: "Cómo poner el IGIC en tus facturas",
+        p: [
+          "Una factura canaria lleva los mismos datos que una factura del resto de España: número, fecha, tus datos y los del cliente, la descripción, la base imponible y el impuesto. La diferencia es que el impuesto se llama IGIC, con su tipo y su cuota (por ejemplo, «IGIC 7 %: 70,00 €»).",
+          "La retención de IRPF es la misma que en la península: el IRPF es un impuesto estatal. Si eres profesional y facturas a una empresa, aplicas el 15 % (o el 7 % los primeros años).",
+          "Ejemplo: base de 1.000 €, IGIC del 7 % (70 €) y retención del 15 % (−150 €). Tu cliente te paga 920 €.",
+        ],
+      },
+      {
+        h: "El régimen del pequeño empresario: sin IGIC hasta 50.000 €",
+        p: [
+          "Si tu volumen de operaciones del año anterior no supera el límite del régimen especial del pequeño empresario o profesional (REPEP), estás exento de IGIC: no lo cobras en tus facturas ni presentas el modelo 420. A cambio, no puedes recuperar el IGIC de tus compras.",
+          "El Decreto-ley 3/2026 de Canarias subió ese límite de 30.000 € a 50.000 € desde el 1 de julio de 2026, y desde el 1 de enero de 2027 queda así con carácter general. Si estás en el REPEP, indica en tus facturas que la operación está exenta de IGIC por este régimen.",
+        ],
+      },
+      {
+        h: "El modelo 420: la declaración trimestral",
+        p: [
+          "Si no estás en el REPEP, cada trimestre presentas el modelo 420 en la sede electrónica de la Agencia Tributaria Canaria. Es el equivalente al modelo 303 del IVA: IGIC cobrado menos IGIC soportado.",
+        ],
+        list: [
+          "1.er trimestre: del 1 al 20 de abril.",
+          "2.º trimestre: del 1 al 20 de julio.",
+          "3.er trimestre: del 1 al 20 de octubre.",
+          "4.º trimestre: del 1 al 30 de enero.",
+        ],
+      },
+      {
+        h: "Lo que no cambia en Canarias",
+        list: [
+          "El IRPF: presentas el modelo 130 cada trimestre (si te corresponde) y la Renta cada año en la AEAT.",
+          "La cuota de autónomos: la misma que en el resto de España, con su tarifa plana de 80 €.",
+          "Los requisitos de las facturas y la obligación de conservarlas.",
+        ],
+      },
+      {
+        h: "Facturar desde Canarias a la península",
+        p: [
+          "Si prestas un servicio a una empresa o a un autónomo de la península, normalmente no cobras ni IGIC ni IVA: es tu cliente quien declara el IVA (inversión del sujeto pasivo). Indícalo en la factura. Si vendes bienes, entran en juego las reglas de importación y exportación entre Canarias y la península. Con particulares, o en casos dudosos, revísalo con tu gestoría.",
+        ],
+      },
+    ],
+    cta: {
+      text: "Haz tu factura con IGIC en PDF: en el generador, elige «IGIC (Canarias)» y el tipo del 7 %, 3 % o 0 %.",
+      href: "/herramientas-gratis/generador-facturas",
+      label: "Generador de facturas con IGIC",
+    },
+    faqs: [
+      {
+        q: "¿Cuánto es el IGIC general?",
+        a: "El 7 %. Hay también un tipo reducido del 3 %, un tipo cero y tipos incrementados para algunos bienes.",
+      },
+      {
+        q: "¿Un autónomo en Canarias paga IVA?",
+        a: "No: en Canarias no se aplica el IVA, sino el IGIC. Solo declara IVA en casos concretos, por ejemplo, algunas compras de servicios a empresas de la península o de otros países.",
+      },
+      {
+        q: "¿Tengo que cobrar IGIC si facturo menos de 50.000 € al año?",
+        a: "Si estás en el régimen especial del pequeño empresario o profesional, no. Desde el 1 de julio de 2026 el límite es de 50.000 € de volumen de operaciones del año anterior. Comprueba en la Agencia Tributaria Canaria si estás incluido o tienes que solicitarlo.",
+      },
+      {
+        q: "¿Dónde presento el IGIC?",
+        a: "En la sede electrónica de la Agencia Tributaria Canaria, con el modelo 420. El IRPF, en cambio, se presenta en la Agencia Tributaria estatal.",
+      },
+    ],
+  },
+  {
+    slug: "renta-autonomos",
+    title: "Cómo hacer la Renta siendo autónomo: guía paso a paso",
+    metaTitle: "Cómo hacer la Renta siendo autónomo: paso a paso (campaña 2027)",
+    description:
+      "Cómo declarar en la Renta tus ingresos y gastos de autónomo: qué datos necesitas, dónde se ponen en Renta Web, qué gastos se deducen y cómo restar las retenciones y los pagos del modelo 130.",
+    emoji: "📑",
+    updated: "2026-12-16",
+    minutes: 8,
+    intro:
+      "La Renta de un autónomo asusta más de lo que es. Si has llevado tus ingresos y gastos durante el año, se trata de pasar unos totales a Renta Web. Te explicamos qué preparar, dónde va cada cosa y los errores más habituales.",
+    sections: [
+      {
+        h: "Cuándo se presenta",
+        p: [
+          "La Renta del año 2026 se presenta en la campaña de 2027, que normalmente va de principios de abril al 30 de junio. Si sale a pagar y quieres domiciliarlo, el plazo suele terminar unos días antes. Puedes fraccionar el pago en dos plazos: 60 % en junio y 40 % en noviembre.",
+          "En la práctica, todos los autónomos con actividad durante el año están obligados a presentarla, aunque hayan ganado poco.",
+        ],
+      },
+      {
+        h: "Qué necesitas tener a mano",
+        list: [
+          "El total de tus ingresos del año, sin IVA (la suma de las bases imponibles de tus facturas).",
+          "El total de tus gastos deducibles, sin IVA, separados por tipo: cuota de autónomos, alquiler, suministros, material, servicios de profesionales, etc.",
+          "Las retenciones de IRPF que te han hecho tus clientes (salen en tus facturas y en sus certificados de retenciones).",
+          "Lo que has pagado en los modelos 130 del año.",
+          "Tus amortizaciones, si has comprado equipos o bienes de inversión (un ordenador, una furgoneta…).",
+        ],
+      },
+      {
+        h: "Dónde se pone en Renta Web",
+        p: [
+          "En el apartado «Rendimientos de actividades económicas en estimación directa» das de alta tu actividad (con tu epígrafe del IAE) y rellenas los ingresos íntegros y los gastos por conceptos. Renta Web calcula el rendimiento neto: ingresos menos gastos.",
+          "En estimación directa simplificada, el programa añade además una deducción por gastos de difícil justificación (un porcentaje del rendimiento, con un máximo de 2.000 € al año).",
+          "Las retenciones y los pagos fraccionados del modelo 130 van en sus casillas propias y se restan al final: es lo que ya has adelantado a Hacienda.",
+        ],
+      },
+      {
+        h: "Gastos que no se te deben olvidar",
+        list: [
+          "La cuota de autónomos de todo el año (incluida la tarifa plana).",
+          "Si trabajas desde casa y lo declaraste en el modelo 036: el 30 % de la parte proporcional de luz, agua, gas e internet de la vivienda.",
+          "Las dietas cuando comes fuera por trabajo y pagas con tarjeta (hasta 26,67 € al día en España).",
+          "Las primas de seguros de salud para ti, tu pareja e hijos menores de 25 años (hasta 500 € por persona al año).",
+          "La gestoría, el programa de facturación, la publicidad y las comisiones bancarias.",
+        ],
+      },
+      {
+        h: "Errores habituales",
+        list: [
+          "Poner los ingresos con IVA: van siempre sin IVA.",
+          "Olvidar restar las retenciones o los modelos 130: acabas pagando dos veces.",
+          "Deducir gastos personales o sin factura a tu nombre.",
+          "No revisar el borrador: en los autónomos casi nunca viene completo.",
+          "Confundir ingresos de un año con los de otro: cuenta la fecha de la factura (el devengo), no la del cobro.",
+        ],
+      },
+    ],
+    cta: {
+      text: "Prepara la Renta con tiempo: calcula cada trimestre tu modelo 130 y sabrás cuánto llevas pagado.",
+      href: "/herramientas-gratis/calculadora-modelo-130",
+      label: "Calculadora del modelo 130",
+    },
+    faqs: [
+      {
+        q: "¿Un autónomo tiene que hacer la Renta aunque gane poco?",
+        a: "Casi siempre sí. Los autónomos que obtienen rendimientos de actividades económicas están obligados a declarar salvo en casos muy limitados de importes mínimos.",
+      },
+      {
+        q: "¿Los ingresos van con IVA o sin IVA?",
+        a: "Sin IVA. El IVA no es un ingreso tuyo: lo cobras para Hacienda y lo declaras en el modelo 303.",
+      },
+      {
+        q: "¿Puedo hacer la declaración conjunta siendo autónomo?",
+        a: "Sí. Renta Web te calcula las dos opciones (individual y conjunta) y puedes elegir la que salga mejor.",
+      },
+      {
+        q: "¿Qué pasa si me equivoco?",
+        a: "Si te sale a pagar más de lo declarado, presenta una declaración complementaria. Si pagaste de más, puedes pedir la rectificación desde Renta Web.",
+      },
+    ],
+  },
+  {
+    slug: "factura-rectificativa",
+    title: "Factura rectificativa: cuándo se hace y cómo, con ejemplo",
+    metaTitle: "Factura rectificativa: qué es, cuándo hacerla y ejemplo",
+    description:
+      "Cuándo tienes que hacer una factura rectificativa (errores, devoluciones, descuentos o impagos), qué datos lleva, las dos formas de hacerla y por qué no puedes borrar una factura emitida.",
+    emoji: "✏️",
+    updated: "2026-12-16",
+    minutes: 5,
+    intro:
+      "Te has equivocado en una factura que ya enviaste, o el cliente te devuelve parte del trabajo. Una factura emitida no se borra ni se edita: se corrige con una factura rectificativa. Te explicamos cuándo y cómo hacerla.",
+    sections: [
+      {
+        h: "Cuándo hay que hacer una factura rectificativa",
+        list: [
+          "Cuando la factura tiene un error o le falta un dato obligatorio (el NIF del cliente, la dirección, el tipo de IVA…).",
+          "Cuando el IVA o la retención están mal calculados.",
+          "Cuando hay una devolución, total o parcial.",
+          "Cuando haces un descuento o una bonificación después de emitir la factura.",
+          "Cuando el cliente no paga y quieres recuperar el IVA que ya ingresaste (con requisitos especiales).",
+        ],
+      },
+      {
+        h: "Qué debe llevar",
+        list: [
+          "Una numeración propia, en una serie distinta de la de tus facturas normales (por ejemplo, R-2027-001).",
+          "La palabra «rectificativa» bien visible.",
+          "El número y la fecha de la factura que corriges.",
+          "El motivo de la rectificación.",
+          "Los importes corregidos y todos los datos obligatorios de una factura.",
+        ],
+      },
+      {
+        h: "Dos formas de hacerla",
+        p: [
+          "Por diferencias: solo reflejas lo que cambia, en negativo si baja. Por ejemplo, si facturaste 1.000 € y eran 800 €, la rectificativa es de −200 € de base, con su IVA en negativo.",
+          "Por sustitución: anulas la factura original y emites la correcta completa. En la rectificativa indicas el importe original, el corregido y la diferencia.",
+          "Si en un mismo periodo tienes varias correcciones al mismo cliente, puedes agruparlas en una sola factura rectificativa.",
+        ],
+      },
+      {
+        h: "Plazos",
+        p: [
+          "Debes hacerla en cuanto detectes el error o se produzca la causa, y como máximo en los 4 años siguientes a la fecha de la factura original. Declara la rectificativa en el trimestre en que la emites.",
+        ],
+      },
+      {
+        h: "Facturas impagadas",
+        p: [
+          "Si un cliente no te paga, puedes recuperar el IVA que adelantaste emitiendo una factura rectificativa, pero solo si cumples requisitos estrictos: que pase el plazo legal desde la factura, que hayas reclamado el pago por vía judicial o con requerimiento notarial y que lo comuniques a Hacienda en plazo. Revísalo con tu gestoría antes de hacerla.",
+        ],
+      },
+    ],
+    cta: {
+      text: "Haz tu factura rectificativa con IVA y retención calculados: pon el número de la serie R y el motivo en las notas.",
+      href: "/herramientas-gratis/generador-facturas",
+      label: "Generador de facturas gratis",
+    },
+    faqs: [
+      {
+        q: "¿Puedo anular una factura y hacer otra con el mismo número?",
+        a: "No. La numeración debe ser correlativa y sin huecos: una factura emitida se corrige con una factura rectificativa, no se borra.",
+      },
+      {
+        q: "¿Hace falta una rectificativa por una errata en la dirección?",
+        a: "Si afecta a un dato obligatorio de la factura, sí. Si la factura todavía no se ha enviado ni registrado, consulta con tu gestoría la forma más sencilla de corregirla.",
+      },
+      {
+        q: "¿Una factura rectificativa puede ser en negativo?",
+        a: "Sí: cuando haces la rectificación por diferencias y el importe baja, la base, el IVA y la retención van en negativo.",
+      },
+    ],
+  },
+  {
+    slug: "retencion-irpf-facturas",
+    title: "Retención de IRPF en las facturas: ¿15 % o 7 %? Quién la aplica y cuándo",
+    metaTitle: "Retención IRPF en facturas de autónomos: 15 % o 7 % y cuándo aplicarla",
+    description:
+      "Cuándo lleva retención una factura de autónomo, por qué es del 15 % o del 7 % los primeros años, quién no la aplica (particulares, actividades empresariales, clientes extranjeros) y un ejemplo de cálculo.",
+    emoji: "➗",
+    updated: "2026-12-16",
+    minutes: 5,
+    intro:
+      "La retención de IRPF es la parte de tu factura que tu cliente no te paga a ti, sino a Hacienda, como adelanto de tu Renta. No todas las facturas la llevan y no siempre es del mismo porcentaje. Aquí tienes las reglas claras.",
+    sections: [
+      {
+        h: "Cuándo lleva retención una factura",
+        p: ["Se tienen que cumplir dos condiciones a la vez:"],
+        list: [
+          "Tu actividad es profesional o artística (abogados, diseñadores, consultores, programadores, traductores, músicos…). Lo indica tu epígrafe del IAE en el alta de Hacienda.",
+          "Tu cliente es una empresa o un autónomo español, que es quien está obligado a retener.",
+        ],
+      },
+      {
+        h: "Quién no aplica retención",
+        list: [
+          "Si facturas a un particular: los particulares no retienen.",
+          "Si tu actividad es empresarial (comercio, hostelería, peluquería, reformas, talleres…) y estás en estimación directa.",
+          "Si tu cliente es una empresa de otro país: no está obligado a retener en España.",
+        ],
+      },
+      {
+        h: "15 % o 7 %",
+        p: [
+          "El tipo general es el 15 %. Durante el año en que empiezas tu actividad profesional y los dos siguientes puedes aplicar el 7 %, siempre que no hayas ejercido ninguna actividad profesional en el año anterior a tu alta.",
+          "Para aplicar el 7 % tienes que comunicárselo por escrito a tu cliente (basta un documento firmado indicando que cumples los requisitos). A partir del cuarto año, vuelves al 15 %.",
+        ],
+      },
+      {
+        h: "Otros casos",
+        list: [
+          "Actividades en módulos como reformas, carpintería o transporte: el cliente empresa te retiene el 1 %.",
+          "Actividades agrícolas y ganaderas: el 2 % (1 % en algunas ganaderías).",
+          "Alquiler de un local a una empresa: el 19 %.",
+        ],
+      },
+      {
+        h: "Ejemplo de factura con retención",
+        list: [
+          "Base imponible: 1.000,00 €",
+          "IVA (21 %): +210,00 €",
+          "Retención IRPF (15 %): −150,00 €",
+          "Total a cobrar: 1.060,00 €",
+        ],
+        p: [
+          "La retención se calcula siempre sobre la base, sin IVA. Tu cliente ingresa los 150 € en Hacienda con su modelo 111 y tú los restas en tu Renta: no es dinero perdido, es un adelanto.",
+        ],
+      },
+    ],
+    cta: {
+      text: "Calcula el total de una factura con IVA y retención en un momento.",
+      href: "/herramientas-gratis/calculadora-factura-irpf",
+      label: "Calculadora de factura con IRPF",
+    },
+    faqs: [
+      {
+        q: "¿Puedo elegir no aplicar retención?",
+        a: "No. Si eres profesional y tu cliente es una empresa o un autónomo español, la retención es obligatoria: es tu cliente quien está obligado a practicarla.",
+      },
+      {
+        q: "¿Cuánto tiempo puedo aplicar el 7 %?",
+        a: "El año de alta y los dos siguientes, si no ejerciste ninguna actividad profesional en el año anterior al alta.",
+      },
+      {
+        q: "¿La retención se calcula con IVA?",
+        a: "No: siempre sobre la base imponible, sin IVA.",
+      },
+      {
+        q: "¿Qué hago con las retenciones en la Renta?",
+        a: "Se restan de lo que te sale a pagar. Tus clientes te envían a principios de año un certificado con las retenciones que te practicaron.",
+      },
+    ],
+  },
 ];
 
 export function guide(slug: string): Guide | undefined {

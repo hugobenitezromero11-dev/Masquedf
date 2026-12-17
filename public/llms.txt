@@ -18,7 +18,7 @@ Funciona en el navegador (ordenador, tablet y móvil), sin instalar nada. Los pa
 ## Herramientas gratis (sin registro)
 
 - [Generador de facturas gratis](https://masquedf.es/herramientas-gratis/generador-facturas)
-- [Modelos de factura por profesión](https://masquedf.es/modelo-factura)
+- [Modelos de factura por profesión](https://masquedf.es/modelo-factura): 34 profesiones (diseñadores, peluqueros, entrenadores personales, reformas, psicólogos, fontaneros, abogados…) con su IVA y retención.
 - [Calculadora del modelo 303](https://masquedf.es/herramientas-gratis/calculadora-modelo-303)
 - [Calculadora del modelo 130](https://masquedf.es/herramientas-gratis/calculadora-modelo-130)
 - [Calculadora de la cuota de autónomos](https://masquedf.es/herramientas-gratis/calculadora-cuota-autonomos)
@@ -30,6 +30,14 @@ Funciona en el navegador (ordenador, tablet y móvil), sin instalar nada. Los pa
 ## Guías
 
 - [Guías para autónomos](https://masquedf.es/guias): Verifactu, gastos deducibles, modelo 303 paso a paso, alta de autónomo y más.
+- [IGIC para autónomos en Canarias](https://masquedf.es/guias/igic-autonomos-canarias)
+- [Cómo hacer la Renta siendo autónomo](https://masquedf.es/guias/renta-autonomos)
+- [Factura rectificativa](https://masquedf.es/guias/factura-rectificativa)
+- [Retención de IRPF en las facturas: 15 % o 7 %](https://masquedf.es/guias/retencion-irpf-facturas)
+
+## Comparativa
+
+- [Masquedf frente a Holded y Quipu](https://masquedf.es/alternativa-holded-quipu): comparativa de precios para autónomos (Masquedf cuesta 4,99 €/mes con IVA incluido).
 
 ## Otros
 

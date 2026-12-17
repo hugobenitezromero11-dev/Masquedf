@@ -3,7 +3,19 @@ import { roundCents } from "@/lib/money";
 import { brandSchema, type Brand } from "./invoice-brand";
 
 export const VAT_RATES = [21, 10, 4, 0] as const;
+/** IGIC de Canarias: general 7 %, reducido 3 % y tipo cero. */
+export const IGIC_RATES = [7, 3, 0] as const;
 export const IRPF_RATES = [0, 7, 15, 19] as const;
+
+/** Impuesto indirecto de la factura: IVA (península y Baleares) o IGIC (Canarias). */
+export type TaxKind = "iva" | "igic";
+export const TAX_KINDS = ["iva", "igic"] as const;
+export const TAX_RATES: Record<TaxKind, readonly number[]> = { iva: VAT_RATES, igic: IGIC_RATES };
+export const TAX_LABEL: Record<TaxKind, string> = { iva: "IVA", igic: "IGIC" };
+/** Tipo que se pone al cambiar de impuesto. */
+export const TAX_DEFAULT_RATE: Record<TaxKind, number> = { iva: 21, igic: 7 };
+/** Los documentos antiguos no tienen impuesto guardado: son de IVA. */
+export const taxOf = (d: { tax?: string | null }): TaxKind => (d.tax === "igic" ? "igic" : "iva");
 export type DocKind = "factura" | "presupuesto";
 export const STATUSES: Record<DocKind, readonly string[]> = {
   factura: ["pendiente", "pagada", "anulada"],
@@ -89,13 +101,18 @@ export const invoiceInputSchema = z
     issuer: issuerSchema,
     client: partySchema,
     lines: z.array(lineSchema).min(1, { error: "Añade al menos una línea." }).max(100),
-    vat_rate: z.coerce.number().refine((v) => (VAT_RATES as readonly number[]).includes(v), {
+    tax: z.enum(TAX_KINDS).default("iva"),
+    vat_rate: z.coerce.number().refine((v) => [...VAT_RATES, ...IGIC_RATES].includes(v as never), {
       error: "Tipo de IVA no válido.",
     }),
     irpf_rate: z.coerce.number().refine((v) => (IRPF_RATES as readonly number[]).includes(v), {
       error: "Retención no válida.",
     }),
     notes: text(2000),
+  })
+  .refine((d) => TAX_RATES[d.tax].includes(d.vat_rate), {
+    path: ["vat_rate"],
+    error: "Ese tipo no existe para el impuesto elegido.",
   })
   .refine((d) => !d.due_date || d.due_date >= d.issue_date, {
     path: ["due_date"],
@@ -104,7 +121,10 @@ export const invoiceInputSchema = z
 
 export type InvoiceInput = z.infer<typeof invoiceInputSchema>;
 
-export type InvoiceRow = InvoiceInput &
+export type InvoiceRow = Omit<InvoiceInput, "tax"> & {
+    /** Falta en los documentos creados antes de añadir el IGIC: usa taxOf(). */
+    tax?: TaxKind;
+  } &
   Totals & {
     id: string;
     user_id: string;

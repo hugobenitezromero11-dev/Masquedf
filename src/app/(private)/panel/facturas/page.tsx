@@ -5,6 +5,7 @@ import { requireSubscriber } from "@/lib/auth/guards";
 import { getRepo } from "@/lib/data/repo";
 import { formatCents } from "@/lib/money";
 import { formatDate, todayISO } from "@/lib/time";
+import { previousQuarter, quarterLabel, quarterOf } from "@/lib/tools/gestoria";
 import type { InvoiceRow } from "@/lib/tools/invoice";
 import { StatusBadge } from "@/components/invoice-status";
 
@@ -45,6 +46,21 @@ export default async function InvoicesPage({ searchParams }: PageProps<"/panel/f
           </>
         }
       />
+
+      <Card className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="font-semibold text-slate-900">📦 Envíalo a la gestoría</h2>
+          <p className="text-sm text-slate-600">Un ZIP con el libro de facturas emitidas, tus ingresos y gastos y el resumen de IVA/IGIC y retenciones del trimestre.</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {[previousQuarter(quarterOf(today)), quarterOf(today)].map((qt) => (
+            <a key={quarterLabel(qt)} href={`/api/gestoria?t=${qt.year}-${qt.q}`} download data-track="Gestoría (ZIP)"
+              className="rounded-lg bg-brand-600 px-3 py-2 text-sm font-semibold text-white hover:bg-brand-700">
+              ⬇ {quarterLabel(qt)}
+            </a>
+          ))}
+        </div>
+      </Card>
 
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
         <Card>

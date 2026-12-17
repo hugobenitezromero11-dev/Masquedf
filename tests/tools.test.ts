@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { computeTotals, invoiceInputSchema, nextDocNumber } from "@/lib/tools/invoice";
+import { computeTotals, invoiceInputSchema, nextDocNumber, taxOf } from "@/lib/tools/invoice";
 import { bestStreak, currentStreak, lastNDays } from "@/lib/tools/habits";
 import { byCategory, monthlySeries, portfolioTotals, shiftMonth, summarizeMonth, type Transaction } from "@/lib/tools/finance";
 import { buildIcs } from "@/lib/tools/ics";
@@ -47,6 +47,32 @@ describe("facturas", () => {
     expect(invoiceInputSchema.safeParse({ ...base, vat_rate: "18" }).success).toBe(false);
     expect(invoiceInputSchema.safeParse({ ...base, lines: [] }).success).toBe(false);
     expect(invoiceInputSchema.safeParse({ ...base, due_date: "2026-11-01" }).success).toBe(false);
+  });
+
+  it("admite IGIC de Canarias con sus propios tipos", () => {
+    const base = {
+      kind: "factura",
+      number: "F-2026-0001",
+      issue_date: "2026-12-01",
+      due_date: "",
+      issuer: { name: "Ana", tax_id: "12345678Z", address: "", email: "" },
+      client: { name: "Cliente SL", tax_id: "B12345678", address: "", email: "" },
+      lines: [{ description: "Trabajo", quantity: 1, unit_price_cents: 100000 }],
+      vat_rate: "21",
+      irpf_rate: "15",
+      notes: "",
+    };
+    // Sin impuesto indicado, es IVA (documentos antiguos).
+    const old = invoiceInputSchema.safeParse(base);
+    expect(old.success && old.data.tax).toBe("iva");
+    expect(invoiceInputSchema.safeParse({ ...base, tax: "igic", vat_rate: "7" }).success).toBe(true);
+    expect(invoiceInputSchema.safeParse({ ...base, tax: "igic", vat_rate: "21" }).success).toBe(false);
+    expect(invoiceInputSchema.safeParse({ ...base, tax: "iva", vat_rate: "7" }).success).toBe(false);
+    expect(invoiceInputSchema.safeParse({ ...base, tax: "otro" }).success).toBe(false);
+    // 1.000 € + IGIC 7 % − IRPF 15 % = 920 €.
+    expect(computeTotals(base.lines, 7, 15).total_cents).toBe(92000);
+    expect(taxOf({})).toBe("iva");
+    expect(taxOf({ tax: "igic" })).toBe("igic");
   });
 });
 
@@ -128,5 +154,29 @@ describe("calendario .ics", () => {
     expect(ics).toContain("DTSTART:20261220T090000Z");
     expect(ics).toContain("TRIGGER:-PT30M");
     expect(ics).toContain("\r\n");
+  });
+});
+
+describe("paquete para la gestoría", () => {
+  it("resume solo las facturas del trimestre", async () => {
+    const { quarterPack, quarterOf, previousQuarter } = await import("@/lib/tools/gestoria");
+    expect(quarterOf("2026-12-16")).toEqual({ year: 2026, q: 4 });
+    expect(previousQuarter({ year: 2027, q: 1 })).toEqual({ year: 2026, q: 4 });
+    const inv = (n: string, date: string, extra = {}) => ({
+      id: n, user_id: "u", kind: "factura", number: n, issue_date: date, due_date: "", status: "pendiente", created_at: date,
+      issuer: { name: "Ana", tax_id: "", address: "", email: "" }, client: { name: "Cliente; SL", tax_id: "B1", address: "", email: "" },
+      lines: [], vat_rate: 21, irpf_rate: 15, notes: "", subtotal_cents: 100000, vat_cents: 21000, irpf_cents: 15000, total_cents: 106000, ...extra,
+    }) as never;
+    const files = quarterPack(
+      [inv("F-1", "2026-10-05"), inv("F-2", "2026-11-01", { status: "anulada" }), inv("F-3", "2026-09-30"), inv("F-4", "2026-12-01", { tax: "igic", vat_rate: 7, vat_cents: 7000 })],
+      [{ id: "t", kind: "gasto", amount_cents: 5000, category: "Material", date: "2026-10-10", description: "Papel" }],
+      { year: 2026, q: 4 },
+    );
+    const rows = files["facturas-emitidas.csv"].trim().split("\r\n");
+    expect(rows).toHaveLength(3); // cabecera + F-1 + F-4
+    expect(rows[1]).toContain('"Cliente; SL"');
+    expect(files["LEEME-resumen.txt"]).toContain("IVA repercutido: 210,00 €");
+    expect(files["LEEME-resumen.txt"]).toContain("IGIC repercutido: 70,00 €");
+    expect(files["LEEME-resumen.txt"]).toContain("Gastos anotados en Finanzas: 50,00 €");
   });
 });

@@ -14,6 +14,6 @@ export default async function Image({ params }: { params: Promise<{ profesion: s
   return ogCard({
     kicker: "Modelo de factura gratis",
     title: p ? `Factura para ${p.plural}` : "Modelos de factura",
-    chips: ["Gratis", "PDF", p ? `IVA ${p.vat} %` : "Sin registro"],
+    chips: ["Gratis", "PDF", p ? (p.vat ? `IVA ${p.vat} %` : "Exenta de IVA") : "Sin registro"],
   });
 }

@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/modelo-factura/[p
   const p = profession((await params).profesion);
   if (!p) return {};
   const title = `${titleOf(p.plural)} (gratis, en PDF)`;
-  const description = `Modelo de factura gratis para ${p.plural}: IVA ${p.vat} %${p.irpf ? `, retención del ${p.irpf} %` : ""} y ejemplo listo para rellenar. Descárgala en PDF sin registrarte.`;
+  const description = `Modelo de factura gratis para ${p.plural}: ${p.vat ? `IVA ${p.vat} %` : "exenta de IVA"}${p.irpf ? `, retención del ${p.irpf} %` : ""} y ejemplo listo para rellenar. Descárgala en PDF sin registrarte.`;
   const path = `${PROFESSIONS_PATH}/${p.slug}`;
   return {
     title,
@@ -37,7 +37,10 @@ export default async function ProfessionPage({ params }: PageProps<"/modelo-fact
   const price = await getPlanPrice();
   const url = `${appUrl()}${PROFESSIONS_PATH}/${p.slug}`;
   const title = titleOf(p.plural);
-  const others = PROFESSIONS.filter((o) => o.slug !== p.slug).slice(0, 6);
+  // Primero las de su mismo grupo; así cada página enlaza a sus vecinas y ninguna se queda sin enlaces.
+  const i = PROFESSIONS.indexOf(p);
+  const ring = [...PROFESSIONS.slice(i + 1), ...PROFESSIONS.slice(0, i)];
+  const others = [...ring.filter((o) => o.group === p.group), ...ring.filter((o) => o.group !== p.group)].slice(0, 6);
 
   return (
     <div className="mx-auto max-w-7xl px-4 pb-20 pt-8">
@@ -83,7 +86,7 @@ export default async function ProfessionPage({ params }: PageProps<"/modelo-fact
           <p className="mt-2 text-lg text-slate-600">{p.intro}</p>
           <ul className="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
             <li className="rounded-full bg-emerald-50 px-2.5 py-1 text-emerald-700">✓ Gratis y sin registro</li>
-            <li className="rounded-full bg-sky-50 px-2.5 py-1 text-sky-700">IVA {p.vat} %</li>
+            <li className="rounded-full bg-sky-50 px-2.5 py-1 text-sky-700">{p.vat ? `IVA ${p.vat} %` : "Exenta de IVA"}</li>
             <li className="rounded-full bg-violet-50 px-2.5 py-1 text-violet-700">{p.irpf ? `Retención ${p.irpf} %` : "Sin retención"}</li>
           </ul>
         </div>
@@ -130,6 +133,14 @@ export default async function ProfessionPage({ params }: PageProps<"/modelo-fact
               ))}
             </div>
           </section>
+          <p className="text-sm text-slate-600">
+            Te puede interesar:{" "}
+            <Link href="/guias/retencion-irpf-facturas" className="font-semibold text-brand-700 underline">retención de IRPF, ¿15 % o 7 %?</Link>
+            {" · "}
+            <Link href="/guias/factura-rectificativa" className="font-semibold text-brand-700 underline">cómo hacer una factura rectificativa</Link>
+            {" · "}
+            <Link href="/guias/igic-autonomos-canarias" className="font-semibold text-brand-700 underline">facturar con IGIC en Canarias</Link>
+          </p>
           <p className="text-xs text-slate-500">Información orientativa: comprueba tu caso con tu gestoría o en la Agencia Tributaria.</p>
         </article>
         <aside>

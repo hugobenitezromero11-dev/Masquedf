@@ -128,6 +128,7 @@ export default async function EstadisticasPage({ searchParams }: PageProps<"/est
         <Kpi label={`Visitas (${dias} días)`} value={nf.format(s.visitas)} hint="Páginas vistas" tone="brand" />
         <Kpi label="Personas" value={nf.format(s.personas)} hint="Visitantes distintos cada día" tone="sky" />
         <Kpi label="Pulsan «Empezar»" value={nf.format(clicsEmpezar)} hint={`${pct(clicsEmpezar, s.personas)} de las personas`} tone="fuchsia" />
+        <Kpi label="Hacen una factura gratis" value={nf.format(s.facturasGratis)} hint={`${pct(s.facturasGratis, s.personas)} de las personas · descargan el PDF`} tone="sky" />
         <Kpi label={`Registros (${dias} días)`} value={nf.format(s.registros.enPeriodo)} hint={`${nf.format(s.registros.total)} en total · ${nf.format(s.registros.confirmados)} confirmados`} tone="amber" />
         <Kpi
           label="Suscriptores activos"
