@@ -15,6 +15,14 @@ export const NOVEDADES: Novedad[] = [
     href: "/verifactu",
   },
   {
+    id: "gastos-foto",
+    fecha: "2026-12-18",
+    emoji: "📷",
+    titulo: "Gastos con una foto",
+    texto: "Haz una foto al tique o sube el PDF de la factura de tu proveedor y la IA rellena el gasto: importe, fecha, IVA, categoría y proveedor. Tú solo revisas y guardas. La imagen no se guarda.",
+    href: "/#herramientas",
+  },
+  {
     id: "diseno-factura",
     fecha: "2026-12-18",
     emoji: "🧾",
