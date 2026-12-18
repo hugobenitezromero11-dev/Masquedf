@@ -7,7 +7,7 @@ export const BRAND = {
   taxId: "20606513P",
   city: "Málaga",
   country: "España",
-  email: "thatre961@gmail.com",
+  email: "theatre961@gmail.com",
   /** WhatsApp Business: número en formato internacional sin «+» y cómo se muestra. */
   whatsapp: "34617197240",
   phone: "+34 617 19 72 40",
