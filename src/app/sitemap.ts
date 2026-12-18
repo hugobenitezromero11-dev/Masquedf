@@ -4,6 +4,7 @@ import { FREE_TOOLS, FREE_TOOLS_PATH } from "@/lib/free-tools";
 import { COMPARISON_CHECKED, COMPARISON_PATH } from "@/lib/comparison";
 import { GUIDES, GUIDES_PATH } from "@/lib/guides";
 import { PROFESSIONS, PROFESSIONS_PATH } from "@/lib/invoice-professions";
+import { CUOTA_AMOUNTS, CUOTA_PATH, cuotaSlug } from "@/lib/cuota-pages";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = appUrl();
@@ -35,6 +36,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/en`, lastModified: now, changeFrequency: "monthly", priority: 0.7, alternates: { languages: { es: `${base}/`, en: `${base}/en` } } },
     { url: `${base}/registro`, lastModified: now, changeFrequency: "yearly", priority: 0.5 },
     { url: `${base}/contacto`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${base}${CUOTA_PATH}`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    ...CUOTA_AMOUNTS.map((n) => ({ url: `${base}${CUOTA_PATH}/${cuotaSlug(n)}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 })),
     { url: `${base}/gestorias`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/calculadoras-para-tu-web`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/masquedf-en-1-minuto`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
