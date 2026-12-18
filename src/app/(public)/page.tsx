@@ -12,6 +12,7 @@ import { Features } from "@/components/landing/features";
 import { envioDisponible } from "@/lib/verifactu/sender";
 import { LandingMotion, Reveal } from "@/components/landing/reveal";
 import { Faq, FinalCta, Marquee, PricingCard, Steps } from "@/components/landing/sections";
+import { Testimonials } from "@/components/landing/testimonials";
 
 export const metadata: Metadata = { alternates: { canonical: "/", languages: { es: "/", en: "/en", "x-default": "/" } } };
 
@@ -110,6 +111,8 @@ export default async function LandingPage() {
           <Steps />
         </div>
       </section>
+
+      <Testimonials />
 
       <section id="precio" aria-labelledby="precio-titulo" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-24">
         <SectionTitle id="precio-titulo" kicker="Precio" title="Un único plan, sin sorpresas" />

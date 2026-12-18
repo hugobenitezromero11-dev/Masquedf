@@ -1,4 +1,4 @@
-import { LIMITE_DIA } from "@/lib/ia/shared";
+import { LIMITE_DIA } from "@/lib/ia/limits";
 import { TRIAL_DAYS } from "@/lib/billing/trial";
 
 /** Preguntas frecuentes de la portada (también van a Google como datos estructurados). */

@@ -2,6 +2,8 @@
 export const MINUTE_VIDEO = {
   src: "/video/masquedf-1-minuto.mp4",
   poster: "/video/masquedf-1-minuto-poster.jpg",
+  /** Para la etiqueta <video> (más ligera); el JPG queda para redes y Google. */
+  posterWeb: "/video/masquedf-1-minuto-poster.webp",
   seconds: 65,
 };
 

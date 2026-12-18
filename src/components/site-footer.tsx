@@ -20,6 +20,7 @@ const COLS: { title: string; links: [string, string][] }[] = [
       ["/cuota-autonomos", "Cuota de autónomos 2027"],
       ["/sueldo-neto-autonomo", "Sueldo neto de autónomo"],
       ["/iva", "IVA por profesión"],
+      ["/autonomos", "Autónomos por comunidad"],
       ["/modelo-factura", "Modelos de factura"],
       ["/calculadoras-para-tu-web", "Calculadoras para tu web"],
     ],

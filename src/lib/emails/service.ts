@@ -1,7 +1,7 @@
 import "server-only";
 import { appUrl } from "@/lib/env";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import { EMAIL_KINDS, renderEmail, type EmailExtra, type EmailKind } from "./templates";
+import { EMAIL_KINDS, renderEmail, taxCampaign, type EmailExtra, type EmailKind } from "./templates";
 import { unsubscribeToken } from "./token";
 
 export const emailsSecret = () => process.env.EMAILS_SECRET?.trim() || "";
@@ -49,7 +49,9 @@ export async function runAutomaticEmails(limit = 50) {
   const db = createSupabaseAdminClient();
   const summary: Record<string, number> = {};
   const touched = new Set<string>();
-  for (const kind of EMAIL_KINDS) {
+  const campaign = taxCampaign(new Date());
+  const kinds: EmailKind[] = campaign ? [...EMAIL_KINDS, campaign.kind] : EMAIL_KINDS;
+  for (const kind of kinds) {
     const { data, error } = await db.rpc("emails_pendientes", { p_kind: kind, p_limit: limit });
     if (error) throw error;
     let sent = 0;

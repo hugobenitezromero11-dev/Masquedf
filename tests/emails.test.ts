@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { EMAIL_KINDS, renderEmail } from "@/lib/emails/templates";
+import { EMAIL_KINDS, renderEmail, taxCampaign } from "@/lib/emails/templates";
 import { safeEqual, unsubscribeToken, verifyUnsubscribe } from "@/lib/emails/token";
 
 const base = "https://masquedf.es";
@@ -22,6 +22,19 @@ describe("emails automáticos", () => {
     expect(e.html).toContain("facturas");
     const empty = renderEmail("fin_prueba", { base, unsubscribe, extra: {} });
     expect(empty.html).not.toContain("movimientos</div>");
+  });
+  it("el recordatorio de impuestos se manda solo en sus fechas", () => {
+    expect(taxCampaign(new Date("2027-04-10T09:00:00Z"))).toEqual({ kind: "impuestos_2027_1", year: 2027, quarter: 1 });
+    expect(taxCampaign(new Date("2027-10-17T09:00:00Z"))?.kind).toBe("impuestos_2027_3");
+    expect(taxCampaign(new Date("2028-01-20T09:00:00Z"))).toEqual({ kind: "impuestos_2027_4", year: 2027, quarter: 4 });
+    expect(taxCampaign(new Date("2027-04-19T09:00:00Z"))).toBeNull();
+    expect(taxCampaign(new Date("2027-05-10T09:00:00Z"))).toBeNull();
+    const e = renderEmail("impuestos_2027_4", { base, unsubscribe });
+    expect(e.subject).toContain("30 de enero");
+    expect(e.html).toContain("2028");
+    expect(e.html).toContain("390");
+    expect(e.text).toContain(unsubscribe);
+    expect(renderEmail("impuestos_2027_2", { base, unsubscribe }).subject).toContain("20 de julio");
   });
   it("el enlace de baja va firmado", async () => {
     const t = await unsubscribeToken("secreto", "u1");

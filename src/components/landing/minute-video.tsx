@@ -32,7 +32,7 @@ export function MinuteVideo({ className = "", dark = false }: { className?: stri
             ref={ref}
             className="aspect-[9/16] w-full rounded-[2.1rem] bg-[#0b0a1f] object-cover"
             src={MINUTE_VIDEO.src}
-            poster={MINUTE_VIDEO.poster}
+            poster={MINUTE_VIDEO.posterWeb}
             width={720}
             height={1280}
             controls

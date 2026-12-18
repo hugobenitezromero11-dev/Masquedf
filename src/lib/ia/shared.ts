@@ -1,8 +1,6 @@
 import { z } from "zod";
 
-/** Topes por persona (hora de Madrid). Con Claude Haiku 5.5, el peor caso son céntimos al mes. */
-export const LIMITE_DIA = 30;
-export const LIMITE_MES = 300;
+export { LIMITE_DIA, LIMITE_MES } from "./limits";
 /** Largo máximo de lo que escribe la persona en un mensaje. */
 export const MAX_CHARS = 6000;
 /** Mensajes previos que se envían como contexto (menos = más barato). */

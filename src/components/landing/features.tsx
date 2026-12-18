@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/rea
 import { useEffect, useRef, useState, type ComponentType, type PointerEvent, type ReactNode, type SVGProps } from "react";
 import { Icon3D, type Tone } from "@/components/icon-3d";
 import { IconBox, IconCalc, IconChart, IconChat, IconCheck, IconConvert, IconInvoice, IconMic, IconNote, IconShield, IconSparkles, IconTable } from "@/components/icons";
-import { LIMITE_DIA } from "@/lib/ia/shared";
+import { LIMITE_DIA } from "@/lib/ia/limits";
 import { CountUp } from "./count-up";
 import { staggerChild, staggerParent } from "./reveal";
 

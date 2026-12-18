@@ -30,7 +30,7 @@ export function TrialVideo({ open, priceLabel }: { open: boolean; priceLabel: st
             <LazyVideo
               className="aspect-[9/16] w-full rounded-[2.1rem] bg-black object-cover"
               src={MINUTE_VIDEO.src}
-              poster={MINUTE_VIDEO.poster}
+              poster={MINUTE_VIDEO.posterWeb}
               autoPlay
               muted
               loop

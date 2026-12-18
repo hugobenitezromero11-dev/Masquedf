@@ -945,6 +945,309 @@ export const GUIDES: Guide[] = [
     ],
   },
   {
+    slug: "modelo-111-paso-a-paso",
+    title: "Modelo 111: las retenciones que tienes que ingresar como autónomo",
+    metaTitle: "Modelo 111 para autónomos: quién lo presenta, ejemplo y plazos",
+    description:
+      "Qué es el modelo 111, cuándo lo tiene que presentar un autónomo (facturas de profesionales con retención y nóminas), cómo se rellena con un ejemplo y los plazos de cada trimestre.",
+    emoji: "📤",
+    updated: "2026-12-18",
+    minutes: 5,
+    intro:
+      "Si pagas a un profesional que te factura con retención de IRPF (tu gestoría, un abogado, un diseñador freelance) o tienes trabajadores, esa retención no se la pagas a él: la ingresas tú a Hacienda con el modelo 111. Te explicamos cuándo te toca y cómo hacerlo.",
+    sections: [
+      {
+        h: "Quién tiene que presentarlo",
+        list: [
+          "Autónomos que pagan facturas de profesionales con retención de IRPF (15 %, o 7 % si el profesional está en sus primeros años).",
+          "Autónomos con trabajadores en nómina: las retenciones de sus nóminas también van en el 111.",
+          "Si en un trimestre no has pagado ninguna factura ni nómina con retención, no tienes que presentarlo.",
+        ],
+      },
+      {
+        h: "Cómo funciona, con un ejemplo",
+        p: ["Tu gestoría te factura 100 € más IVA, con retención del 15 %:"],
+        list: [
+          "Base: 100 €. IVA 21 %: 21 €. Retención 15 %: −15 €.",
+          "Le pagas a la gestoría 106 € (100 + 21 − 15).",
+          "Los 15 € de la retención los ingresas tú a Hacienda en el modelo 111 del trimestre.",
+          "En el 111 sumas todas las retenciones del trimestre: número de perceptores, base total y retención total.",
+        ],
+      },
+      {
+        h: "Plazos",
+        list: [
+          "Primer trimestre: del 1 al 20 de abril.",
+          "Segundo trimestre: del 1 al 20 de julio.",
+          "Tercer trimestre: del 1 al 20 de octubre.",
+          "Cuarto trimestre: del 1 al 20 de enero del año siguiente.",
+          "Además, en enero presentas el resumen anual de estas retenciones: el modelo 190.",
+        ],
+        p: ["Las grandes empresas lo presentan cada mes; un autónomo normal, cada trimestre."],
+      },
+      {
+        h: "Errores habituales",
+        list: [
+          "Pagar al profesional el total sin restar la retención: entonces la retención te la comes tú.",
+          "Olvidar el 111 del trimestre en que pagaste una sola factura con retención.",
+          "Confundirlo con el 115, que es el de las retenciones del alquiler de un local.",
+        ],
+      },
+    ],
+    cta: {
+      text: "Calcula al momento el IVA, la retención y el total a pagar de cualquier factura con nuestra calculadora gratis.",
+      href: "/herramientas-gratis/calculadora-factura-irpf",
+      label: "Calcular una factura con retención",
+    },
+    faqs: [
+      {
+        q: "¿Tengo que presentar el modelo 111 si no tengo trabajadores?",
+        a: "Sí, en los trimestres en que hayas pagado alguna factura a un profesional con retención de IRPF. Si no has pagado ninguna, no lo presentas.",
+      },
+      {
+        q: "¿Cuál es la diferencia entre el modelo 111 y el 130?",
+        a: "En el 130 adelantas tu propio IRPF. En el 111 ingresas las retenciones que has hecho a otros (profesionales o trabajadores).",
+      },
+      {
+        q: "¿Qué es el modelo 190?",
+        a: "El resumen anual del 111: en enero informas de todas las retenciones del año, con los datos de cada perceptor.",
+      },
+    ],
+  },
+  {
+    slug: "modelo-115-alquiler-local",
+    title: "Modelo 115: la retención del alquiler de tu local u oficina",
+    metaTitle: "Modelo 115 para autónomos: retención del 19 % del alquiler, ejemplo y plazos",
+    description:
+      "Si alquilas un local u oficina para tu negocio, tienes que retener el 19 % y presentar el modelo 115. Quién lo presenta, ejemplo de factura y plazos.",
+    emoji: "🏢",
+    updated: "2026-12-18",
+    minutes: 4,
+    intro:
+      "Cuando un autónomo alquila un local, oficina o nave para su actividad, en general tiene que retener el 19 % del alquiler e ingresarlo a Hacienda con el modelo 115. Así funciona.",
+    sections: [
+      {
+        h: "Quién tiene que presentarlo",
+        list: [
+          "Autónomos y empresas que pagan el alquiler de un inmueble urbano (local, oficina, nave) para su actividad.",
+          "No se aplica al alquiler de tu vivienda habitual, aunque trabajes desde casa.",
+          "Hay excepciones en las que no se retiene: por ejemplo, si el total que pagas al mismo arrendador en el año no supera 900 €, o si el arrendador te da un certificado de Hacienda que le exime.",
+        ],
+      },
+      {
+        h: "Ejemplo",
+        p: ["Alquiler de una oficina de 500 € al mes más IVA:"],
+        list: [
+          "Base: 500 €. IVA 21 %: 105 €. Retención 19 %: −95 €.",
+          "Pagas al arrendador 510 € (500 + 105 − 95).",
+          "Los 95 € los ingresas tú en el 115: en el trimestre, 285 € (3 × 95).",
+          "El IVA del alquiler te lo puedes deducir en el 303 y el alquiler es gasto deducible.",
+        ],
+      },
+      {
+        h: "Plazos",
+        list: [
+          "Primer trimestre: del 1 al 20 de abril.",
+          "Segundo trimestre: del 1 al 20 de julio.",
+          "Tercer trimestre: del 1 al 20 de octubre.",
+          "Cuarto trimestre: del 1 al 20 de enero del año siguiente.",
+          "En enero presentas además el resumen anual: el modelo 180.",
+        ],
+      },
+    ],
+    cta: {
+      text: "Calcula la retención, el IVA y el total de cualquier factura en segundos, gratis.",
+      href: "/herramientas-gratis/calculadora-factura-irpf",
+      label: "Abrir la calculadora",
+    },
+    faqs: [
+      {
+        q: "¿Si trabajo desde casa presento el modelo 115?",
+        a: "No. El 115 es para el alquiler de inmuebles urbanos dedicados a la actividad, no para tu vivienda habitual.",
+      },
+      {
+        q: "¿Quién paga la retención, el casero o yo?",
+        a: "La retención es un adelanto del impuesto del arrendador, pero eres tú quien se la descuenta de lo que le pagas y la ingresa a Hacienda.",
+      },
+      {
+        q: "¿Qué pasa si el arrendador no me factura con retención?",
+        a: "Si estás obligado a retener, la obligación es tuya: Hacienda puede reclamarte la retención aunque no la hayas descontado. Habla con el arrendador para que la factura la incluya.",
+      },
+    ],
+  },
+  {
+    slug: "modelo-390-resumen-anual-iva",
+    title: "Modelo 390: el resumen anual del IVA",
+    metaTitle: "Modelo 390: qué es, quién lo presenta y plazo (enero)",
+    description:
+      "El modelo 390 es el resumen anual de tus modelos 303. Qué incluye, quién está exonerado, cómo cuadrarlo y el plazo de presentación en enero.",
+    emoji: "📚",
+    updated: "2026-12-18",
+    minutes: 4,
+    intro:
+      "El 390 no es un pago: es la declaración informativa que resume todo el IVA del año que ya has declarado en tus cuatro modelos 303. Se presenta en enero.",
+    sections: [
+      {
+        h: "Qué es y qué incluye",
+        list: [
+          "El total del año de tu IVA repercutido (el que cobras) y soportado (el que pagas), por tipos.",
+          "Tus datos de actividad y el volumen de operaciones.",
+          "Las cifras tienen que cuadrar con la suma de tus cuatro 303 del año.",
+        ],
+      },
+      {
+        h: "Quién lo presenta",
+        p: [
+          "En general, todos los autónomos que presentan el 303. Hay exoneraciones, por ejemplo para quienes llevan los libros en el SII o quienes solo tributan en el régimen simplificado del IVA (módulos) o solo alquilan inmuebles urbanos, con matices. Si tienes dudas, tu gestoría te lo confirma.",
+        ],
+      },
+      {
+        h: "Plazo",
+        list: ["Del 1 al 30 de enero del año siguiente, a la vez que el 303 del cuarto trimestre."],
+      },
+      {
+        h: "Cómo hacerlo sin errores",
+        list: [
+          "Revisa que todas tus facturas emitidas y recibidas del año estén registradas.",
+          "Suma tus cuatro 303 y comprueba que coinciden con los totales del 390.",
+          "Si en algún trimestre te equivocaste, corrige antes con una declaración complementaria.",
+        ],
+      },
+    ],
+    cta: {
+      text: "Calcula el IVA de cada trimestre con la calculadora del modelo 303, gratis.",
+      href: "/herramientas-gratis/calculadora-modelo-303",
+      label: "Calcular mi 303",
+    },
+    faqs: [
+      {
+        q: "¿En el 390 se paga algo?",
+        a: "No. Es una declaración informativa: el IVA ya lo has pagado (o compensado) en tus modelos 303.",
+      },
+      {
+        q: "¿Si me di de alta a mitad de año presento el 390?",
+        a: "Sí, con las operaciones desde tu alta hasta el 31 de diciembre.",
+      },
+    ],
+  },
+  {
+    slug: "modelo-347-operaciones-terceros",
+    title: "Modelo 347: operaciones con terceros de más de 3.005,06 €",
+    metaTitle: "Modelo 347 para autónomos: quién lo presenta, qué incluye y plazo",
+    description:
+      "Si con un mismo cliente o proveedor superas 3.005,06 € en el año, tienes que declararlo en el modelo 347 en febrero. Qué se incluye, qué no y cómo prepararlo.",
+    emoji: "🤝",
+    updated: "2026-12-18",
+    minutes: 4,
+    intro:
+      "El modelo 347 es una declaración informativa: le cuentas a Hacienda con qué clientes y proveedores has tenido operaciones de más de 3.005,06 € (IVA incluido) en el año. Hacienda cruza los datos de unos y otros.",
+    sections: [
+      {
+        h: "Quién lo presenta",
+        list: [
+          "Autónomos y empresas que, con una misma persona o entidad, hayan superado 3.005,06 € en el año, sumando todas las operaciones con IVA incluido.",
+          "Cuenta tanto lo que vendes a un cliente como lo que compras a un proveedor (por separado).",
+          "Si no superas ese importe con nadie, no lo presentas.",
+        ],
+      },
+      {
+        h: "Qué no se incluye",
+        list: [
+          "Las facturas con retención de IRPF (por ejemplo, las de profesionales o el alquiler con retención): ya se declaran en los modelos 190 y 180.",
+          "Las operaciones intracomunitarias que ya declaras en el 349.",
+          "Las importaciones y exportaciones de bienes.",
+          "Si llevas los libros en el SII, tampoco lo presentas.",
+        ],
+      },
+      {
+        h: "Plazo y cómo prepararlo",
+        list: [
+          "Se presenta del 1 al 28 de febrero (29 en año bisiesto) con los datos del año anterior.",
+          "Para cada cliente o proveedor: NIF, nombre y el importe de cada trimestre por separado.",
+          "Avisa a tus clientes y proveedores habituales de las cifras que vas a declarar: si no coinciden con las suyas, Hacienda puede pedir explicaciones.",
+        ],
+      },
+    ],
+    cta: {
+      text: "Con Masquedf tienes todas tus facturas y gastos por cliente y proveedor, listos para mandar a tu gestoría.",
+      href: "/novedades#gestoria",
+      label: "Ver cómo funciona",
+    },
+    faqs: [
+      {
+        q: "¿El límite de 3.005,06 € es con IVA o sin IVA?",
+        a: "Con IVA incluido: se suma el total de las facturas del año con esa persona o entidad.",
+      },
+      {
+        q: "¿Los cobros en efectivo se declaran?",
+        a: "Sí: además, los cobros en metálico de más de 6.000 € con un mismo cliente se indican aparte en el 347.",
+      },
+    ],
+  },
+  {
+    slug: "modelo-349-operaciones-intracomunitarias",
+    title: "Modelo 349: facturar a clientes de la Unión Europea",
+    metaTitle: "Modelo 349 para autónomos: operaciones intracomunitarias, ROI y plazos",
+    description:
+      "Si vendes o prestas servicios a empresas de otros países de la UE sin IVA, tienes que estar en el ROI y presentar el modelo 349. Qué incluye, claves y plazos.",
+    emoji: "🇪🇺",
+    updated: "2026-12-18",
+    minutes: 5,
+    intro:
+      "Cuando facturas a una empresa de otro país de la UE con NIF-IVA válido, normalmente no le cobras IVA (inversión del sujeto pasivo). A cambio, informas de esas operaciones a Hacienda en el modelo 349.",
+    sections: [
+      {
+        h: "Antes de nada: el ROI",
+        p: [
+          "Para operar sin IVA con empresas de la UE tienes que estar dado de alta en el Registro de Operadores Intracomunitarios (ROI). Se pide con el modelo 036. Tu cliente también tiene que estar en el registro de su país: compruébalo en el VIES de la Comisión Europea.",
+        ],
+      },
+      {
+        h: "Qué operaciones se incluyen",
+        list: [
+          "Servicios que prestas a empresas de otros países de la UE (clave S).",
+          "Servicios que te prestan empresas de la UE, como software o publicidad facturados desde otro país (clave I).",
+          "Entregas y compras de bienes a empresas de la UE (claves E y A).",
+          "Para cada operación: NIF-IVA del cliente o proveedor, nombre, clave e importe sin IVA.",
+        ],
+      },
+      {
+        h: "Plazos",
+        list: [
+          "Se presenta del 1 al 20 del mes siguiente al periodo; el de diciembre o del cuarto trimestre, hasta el 30 de enero.",
+          "Es trimestral si tus entregas de bienes y prestaciones de servicios intracomunitarias no superan 50.000 € en el trimestre ni en ninguno de los cuatro anteriores. Si no, es mensual.",
+          "Solo lo presentas en los periodos en que hayas tenido operaciones intracomunitarias.",
+        ],
+      },
+      {
+        h: "Cómo se refleja en la factura y en el 303",
+        list: [
+          "En la factura: IVA 0 y la mención «Inversión del sujeto pasivo».",
+          "Esas operaciones también aparecen en tu modelo 303 en sus casillas propias.",
+        ],
+      },
+    ],
+    cta: {
+      text: "Haz facturas a clientes extranjeros con la mención correcta en el generador gratis.",
+      href: "/herramientas-gratis/generador-facturas",
+      label: "Crear factura",
+    },
+    faqs: [
+      {
+        q: "¿Si facturo a un particular de otro país de la UE presento el 349?",
+        a: "No. El 349 es para operaciones con empresas o profesionales con NIF-IVA. A los particulares, en general, les cobras el IVA que corresponda.",
+      },
+      {
+        q: "¿Las suscripciones a software extranjero van en el 349?",
+        a: "Si te las factura una empresa de otro país de la UE sin IVA, sí: son adquisiciones de servicios intracomunitarios (clave I) y también van en el 303 por inversión del sujeto pasivo.",
+      },
+      {
+        q: "¿Qué pasa si no estoy en el ROI?",
+        a: "No puedes aplicar la exención en las operaciones intracomunitarias de bienes ni facturar como operador intracomunitario. Date de alta con el modelo 036 antes de empezar.",
+      },
+    ],
+  },
+  {
     slug: "que-enviar-a-la-gestoria",
     title: "Qué enviar a tu gestoría cada trimestre (lista completa para autónomos)",
     metaTitle: "Qué documentación enviar a la gestoría cada trimestre: lista para autónomos",

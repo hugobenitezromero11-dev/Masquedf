@@ -4,8 +4,32 @@
  * en Gmail, Outlook y Apple Mail.
  */
 
-export type EmailKind = "bienvenida" | "recordatorio" | "fin_prueba" | "cancelado";
-export const EMAIL_KINDS: EmailKind[] = ["bienvenida", "recordatorio", "fin_prueba", "cancelado"];
+export type TaxKind = `impuestos_${number}_${1 | 2 | 3 | 4}`;
+export type EmailKind = "bienvenida" | "consejos" | "recordatorio" | "fin_prueba" | "cancelado" | TaxKind;
+/** Emails que se mandan una sola vez a cada usuario (el de impuestos va aparte: taxCampaign). */
+export const EMAIL_KINDS: EmailKind[] = ["bienvenida", "consejos", "recordatorio", "fin_prueba", "cancelado"];
+
+/** Plazo del 303 y el 130 de cada trimestre (el del cuarto, en enero del año siguiente). */
+const TAX_DEADLINE: Record<1 | 2 | 3 | 4, string> = { 1: "20 de abril", 2: "20 de julio", 3: "20 de octubre", 4: "30 de enero" };
+
+/**
+ * Campaña de recordatorio de impuestos que toca hoy, si hay alguna: del día 8 al 17
+ * de abril, julio y octubre, y del 18 al 27 de enero (para el cuarto trimestre del año anterior).
+ */
+export function taxCampaign(now: Date): { kind: TaxKind; year: number; quarter: 1 | 2 | 3 | 4 } | null {
+  const m = now.getUTCMonth() + 1;
+  const d = now.getUTCDate();
+  const y = now.getUTCFullYear();
+  if (m === 1 && d >= 18 && d <= 27) return { kind: `impuestos_${y - 1}_4`, year: y - 1, quarter: 4 };
+  const q = ({ 4: 1, 7: 2, 10: 3 } as Record<number, 1 | 2 | 3>)[m];
+  if (q && d >= 8 && d <= 17) return { kind: `impuestos_${y}_${q}`, year: y, quarter: q };
+  return null;
+}
+
+export function parseTaxKind(kind: string): { year: number; quarter: 1 | 2 | 3 | 4 } | null {
+  const m = /^impuestos_(\d{4})_([1-4])$/.exec(kind);
+  return m ? { year: Number(m[1]), quarter: Number(m[2]) as 1 | 2 | 3 | 4 } : null;
+}
 
 export type EmailExtra = { facturas?: number; tareas?: number; notas?: number; movimientos?: number; fin?: string | null };
 export type RenderedEmail = { subject: string; html: string; text: string };
@@ -66,6 +90,18 @@ export function renderEmail(kind: EmailKind, o: { base: string; unsubscribe: str
       url = `${base}/panel`;
       note = "🎁 Invita a 3 amigos y llévate un 50 % de descuento en tu suscripción. Tu enlace está en «Mi cuenta».";
       break;
+    case "consejos":
+      subject = "3 trucos de Masquedf que te ahorran horas";
+      pre = "Gastos con una foto, presupuestos que se aceptan solos y la gestoría en un clic.";
+      title = "Lo que más tiempo ahorra 💡";
+      paras = [
+        "Ahora que ya conoces Masquedf, estas son las tres funciones que más tiempo ahorran a otros autónomos:",
+        "📸 <strong>Gastos con una foto</strong>: haz una foto al ticket y se rellenan solos el proveedor, la fecha, la base y el IVA.<br>📝 <strong>Presupuestos con un clic</strong>: mándale el enlace a tu cliente, lo acepta desde el móvil y lo conviertes en factura.<br>📦 <strong>Envío a la gestoría</strong>: todas las facturas y gastos del trimestre en un ZIP con el resumen del 303 y el 130.",
+        "Y todas tus facturas llevan el QR de VERI*FACTU, listas para la nueva normativa.",
+      ];
+      btn = "Probarlo ahora";
+      url = `${base}/panel`;
+      break;
     case "recordatorio":
       subject = "Tu prueba gratis de Masquedf te está esperando";
       pre = "3 días gratis con todas las herramientas.";
@@ -107,6 +143,24 @@ export function renderEmail(kind: EmailKind, o: { base: string; unsubscribe: str
       btn = "Volver a Masquedf";
       url = `${base}/suscribirse`;
       break;
+    default: {
+      const t = parseTaxKind(kind);
+      if (!t) throw new Error(`Email desconocido: ${kind}`);
+      const deadline = TAX_DEADLINE[t.quarter];
+      const year = t.quarter === 4 ? t.year + 1 : t.year;
+      subject = `Recordatorio: el ${deadline} acaba el plazo del ${t.quarter}T`;
+      pre = `Modelos 303 y 130 del ${t.quarter}.º trimestre de ${t.year}.`;
+      title = `Se acerca el plazo de tus impuestos 🗓️`;
+      paras = [
+        `El <strong>${deadline} de ${year}</strong> termina el plazo para presentar los impuestos del <strong>${t.quarter}.º trimestre de ${t.year}</strong>: el modelo 303 (IVA) y, si te toca, el 130 (IRPF).${t.quarter === 4 ? " En enero también toca el resumen anual del IVA (modelo 390)." : ""}`,
+        "En Masquedf tienes el resumen del trimestre calculado con tus facturas y gastos, y puedes mandárselo todo a tu gestoría en un ZIP con un clic.",
+        `¿Aún no lo tienes claro? Calcula tu resultado gratis con la <a href="${base}/herramientas-gratis/calculadora-modelo-303" style="color:#4f46e5">calculadora del 303</a> y la <a href="${base}/herramientas-gratis/calculadora-modelo-130" style="color:#4f46e5">del 130</a>.`,
+      ];
+      btn = "Ver mi trimestre";
+      url = `${base}/panel`;
+      note = "Si domicilias el pago, el plazo termina unos días antes. Si el último día cae en festivo o fin de semana, pasa al siguiente día hábil.";
+      break;
+    }
   }
   const html = layout({ base, pre, title, paras, btn, url, unsubscribe: esc(unsubscribe), extra, note });
   const text = [title, "", ...paras.map((p) => plain(p.replace(/<br>/g, "\n"))), "", `${btn}: ${url}`, "", `Darte de baja de estos emails: ${unsubscribe}`].join("\n");
