@@ -60,6 +60,27 @@ body {
   animation: border-spin 6s linear infinite;
 }
 
+/* Barra de novedades: degradado que se mueve y mensajes que rotan (12 s, 4 s cada uno) */
+.announce-bg {
+  background: linear-gradient(90deg, #312e81, #4f46e5, #a21caf, #db2777, #4f46e5, #312e81);
+  background-size: 300% 100%;
+  animation: announce-flow 14s linear infinite;
+}
+@keyframes announce-flow {
+  to { background-position: 300% 0; }
+}
+.announce-item {
+  opacity: 0;
+  visibility: hidden;
+  animation: announce-ticker 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+@keyframes announce-ticker {
+  0% { opacity: 0; visibility: visible; transform: translateY(70%); filter: blur(3px); }
+  4%, 30% { opacity: 1; visibility: visible; transform: none; filter: none; }
+  34% { opacity: 0; visibility: hidden; transform: translateY(-70%); filter: blur(3px); }
+  100% { opacity: 0; visibility: hidden; }
+}
+
 /* Rejilla sutil de fondo */
 .bg-grid {
   background-image:
@@ -81,6 +102,13 @@ body {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+  .announce-item {
+    animation: none !important;
+  }
+  .announce-item:first-child {
+    opacity: 1;
+    visibility: visible;
   }
 }
 
