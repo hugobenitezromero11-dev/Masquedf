@@ -13,6 +13,7 @@ import { gestoriaEmailText } from "@/lib/tools/gestoria";
 import { buildQuarterZip } from "@/lib/tools/gestoria-zip";
 import { qrUrlsDeUsuario } from "@/lib/verifactu/view";
 import { newPublicToken } from "@/lib/quotes/token";
+import { nextAfter, type RecurringInvoice } from "@/lib/recurring/core";
 import { activarVerifactu } from "@/lib/verifactu/store";
 import { comprobarAntesDeEmitir, estaRegistrada, MSG_INALTERABLE, trasAnular, trasEmitir } from "@/lib/verifactu/hooks";
 import {
@@ -62,7 +63,7 @@ function invoiceInput(fd: FormData) {
     issuer: {
       ...party("issuer"),
       ...Object.fromEntries(
-        ["trade_name", "phone", "website", "iban", "logo", "color", "template", "footer"].map((k) => [
+        ["trade_name", "phone", "website", "iban", "pay_url", "logo", "color", "template", "footer"].map((k) => [
           k,
           (fd.get(`issuer.${k}`) as string | null) ?? undefined,
         ]),
@@ -152,15 +153,16 @@ export async function convertQuoteToInvoice(_: ActionResult, fd: FormData) {
 
 /* ── Presupuestos con enlace para el cliente ─────────────────────────────── */
 
-/** Crea (o retira) el enlace público de un presupuesto. */
+/** Crea (o retira) el enlace público de un presupuesto o de una factura. */
 export async function shareQuote(_: ActionResult, fd: FormData) {
   const schema = z.object({ id: idSchema, on: z.enum(["1", "0"]) });
   return subscriberAction(fd, schema, { id: fd.get("id"), on: fd.get("on") ?? "1" }, async ({ id, on }, { repo }) => {
-    const quote = await repo.get<InvoiceRow>("invoices", id);
-    if (!quote || quote.kind !== "presupuesto") return { ok: false, error: "Presupuesto no encontrado." };
-    if (on === "1" && quote.public_token) return { ok: true };
+    const doc = await repo.get<InvoiceRow>("invoices", id);
+    if (!doc) return { ok: false, error: "Documento no encontrado." };
+    if (on === "1" && doc.kind === "factura" && doc.status === "anulada") return { ok: false, error: "Esta factura está anulada." };
+    if (on === "1" && doc.public_token) return { ok: true };
     const updated = await repo.update<InvoiceRow>("invoices", id, { public_token: on === "1" ? newPublicToken() : null });
-    if (!updated) return { ok: false, error: "Presupuesto no encontrado." };
+    if (!updated) return { ok: false, error: "Documento no encontrado." };
     return { ok: true, message: on === "1" ? "Enlace creado." : "El enlace ya no funciona." };
   }, [...PATHS, `/panel/facturas/${String(fd.get("id"))}`]);
 }
@@ -216,4 +218,60 @@ export async function enableVerifactu(_: ActionResult, fd: FormData) {
     await activarVerifactu(user.id);
     return { ok: true, message: "VERI*FACTU activado: tus próximas facturas se registrarán y enviarán a la AEAT." };
   }, ["/cuenta", "/panel/facturas"]);
+}
+
+/* ── Facturas recurrentes ────────────────────────────────────────────────── */
+
+/** Programa que una factura se vuelva a emitir sola cada mes, trimestre o año. */
+export async function createRecurring(_: ActionResult, fd: FormData) {
+  const today = todayISO();
+  const schema = z.object({
+    id: idSchema,
+    frequency: z.enum(["mensual", "trimestral", "anual"], { error: "Elige cada cuánto." }),
+    next_date: z.iso
+      .date({ error: "Elige la fecha de la próxima factura." })
+      .refine((d) => d > today, { error: "La próxima factura tiene que ser a partir de mañana." })
+      .refine((d) => d <= `${Number(today.slice(0, 4)) + 2}${today.slice(4)}`, { error: "Elige una fecha dentro de los próximos dos años." }),
+    send_email: z.enum(["1", "0"]).default("0"),
+  });
+  const input = { id: fd.get("id"), frequency: fd.get("frequency"), next_date: fd.get("next_date"), send_email: fd.get("send_email") === "1" ? "1" : "0" };
+  return subscriberAction(fd, schema, input, async ({ id, frequency, next_date, send_email }, { repo }) => {
+    const doc = await repo.get<InvoiceRow>("invoices", id);
+    if (!doc || doc.kind !== "factura") return { ok: false, error: "Factura no encontrada." };
+    if (doc.status === "anulada") return { ok: false, error: "Esta factura está anulada: usa otra como modelo." };
+    const existing = await repo.list<{ id: string }>("recurring_invoices", { filters: [{ column: "source_invoice_id", op: "eq", value: id }], limit: 1 });
+    if (existing.length) return { ok: true };
+    await repo.insert("recurring_invoices", {
+      source_invoice_id: id,
+      frequency,
+      next_date,
+      anchor_day: Number(next_date.slice(8, 10)),
+      active: true,
+      send_email: send_email === "1" && Boolean(doc.client.email),
+    });
+    return { ok: true, message: "Listo: se emitirá sola." };
+  }, [...PATHS, `/panel/facturas/${String(fd.get("id"))}`]);
+}
+
+/** Pausa, reanuda o borra una factura recurrente. */
+export async function updateRecurring(_: ActionResult, fd: FormData) {
+  const schema = z.object({ id: idSchema, op: z.enum(["pausar", "reanudar", "borrar", "email_on", "email_off"]), back: z.string().max(80).optional() });
+  const back = String(fd.get("back") ?? "");
+  return subscriberAction(fd, schema, { id: fd.get("id"), op: fd.get("op"), back: back || undefined }, async ({ id, op }, { repo }) => {
+    const row = await repo.get<RecurringInvoice>("recurring_invoices", id);
+    if (!row) return { ok: false, error: "No encontrada." };
+    if (op === "borrar") {
+      await repo.remove("recurring_invoices", id);
+      return { ok: true, message: "Ya no se repetirá." };
+    }
+    if (op === "email_on" || op === "email_off") {
+      await repo.update("recurring_invoices", id, { send_email: op === "email_on" });
+      return { ok: true };
+    }
+    const values: Record<string, unknown> = { active: op === "reanudar" };
+    // Al reanudar, si la fecha ya pasó, la siguiente es la próxima que toque (sin emitir las atrasadas).
+    if (op === "reanudar" && row.next_date <= todayISO()) values.next_date = nextAfter(row.next_date, row.frequency, todayISO(), row.anchor_day);
+    await repo.update("recurring_invoices", id, values);
+    return { ok: true, message: op === "pausar" ? "Pausada." : "Reanudada." };
+  }, [...PATHS, ...(back.startsWith("/panel/facturas/") ? [back] : [])]);
 }

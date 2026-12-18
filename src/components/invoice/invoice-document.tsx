@@ -2,7 +2,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { formatCents } from "@/lib/money";
 import { formatDate } from "@/lib/time";
-import { formatIban, inkFor, initials, textOn } from "@/lib/tools/invoice-brand";
+import { formatIban, inkFor, initials, payLink, textOn } from "@/lib/tools/invoice-brand";
 import { lineTotalCents, TAX_LABEL, taxOf, type DocKind, type InvoiceLine, type Issuer, type Party, type TaxKind, type Totals } from "@/lib/tools/invoice";
 
 /**
@@ -161,7 +161,8 @@ function TotalsBlock({ d, accent, variant }: { d: DocView; accent: string; varia
 
 function PaymentAndNotes({ d, ink, framed }: { d: DocView; ink: string; framed?: string }) {
   const i = d.issuer;
-  const hasPay = d.kind === "factura" && (i.iban || d.due_date);
+  const pay = d.kind === "factura" ? payLink(i.pay_url, d.totals.total_cents) : null;
+  const hasPay = d.kind === "factura" && (i.iban || d.due_date || pay);
   if (!hasPay && !d.notes && d.vat_rate !== 0) return null;
   return (
     <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -175,8 +176,16 @@ function PaymentAndNotes({ d, ink, framed }: { d: DocView; ink: string; framed?:
               <p className="mt-1.5 text-slate-700">Transferencia bancaria</p>
               <p className="font-mono text-[13px] font-semibold tracking-wide text-slate-900">{formatIban(i.iban)}</p>
             </>
-          ) : (
+          ) : pay ? null : (
             <p className="mt-1.5 text-slate-700">Según lo acordado</p>
+          )}
+          {pay && (
+            <p className="mt-1.5 text-slate-700">
+              Pago online:{" "}
+              <a href={pay} target="_blank" rel="noopener noreferrer nofollow" className="break-all font-semibold underline" style={{ color: ink }}>
+                {pay.replace(/^https:\/\//, "")}
+              </a>
+            </p>
           )}
           {d.due_date && <p className="mt-1 text-slate-600">Vencimiento: {formatDate(d.due_date)}</p>}
         </section>

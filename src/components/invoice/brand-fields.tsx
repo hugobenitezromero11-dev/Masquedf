@@ -75,9 +75,9 @@ function Thumb({ id, color }: { id: TemplateId; color: string }) {
   );
 }
 
-function Field({ label, children, hint, htmlFor, error }: { label: string; children: ReactNode; hint?: string; htmlFor: string; error?: string }) {
+function Field({ label, children, hint, htmlFor, error, className }: { label: string; children: ReactNode; hint?: string; htmlFor: string; error?: string; className?: string }) {
   return (
-    <div>
+    <div className={className}>
       <label htmlFor={htmlFor} className="block text-sm font-medium text-slate-700">{label}</label>
       {children}
       {error ? <p role="alert" className="mt-1 text-xs text-red-600">{error}</p> : hint ? <p className="mt-1 text-xs text-slate-500">{hint}</p> : null}
@@ -94,9 +94,9 @@ export function BrandFields({ brand, onChange, errors }: { brand: Brand; onChang
   const ibanTyped = compactIban(brand.iban);
   const ibanWarn = ibanTyped.length >= 15 && !ibanValid(ibanTyped) ? "Este IBAN no parece correcto: revisa los números." : "";
   const custom = !ACCENTS.some((a) => a.hex === brand.color);
-  const [open, setOpen] = useState(Boolean(brand.logo || brand.trade_name || brand.iban || brand.template !== "moderna"));
+  const [open, setOpen] = useState(Boolean(brand.logo || brand.trade_name || brand.iban || brand.pay_url || brand.template !== "moderna"));
   useEffect(() => {
-    if (errors && Object.keys(errors).some((k) => k.startsWith("issuer.") && ["trade_name", "phone", "website", "iban", "logo", "color", "footer"].includes(k.slice(7)))) {
+    if (errors && Object.keys(errors).some((k) => k.startsWith("issuer.") && ["trade_name", "phone", "website", "iban", "pay_url", "logo", "color", "footer"].includes(k.slice(7)))) {
       const id = requestAnimationFrame(() => setOpen(true));
       return () => cancelAnimationFrame(id);
     }
@@ -118,7 +118,7 @@ export function BrandFields({ brand, onChange, errors }: { brand: Brand; onChang
 
   return (
     <div>
-      {(["trade_name", "phone", "website", "iban", "logo", "color", "template", "footer"] as const).map((k) => (
+      {(["trade_name", "phone", "website", "iban", "pay_url", "logo", "color", "template", "footer"] as const).map((k) => (
         <input key={k} type="hidden" name={`issuer.${k}`} value={brand[k]} />
       ))}
       <button
@@ -207,6 +207,15 @@ export function BrandFields({ brand, onChange, errors }: { brand: Brand; onChang
           </Field>
           <Field label="IBAN para cobrar" htmlFor={`${uid}-iban`} hint="Aparece en «Forma de pago»." error={errors?.["issuer.iban"] || ibanWarn}>
             <input id={`${uid}-iban`} className={cx(inputClass, "mt-1 font-mono")} maxLength={42} value={brand.iban} onChange={(e) => set("iban", e.target.value.toUpperCase())} placeholder="ES00 0000 0000 0000 0000 0000" autoComplete="off" />
+          </Field>
+          <Field
+            label="Enlace de pago (opcional)"
+            htmlFor={`${uid}-pay`}
+            hint="Tu enlace de Stripe, PayPal.me, Revolut… Sale un botón «Pagar ahora» en la factura. El dinero va directo a tu cuenta."
+            error={errors?.["issuer.pay_url"]}
+            className="sm:col-span-2"
+          >
+            <input id={`${uid}-pay`} className={cx(inputClass, "mt-1")} maxLength={200} inputMode="url" value={brand.pay_url} onChange={(e) => set("pay_url", e.target.value.trim())} placeholder="https://paypal.me/tunombre" autoComplete="off" />
           </Field>
         </div>
         <Field label="Pie de página" htmlFor={`${uid}-ft`} hint="Por ejemplo: «Gracias por tu confianza» o datos registrales." error={errors?.["issuer.footer"]}>

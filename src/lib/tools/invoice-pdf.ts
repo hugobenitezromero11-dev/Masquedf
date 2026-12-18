@@ -11,7 +11,7 @@ import { makeSanitizer, wrap } from "@/lib/convert/pdf-writer";
 import { formatCents } from "@/lib/money";
 import { formatDate } from "@/lib/time";
 import { lineTotalCents, TAX_LABEL, taxOf, type InvoiceLine, type InvoiceRow, type Issuer, type Party } from "./invoice";
-import { formatIban, initials, inkFor, textOn } from "./invoice-brand";
+import { formatIban, initials, inkFor, payLink, textOn } from "./invoice-brand";
 import { issuerOf } from "./invoice-defaults";
 import { qrMatrix } from "@/lib/verifactu/qr";
 
@@ -271,9 +271,11 @@ export async function invoicePdf(d: PdfDoc, opts: PdfOptions = {}): Promise<Uint
     }
     y -= 12;
   };
-  if (isInvoice && (issuer.iban || d.due_date)) {
+  const pay = isInvoice ? payLink(issuer.pay_url, d.total_cents) : null;
+  if (isInvoice && (issuer.iban || d.due_date || pay)) {
     block("Forma de pago", [
-      issuer.iban ? `Transferencia bancaria: ${formatIban(issuer.iban)}` : "Según lo acordado",
+      ...(issuer.iban ? [`Transferencia bancaria: ${formatIban(issuer.iban)}`] : pay ? [] : ["Según lo acordado"]),
+      ...(pay ? [`Pago online: ${pay}`] : []),
       ...(d.due_date ? [`Vencimiento: ${formatDate(d.due_date)}`] : []),
     ]);
   }

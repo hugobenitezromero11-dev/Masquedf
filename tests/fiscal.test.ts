@@ -1,7 +1,7 @@
 import { writeFileSync, mkdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { unzipSync, strFromU8 } from "fflate";
-import { filingDeadline, model130, parseQuarter, previousQuarter, quarterFigures, quarterOf, vatIncluded } from "@/lib/tools/fiscal";
+import { filingDeadline, model130, parseQuarter, previousQuarter, quarterFigures, quarterOf, taxPiggy, vatIncluded } from "@/lib/tools/fiscal";
 import { quarterSheets, issuedInQuarter, gestoriaEmailText } from "@/lib/tools/gestoria";
 import { buildQuarterZip } from "@/lib/tools/gestoria-zip";
 import { invoicePdf, pdfFileName } from "@/lib/tools/invoice-pdf";
@@ -68,6 +68,26 @@ describe("cálculos fiscales", () => {
     // Con retención del 15 %: 200 € − 150 € = 50 €; si las retenciones superan el 20 %, 0 (nunca negativo).
     expect(model130([inv("F-1", "2026-02-01")], [], { year: 2026, q: 1 }).resultado_cents).toBe(5000);
     expect(model130([inv("F-1", "2026-02-01", { irpf_cents: 30000 })], [], { year: 2026, q: 1 }).resultado_cents).toBe(0);
+  });
+});
+
+describe("hucha de impuestos", () => {
+  it("suma 303 + 130 del trimestre y calcula cuánto apartar de cada 100 €", () => {
+    // 1 factura de 1.000 € + 21 % IVA − 15 % IRPF = 1.060 €; gasto de 121 € con IVA.
+    const h = taxPiggy([inv("F-1", "2026-10-05")], [tx("2026-10-10", 12100, { vat_rate: 21 })], { year: 2026, q: 4 });
+    expect(h.iva_cents).toBe(21000 - 2100);
+    // 130: (1000 − 100) × 20 % = 180 € − 150 € retenidos = 30 €
+    expect(h.irpf_cents).toBe(3000);
+    expect(h.total_cents).toBe(18900 + 3000);
+    expect(h.deadline).toBe("2027-01-30");
+    expect(h.por_cada_100).toBe(Math.round((21900 / 106000) * 100));
+  });
+
+  it("IVA negativo no resta y sin facturas da 0", () => {
+    const h = taxPiggy([], [tx("2026-10-10", 12100, { vat_rate: 21 })], { year: 2026, q: 4 });
+    expect(h.iva_cents).toBe(0);
+    expect(h.total_cents).toBe(0);
+    expect(h.por_cada_100).toBe(0);
   });
 });
 
@@ -142,5 +162,19 @@ describe("contexto del asistente con tus datos", () => {
   });
   it("sin datos lo dice", () => {
     expect(buildFiscalContext([], [], "2026-12-17")).toContain("todavía no tiene facturas");
+  });
+});
+
+describe("enlace de pago", () => {
+  it("añade el importe a PayPal.me y deja otros enlaces igual", async () => {
+    const { payLink, brandSchema } = await import("@/lib/tools/invoice-brand");
+    expect(payLink("https://paypal.me/anadiseno", 106000)).toBe("https://paypal.me/anadiseno/1060.00EUR");
+    expect(payLink("https://www.paypal.me/anadiseno/50", 106000)).toBe("https://www.paypal.me/anadiseno/50");
+    expect(payLink("https://buy.stripe.com/abc123", 106000)).toBe("https://buy.stripe.com/abc123");
+    expect(payLink("javascript:alert(1)", 100)).toBeNull();
+    expect(payLink("", 100)).toBeNull();
+    expect(brandSchema.parse({ pay_url: "paypal.me/ana" }).pay_url).toBe("https://paypal.me/ana");
+    expect(brandSchema.safeParse({ pay_url: "http://inseguro.com/pagar" }).success).toBe(false);
+    expect(brandSchema.safeParse({ pay_url: "javascript:alert(1)" }).success).toBe(false);
   });
 });

@@ -52,6 +52,34 @@ export function ibanValid(input: string): boolean {
 /** "ES9121000418450200051332" → "ES91 2100 0418 4502 0005 1332". */
 export const formatIban = (s: string) => compactIban(s).replace(/(.{4})/g, "$1 ").trim();
 
+/** Enlace de pago https con dominio, o null (evita javascript:, data:, etc.). */
+export function safePayUrl(v: string): URL | null {
+  try {
+    const u = new URL(v);
+    if (u.protocol !== "https:" || !/^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(u.hostname) || u.username || u.password) return null;
+    return u;
+  } catch {
+    return null;
+  }
+}
+
+const PAYPAL_HOSTS = new Set(["paypal.me", "www.paypal.me"]);
+
+/**
+ * Enlace «Pagar ahora» de una factura. El cobro va directo a la cuenta del
+ * autónomo (Stripe, PayPal, Revolut, Bizum de su banco…): Masquedf no toca el
+ * dinero. En PayPal.me se añade el importe para que el cliente no lo teclee.
+ */
+export function payLink(payUrl: string, totalCents: number): string | null {
+  const u = payUrl ? safePayUrl(payUrl) : null;
+  if (!u) return null;
+  const parts = u.pathname.split("/").filter(Boolean);
+  if (PAYPAL_HOSTS.has(u.hostname.toLowerCase()) && parts.length === 1 && totalCents > 0) {
+    u.pathname = `/${parts[0]}/${(totalCents / 100).toFixed(2)}EUR`;
+  }
+  return u.toString();
+}
+
 export const brandSchema = z.object({
   trade_name: text(80).default(""),
   phone: text(30).default(""),
@@ -65,6 +93,13 @@ export const brandSchema = z.object({
     .default("")
     .refine((v) => !v || ibanValid(v), { error: "IBAN no válido: revisa los números." })
     .transform((v) => (v ? formatIban(v) : "")),
+  pay_url: z
+    .string()
+    .trim()
+    .max(200, { error: "Máximo 200 caracteres." })
+    .default("")
+    .transform((v) => (v && !/^https?:\/\//i.test(v) ? `https://${v}` : v))
+    .refine((v) => !v || safePayUrl(v) !== null, { error: "Enlace no válido: copia el enlace completo (https://…)." }),
   logo: z
     .string()
     .max(MAX_LOGO_CHARS, { error: "El logo es demasiado grande." })
@@ -87,6 +122,7 @@ export const EMPTY_BRAND: Brand = {
   phone: "",
   website: "",
   iban: "",
+  pay_url: "",
   logo: "",
   color: DEFAULT_ACCENT,
   template: "moderna",

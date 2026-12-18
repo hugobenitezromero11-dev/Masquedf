@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
       // Zonas privadas o sin valor para buscadores.
-      disallow: ["/panel", "/cuenta", "/estadisticas", "/suscribirse", "/api/", "/auth/", "/prueba", "/nueva-contrasena", "/presupuesto/"],
+      disallow: ["/panel", "/cuenta", "/estadisticas", "/suscribirse", "/api/", "/auth/", "/prueba", "/nueva-contrasena", "/presupuesto/", "/factura/"],
     },
     sitemap: `${appUrl()}/sitemap.xml`,
   };

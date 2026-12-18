@@ -27,30 +27,38 @@ export function quoteState(q: Pick<InvoiceRow, "status" | "due_date">, today = t
   return q.due_date && q.due_date < today ? "caducado" : "pendiente";
 }
 
-/** Presupuesto compartido con ese enlace, o null. */
-export async function findSharedQuote(token: string): Promise<InvoiceRow | null> {
+async function findShared(token: string, kind: InvoiceRow["kind"]): Promise<InvoiceRow | null> {
   if (!PUBLIC_TOKEN_RE.test(token)) return null;
-  let quote: InvoiceRow | null = null;
+  let doc: InvoiceRow | null = null;
   if (authMode() === "supabase") {
     const { data, error } = await createSupabaseAdminClient()
       .from("invoices")
       .select("*")
       .eq("public_token", token)
-      .eq("kind", "presupuesto")
+      .eq("kind", kind)
       .maybeSingle();
     if (error) {
-      console.error("[presupuesto]", error.message);
+      console.error(`[${kind}]`, error.message);
       return null;
     }
-    quote = (data as InvoiceRow | null) ?? null;
+    doc = (data as InvoiceRow | null) ?? null;
   } else if (authMode() === "mock") {
-    quote = (mockCollection("invoices").find((r) => r.public_token === token && r.kind === "presupuesto") as InvoiceRow | undefined) ?? null;
-    if (quote) quote = structuredClone(quote);
+    doc = (mockCollection("invoices").find((r) => r.public_token === token && r.kind === kind) as InvoiceRow | undefined) ?? null;
+    if (doc) doc = structuredClone(doc);
   }
-  if (!quote) return null;
+  if (!doc) return null;
   // Si el emisor ya no tiene suscripción, el enlace deja de funcionar.
-  const sub = await getSubscriptionStore().getByUserId(quote.user_id);
-  return hasActiveAccess(sub) ? quote : null;
+  const sub = await getSubscriptionStore().getByUserId(doc.user_id);
+  return hasActiveAccess(sub) ? doc : null;
+}
+
+/** Presupuesto compartido con ese enlace, o null. */
+export const findSharedQuote = (token: string) => findShared(token, "presupuesto");
+
+/** Factura compartida con ese enlace (para verla y pagarla), o null si está anulada. */
+export async function findSharedInvoice(token: string): Promise<InvoiceRow | null> {
+  const doc = await findShared(token, "factura");
+  return doc && doc.status !== "anulada" ? doc : null;
 }
 
 /** Marca el presupuesto como aceptado solo si seguía pendiente (evita dobles clics). */
@@ -75,7 +83,7 @@ async function claim(quote: InvoiceRow, name: string): Promise<boolean> {
   });
 }
 
-async function ownerEmail(userId: string): Promise<string | null> {
+export async function ownerEmail(userId: string): Promise<string | null> {
   if (authMode() === "supabase") {
     const { data } = await createSupabaseAdminClient().from("profiles").select("email").eq("id", userId).maybeSingle();
     return (data?.email as string | undefined) || null;

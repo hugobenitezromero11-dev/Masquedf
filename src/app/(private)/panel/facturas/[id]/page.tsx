@@ -16,7 +16,7 @@ import { idSchema } from "@/lib/validation/common";
 import { convertQuoteToInvoice, deleteInvoice, setInvoiceStatus, shareQuote } from "../actions";
 import { ShareLink } from "@/components/quotes/share-link";
 import { appUrl } from "@/lib/env";
-import { quoteUrl } from "@/lib/quotes/token";
+import { invoiceUrl, quoteUrl } from "@/lib/quotes/token";
 import { formatDateTime } from "@/lib/time";
 import { verifactuDeFactura } from "@/lib/verifactu/view";
 import { FirstDocCelebration } from "@/components/onboarding/first-doc-celebration";
@@ -38,10 +38,15 @@ export default async function InvoicePage({ params, searchParams }: PageProps<"/
   const vf = isInvoice ? await verifactuDeFactura(user.id, doc.id) : { regs: [], qr: null };
   const registered = vf.regs.length > 0;
   const shared = !isInvoice && doc.public_token ? quoteUrl(appUrl(), doc.public_token) : null;
+  const sharedInvoice = isInvoice && doc.public_token && doc.status !== "anulada" ? invoiceUrl(appUrl(), doc.public_token) : null;
+  const brand = issuerOf(doc.issuer);
+  const canCollect = Boolean(brand.pay_url || brand.iban);
   const from = doc.issuer.trade_name || doc.issuer.name;
   const mailto = doc.client.email
     ? `mailto:${doc.client.email}?subject=${encodeURIComponent(`${title} ${doc.number}`)}&body=${encodeURIComponent(
-        shared
+        sharedInvoice
+          ? `Hola,\n\nTe envío la factura ${doc.number} por importe de ${formatCents(doc.total_cents)}. Puedes verla, descargarla y pagarla aquí:\n${sharedInvoice}\n\nUn saludo,\n${from}`
+          : shared
           ? `Hola,\n\nTe envío el presupuesto ${doc.number} por importe de ${formatCents(doc.total_cents)}. Puedes verlo, descargarlo y aceptarlo aquí:\n${shared}\n\nUn saludo,\n${from}`
           : `Hola,\n\nTe adjunto ${isInvoice ? "la factura" : "el presupuesto"} ${doc.number} por importe de ${formatCents(doc.total_cents)}.\n\nUn saludo,\n${from}`,
       )}`
@@ -155,7 +160,40 @@ export default async function InvoicePage({ params, searchParams }: PageProps<"/
             )}
           </section>
         )}
-        {mailto && !shared && (
+        {isInvoice && doc.status !== "anulada" && (doc.status === "pendiente" || sharedInvoice) && (
+          <section className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4">
+            {sharedInvoice ? (
+              <>
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="font-semibold text-slate-900">💳 Enlace para que te paguen</h2>
+                  <InlineAction action={shareQuote} fields={{ id: doc.id, on: "0" }} label="Desactivar el enlace" confirm="El enlace dejará de funcionar. ¿Seguro?" className="text-xs text-slate-500 underline">
+                    Desactivar enlace
+                  </InlineAction>
+                </div>
+                <ShareLink url={sharedInvoice} number={doc.number} clientEmail={doc.client.email} from={from} kind="factura" />
+                <p className="mt-2 text-xs text-slate-600">
+                  {canCollect
+                    ? `Tu cliente ve la factura, la descarga y paga ${brand.pay_url ? "con tu enlace de pago" : "por transferencia"}${brand.pay_url && brand.iban ? " o por transferencia" : ""}. El dinero va directo a tu cuenta; cuando lo recibas, márcala como pagada.`
+                    : "Añade tu IBAN o tu enlace de pago (Stripe, PayPal.me…) en «Tu marca y diseño» al editar la factura para que aparezca el botón de pagar."}
+                </p>
+              </>
+            ) : (
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="font-semibold text-slate-900">💳 Cobra antes con un enlace de pago</h2>
+                  <p className="text-sm text-slate-600">
+                    Tu cliente abre la factura en el móvil y paga con un botón{brand.iban ? " o copia tu IBAN" : ""}.
+                    {!brand.pay_url && " Añade tu enlace de Stripe o PayPal.me en «Tu marca y diseño» para el botón «Pagar ahora»."}
+                  </p>
+                </div>
+                <InlineAction action={shareQuote} fields={{ id: doc.id, on: "1" }} label="Crear enlace de pago" variant="primary">
+                  Crear enlace
+                </InlineAction>
+              </div>
+            )}
+          </section>
+        )}
+        {mailto && !shared && !sharedInvoice && (
           <p className="text-xs text-slate-500">
             Para enviarlo, pulsa “Imprimir / Guardar PDF”, guárdalo como PDF y adjúntalo al email.
           </p>

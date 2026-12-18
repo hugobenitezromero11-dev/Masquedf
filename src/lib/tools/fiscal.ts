@@ -179,3 +179,41 @@ export function parseQuarter(s: unknown): Quarter | null {
   const m = typeof s === "string" ? /^(\d{4})-([1-4])$/.exec(s) : null;
   return m ? { year: Number(m[1]), q: Number(m[2]) as Quarter["q"] } : null;
 }
+
+export type TaxPiggy = {
+  quarter: Quarter;
+  deadline: string;
+  /** IVA a ingresar en el 303 (nunca negativo). */
+  iva_cents: number;
+  /** IGIC repercutido (Canarias), si hay facturas con IGIC. */
+  igic_cents: number;
+  /** Pago fraccionado del 130 estimado. */
+  irpf_cents: number;
+  total_cents: number;
+  /** Total cobrado (con impuestos) de las facturas del trimestre. */
+  facturado_cents: number;
+  /** De cada 100 € facturados, cuántos apartar (0 si no hay facturas). */
+  por_cada_100: number;
+};
+
+/**
+ * «Hucha de impuestos»: lo que conviene apartar del trimestre para pagar el
+ * IVA (303) y el IRPF (130) sin sustos. Orientativo, como el resto de cálculos.
+ */
+export function taxPiggy(invoices: InvoiceRow[], txs: Transaction[], qt: Quarter): TaxPiggy {
+  const f = quarterFigures(invoices, txs, qt);
+  const iva = Math.max(0, f.m303.resultado_cents);
+  const igic = f.igic?.devengado_cents ?? 0;
+  const irpf = f.m130.resultado_cents;
+  const total = iva + igic + irpf;
+  return {
+    quarter: qt,
+    deadline: filingDeadline(qt),
+    iva_cents: iva,
+    igic_cents: igic,
+    irpf_cents: irpf,
+    total_cents: total,
+    facturado_cents: f.total_cents,
+    por_cada_100: f.total_cents > 0 ? Math.round((total / f.total_cents) * 100) : 0,
+  };
+}

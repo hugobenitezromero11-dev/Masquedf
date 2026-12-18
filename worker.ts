@@ -1,7 +1,8 @@
 /**
  * Punto de entrada del Worker: el de OpenNext (la web) más dos crons (ver
- * "triggers" en wrangler.jsonc): los emails automáticos cada hora y el
- * reintento de los registros VERI*FACTU pendientes cada 5 minutos.
+ * "triggers" en wrangler.jsonc): cada hora, las facturas recurrentes y los
+ * emails automáticos; cada 5 minutos, el reintento de los registros
+ * VERI*FACTU pendientes.
  */
 // Lo genera `opennextjs-cloudflare build` (por eso no lo comprueba tsc).
 import { default as handler } from "./.open-next/worker.js";
@@ -22,7 +23,10 @@ export default {
       console.info("[cron]", path, res.status, await res.text());
     };
     await call("/api/cron/verifactu");
-    if (event.cron === "17 * * * *") await call("/api/cron/emails");
+    if (event.cron === "17 * * * *") {
+      await call("/api/cron/recurrentes");
+      await call("/api/cron/emails");
+    }
   },
 };
 

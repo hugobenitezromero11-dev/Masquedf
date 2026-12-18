@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Dashboard, type DashboardData } from "@/components/panel/dashboard";
+import { TaxPiggyCard } from "@/components/panel/tax-piggy";
 import { OnboardingChecklist } from "@/components/onboarding/onboarding-checklist";
 import { onboardingProgress } from "@/lib/onboarding";
 import { REFERRAL_PERCENT_OFF, REFERRALS_NEEDED } from "@/lib/referrals/rules";
@@ -9,6 +10,7 @@ import { getRepo } from "@/lib/data/repo";
 import { APP_TIMEZONE, formatDate, todayISO } from "@/lib/time";
 import { monthlySeries, monthOf, shiftMonth } from "@/lib/tools/finance";
 import type { Transaction } from "@/lib/tools/finance";
+import { filingDeadline, previousQuarter, quarterOf, taxPiggy } from "@/lib/tools/fiscal";
 import type { InvoiceRow } from "@/lib/tools/invoice";
 import type { Appointment } from "@/lib/tools/notes";
 
@@ -33,6 +35,12 @@ export default async function PanelPage({ searchParams }: PageProps<"/panel">) {
   const now = new Date();
   const today = todayISO(now);
   const month = monthOf(today);
+  const quarter = quarterOf(today);
+  const prevQuarter = previousQuarter(quarter);
+  // Para el gráfico (6 meses) y para el 130, que acumula desde el 1 de enero del año del trimestre anterior.
+  const sixMonths = `${shiftMonth(month, -5)}-01`;
+  const yearStart = `${prevQuarter.year}-01-01`;
+  const txFrom = yearStart < sixMonths ? yearStart : sixMonths;
 
   const [tasks, appts, docs, txs, anyTx] = await Promise.all([
     repo.list<Task>("tasks", { filters: [{ column: "done", op: "eq", value: false }] }),
@@ -41,7 +49,7 @@ export default async function PanelPage({ searchParams }: PageProps<"/panel">) {
       orderBy: "starts_at",
     }),
     repo.list<InvoiceRow>("invoices"),
-    repo.list<Transaction>("transactions", { filters: [{ column: "date", op: "gte", value: `${shiftMonth(month, -5)}-01` }] }),
+    repo.list<Transaction>("transactions", { filters: [{ column: "date", op: "gte", value: txFrom }] }),
     repo.list<Pick<Transaction, "id">>("transactions", { limit: 1 }),
   ]);
   const invoices = docs.filter((d) => d.kind === "factura");
@@ -52,6 +60,8 @@ export default async function PanelPage({ searchParams }: PageProps<"/panel">) {
     .slice(0, 4);
   const pending = invoices.filter((i) => i.status === "pendiente");
   const series = monthlySeries(txs, month, 6);
+  const piggy = taxPiggy(docs, txs, quarter);
+  const prevPiggy = today <= filingDeadline(prevQuarter) ? taxPiggy(docs, txs, prevQuarter) : null;
   const cur = series[series.length - 1];
   const whenFmt = new Intl.DateTimeFormat("es-ES", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: APP_TIMEZONE });
 
@@ -93,6 +103,7 @@ export default async function PanelPage({ searchParams }: PageProps<"/panel">) {
     <>
       <OnboardingChecklist progress={progress} />
       <Dashboard d={data} />
+      <TaxPiggyCard current={piggy} previous={prevPiggy} />
       <section aria-labelledby="novedades-panel" className="mx-auto mt-6 max-w-6xl rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 id="novedades-panel" className="font-display text-lg font-bold text-slate-900">🆕 Novedades</h2>
