@@ -18,7 +18,7 @@ export const BRAND = {
 /** Perfiles oficiales en redes (sin parámetros de seguimiento). Van en el pie y en los datos de marca (sameAs). */
 export const SOCIAL: { name: string; url: string }[] = [
   { name: "Instagram", url: "https://www.instagram.com/masquedf" },
-  { name: "TikTok", url: "https://www.tiktok.com/@descubreloaqui0" },
+  { name: "TikTok", url: "https://www.tiktok.com/@masquedf" },
 ];
 
 /** Enlace para abrir un chat de WhatsApp, con un mensaje ya escrito. */
