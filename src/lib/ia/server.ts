@@ -6,6 +6,7 @@ import { mockCollection, mockWrite } from "@/lib/mock/db";
 import { madridDay } from "@/lib/analytics/events";
 import { FISCAL_RULES } from "./fiscal-context";
 import { LIMITE_DIA, LIMITE_MES, type ChatMessage } from "./shared";
+import { normalizeScan, sampleScan, SCAN_PROMPT, SCAN_SCHEMA, type ScanType, type ScannedExpense } from "./expense-scan";
 
 export const IA_MODEL = "claude-haiku-5-5";
 
@@ -209,4 +210,38 @@ Así quedaría un plan de ejemplo:
     await new Promise((r) => setTimeout(r, 12));
   }
   return { input: 0, output: 0, failed: false };
+}
+
+/* ---------------- Gastos con una foto ---------------- */
+
+export type ScanResult = { expense: ScannedExpense | null; input: number; output: number };
+
+/**
+ * Lee un tique o una factura (foto o PDF) y devuelve los datos del gasto.
+ * El archivo no se guarda en ningún sitio: solo se envía para leerlo.
+ */
+export async function extractExpense(file: { type: ScanType; base64: string }, today: string): Promise<ScanResult> {
+  if (iaSimulated()) {
+    await new Promise((r) => setTimeout(r, 600));
+    return { expense: sampleScan(today), input: 0, output: 0 };
+  }
+  const media: Anthropic.ContentBlockParam =
+    file.type === "application/pdf"
+      ? { type: "document", source: { type: "base64", media_type: "application/pdf", data: file.base64 } }
+      : { type: "image", source: { type: "base64", media_type: file.type, data: file.base64 } };
+  const res = await getClient().messages.create({
+    model: IA_MODEL,
+    max_tokens: 2000,
+    output_config: { effort: "low", format: { type: "json_schema", schema: SCAN_SCHEMA } },
+    messages: [{ role: "user", content: [media, { type: "text", text: `${SCAN_PROMPT}\nHoy es ${today}.` }] }],
+  });
+  const usage = { input: res.usage.input_tokens, output: res.usage.output_tokens };
+  if (res.stop_reason === "refusal" || res.stop_reason === "max_tokens") return { expense: null, ...usage };
+  const text = res.content.find((b) => b.type === "text")?.text;
+  if (!text) return { expense: null, ...usage };
+  try {
+    return { expense: normalizeScan(JSON.parse(text), today), ...usage };
+  } catch {
+    return { expense: null, ...usage };
+  }
 }
