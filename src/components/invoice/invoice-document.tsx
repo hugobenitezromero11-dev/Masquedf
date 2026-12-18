@@ -517,17 +517,11 @@ function HeaderQr({ v }: { v: NonNullable<DocView["verifactu"]> }) {
   );
 }
 
-/** Marca de agua en diagonal, repetida, por encima del documento (sale también al imprimir). */
+/** Marca de agua discreta: una sola línea en diagonal, muy suave, en el centro (sale también al imprimir). */
 function Watermark({ text }: { text: string }) {
   return (
-    <div aria-hidden="true" className="watermark pointer-events-none absolute inset-0 z-10 overflow-hidden select-none">
-      <div className="absolute left-1/2 top-1/2 flex w-[180%] -translate-x-1/2 -translate-y-1/2 -rotate-[28deg] flex-col items-center gap-24">
-        {Array.from({ length: 7 }, (_, i) => (
-          <p key={i} className="whitespace-nowrap text-4xl font-black uppercase tracking-[0.2em] text-slate-900/[0.07]">
-            {text} · {text}
-          </p>
-        ))}
-      </div>
+    <div aria-hidden="true" className="watermark pointer-events-none absolute inset-0 z-10 grid place-items-center overflow-hidden select-none">
+      <p className="-rotate-[24deg] whitespace-nowrap text-2xl font-bold uppercase tracking-[0.25em] text-slate-900/[0.045]">{text}</p>
     </div>
   );
 }
