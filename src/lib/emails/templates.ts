@@ -97,6 +97,7 @@ export function renderEmail(kind: EmailKind, o: { base: string; unsubscribe: str
       paras = [
         "Ahora que ya conoces Masquedf, estas son las tres funciones que más tiempo ahorran a otros autónomos:",
         "📸 <strong>Gastos con una foto</strong>: haz una foto al ticket y se rellenan solos el proveedor, la fecha, la base y el IVA.<br>📝 <strong>Presupuestos con un clic</strong>: mándale el enlace a tu cliente, lo acepta desde el móvil y lo conviertes en factura.<br>📦 <strong>Envío a la gestoría</strong>: todas las facturas y gastos del trimestre en un ZIP con el resumen del 303 y el 130.",
+        "🆕 Y lo último: <strong>facturas recurrentes</strong> que se emiten solas cada mes, un <strong>enlace de pago</strong> para que tu cliente pague con un botón y la <strong>hucha de impuestos</strong>, que te dice cuánto apartar para el IVA y el IRPF.",
         "Y todas tus facturas llevan el QR de VERI*FACTU, listas para la nueva normativa.",
       ];
       btn = "Probarlo ahora";
@@ -137,7 +138,7 @@ export function renderEmail(kind: EmailKind, o: { base: string; unsubscribe: str
       pre = "Hemos añadido novedades desde que te fuiste.";
       title = "¿Le damos otra oportunidad?";
       paras = [
-        "Hace un mes que cancelaste tu suscripción. Desde entonces hemos seguido mejorando Masquedf: calculadoras de los modelos 303 y 130, invitaciones con 50 % de descuento y un asistente con IA cada vez más útil.",
+        "Hace un mes que cancelaste tu suscripción. Desde entonces hemos seguido mejorando Masquedf: facturas recurrentes que se emiten solas, enlace de pago para que tus clientes paguen con un botón, la hucha de impuestos y facturas preparadas para VERI*FACTU.",
         "Si quieres volver, tu cuenta sigue ahí. Y si algo no te convenció, nos ayudaría mucho saberlo: responde desde masquedf.es/contacto.",
       ];
       btn = "Volver a Masquedf";
@@ -153,7 +154,7 @@ export function renderEmail(kind: EmailKind, o: { base: string; unsubscribe: str
       title = `Se acerca el plazo de tus impuestos 🗓️`;
       paras = [
         `El <strong>${deadline} de ${year}</strong> termina el plazo para presentar los impuestos del <strong>${t.quarter}.º trimestre de ${t.year}</strong>: el modelo 303 (IVA) y, si te toca, el 130 (IRPF).${t.quarter === 4 ? " En enero también toca el resumen anual del IVA (modelo 390)." : ""}`,
-        "En Masquedf tienes el resumen del trimestre calculado con tus facturas y gastos, y puedes mandárselo todo a tu gestoría en un ZIP con un clic.",
+        "En Masquedf tienes el resumen del trimestre calculado con tus facturas y gastos, y la <strong>hucha de impuestos</strong> de tu panel te dice cuánto te tocará pagar. Puedes mandárselo todo a tu gestoría en un ZIP con un clic.",
         `¿Aún no lo tienes claro? Calcula tu resultado gratis con la <a href="${base}/herramientas-gratis/calculadora-modelo-303" style="color:#4f46e5">calculadora del 303</a> y la <a href="${base}/herramientas-gratis/calculadora-modelo-130" style="color:#4f46e5">del 130</a>.`,
       ];
       btn = "Ver mi trimestre";

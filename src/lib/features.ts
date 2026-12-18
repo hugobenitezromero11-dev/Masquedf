@@ -150,3 +150,25 @@ export const CORE_FEATURES: { emoji: string; name: string; text: string; href: s
   { emoji: "🧮", name: "Calculadoras fiscales", text: "IVA, IRPF, modelos 303 y 130, cuota de autónomos y sueldo neto.", href: "/herramientas-gratis" },
   { emoji: "🎬", name: "Todo en 1 minuto", text: "Mira en vídeo todo lo que hace Masquedf.", href: "/masquedf-en-1-minuto" },
 ];
+
+/** Función nueva que se recomienda al final de cada guía (por slug de la guía). */
+export const GUIDE_FEATURE: Record<string, string> = {
+  "modelo-303-paso-a-paso": "hucha-de-impuestos",
+  "renta-autonomos": "hucha-de-impuestos",
+  "gastos-deducibles-autonomos": "hucha-de-impuestos",
+  "retencion-irpf-facturas": "hucha-de-impuestos",
+  "igic-autonomos-canarias": "hucha-de-impuestos",
+  "darse-de-alta-autonomo": "hucha-de-impuestos",
+  "tarifa-plana-autonomos": "hucha-de-impuestos",
+  "como-hacer-un-presupuesto": "enlace-de-pago",
+  "facturar-clientes-extranjeros": "enlace-de-pago",
+  "facturar-sin-ser-autonomo": "enlace-de-pago",
+  "factura-rectificativa": "facturas-recurrentes",
+  "verifactu-autonomos": "facturas-recurrentes",
+  "modelo-130-paso-a-paso": "hucha-de-impuestos",
+  "modelo-390-resumen-anual-iva": "hucha-de-impuestos",
+  "que-enviar-a-la-gestoria": "hucha-de-impuestos",
+  "programa-facturacion-autonomos": "facturas-recurrentes",
+  "primera-factura-autonomo": "enlace-de-pago",
+  "factura-simplificada": "enlace-de-pago",
+};

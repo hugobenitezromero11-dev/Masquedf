@@ -5,6 +5,7 @@ import { BRAND } from "@/lib/brand";
 import { formatPlanPrice, getPlanPrice } from "@/lib/billing/price";
 import { appUrl, signupsOpen } from "@/lib/env";
 import { GUIDES, GUIDES_PATH, guide } from "@/lib/guides";
+import { FEATURES_PATH, GUIDE_FEATURE, featurePage } from "@/lib/features";
 import { JsonLd } from "@/components/free-tools/json-ld";
 import { ShareButtons } from "@/components/free-tools/share-buttons";
 import { Upsell } from "@/components/free-tools/upsell";
@@ -109,6 +110,24 @@ export default async function GuidePage({ params }: PageProps<"/guias/[slug]">) 
               {g.cta.label} (gratis) →
             </Link>
           </aside>
+
+          {(() => {
+            const fp = featurePage(GUIDE_FEATURE[g.slug] ?? "");
+            return fp ? (
+              <Link
+                href={`${FEATURES_PATH}/${fp.slug}`}
+                data-track={`Guía → función ${fp.slug}`}
+                className="group flex gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md"
+              >
+                <span aria-hidden="true" className="text-3xl">{fp.emoji}</span>
+                <span>
+                  <span className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-600">Nuevo en {BRAND.name}</span>
+                  <span className="mt-1 block font-semibold text-slate-900 group-hover:text-brand-700">{fp.name} →</span>
+                  <span className="mt-1 block text-sm text-slate-600">{fp.teaser}</span>
+                </span>
+              </Link>
+            ) : null;
+          })()}
 
           <section>
             <h2 className="font-display text-2xl font-bold text-slate-900">Preguntas frecuentes</h2>
