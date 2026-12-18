@@ -159,41 +159,26 @@ export function InvoiceGenerator({ preset }: { preset?: InvoicePreset } = {}) {
 
   const [busy, setBusy] = useState(false);
 
-  /** PDF de verdad, hecho en el navegador (funciona también en el móvil, donde «Imprimir» no siempre sale). */
-  async function print() {
+  /**
+   * Descarga con un formulario normal (POST → PDF como adjunto). Se envía dentro del
+   * mismo clic, así que funciona en iPhone, Android y los navegadores de Instagram o
+   * WhatsApp, donde «Imprimir» y las descargas hechas con JavaScript fallan.
+   */
+  function print() {
+    const form = document.createElement("form");
+    form.method = "POST";
+    form.action = "/api/factura-gratis";
+    form.style.display = "none";
+    const field = document.createElement("input");
+    field.type = "hidden";
+    field.name = "doc";
+    field.value = JSON.stringify({ ...doc, totals: undefined });
+    form.appendChild(field);
+    document.body.appendChild(form);
+    form.submit();
+    form.remove();
     setBusy(true);
-    try {
-      const { invoicePdf, pdfFileName } = await import("@/lib/tools/invoice-pdf");
-      const bytes = await invoicePdf(
-        {
-          kind: doc.kind,
-          number: doc.number,
-          issue_date: doc.issue_date,
-          due_date: doc.due_date ?? "",
-          issuer: doc.issuer,
-          client: doc.client,
-          lines: doc.lines,
-          tax: doc.tax,
-          vat_rate: doc.vat_rate,
-          irpf_rate: doc.irpf_rate,
-          notes: doc.notes,
-          ...doc.totals,
-        },
-        { watermark: WATERMARK },
-      );
-      const url = URL.createObjectURL(new Blob([bytes as BlobPart], { type: "application/pdf" }));
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = pdfFileName(doc);
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 60_000);
-    } catch {
-      alert("No se pudo crear el PDF. Inténtalo de nuevo.");
-    } finally {
-      setBusy(false);
-    }
+    setTimeout(() => setBusy(false), 2500);
   }
 
   const chip = (on: boolean) =>
