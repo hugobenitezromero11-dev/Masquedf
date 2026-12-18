@@ -76,14 +76,14 @@ export const FREE_TOOLS: FreeTool[] = [
         h: "Gratis de verdad",
         p: [
           "No hace falta crear cuenta y tus datos no salen de tu navegador: se quedan guardados en tu dispositivo para la próxima vez.",
-          "Si haces facturas a menudo, en Masquedf tienes además tu logo, numeración automática, el historial de facturas cobradas y pendientes y el IVA del trimestre calculado solo.",
+          "La factura gratis lleva una marca de agua suave de Masquedf. Si haces facturas a menudo, en Masquedf salen sin marca de agua y tienes además tu logo, numeración automática, el historial de facturas cobradas y pendientes y el IVA del trimestre calculado solo.",
         ],
       },
     ],
     faqs: [
       {
         q: "¿Es realmente gratis?",
-        a: "Sí. Puedes hacer y descargar todas las facturas que quieras sin registrarte.",
+        a: "Sí. Puedes hacer y descargar todas las facturas que quieras sin registrarte. Llevan una marca de agua suave de Masquedf; con una cuenta salen limpias y con tu logo.",
       },
       {
         q: "¿Qué retención de IRPF pongo?",

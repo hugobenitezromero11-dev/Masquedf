@@ -153,6 +153,13 @@ export function Hero({ open, priceLabel }: { open: boolean; priceLabel: string }
               >
                 Ver las herramientas
               </a>
+              <Link
+                href="/herramientas-gratis/generador-facturas"
+                data-track="Factura gratis (portada)"
+                className="basis-full text-sm font-medium text-brand-100/85 underline decoration-brand-300/50 underline-offset-4 hover:text-white"
+              >
+                ¿Solo necesitas una factura? Hazla gratis sin registrarte →
+              </Link>
             </motion.div>
 
             <motion.ul

@@ -10,7 +10,7 @@ import { computeTotals, IRPF_RATES, TAX_DEFAULT_RATE, TAX_LABEL, TAX_RATES, type
 /**
  * Generador de facturas GRATIS y sin registro. Todo ocurre en el navegador
  * (se guarda en localStorage) y el PDF se hace con «Imprimir → Guardar como PDF».
- * El logo y guardar el historial quedan para la versión de pago.
+ * Lleva marca de agua; sin ella, con logo y con historial, en la versión de pago.
  */
 
 type Line = { description: string; quantity: string; price: string };
@@ -234,15 +234,15 @@ export function InvoiceGenerator({ preset }: { preset?: InvoicePreset } = {}) {
             className="w-full rounded-xl bg-brand-600 px-5 py-3 font-semibold text-white transition hover:bg-brand-700">
             ⬇ Descargar PDF
           </button>
-          <p className="text-xs text-slate-500">En la ventana que se abre elige «Guardar como PDF». Tus datos se quedan en este navegador; no se envían a ningún servidor.</p>
+          <p className="text-xs text-slate-500">En la ventana que se abre elige «Guardar como PDF». Tus datos se quedan en este navegador; no se envían a ningún servidor. La versión gratis lleva una marca de agua suave de Masquedf.</p>
           <button type="button" onClick={() => { if (confirm("¿Empezar una factura nueva? Se borrarán los datos actuales.")) setS(initial(preset)); }}
             className="text-xs font-medium text-slate-500 underline">Empezar de cero</button>
         </div>
 
         <div className="rounded-2xl bg-gradient-to-br from-brand-50 to-fuchsia-50 p-4 ring-1 ring-brand-100">
-          <p className="text-sm font-bold text-slate-900">¿Quieres tus facturas sin la línea de Masquedf al pie?</p>
+          <p className="text-sm font-bold text-slate-900">¿Quieres tus facturas sin marca de agua?</p>
           <p className="mt-1 text-sm text-slate-600">
-            Con Masquedf tus facturas salen limpias y con tu logo, con numeración automática y guardadas en tu cuenta. Además: gastos, IVA del trimestre, asistente con IA y mucho más.
+            Con tu cuenta de Masquedf tus facturas salen limpias, sin marca de agua y con tu logo, con numeración automática y guardadas en tu cuenta. Además: gastos, IVA del trimestre, asistente con IA y mucho más.
           </p>
           <Link href="/registro" data-track="Factura gratis → registro" className="mt-3 inline-block rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700">
             🎁 Prueba 3 días gratis →
@@ -254,7 +254,7 @@ export function InvoiceGenerator({ preset }: { preset?: InvoicePreset } = {}) {
       <div className="min-w-0">
         <p className="no-print mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">Vista previa</p>
         <div className="overflow-x-auto" data-factura>
-          <InvoiceDocument d={doc} className="min-w-[640px]" />
+          <InvoiceDocument d={doc} className="min-w-[640px]" watermark="Hecha gratis con masquedf.es" />
         </div>
       </div>
     </div>

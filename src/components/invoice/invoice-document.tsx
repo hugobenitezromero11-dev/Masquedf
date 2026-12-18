@@ -517,14 +517,30 @@ function HeaderQr({ v }: { v: NonNullable<DocView["verifactu"]> }) {
   );
 }
 
-export function InvoiceDocument({ d, className = "" }: { d: DocView; className?: string }) {
+/** Marca de agua en diagonal, repetida, por encima del documento (sale también al imprimir). */
+function Watermark({ text }: { text: string }) {
+  return (
+    <div aria-hidden="true" className="watermark pointer-events-none absolute inset-0 z-10 overflow-hidden select-none">
+      <div className="absolute left-1/2 top-1/2 flex w-[180%] -translate-x-1/2 -translate-y-1/2 -rotate-[28deg] flex-col items-center gap-24">
+        {Array.from({ length: 7 }, (_, i) => (
+          <p key={i} className="whitespace-nowrap text-4xl font-black uppercase tracking-[0.2em] text-slate-900/[0.07]">
+            {text} · {text}
+          </p>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function InvoiceDocument({ d, className = "", watermark }: { d: DocView; className?: string; watermark?: string }) {
   const T = d.issuer.template === "clasica" ? Clasica : d.issuer.template === "elegante" ? Elegante : Moderna;
   return (
     <article
-      className={`print-area overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-sm ${className}`}
+      className={`print-area relative overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-sm ${className}`}
       aria-label={`${d.kind === "factura" ? "Factura" : "Presupuesto"} ${d.number}`}
     >
       <T d={d} />
+      {watermark && <Watermark text={watermark} />}
     </article>
   );
 }

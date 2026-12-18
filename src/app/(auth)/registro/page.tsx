@@ -24,6 +24,13 @@ export default async function RegisterPage({ searchParams }: PageProps<"/registr
         <Link href="/login" className="text-brand-700 underline">Entra</Link>
       </p>
       <RegisterForm action={registerAction} />
+      <p className="mt-6 rounded-xl bg-slate-50 px-4 py-3 text-center text-sm text-slate-600 ring-1 ring-slate-200">
+        ¿Solo necesitas una factura suelta?{" "}
+        <Link href="/herramientas-gratis/generador-facturas" data-track="Factura gratis (registro)" className="font-semibold text-brand-700 underline">
+          Hazla gratis sin registrarte
+        </Link>{" "}
+        (con marca de agua).
+      </p>
     </Card>
   );
 }

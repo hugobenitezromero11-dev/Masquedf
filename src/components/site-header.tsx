@@ -38,6 +38,9 @@ export async function SiteHeader() {
             </>
           ) : signupsOpen() ? (
             <>
+              <span className="hidden md:block">
+                <ButtonLink href="/herramientas-gratis/generador-facturas" variant="ghost" data-track="Factura gratis (cabecera)">Factura gratis</ButtonLink>
+              </span>
               <span className="hidden sm:block">
                 <ButtonLink href="/herramientas-gratis" variant="ghost">Herramientas gratis</ButtonLink>
               </span>
