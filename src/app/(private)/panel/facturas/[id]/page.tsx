@@ -20,6 +20,11 @@ import { invoiceUrl, quoteUrl } from "@/lib/quotes/token";
 import { formatDateTime } from "@/lib/time";
 import { verifactuDeFactura } from "@/lib/verifactu/view";
 import { FirstDocCelebration } from "@/components/onboarding/first-doc-celebration";
+import { RecurringControls } from "@/components/invoice/recurring-panel";
+import { RecurringForm } from "@/components/invoice/recurring-form";
+import { addMonths } from "@/lib/recurring/core";
+import { listRecurring } from "@/lib/recurring/view";
+import { addDays } from "@/lib/time";
 
 export const metadata: Metadata = { title: "Documento" };
 
@@ -29,7 +34,8 @@ export default async function InvoicePage({ params, searchParams }: PageProps<"/
   const user = await requireSubscriber(`/panel/facturas/${id}`);
   const parsed = idSchema.safeParse(id);
   if (!parsed.success) notFound();
-  const doc = await (await getRepo(user.id)).get<InvoiceRow>("invoices", parsed.data);
+  const repo = await getRepo(user.id);
+  const doc = await repo.get<InvoiceRow>("invoices", parsed.data);
   if (!doc) notFound();
 
   const isInvoice = doc.kind === "factura";
@@ -41,6 +47,11 @@ export default async function InvoicePage({ params, searchParams }: PageProps<"/
   const sharedInvoice = isInvoice && doc.public_token && doc.status !== "anulada" ? invoiceUrl(appUrl(), doc.public_token) : null;
   const brand = issuerOf(doc.issuer);
   const canCollect = Boolean(brand.pay_url || brand.iban);
+  const recurringRows = isInvoice ? await listRecurring(repo) : null;
+  const recurring = recurringRows?.find((r) => r.source_invoice_id === doc.id) ?? null;
+  const tomorrow = addDays(todayISO(), 1);
+  let suggested = addMonths(doc.issue_date, 1);
+  while (suggested < tomorrow) suggested = addMonths(suggested, 1, Number(doc.issue_date.slice(8, 10)));
   const from = doc.issuer.trade_name || doc.issuer.name;
   const mailto = doc.client.email
     ? `mailto:${doc.client.email}?subject=${encodeURIComponent(`${title} ${doc.number}`)}&body=${encodeURIComponent(
@@ -190,6 +201,23 @@ export default async function InvoicePage({ params, searchParams }: PageProps<"/
                   Crear enlace
                 </InlineAction>
               </div>
+            )}
+          </section>
+        )}
+        {isInvoice && recurringRows && (recurring || doc.status !== "anulada") && (
+          <section className="rounded-2xl border border-violet-200 bg-violet-50/50 p-4">
+            <h2 className="font-semibold text-slate-900">🔁 {recurring ? "Factura recurrente" : "Repetir esta factura"}</h2>
+            {recurring ? (
+              <div className="mt-2">
+                <RecurringControls r={recurring} back={`/panel/facturas/${doc.id}`} clientEmail={doc.client.email} />
+              </div>
+            ) : (
+              <>
+                <p className="text-sm text-slate-600">
+                  ¿Cobras una cuota fija a {doc.client.name || "este cliente"}? Se emitirá sola con un número nuevo, los mismos conceptos e importes, y te avisaremos.
+                </p>
+                <RecurringForm id={doc.id} suggested={suggested} min={tomorrow} clientEmail={doc.client.email} />
+              </>
             )}
           </section>
         )}

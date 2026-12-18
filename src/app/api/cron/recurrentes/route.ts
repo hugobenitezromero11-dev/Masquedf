@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { emailsConfigured, emailsSecret } from "@/lib/emails/service";
+import { emailsSecret } from "@/lib/emails/service";
 import { safeEqual } from "@/lib/emails/token";
 import { runRecurringInvoices } from "@/lib/recurring/run";
 
@@ -9,7 +9,9 @@ export const maxDuration = 60;
 /** Emite las facturas recurrentes del día. Lo llama el cron del Worker cada hora (worker.ts). */
 export async function POST(request: NextRequest) {
   const auth = request.headers.get("authorization") ?? "";
-  if (!emailsConfigured() || !safeEqual(auth, `Bearer ${emailsSecret()}`)) {
+  // Solo necesita el secreto del cron: sin Resend se emiten igual y no se envían los avisos.
+  const secret = emailsSecret();
+  if (secret.length < 16 || !safeEqual(auth, `Bearer ${secret}`)) {
     return NextResponse.json({ error: "No autorizado" }, { status: 401 });
   }
   const summary = await runRecurringInvoices();
