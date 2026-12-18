@@ -274,7 +274,7 @@ export function InvoiceGenerator({ preset }: { preset?: InvoicePreset } = {}) {
         </div>
 
         <div className="space-y-2 border-t border-slate-100 pt-4">
-          <button type="button" onClick={download} disabled={busy} data-track="Factura gratis (PDF)"
+          <button type="button" onClick={download} disabled={busy}
             className="w-full rounded-xl bg-brand-600 px-5 py-3 font-semibold text-white transition hover:bg-brand-700 disabled:opacity-70">
             {busy ? "Creando el PDF…" : "⬇ Descargar PDF"}
           </button>

@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { cleanPath, deviceOf, isBot } from "@/lib/analytics/events";
+import { recordEvent, visitorId } from "@/lib/analytics/store";
 import { ACCENTS } from "@/lib/tools/invoice-brand";
 import { computeTotals, IRPF_RATES, TAX_RATES, type DocKind, type InvoiceLine, type TaxKind } from "@/lib/tools/invoice";
 import { invoicePdf, pdfFileName } from "@/lib/tools/invoice-pdf";
@@ -71,6 +73,7 @@ export async function POST(req: Request) {
   };
 
   const pdf = await invoicePdf(doc, { watermark: WATERMARK });
+  await countDownload(req).catch(() => {});
   const name = pdfFileName(doc);
   return new NextResponse(pdf as unknown as BodyInit, {
     headers: {
@@ -80,4 +83,19 @@ export async function POST(req: Request) {
       "X-Robots-Tag": "noindex",
     },
   });
+}
+
+/** Cuenta la descarga para el panel de estadísticas («Hacen una factura gratis»). Sin datos personales. */
+async function countDownload(req: Request) {
+  const ua = req.headers.get("user-agent") ?? "";
+  if (isBot(ua)) return;
+  let path = "/herramientas-gratis/generador-facturas";
+  try {
+    const from = new URL(req.headers.get("referer") ?? "");
+    if (from.host === new URL(req.url).host) path = cleanPath(from.pathname) ?? path;
+  } catch {
+    /* sin referer: ruta por defecto */
+  }
+  const ip = req.headers.get("cf-connecting-ip") ?? req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "0.0.0.0";
+  await recordEvent({ kind: "click", path, name: "Factura gratis (PDF)", ref: "directo", device: deviceOf(ua) }, visitorId(ip, ua));
 }

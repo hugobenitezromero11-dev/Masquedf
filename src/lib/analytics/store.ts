@@ -35,12 +35,40 @@ export async function getStats(dias: number): Promise<Stats> {
   if (authMode() === "supabase") {
     const { data, error } = await createSupabaseAdminClient().rpc("estadisticas", { p_dias: dias });
     if (error) throw new Error(`No se pudieron leer las estadísticas: ${error.message}`);
-    return data as Stats;
+    const stats = data as Stats;
+    // La función SQL no cuenta las facturas gratis: se calculan aquí con los clics del botón.
+    if (typeof stats.facturasGratis !== "number") stats.facturasGratis = await freeInvoices(stats.dias || dias);
+    return stats;
   }
   const events = mockCollection("analytics_events") as unknown as StoredEvent[];
   const users = mockCollection("users").map((u) => ({ created_at: String(u.created_at), confirmed: true }));
   const subs = mockCollection("subscriptions").map((s) => ({ status: (s.status as string) ?? null, cancel_at_period_end: Boolean(s.cancel_at_period_end) }));
   return summarize(events, users, subs, dias);
+}
+
+/** Personas (distintas por día) que descargan una factura gratis en los últimos `dias` días (hora de Madrid). */
+async function freeInvoices(dias: number): Promise<number> {
+  const today = madridDay(new Date());
+  const from = new Date(`${today}T00:00:00Z`);
+  from.setUTCDate(from.getUTCDate() - (dias - 1));
+  const desde = from.toISOString().slice(0, 10);
+  const { data, error } = await createSupabaseAdminClient()
+    .from("analytics_events")
+    .select("created_at, visitor")
+    .eq("kind", "click")
+    .eq("name", "Factura gratis (PDF)")
+    .gte("created_at", new Date(from.getTime() - 2 * 3600_000).toISOString())
+    .limit(50_000);
+  if (error) {
+    console.error("[estadisticas] no se pudieron contar las facturas gratis:", error.message);
+    return 0;
+  }
+  return new Set(
+    (data ?? [])
+      .map((e) => ({ dia: madridDay(new Date(e.created_at as string)), visitor: e.visitor as string }))
+      .filter((e) => e.dia >= desde)
+      .map((e) => `${e.dia}|${e.visitor}`),
+  ).size;
 }
 
 /** ¿Puede este email ver el panel de estadísticas? (lista ADMIN_EMAILS) */
