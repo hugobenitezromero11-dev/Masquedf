@@ -6,7 +6,7 @@
  * descarga del documento, el enlace público de los presupuestos y el paquete
  * para la gestoría.
  */
-import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFImage, type PDFPage, type RGB } from "pdf-lib";
+import { PDFDocument, StandardFonts, degrees, rgb, type PDFFont, type PDFImage, type PDFPage, type RGB } from "pdf-lib";
 import { makeSanitizer, wrap } from "@/lib/convert/pdf-writer";
 import { formatCents } from "@/lib/money";
 import { formatDate } from "@/lib/time";
@@ -28,7 +28,7 @@ export type PdfDoc = Pick<
 > & { issuer: Partial<Issuer> & Party; rectifica?: { number: string; issue_date: string } | null };
 
 /** VERI*FACTU: URL del QR tributario que va al principio de la factura. */
-export type PdfOptions = { qrUrl?: string | null };
+export type PdfOptions = { qrUrl?: string | null; /** Marca de agua discreta en diagonal (factura gratis). */ watermark?: string };
 
 const hex = (h: string): RGB => rgb(parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255);
 /** Mezcla el color con blanco (a = opacidad del color). */
@@ -289,6 +289,22 @@ export async function invoicePdf(d: PdfDoc, opts: PdfOptions = {}): Promise<Uint
   const pages = pdf.getPages();
   const legal = [issuer.name || display, issuer.tax_id ? `NIF ${issuer.tax_id}` : "", issuer.address.split(/\r?\n/).filter(Boolean).join(", ")].filter(Boolean).join(" · ");
   pages.forEach((p, i) => {
+    if (opts.watermark) {
+      const w = sb(opts.watermark.toUpperCase());
+      const size = 26;
+      const tw = B.widthOfTextAtSize(w, size);
+      const a = (24 * Math.PI) / 180;
+      // Centrada en la página y girada 24°: se corrige el origen para que el centro del texto quede en el centro.
+      p.drawText(w, {
+        x: A4.w / 2 - (Math.cos(a) * tw) / 2 + (Math.sin(a) * size) / 2,
+        y: A4.h / 2 - (Math.sin(a) * tw) / 2 - (Math.cos(a) * size) / 2,
+        size,
+        font: B,
+        color: INK,
+        opacity: 0.05,
+        rotate: degrees(24),
+      });
+    }
     if (issuer.footer) {
       const f = wrap(sr(issuer.footer), R, 7.5, width)[0] ?? "";
       p.drawText(f, { x: (A4.w - R.widthOfTextAtSize(f, 7.5)) / 2, y: M - 4, size: 7.5, font: R, color: MUTED });

@@ -10,7 +10,7 @@ import { computeTotals, IRPF_RATES, TAX_DEFAULT_RATE, TAX_LABEL, TAX_RATES, type
 
 /**
  * Generador de facturas GRATIS y sin registro. Todo ocurre en el navegador
- * (se guarda en localStorage) y el PDF se hace con «Imprimir → Guardar como PDF».
+ * (se guarda en localStorage) y el PDF se crea en el propio navegador con pdf-lib.
  * Lleva marca de agua; sin ella, con logo y con historial, en la versión de pago.
  */
 
@@ -32,6 +32,7 @@ type State = {
 };
 
 const KEY = "masquedf-factura-gratis";
+const WATERMARK = "Hecha gratis con masquedf.es";
 /** Facturas distintas (por número) que se pueden descargar gratis en este navegador. */
 export const FREE_LIMIT = 3;
 const USED_KEY = "masquedf-facturas-gratis-usadas";
@@ -156,22 +157,43 @@ export function InvoiceGenerator({ preset }: { preset?: InvoicePreset } = {}) {
     print();
   }
 
-  /** Imprime solo la factura: una copia suelta al final del body y el resto oculto. */
-  function print() {
-    const source = document.querySelector<HTMLElement>("[data-factura] article.print-area");
-    if (!source) return window.print();
-    const holder = document.createElement("div");
-    holder.id = "factura-impresion";
-    holder.appendChild(source.cloneNode(true));
-    document.body.appendChild(holder);
-    document.body.classList.add("solo-factura");
-    const done = () => {
-      document.body.classList.remove("solo-factura");
-      holder.remove();
-      window.removeEventListener("afterprint", done);
-    };
-    window.addEventListener("afterprint", done);
-    window.print();
+  const [busy, setBusy] = useState(false);
+
+  /** PDF de verdad, hecho en el navegador (funciona también en el móvil, donde «Imprimir» no siempre sale). */
+  async function print() {
+    setBusy(true);
+    try {
+      const { invoicePdf, pdfFileName } = await import("@/lib/tools/invoice-pdf");
+      const bytes = await invoicePdf(
+        {
+          kind: doc.kind,
+          number: doc.number,
+          issue_date: doc.issue_date,
+          due_date: doc.due_date ?? "",
+          issuer: doc.issuer,
+          client: doc.client,
+          lines: doc.lines,
+          tax: doc.tax,
+          vat_rate: doc.vat_rate,
+          irpf_rate: doc.irpf_rate,
+          notes: doc.notes,
+          ...doc.totals,
+        },
+        { watermark: WATERMARK },
+      );
+      const url = URL.createObjectURL(new Blob([bytes as BlobPart], { type: "application/pdf" }));
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = pdfFileName(doc);
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    } catch {
+      alert("No se pudo crear el PDF. Inténtalo de nuevo.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   const chip = (on: boolean) =>
@@ -267,9 +289,9 @@ export function InvoiceGenerator({ preset }: { preset?: InvoicePreset } = {}) {
         </div>
 
         <div className="space-y-2 border-t border-slate-100 pt-4">
-          <button type="button" onClick={download} data-track="Factura gratis (PDF)"
-            className="w-full rounded-xl bg-brand-600 px-5 py-3 font-semibold text-white transition hover:bg-brand-700">
-            ⬇ Descargar PDF
+          <button type="button" onClick={download} disabled={busy} data-track="Factura gratis (PDF)"
+            className="w-full rounded-xl bg-brand-600 px-5 py-3 font-semibold text-white transition hover:bg-brand-700 disabled:opacity-70">
+            {busy ? "Creando el PDF…" : "⬇ Descargar PDF"}
           </button>
           {loaded && (
             <p className={`rounded-lg px-3 py-2 text-xs font-medium ${left === 0 && !already ? "bg-amber-50 text-amber-900 ring-1 ring-amber-200" : "bg-slate-50 text-slate-600"}`}>
@@ -280,7 +302,7 @@ export function InvoiceGenerator({ preset }: { preset?: InvoicePreset } = {}) {
                   : `Has usado tus ${FREE_LIMIT} descargas gratis. Prueba Masquedf 3 días gratis para seguir facturando.`}
             </p>
           )}
-          <p className="text-xs text-slate-500">En la ventana que se abre elige «Guardar como PDF». Tus datos se quedan en este navegador; no se envían a ningún servidor. La versión gratis lleva una marca de agua suave de Masquedf.</p>
+          <p className="text-xs text-slate-500">El PDF se descarga directamente. Tus datos se quedan en este navegador; no se envían a ningún servidor. La versión gratis lleva una marca de agua suave de Masquedf.</p>
           <button type="button" onClick={() => { if (confirm("¿Empezar una factura nueva? Se borrarán los datos actuales.")) setS(initial(preset)); }}
             className="text-xs font-medium text-slate-500 underline">Empezar de cero</button>
         </div>
@@ -302,7 +324,7 @@ export function InvoiceGenerator({ preset }: { preset?: InvoicePreset } = {}) {
       <div className="min-w-0">
         <p className="no-print mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">Vista previa</p>
         <div className="overflow-x-auto" data-factura>
-          <InvoiceDocument d={doc} className="min-w-[640px]" watermark="Hecha gratis con masquedf.es" />
+          <InvoiceDocument d={doc} className="min-w-[640px]" watermark={WATERMARK} />
         </div>
       </div>
     </div>
