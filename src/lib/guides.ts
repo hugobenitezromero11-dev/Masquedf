@@ -1082,6 +1082,222 @@ export const GUIDES: Guide[] = [
       },
     ],
   },
+  {
+    slug: "primera-factura-autonomo",
+    title: "Cómo hacer tu primera factura como autónomo: paso a paso y con ejemplo",
+    metaTitle: "Primera factura de autónomo: paso a paso, datos obligatorios y ejemplo",
+    description:
+      "Cómo hacer tu primera factura como autónomo en España: qué datos debe llevar, cómo numerarla, cuánto IVA e IRPF aplicar y un ejemplo con números. En 2 minutos y sin errores.",
+    emoji: "✨",
+    updated: "2026-12-18",
+    minutes: 6,
+    intro:
+      "Te acabas de dar de alta y llega el momento: tu primera factura. No es difícil, pero hay datos que no pueden faltar y dos impuestos que conviene entender bien (IVA e IRPF). Aquí tienes los pasos, un ejemplo con números y los errores más habituales.",
+    sections: [
+      {
+        h: "1. Prepara tus datos y los de tu cliente",
+        list: [
+          "Tuyos: nombre y apellidos (o razón social), NIF y domicilio fiscal.",
+          "De tu cliente: nombre o razón social, NIF y domicilio, obligatorios en la factura completa. Si vendes a un particular por importes pequeños, puede bastar una factura simplificada.",
+          "Opcional pero útil: tu logo, tu email o teléfono y tu IBAN para que te paguen por transferencia.",
+        ],
+      },
+      {
+        h: "2. Ponle número y fecha",
+        list: [
+          "La numeración debe ser correlativa y sin saltos: por ejemplo F-2026-0001, F-2026-0002…",
+          "Puedes usar series distintas (por ejemplo una para rectificativas, R-2026-0001), pero cada serie va seguida.",
+          "La fecha de expedición es la del día en que haces la factura. Si el trabajo se hizo en otra fecha, indica también la fecha de la operación.",
+        ],
+      },
+      {
+        h: "3. Describe el trabajo y el importe",
+        p: [
+          "Explica qué has hecho o vendido de forma clara («Diseño de logotipo y manual de marca», «10 horas de consultoría en marzo») y pon el importe sin impuestos: es la base imponible.",
+        ],
+      },
+      {
+        h: "4. Calcula el IVA y la retención de IRPF",
+        list: [
+          "IVA: lo normal es el 21 %. Hay tipos reducidos (10 % y 4 %) y operaciones exentas; en Canarias se aplica IGIC en lugar de IVA.",
+          "IRPF: si eres profesional (actividad del grupo de profesionales del IAE) y facturas a una empresa u otro autónomo, retienes un 15 %, o un 7 % el año de alta y los dos siguientes. A particulares no se retiene.",
+          "Total a cobrar = base + IVA − retención de IRPF.",
+        ],
+      },
+      {
+        h: "Ejemplo con números",
+        list: [
+          "Base imponible: 450,00 €",
+          "IVA (21 %): + 94,50 €",
+          "Total factura: 544,50 €",
+          "Retención de IRPF (15 %): − 67,50 €",
+          "Total a cobrar: 477,00 €",
+        ],
+        p: ["El IVA (94,50 €) lo ingresarás en el modelo 303 del trimestre. La retención (67,50 €) la ingresa tu cliente a Hacienda a tu nombre y te la descuentas en la renta."],
+      },
+      {
+        h: "Errores típicos en la primera factura",
+        list: [
+          "Saltarse números o empezar la numeración cada mes.",
+          "Olvidar tu NIF o el de tu cliente.",
+          "Aplicar retención a un particular, o no aplicarla a una empresa cuando eres profesional.",
+          "Modificar o borrar una factura ya enviada: se corrige con una factura rectificativa.",
+          "No guardar una copia: tienes que conservarlas al menos 4 años (6 a efectos mercantiles).",
+        ],
+      },
+    ],
+    cta: {
+      text: "En Masquedf, «Primeros pasos» te guía en 2 minutos: tus datos, tu logo, tu cliente y tu primera factura, con vista previa en directo e IVA e IRPF calculados solos. Preparado para VERI*FACTU, por 4,99 €/mes.",
+      href: "/registro",
+      label: "Hacer mi primera factura",
+    },
+    faqs: [
+      {
+        q: "¿Puedo hacer una factura antes de darme de alta como autónomo?",
+        a: "En general no: para facturar de forma habitual tienes que estar dado de alta en Hacienda (modelo 036/037) y, normalmente, en la Seguridad Social. Hay casos puntuales que conviene consultar con un asesor.",
+      },
+      {
+        q: "¿Tengo que enviar la factura en papel?",
+        a: "No. Puedes enviarla en PDF por email si tu cliente lo acepta, que es lo habitual. Guarda siempre una copia.",
+      },
+      {
+        q: "¿Cuándo tengo que poner el 7 % de IRPF en vez del 15 %?",
+        a: "El año en que empiezas la actividad profesional y los dos siguientes, siempre que no hayas ejercido una actividad profesional en el año anterior. Tienes que comunicárselo a tu cliente.",
+      },
+    ],
+  },
+  {
+    slug: "tickets-gastos-autonomo",
+    title: "Tickets y facturas de gastos: cómo guardarlos y deducirlos siendo autónomo",
+    metaTitle: "Tickets de gastos de autónomo: cuáles valen, cómo guardarlos y deducir el IVA",
+    description:
+      "Qué tickets y facturas de gastos puedes deducir como autónomo, cuándo un ticket sirve para deducir el IVA, cuánto tiempo guardarlos y cómo apuntarlos sin perder ninguno (con una foto).",
+    emoji: "📷",
+    updated: "2026-12-18",
+    minutes: 6,
+    intro:
+      "Cada tique que se pierde es dinero que pagas de más en el IVA y en la renta. La clave es saber qué documento pedir en cada compra y apuntar el gasto en el momento, no a final de trimestre.",
+    sections: [
+      {
+        h: "Factura completa, factura simplificada y ticket",
+        list: [
+          "Factura completa: lleva tus datos (nombre, NIF y domicilio) como destinatario. Es la que te permite deducir el IVA sin problemas.",
+          "Factura simplificada (lo que solemos llamar «ticket»): sirve para deducir el gasto en el IRPF si está relacionado con tu actividad y lo puedes justificar.",
+          "Para deducir el IVA con una factura simplificada, tiene que incluir tu NIF y tu domicilio y la cuota de IVA desglosada. Si no, pide factura completa en el momento.",
+        ],
+      },
+      {
+        h: "Qué gastos puedes deducir",
+        list: [
+          "Los que estén vinculados a tu actividad, justificados con factura y anotados en tus libros.",
+          "Habituales: material, software, cuota de autónomos, alquiler del local, asesoría, formación, teléfono e internet (en la parte afecta a la actividad).",
+          "Las comidas con clientes o en desplazamientos tienen límites y requisitos: deben pagarse por medios electrónicos y estar ligadas a la actividad.",
+        ],
+      },
+      {
+        h: "Cuánto tiempo hay que guardarlos",
+        list: [
+          "Al menos 4 años a efectos fiscales (el plazo de prescripción), y 6 años según el Código de Comercio.",
+          "Una foto o un escaneo sencillo te ayuda a no perder la información, pero no sustituye al original salvo que uses un sistema de digitalización certificada homologado por la Agencia Tributaria. Guarda el papel.",
+          "Los tickets térmicos se borran con el tiempo: hacerles una foto en el momento te asegura poder leerlos más adelante.",
+        ],
+      },
+      {
+        h: "Un sistema que funciona",
+        list: [
+          "Apunta el gasto el mismo día, con foto incluida.",
+          "Clasifícalo por categoría e indica el IVA soportado.",
+          "Guarda los originales en un sobre o carpeta por trimestre.",
+          "Al cerrar el trimestre, envía a tu gestoría el resumen de gastos e ingresos y los modelos 303 y 130.",
+        ],
+      },
+    ],
+    cta: {
+      text: "Con Masquedf haces una foto al ticket o subes el PDF de la factura y la IA rellena el gasto: importe, fecha, IVA, categoría y proveedor. Luego lo mandas todo a la gestoría en un ZIP. 4,99 €/mes.",
+      href: "/registro",
+      label: "Probar los gastos con foto",
+    },
+    faqs: [
+      {
+        q: "¿Puedo deducirme un ticket sin mis datos?",
+        a: "En el IRPF puede servir si el gasto está relacionado con tu actividad y lo justificas. Para deducir el IVA necesitas factura completa, o una simplificada que incluya tu NIF, tu domicilio y la cuota de IVA desglosada.",
+      },
+      {
+        q: "¿Vale una foto del ticket como justificante?",
+        a: "Una foto sencilla no sustituye al original. Solo la digitalización certificada con un software homologado por la Agencia Tributaria permite destruir el papel. Usa la foto para registrar el gasto y guarda el original.",
+      },
+      {
+        q: "¿Qué hago si he perdido un ticket?",
+        a: "Pide un duplicado al proveedor: está obligado a conservar una copia y puede expedirte un duplicado o una factura completa a tu nombre.",
+      },
+    ],
+  },
+  {
+    slug: "factura-simplificada",
+    title: "Factura simplificada (ticket): cuándo puedes hacerla y qué debe llevar",
+    metaTitle: "Factura simplificada: límites (400 € y 3.000 €), requisitos y ejemplo",
+    description:
+      "Qué es una factura simplificada, cuándo la puedes emitir como autónomo (límite de 400 € o 3.000 € según la actividad), qué datos debe llevar y cuándo tienes que hacer una factura completa.",
+    emoji: "🧾",
+    updated: "2026-12-18",
+    minutes: 5,
+    intro:
+      "La factura simplificada es la versión corta de la factura, la que sustituye a los antiguos tickets. Es muy útil si vendes a particulares, pero tiene límites y hay casos en los que estás obligado a hacer una factura completa.",
+    sections: [
+      {
+        h: "Cuándo puedes hacer una factura simplificada",
+        list: [
+          "Cuando el importe no supera 400 € con IVA incluido.",
+          "Cuando no supera 3.000 € con IVA incluido en ciertas actividades: ventas al por menor, hostelería y restauración, transporte de personas, peluquerías, aparcamientos, servicios de revelado, entre otras.",
+          "En las facturas rectificativas.",
+        ],
+      },
+      {
+        h: "Qué datos debe llevar",
+        list: [
+          "Número y, en su caso, serie (correlativos).",
+          "Fecha de expedición y, si es distinta, fecha de la operación.",
+          "Tu NIF y tu nombre o razón social.",
+          "Descripción de lo vendido o del servicio.",
+          "Tipo de IVA aplicado (o «IVA incluido») y el importe total.",
+        ],
+      },
+      {
+        h: "Cuándo tienes que hacer una factura completa",
+        list: [
+          "Si tu cliente es empresario o profesional y te pide factura para deducirse el gasto.",
+          "Si superas los límites de importe anteriores.",
+          "En entregas intracomunitarias y otras operaciones con el extranjero que lo exigen.",
+          "Si tu cliente necesita deducirse el IVA, la simplificada debe incluir además su NIF, su domicilio y la cuota de IVA desglosada.",
+        ],
+      },
+      {
+        h: "VERI*FACTU también aplica",
+        p: [
+          "Las facturas simplificadas también se registran en el sistema VERI*FACTU y llevan el código QR, igual que las completas. Usa un programa preparado para ello.",
+        ],
+      },
+    ],
+    cta: {
+      text: "Masquedf te hace facturas completas con tus datos y los de tu cliente, IVA e IRPF calculados solos y preparadas para VERI*FACTU. Empieza con el asistente de primeros pasos: 2 minutos.",
+      href: "/registro",
+      label: "Probar Masquedf gratis",
+    },
+    faqs: [
+      {
+        q: "¿Un autónomo puede hacer facturas simplificadas?",
+        a: "Sí, siempre que se cumplan los límites de importe o la actividad lo permita, y salvo que el cliente (empresario o profesional) pida factura completa.",
+      },
+      {
+        q: "¿Es lo mismo un ticket que una factura simplificada?",
+        a: "En la práctica sí: desde 2013 los tickets se sustituyeron por las facturas simplificadas, que deben llevar numeración, fecha, NIF del emisor y desglose del IVA aplicado.",
+      },
+      {
+        q: "¿Puedo deducirme el IVA de una factura simplificada?",
+        a: "Sí, si incluye tu NIF y domicilio como destinatario y la cuota de IVA desglosada.",
+      },
+    ],
+  },
 ];
 
 export function guide(slug: string): Guide | undefined {
