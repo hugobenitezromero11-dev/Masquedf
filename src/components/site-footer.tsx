@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BRAND, whatsappUrl } from "@/lib/brand";
+import { BRAND, SOCIAL, whatsappUrl } from "@/lib/brand";
 
 const COLS: { title: string; links: [string, string][] }[] = [
   {
@@ -61,6 +61,11 @@ export function SiteFooter() {
             <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="glass rounded-full px-4 py-1.5 font-medium text-white/85 transition-colors hover:bg-white/15">
               WhatsApp {BRAND.phone}
             </a>
+            {SOCIAL.map((x) => (
+              <a key={x.name} href={x.url} target="_blank" rel="noopener noreferrer me" className="glass rounded-full px-4 py-1.5 font-medium text-white/85 transition-colors hover:bg-white/15">
+                {x.name}
+              </a>
+            ))}
           </div>
         </div>
         {COLS.map((c) => (
