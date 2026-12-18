@@ -247,6 +247,7 @@ export async function createRecurring(_: ActionResult, fd: FormData) {
       next_date,
       anchor_day: Number(next_date.slice(8, 10)),
       active: true,
+      runs: 0,
       send_email: send_email === "1" && Boolean(doc.client.email),
     });
     return { ok: true, message: "Listo: se emitirá sola." };

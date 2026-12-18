@@ -112,7 +112,7 @@ export async function runRecurringInvoices(now = new Date()): Promise<RecurringS
       } catch (err) {
         console.error("[recurrentes] VERI*FACTU:", err);
       }
-      await patch(row, next, { runs: row.runs + 1, last_invoice_id: created.id, last_run_at: at, last_error: null });
+      await patch(row, next, { runs: (row.runs ?? 0) + 1, last_invoice_id: created.id, last_run_at: at, last_error: null });
       summary.emitidas++;
       await notify(row, created, next).catch((err) => console.error("[recurrentes] aviso:", err));
     } catch (err) {
