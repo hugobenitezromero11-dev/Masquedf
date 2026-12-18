@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Dashboard, type DashboardData } from "@/components/panel/dashboard";
 import { TaxPiggyCard } from "@/components/panel/tax-piggy";
+import { EnergyPartnerCard } from "@/components/panel/energy-partner";
 import { OnboardingChecklist } from "@/components/onboarding/onboarding-checklist";
 import { onboardingProgress } from "@/lib/onboarding";
 import { REFERRAL_PERCENT_OFF, REFERRALS_NEEDED } from "@/lib/referrals/rules";
@@ -102,6 +103,7 @@ export default async function PanelPage({ searchParams }: PageProps<"/panel">) {
   return (
     <>
       <OnboardingChecklist progress={progress} />
+      <EnergyPartnerCard />
       <Dashboard d={data} />
       <TaxPiggyCard current={piggy} previous={prevPiggy} />
       <section aria-labelledby="novedades-panel" className="mx-auto mt-6 max-w-6xl rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
