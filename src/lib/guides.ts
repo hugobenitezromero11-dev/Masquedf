@@ -865,6 +865,223 @@ export const GUIDES: Guide[] = [
       },
     ],
   },
+  {
+    slug: "modelo-130-paso-a-paso",
+    title: "Modelo 130 paso a paso: el pago fraccionado del IRPF para autónomos",
+    metaTitle: "Modelo 130 paso a paso: quién lo presenta, cómo se calcula y plazos",
+    description:
+      "Qué es el modelo 130, quién tiene que presentarlo y quién no, cómo se calcula el 20 % con un ejemplo, la deducción de hasta 100 € y los plazos de cada trimestre.",
+    emoji: "🧮",
+    updated: "2026-12-18",
+    minutes: 6,
+    intro:
+      "El modelo 130 es el adelanto trimestral de tu Renta. En vez de pagarlo todo en junio, vas ingresando cada trimestre el 20 % de lo que ganas. Te explicamos quién lo presenta, cómo se calcula y cuándo, con un ejemplo.",
+    sections: [
+      {
+        h: "Quién tiene que presentarlo",
+        p: [
+          "Los autónomos que tributan en estimación directa (normal o simplificada) por su actividad económica. Los que están en módulos presentan el modelo 131.",
+        ],
+        list: [
+          "No lo presentas si eres profesional y en el año anterior al menos el 70 % de tus ingresos de la actividad llevó retención de IRPF (porque tus clientes ya adelantan el impuesto por ti).",
+          "Si cumples esa condición, puedes presentarlo igualmente de forma voluntaria, pero no es obligatorio.",
+          "Si tu actividad es empresarial (comercio, hostelería, reformas…) normalmente sí tienes que presentarlo.",
+        ],
+      },
+      {
+        h: "Cómo se calcula",
+        p: ["Las cifras son siempre acumuladas desde el 1 de enero hasta el final del trimestre:"],
+        list: [
+          "Ingresos de la actividad (sin IVA) menos gastos deducibles = rendimiento neto.",
+          "El 20 % de ese rendimiento neto.",
+          "Menos las retenciones que te hayan practicado en el año.",
+          "Menos lo que ya pagaste en los modelos 130 de los trimestres anteriores del mismo año.",
+          "Si el rendimiento neto del año anterior fue de 12.000 € o menos, puedes restar además una deducción de hasta 100 € por trimestre (100 € hasta 9.000 €, y 75, 50 o 25 € por cada tramo de 1.000 € hasta 12.000 €).",
+        ],
+      },
+      {
+        h: "Ejemplo",
+        list: [
+          "Primer trimestre: ingresos 6.000 €, gastos 1.500 € → rendimiento 4.500 € → 20 % = 900 €. Sin retenciones: pagas 900 €.",
+          "Segundo trimestre (acumulado): ingresos 13.000 €, gastos 3.000 € → rendimiento 10.000 € → 20 % = 2.000 €. Menos los 900 € ya pagados: pagas 1.100 €.",
+        ],
+        p: ["Si el resultado sale negativo, presentas el modelo igualmente con resultado cero: lo negativo se compensa en los trimestres siguientes del mismo año."],
+      },
+      {
+        h: "Plazos",
+        list: [
+          "Primer trimestre: del 1 al 20 de abril.",
+          "Segundo trimestre: del 1 al 20 de julio.",
+          "Tercer trimestre: del 1 al 20 de octubre.",
+          "Cuarto trimestre: del 1 al 30 de enero del año siguiente.",
+        ],
+        p: ["Si domicilias el pago, el plazo termina unos días antes. Si el último día cae en festivo o fin de semana, se pasa al siguiente día hábil."],
+      },
+      {
+        h: "Qué gastos cuentan",
+        p: [
+          "Los gastos deducibles de tu actividad: cuota de autónomos, gestoría, material, suministros afectos, software, seguros, formación… Siempre con factura y relacionados con tu trabajo. Los impuestos como el propio IRPF o las sanciones no cuentan.",
+        ],
+      },
+    ],
+    cta: {
+      text: "Masquedf calcula el resumen del 303 y del 130 de cada trimestre con tus facturas y gastos, y se lo puedes mandar a tu gestoría en un clic.",
+      href: "/novedades#gestoria",
+      label: "Ver cómo funciona",
+    },
+    faqs: [
+      {
+        q: "¿Tengo que presentar el modelo 130 si no he facturado nada?",
+        a: "Sí, si estás obligado a presentarlo: se presenta con resultado cero aunque no hayas tenido ingresos en el trimestre.",
+      },
+      {
+        q: "¿El modelo 130 es un impuesto extra?",
+        a: "No. Es un adelanto de tu Renta: en la declaración anual restas todo lo que hayas pagado con los modelos 130.",
+      },
+      {
+        q: "¿Qué pasa si se me olvida presentarlo?",
+        a: "Si lo presentas tarde sin que Hacienda te lo haya requerido, pagas un recargo según el retraso. Si te lo requiere Hacienda, puede haber sanción. Consulta tu caso con tu gestoría.",
+      },
+    ],
+  },
+  {
+    slug: "que-enviar-a-la-gestoria",
+    title: "Qué enviar a tu gestoría cada trimestre (lista completa para autónomos)",
+    metaTitle: "Qué documentación enviar a la gestoría cada trimestre: lista para autónomos",
+    description:
+      "La lista de lo que tu gestoría necesita cada trimestre para presentar el IVA y el IRPF: facturas emitidas, gastos, extractos y casos especiales, y cómo mandarlo ordenado.",
+    emoji: "📦",
+    updated: "2026-12-18",
+    minutes: 5,
+    intro:
+      "Cada trimestre tu gestoría tiene que presentar tus impuestos y para eso necesita tus papeles a tiempo y ordenados. Esta es la lista de lo que suelen pedir, para que no te falte nada ni tengas que reenviar correos.",
+    sections: [
+      {
+        h: "Lo básico, todos los trimestres",
+        list: [
+          "Facturas emitidas: todas las del trimestre, en PDF, incluidas las rectificativas y las anuladas, en orden de número.",
+          "Facturas de gastos: las facturas completas de tus compras y gastos de la actividad (con tu NIF), no solo los tiques, si quieres deducir el IVA.",
+          "Un listado de ingresos y gastos: una hoja con fecha, concepto, base, IVA y total ahorra mucho trabajo.",
+          "Recibos de la cuota de autónomos.",
+          "Extractos bancarios de la cuenta que usas para el negocio, si tu gestoría los pide.",
+        ],
+      },
+      {
+        h: "Si te afecta alguno de estos casos",
+        list: [
+          "Tienes trabajadores o pagas a profesionales que te facturan con retención: nóminas y facturas con IRPF (modelo 111).",
+          "Alquilas un local: el contrato y los recibos del alquiler con retención (modelo 115).",
+          "Compras o vendes a empresas de otros países de la UE: esas facturas por separado (modelo 349).",
+          "Has comprado un ordenador, un vehículo u otro bien de inversión: la factura, porque se amortiza.",
+          "Has cobrado subvenciones o ayudas: la resolución.",
+        ],
+      },
+      {
+        h: "Cuándo enviarlo",
+        p: [
+          "Los plazos de los modelos 303 y 130 terminan el día 20 de abril, julio y octubre, y el 30 de enero. Para que tu gestoría tenga margen, intenta mandarlo todo en los primeros 10 días del mes.",
+        ],
+      },
+      {
+        h: "Cómo mandarlo ordenado",
+        list: [
+          "Una carpeta por trimestre: «2026 T4».",
+          "Dentro, «Facturas emitidas» y «Gastos», con los archivos nombrados por número o fecha.",
+          "La hoja de ingresos y gastos y, si la tienes, una estimación del IVA y del IRPF del trimestre para comprobar.",
+          "Todo en un solo email o en un único archivo ZIP, mejor que en veinte mensajes sueltos.",
+        ],
+      },
+    ],
+    cta: {
+      text: "Con Masquedf es un botón: un ZIP con tus facturas en PDF, el Excel de ingresos y gastos y el resumen del 303 y el 130, listo para descargar o enviar a tu gestoría por email.",
+      href: "/novedades#gestoria",
+      label: "Ver «Envíalo a la gestoría»",
+    },
+    faqs: [
+      {
+        q: "¿Vale con mandar los tiques de compra?",
+        a: "Para deducir el IVA necesitas factura completa con tu NIF. Un tique (factura simplificada) sin tus datos normalmente no permite deducir el IVA, aunque el gasto pueda contar en el IRPF.",
+      },
+      {
+        q: "¿Tengo que guardar las facturas en papel?",
+        a: "No: puedes conservarlas en formato electrónico, siempre que sean legibles y estén disponibles. Hay que guardarlas al menos 4 años (más si tu gestoría te lo recomienda).",
+      },
+      {
+        q: "¿Y si se me olvida una factura de un trimestre anterior?",
+        a: "Envíasela a tu gestoría en cuanto la encuentres: según el caso, se podrá incluir en el trimestre siguiente o habrá que corregir la declaración.",
+      },
+    ],
+  },
+  {
+    slug: "programa-facturacion-autonomos",
+    title: "Cómo elegir un programa de facturación para autónomos (y que cumpla VERI*FACTU)",
+    metaTitle: "Programa de facturación para autónomos: cómo elegir y qué debe cumplir",
+    description:
+      "Qué tiene que tener un programa de facturación para autónomos en España: datos obligatorios de la factura, VERI*FACTU, rectificativas, IVA e IRPF, gestoría y precio. Con una lista para comparar.",
+    emoji: "🧾",
+    updated: "2026-12-18",
+    minutes: 6,
+    intro:
+      "Hay decenas de programas de facturación y casi todos prometen lo mismo. Esta lista te ayuda a fijarte en lo que de verdad importa a un autónomo: que tus facturas sean legales, que cumpla VERI*FACTU, que te ahorre tiempo con la gestoría y que no pagues de más.",
+    sections: [
+      {
+        h: "Lo que debe llevar cada factura",
+        p: ["El programa tiene que incluir todos los datos obligatorios del Reglamento de facturación (Real Decreto 1619/2012):"],
+        list: [
+          "Número y serie correlativos, y fecha de expedición.",
+          "Nombre o razón social, NIF y domicilio tuyos y de tu cliente.",
+          "Descripción de lo que facturas, base imponible, tipo y cuota de IVA (o IGIC en Canarias) y, si aplica, la retención de IRPF.",
+          "La fecha de la operación si es distinta de la de la factura y, si no lleva IVA, el motivo de la exención.",
+        ],
+      },
+      {
+        h: "Que cumpla VERI*FACTU",
+        list: [
+          "El fabricante debe firmar una declaración responsable de que el sistema cumple el Reglamento (Real Decreto 1007/2023). No hay una «homologación» oficial: pide ver esa declaración.",
+          "Cada factura debe generar un registro con huella encadenada y llevar el código QR tributario.",
+          "Las facturas emitidas no se pueden modificar ni borrar: se corrigen con una factura rectificativa.",
+          "Mejor si funciona en modalidad VERI*FACTU (envía los registros a Hacienda): es la más sencilla para un autónomo.",
+        ],
+      },
+      {
+        h: "Lo que te ahorra tiempo",
+        list: [
+          "IVA, IGIC e IRPF calculados solos y numeración automática.",
+          "Presupuestos que se convierten en factura sin volver a escribirlos.",
+          "Exportación para la gestoría: facturas en PDF, Excel de ingresos y gastos y resumen de los modelos 303 y 130.",
+          "Que funcione en el móvil, para facturar en el momento.",
+        ],
+      },
+      {
+        h: "Precio y letra pequeña",
+        list: [
+          "Mira el precio con IVA y si sube al acabar la oferta de bienvenida.",
+          "Comprueba si hay permanencia y cómo se cancela.",
+          "Asegúrate de que puedes descargar todos tus datos si te vas.",
+          "Desconfía de los programas gratis sin modelo de negocio claro: tus datos fiscales son importantes.",
+        ],
+      },
+    ],
+    cta: {
+      text: "Masquedf cumple esta lista por 4,99 €/mes con IVA, sin permanencia: facturas con tu logo, preparado para VERI*FACTU, presupuestos que se aceptan con un clic y envío a la gestoría. Pruébalo gratis.",
+      href: "/registro",
+      label: "Probar Masquedf gratis",
+    },
+    faqs: [
+      {
+        q: "¿Puedo seguir haciendo facturas en Word o Excel?",
+        a: "Un procesador de textos o una hoja de cálculo usados como simple plantilla, en principio, no se consideran un sistema de facturación; si se les añaden automatismos, la cosa puede cambiar. Consulta las preguntas frecuentes de la Agencia Tributaria y, ante la duda, usa un programa que cumpla VERI*FACTU.",
+      },
+      {
+        q: "¿Qué pasa si mi programa no cumple VERI*FACTU?",
+        a: "La Ley Antifraude prevé sanciones de hasta 50.000 € por ejercicio para quien use un sistema que no cumpla, además de las del fabricante.",
+      },
+      {
+        q: "¿Cuándo es obligatorio VERI*FACTU?",
+        a: "Con el Real Decreto-ley 43/2026, la fecha prevista es el 6 de octubre de 2028, pendiente de convalidación en el Congreso. Consulta la web de la Agencia Tributaria para confirmarla.",
+      },
+    ],
+  },
 ];
 
 export function guide(slug: string): Guide | undefined {
