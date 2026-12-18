@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Dashboard, type DashboardData } from "@/components/panel/dashboard";
+import { OnboardingChecklist } from "@/components/onboarding/onboarding-checklist";
+import { onboardingProgress } from "@/lib/onboarding";
 import { REFERRAL_PERCENT_OFF, REFERRALS_NEEDED } from "@/lib/referrals/rules";
 import { requireSubscriber } from "@/lib/auth/guards";
 import { getRepo } from "@/lib/data/repo";
@@ -32,15 +34,18 @@ export default async function PanelPage({ searchParams }: PageProps<"/panel">) {
   const today = todayISO(now);
   const month = monthOf(today);
 
-  const [tasks, appts, invoices, txs] = await Promise.all([
+  const [tasks, appts, docs, txs, anyTx] = await Promise.all([
     repo.list<Task>("tasks", { filters: [{ column: "done", op: "eq", value: false }] }),
     repo.list<Appointment>("appointments", {
       filters: [{ column: "starts_at", op: "gte", value: now.toISOString() }],
       orderBy: "starts_at",
     }),
-    repo.list<InvoiceRow>("invoices", { filters: [{ column: "kind", op: "eq", value: "factura" }] }),
+    repo.list<InvoiceRow>("invoices"),
     repo.list<Transaction>("transactions", { filters: [{ column: "date", op: "gte", value: `${shiftMonth(month, -5)}-01` }] }),
+    repo.list<Pick<Transaction, "id">>("transactions", { limit: 1 }),
   ]);
+  const invoices = docs.filter((d) => d.kind === "factura");
+  const progress = onboardingProgress(docs, anyTx.length);
 
   const nextTasks = [...tasks]
     .sort((a, b) => (a.due_date ?? "9999").localeCompare(b.due_date ?? "9999") || PRIORITY[a.priority] - PRIORITY[b.priority])
@@ -54,6 +59,7 @@ export default async function PanelPage({ searchParams }: PageProps<"/panel">) {
     greeting: `${greeting(now)} 👋`,
     name: "",
     welcome: sp.bienvenida === "1",
+    onboardingHref: progress.complete ? null : "/panel/primeros-pasos",
     tasks: {
       pending: tasks.length,
       overdue: tasks.filter((t) => t.due_date && t.due_date < today).length,
@@ -85,6 +91,7 @@ export default async function PanelPage({ searchParams }: PageProps<"/panel">) {
 
   return (
     <>
+      <OnboardingChecklist progress={progress} />
       <Dashboard d={data} />
       <section aria-labelledby="novedades-panel" className="mx-auto mt-6 max-w-6xl rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
         <div className="flex flex-wrap items-baseline justify-between gap-2">

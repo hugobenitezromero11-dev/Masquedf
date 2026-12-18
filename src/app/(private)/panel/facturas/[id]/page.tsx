@@ -19,11 +19,13 @@ import { appUrl } from "@/lib/env";
 import { quoteUrl } from "@/lib/quotes/token";
 import { formatDateTime } from "@/lib/time";
 import { verifactuDeFactura } from "@/lib/verifactu/view";
+import { FirstDocCelebration } from "@/components/onboarding/first-doc-celebration";
 
 export const metadata: Metadata = { title: "Documento" };
 
-export default async function InvoicePage({ params }: PageProps<"/panel/facturas/[id]">) {
+export default async function InvoicePage({ params, searchParams }: PageProps<"/panel/facturas/[id]">) {
   const { id } = await params;
+  const primera = (await searchParams).primera === "1";
   const user = await requireSubscriber(`/panel/facturas/${id}`);
   const parsed = idSchema.safeParse(id);
   if (!parsed.success) notFound();
@@ -47,6 +49,7 @@ export default async function InvoicePage({ params }: PageProps<"/panel/facturas
 
   return (
     <>
+      {primera && <FirstDocCelebration kind={doc.kind} pdfHref={`/api/facturas/${doc.id}/pdf`} mailto={mailto} />}
       <div className="no-print mb-6 space-y-4">
         <p className="text-sm">
           <Link href="/panel/facturas" className="text-brand-700 underline">← Facturas y presupuestos</Link>

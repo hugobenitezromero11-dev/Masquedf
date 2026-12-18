@@ -12,6 +12,8 @@ export type DashboardData = {
   greeting: string;
   name: string;
   welcome: boolean;
+  /** Si quedan primeros pasos por hacer, enlace al asistente. */
+  onboardingHref: string | null;
   tasks: { pending: number; overdue: number; next: { id: string; title: string; due: string | null; overdue: boolean; priority: string }[] };
   appointments: { upcoming: number; next: { id: string; title: string; when: string; location: string }[] };
   invoices: { pendingCount: number; pendingCents: number; overdueCount: number };
@@ -96,7 +98,15 @@ export function Dashboard({ d }: { d: DashboardData }) {
           className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-600 via-fuchsia-600 to-sky-500 p-6 text-white shadow-xl"
         >
           <p className="font-display text-2xl font-bold">¡Bienvenida/o a Masquedf! 🎉</p>
-          <p className="mt-1 max-w-xl text-white/90">Tu suscripción está activa. Empieza creando tu primera factura o prueba el conversor de archivos.</p>
+          <p className="mt-1 max-w-xl text-white/90">Tu suscripción está activa. Deja lista tu primera factura en 2 minutos: tus datos, tu logo, tu cliente y listo.</p>
+          {d.onboardingHref && (
+            <Link
+              href={d.onboardingHref}
+              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-slate-900 shadow-lg transition hover:scale-[1.03]"
+            >
+              Empezar primeros pasos <span aria-hidden>→</span>
+            </Link>
+          )}
         </motion.div>
       )}
 

@@ -104,7 +104,9 @@ export async function saveInvoice(_: ActionResult, fd: FormData) {
     if (problema) return { ok: false, error: problema };
     const created = await repo.insert<InvoiceRow>("invoices", { ...row, ...(tax === "igic" ? { tax } : {}), status: "pendiente" });
     await trasEmitir(user.id, created);
-    return { ok: true, redirectTo: `/panel/facturas/${created.id}` };
+    // Desde «Primeros pasos»: la ficha muestra la celebración y lo siguiente que hacer.
+    const primera = fd.get("onboarding") === "1" ? "?primera=1" : "";
+    return { ok: true, redirectTo: `/panel/facturas/${created.id}${primera}` };
   }, PATHS);
 }
 

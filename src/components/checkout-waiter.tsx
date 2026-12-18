@@ -23,7 +23,7 @@ export function CheckoutWaiter({ sessionId }: { sessionId: string | null }) {
         if (res.status === 401) return router.replace("/login?next=/suscribirse/exito");
         const data = (await res.json()) as { active: boolean };
         if (cancelled) return;
-        if (data.active) return router.replace("/panel?bienvenida=1");
+        if (data.active) return router.replace("/panel/primeros-pasos");
       } catch {
         if (tries > 3 && !cancelled) setState("error");
       }

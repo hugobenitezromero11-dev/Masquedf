@@ -6,7 +6,7 @@ import { ACCENTS, compactIban, ibanValid, MAX_LOGO_CHARS, TEMPLATES, type Brand,
 import { cx, inputClass } from "../ui";
 
 /** Reduce el logo a un PNG/WEBP pequeño en el propio navegador (también rasteriza SVG). */
-async function logoToDataUrl(file: File): Promise<string> {
+export async function logoToDataUrl(file: File): Promise<string> {
   if (!/^image\/(png|jpeg|webp|svg\+xml|gif)$/.test(file.type)) throw new Error("Usa una imagen PNG, JPG, WEBP o SVG.");
   if (file.size > 8 * 1024 * 1024) throw new Error("La imagen pesa más de 8 MB.");
   const url = URL.createObjectURL(file);
