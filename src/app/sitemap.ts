@@ -5,6 +5,8 @@ import { COMPARISON_CHECKED, COMPARISON_PATH } from "@/lib/comparison";
 import { GUIDES, GUIDES_PATH } from "@/lib/guides";
 import { PROFESSIONS, PROFESSIONS_PATH } from "@/lib/invoice-professions";
 import { CUOTA_AMOUNTS, CUOTA_PATH, cuotaSlug } from "@/lib/cuota-pages";
+import { SUELDO_AMOUNTS, SUELDO_PATH, sueldoSlug } from "@/lib/sueldo-pages";
+import { IVA_PATH } from "@/lib/iva-pages";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = appUrl();
@@ -38,6 +40,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/contacto`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: `${base}${CUOTA_PATH}`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     ...CUOTA_AMOUNTS.map((n) => ({ url: `${base}${CUOTA_PATH}/${cuotaSlug(n)}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 })),
+    { url: `${base}${SUELDO_PATH}`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    ...SUELDO_AMOUNTS.map((n) => ({ url: `${base}${SUELDO_PATH}/${sueldoSlug(n)}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 })),
+    { url: `${base}${IVA_PATH}`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    ...PROFESSIONS.map((p) => ({ url: `${base}${IVA_PATH}/${p.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 })),
     { url: `${base}/gestorias`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/calculadoras-para-tu-web`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/masquedf-en-1-minuto`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
