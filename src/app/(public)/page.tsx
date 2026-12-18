@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { EnergyPartnerCard } from "@/components/panel/energy-partner";
 import Link from "next/link";
 import { formatPlanPrice, getPlanPrice } from "@/lib/billing/price";
 import { BRAND, SOCIAL } from "@/lib/brand";
@@ -104,6 +105,10 @@ export default async function LandingPage() {
           </ul>
         </div>
       </section>
+
+      <div className="mx-auto max-w-6xl px-4 pb-24">
+        <EnergyPartnerCard medium="portada" className="w-full" />
+      </div>
 
       <section aria-labelledby="como" className="aurora-dark">
         <div className="mx-auto max-w-6xl px-4 py-24">

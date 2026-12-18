@@ -97,15 +97,16 @@ function Bill3D({ reduce }: { reduce: boolean }) {
 }
 
 /** Tarjeta destacada del panel: revisión gratuita de la factura de luz y gas con el colaborador. */
-export function EnergyPartnerCard() {
+export function EnergyPartnerCard({ medium = "panel", className = "mb-6" }: { medium?: "panel" | "portada"; className?: string }) {
   const reduce = useReducedMotion() ?? false;
   return (
     <motion.section
       aria-labelledby="ahorra-luz"
       initial={reduce ? false : { opacity: 0, y: 24, scale: 0.98 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.2 }}
       transition={{ type: "spring", stiffness: 120, damping: 18 }}
-      className="relative mx-auto mb-6 max-w-6xl overflow-hidden rounded-3xl bg-[#14120b] p-6 text-white shadow-xl ring-1 ring-amber-300/20 sm:p-8"
+      className={`relative mx-auto max-w-6xl overflow-hidden ${className} rounded-3xl bg-[#14120b] p-6 text-white shadow-xl ring-1 ring-amber-300/20 sm:p-8`}
     >
       {/* Halos de color animados */}
       <motion.div
@@ -145,10 +146,10 @@ export function EnergyPartnerCard() {
             ))}
           </ul>
           <motion.a
-            href={ENERGY_PARTNER.formUrl}
+            href={ENERGY_PARTNER.formUrl(medium)}
             target="_blank"
             rel="sponsored noopener noreferrer"
-            data-track="Panel → revisa tu factura de luz y gas"
+            data-track={`${medium === "portada" ? "Portada" : "Panel"} → revisa tu factura de luz y gas`}
             whileHover={reduce ? undefined : { scale: 1.04, y: -2 }}
             whileTap={reduce ? undefined : { scale: 0.97 }}
             className="group relative mt-6 inline-flex items-center gap-2 overflow-hidden rounded-2xl bg-gradient-to-r from-amber-300 to-yellow-400 px-6 py-3.5 text-base font-extrabold text-slate-900 shadow-[0_10px_30px_-8px_rgba(250,204,21,.7)]"
