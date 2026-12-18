@@ -5,7 +5,8 @@ import { formatPlanPrice, getPlanPrice } from "@/lib/billing/price";
 import { TRIAL_DAYS } from "@/lib/billing/trial";
 import { appUrl, signupsOpen } from "@/lib/env";
 import { JsonLd } from "@/components/free-tools/json-ld";
-import { CHAPTERS, MINUTE_VIDEO, MinuteVideo } from "@/components/landing/minute-video";
+import { MinuteVideo } from "@/components/landing/minute-video";
+import { CHAPTERS, MINUTE_VIDEO } from "@/lib/minute-video";
 
 export const metadata: Metadata = {
   title: `${BRAND.name} en 1 minuto: todas las funciones en vídeo`,
