@@ -135,8 +135,8 @@ export function EnergyPartnerCard({ medium = "panel", className = "mb-6" }: { me
             ¿Pagas de más en la <span className="bg-gradient-to-r from-amber-300 to-yellow-200 bg-clip-text text-transparent">luz o el gas</span> de tu negocio?
           </h2>
           <p className="mt-3 max-w-xl text-sm text-slate-300 sm:text-base">
-            Sube tu factura y te dicen gratis si puedes pagar menos: revisan la potencia contratada, el precio y los cargos, y te
-            proponen opciones para ahorrar.
+            Adjunta tu factura y obtén una asesoría gratuita sin compromiso. Revisan en detalle tu potencia contratada, el precio
+            del consumo y los conceptos facturados para proponerte soluciones personalizadas que optimicen tu ahorro.
           </p>
           <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-200">
             {["Sin compromiso", "En menos de 24 h", "Luz y gas"].map((t) => (
