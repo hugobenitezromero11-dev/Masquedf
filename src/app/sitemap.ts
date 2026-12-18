@@ -8,6 +8,7 @@ import { CUOTA_AMOUNTS, CUOTA_PATH, cuotaSlug } from "@/lib/cuota-pages";
 import { SUELDO_AMOUNTS, SUELDO_PATH, sueldoSlug } from "@/lib/sueldo-pages";
 import { IVA_PATH } from "@/lib/iva-pages";
 import { REGIONS, REGIONS_PATH } from "@/lib/regions";
+import { FEATURES_PATH, FEATURE_PAGES } from "@/lib/features";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = appUrl();
@@ -50,7 +51,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/gestorias`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/calculadoras-para-tu-web`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/masquedf-en-1-minuto`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    ...["privacidad", "terminos", "cookies", "aviso-legal", "verifactu", "novedades"].map((p) => ({
+    { url: `${base}${FEATURES_PATH}`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    ...FEATURE_PAGES.map((f) => ({ url: `${base}${FEATURES_PATH}/${f.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.8 })),
+    { url: `${base}/novedades`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${base}/verifactu`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    ...["privacidad", "terminos", "cookies", "aviso-legal"].map((p) => ({
       url: `${base}/${p}`,
       lastModified: now,
       changeFrequency: "yearly" as const,

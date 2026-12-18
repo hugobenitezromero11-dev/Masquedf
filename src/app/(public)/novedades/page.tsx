@@ -2,15 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BRAND } from "@/lib/brand";
 import { formatPlanPrice, getPlanPrice } from "@/lib/billing/price";
-import { signupsOpen } from "@/lib/env";
+import { appUrl, signupsOpen } from "@/lib/env";
 import { NOVEDADES } from "@/lib/novedades";
 import { formatDate } from "@/lib/time";
 import { envioDisponible } from "@/lib/verifactu/sender";
 import { Upsell } from "@/components/free-tools/upsell";
+import { JsonLd } from "@/components/free-tools/json-ld";
+import { NovedadesVideo } from "@/components/landing/novedades-video";
+import { FEATURES_PATH, NOVEDADES_VIDEO } from "@/lib/features";
 
 export const metadata: Metadata = {
-  title: "Novedades: VERI*FACTU, presupuestos y gestoría",
-  description: `Lo último de ${BRAND.name}: facturas preparadas para VERI*FACTU, presupuestos que se aceptan con un clic, envío a la gestoría y asistente con tus datos.`,
+  title: "Novedades: facturas recurrentes, enlace de pago y hucha de impuestos",
+  description: `Lo último de ${BRAND.name}: facturas recurrentes que se emiten solas, enlace de pago para que tu cliente pague con un botón, hucha de impuestos, VERI*FACTU, presupuestos con un clic y gastos con una foto.`,
   alternates: { canonical: "/novedades" },
 };
 
@@ -22,6 +25,34 @@ export default async function NovedadesPage() {
       <p className="text-sm font-bold uppercase tracking-[0.18em] text-brand-600">Novedades</p>
       <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">Lo último en {BRAND.name}</h1>
       <p className="mt-4 text-lg text-slate-600">Todo lo que hemos añadido para que factures y cumplas con Hacienda sin complicarte.</p>
+
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "VideoObject",
+          name: `Novedades en ${BRAND.name}`,
+          description: "Facturas recurrentes, enlace de pago, hucha de impuestos y revisión gratuita de la factura de luz y gas, en un minuto.",
+          thumbnailUrl: `${appUrl()}${NOVEDADES_VIDEO.poster}`,
+          contentUrl: `${appUrl()}${NOVEDADES_VIDEO.src}`,
+          uploadDate: NOVEDADES_VIDEO.uploadDate,
+          duration: `PT${NOVEDADES_VIDEO.seconds}S`,
+          inLanguage: "es-ES",
+        }}
+      />
+      <section aria-labelledby="video-novedades" className="mt-10 grid items-center gap-8 rounded-3xl border border-slate-200 bg-gradient-to-br from-brand-50 via-white to-fuchsia-50 p-6 sm:grid-cols-[1fr_auto] sm:p-8">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-fuchsia-600">Nuevo · en vídeo</p>
+          <h2 id="video-novedades" className="mt-2 font-display text-2xl font-bold text-slate-900 sm:text-3xl">4 novedades en 1 minuto</h2>
+          <ul className="mt-4 space-y-2 text-slate-700">
+            <li>🔁 <Link href={`${FEATURES_PATH}/facturas-recurrentes`} className="font-semibold hover:underline">Facturas recurrentes</Link> que se emiten solas</li>
+            <li>💳 <Link href={`${FEATURES_PATH}/enlace-de-pago`} className="font-semibold hover:underline">Enlace de pago</Link>: tu cliente paga con un botón</li>
+            <li>🐷 <Link href={`${FEATURES_PATH}/hucha-de-impuestos`} className="font-semibold hover:underline">Hucha de impuestos</Link> para el IVA y el IRPF</li>
+            <li>⚡ <Link href="/#ahorra-luz" className="font-semibold hover:underline">Revisión gratuita</Link> de tu factura de luz y gas</li>
+          </ul>
+          <Link href={FEATURES_PATH} className="mt-5 inline-block text-sm font-semibold text-brand-700 hover:underline">Ver todas las funciones →</Link>
+        </div>
+        <NovedadesVideo className="sm:w-[260px]" />
+      </section>
 
       <section aria-labelledby="vf" className="mt-10 rounded-3xl bg-slate-900 p-6 text-white sm:p-8">
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-amber-300">{listo ? "Ya disponible" : "Preparado para VERI*FACTU"}</p>

@@ -5,6 +5,7 @@ const COLS: { title: string; links: [string, string][] }[] = [
   {
     title: "Producto",
     links: [
+      ["/funciones", "Funciones"],
       ["/masquedf-en-1-minuto", `${BRAND.name} en 1 minuto`],
       ["/novedades", "Novedades"],
       ["/verifactu", "VERI*FACTU"],

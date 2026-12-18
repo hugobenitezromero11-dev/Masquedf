@@ -6,6 +6,42 @@ export type Novedad = { id: string; fecha: string; emoji: string; titulo: string
 
 export const NOVEDADES: Novedad[] = [
   {
+    id: "facturas-recurrentes",
+    fecha: "2026-12-18",
+    emoji: "🔁",
+    titulo: "Facturas recurrentes que se emiten solas",
+    texto:
+      "Para las cuotas fijas: la configuras una vez y se emite sola cada mes, trimestre o año, con número nuevo. Si quieres, se la enviamos a tu cliente con el enlace para pagarla, y a ti te avisamos de cada una.",
+    href: "/funciones/facturas-recurrentes",
+  },
+  {
+    id: "enlace-pago",
+    fecha: "2026-12-18",
+    emoji: "💳",
+    titulo: "Enlace de pago en tus facturas",
+    texto:
+      "Comparte la factura con un enlace: tu cliente la abre en el móvil, la descarga en PDF y la paga con un botón o por transferencia, con el IBAN listo para copiar. El dinero va directo a tu cuenta.",
+    href: "/funciones/enlace-de-pago",
+  },
+  {
+    id: "hucha-impuestos",
+    fecha: "2026-12-18",
+    emoji: "🐷",
+    titulo: "Hucha de impuestos",
+    texto:
+      "En tu panel ves cuánto apartar este trimestre para el IVA (303) y el IRPF (130), con el plazo para presentarlo y cuánto separar de cada 100 € que cobras. Sin sustos con Hacienda.",
+    href: "/funciones/hucha-de-impuestos",
+  },
+  {
+    id: "luz-gas",
+    fecha: "2026-12-18",
+    emoji: "⚡",
+    titulo: "Revisa gratis tu factura de luz y gas",
+    texto:
+      "Adjunta tu factura y obtén una asesoría gratuita sin compromiso con AISA Connect, empresa colaboradora. Masquedf no ve tu factura.",
+    href: "/#ahorra-luz",
+  },
+  {
     id: "verifactu",
     fecha: "2026-12-18",
     emoji: "🛡️",

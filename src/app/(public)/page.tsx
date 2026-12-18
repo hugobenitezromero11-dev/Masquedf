@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { EnergyPartnerCard } from "@/components/panel/energy-partner";
 import Link from "next/link";
+import { FEATURES_PATH, FEATURE_PAGES } from "@/lib/features";
 import { formatPlanPrice, getPlanPrice } from "@/lib/billing/price";
 import { BRAND, SOCIAL } from "@/lib/brand";
 import { appUrl, signupsOpen } from "@/lib/env";
@@ -80,6 +81,32 @@ export default async function LandingPage() {
           text={`Deja de saltar entre aplicaciones. ${BRAND.name} reúne lo esencial para tu negocio y para tu día a día: facturas preparadas para VERI*FACTU, envío a tu gestoría y un asistente de inteligencia artificial incluido.`}
         />
         <Features verifactuListo={envioDisponible()} />
+        <div className="mt-10 rounded-[2rem] border border-brand-100 bg-gradient-to-br from-brand-50 via-white to-fuchsia-50 p-6 sm:p-8">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <h3 className="font-display text-2xl font-bold text-slate-900">
+              <span className="mr-2 rounded-full bg-emerald-500 px-2.5 py-0.5 align-middle text-xs font-extrabold uppercase tracking-wider text-white">Nuevo</span>
+              Para que cobres antes y sin sustos
+            </h3>
+            <Link href={FEATURES_PATH} data-track="Ver todas las funciones" className="font-semibold text-brand-700 hover:underline">
+              Ver todas las funciones →
+            </Link>
+          </div>
+          <ul className="mt-5 grid gap-4 sm:grid-cols-3">
+            {FEATURE_PAGES.map((f) => (
+              <li key={f.slug}>
+                <Link
+                  href={`${FEATURES_PATH}/${f.slug}`}
+                  data-track={`Función ${f.slug}`}
+                  className="group block h-full rounded-3xl border border-slate-200 bg-white p-5 shadow-sm transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-lg"
+                >
+                  <span aria-hidden="true" className="text-3xl">{f.emoji}</span>
+                  <span className="mt-2 block font-display text-lg font-bold text-slate-900 group-hover:text-brand-700">{f.name}</span>
+                  <span className="mt-1 block text-sm text-slate-600">{f.teaser}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section aria-labelledby="gratis" className="mx-auto max-w-6xl px-4 pb-24">

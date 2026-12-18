@@ -6,6 +6,12 @@ Funciona en el navegador (ordenador, tablet y móvil), sin instalar nada. Los pa
 
 ## Herramientas incluidas en la suscripción
 
+- [Facturas recurrentes](https://masquedf.es/funciones/facturas-recurrentes): para cuotas fijas; se emiten solas cada mes, trimestre o año con numeración correlativa y, si se quiere, se envían por email al cliente con el enlace para pagar.
+- [Enlace de pago](https://masquedf.es/funciones/enlace-de-pago): el cliente abre la factura en el móvil, la descarga en PDF y paga con un botón (PayPal, Stripe, Revolut…) o por transferencia. Masquedf no cobra comisión ni gestiona el dinero.
+- [Hucha de impuestos](https://masquedf.es/funciones/hucha-de-impuestos): cuánto apartar cada trimestre para el IVA (modelo 303) y el IRPF (modelo 130), con el plazo de presentación.
+- Preparado para VERI*FACTU: registro con huella encadenada, QR tributario, envío a la AEAT y facturas rectificativas.
+- Gastos con una foto (la IA rellena importe, IVA, fecha y categoría), presupuestos que el cliente acepta con un clic y envío del trimestre a la gestoría (ZIP con PDF, Excel y resumen del 303 y el 130).
+
 - Asistente con IA: redacta emails, respuestas a clientes, traducciones, resúmenes y planes; convierte respuestas en tareas o notas (hasta 30 mensajes al día).
 - Facturas y presupuestos: con logo y colores, tres diseños, IVA y retención de IRPF calculados, numeración automática y PDF.
 - Finanzas: ingresos y gastos por categoría, balance mensual con gráficos e inversiones.
@@ -40,6 +46,10 @@ Funciona en el navegador (ordenador, tablet y móvil), sin instalar nada. Los pa
 - [Masquedf frente a Holded y Quipu](https://masquedf.es/alternativa-holded-quipu): comparativa de precios para autónomos (Masquedf cuesta 4,99 €/mes con IVA incluido).
 
 ## Otros
+
+- [Todas las funciones](https://masquedf.es/funciones)
+- [Novedades](https://masquedf.es/novedades)
+- [Masquedf en 1 minuto (vídeo)](https://masquedf.es/masquedf-en-1-minuto)
 
 - [Versión en inglés](https://masquedf.es/en)
 - [Contacto](https://masquedf.es/contacto)

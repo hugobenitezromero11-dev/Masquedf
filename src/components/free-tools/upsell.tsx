@@ -3,6 +3,9 @@ import { BRAND } from "@/lib/brand";
 import { TRIAL_DAYS } from "@/lib/billing/trial";
 
 const PERKS = [
+  "🔁 Facturas recurrentes",
+  "💳 Enlace de pago",
+  "🐷 Hucha de impuestos",
   "🛡️ Preparado para VERI*FACTU",
   "✨ Asistente con IA",
   "🧾 Facturas con tu logo en PDF",
@@ -10,7 +13,7 @@ const PERKS = [
   "📦 Envío a tu gestoría",
   "📊 Gastos e ingresos",
   "✅ Tareas y hábitos",
-  "🔁 Conversor de 26 formatos",
+  "🗂️ Conversor de 26 formatos",
   "🎙️ Voz a texto",
 ];
 

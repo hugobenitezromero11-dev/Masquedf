@@ -34,12 +34,12 @@ const ShieldIcon = () => (
     <path d="m8.6 12.2 2.4 2.4 4.6-4.8" fill="none" stroke="#059669" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
   </Tile>
 );
-const CameraIcon = () => (
-  <Tile id="i-cam" from="#f472b6" to="#7c3aed" glow="rgba(236,72,153,.55)">
-    <path d="M8.5 5.5 9.8 3.8h4.4l1.3 1.7H19a2.5 2.5 0 0 1 2.5 2.5v9A2.5 2.5 0 0 1 19 19.5H5A2.5 2.5 0 0 1 2.5 17V8A2.5 2.5 0 0 1 5 5.5h3.5Z" fill="#fff" />
-    <circle cx="12" cy="12.4" r="4" fill="#a21caf" />
-    <circle cx="12" cy="12.4" r="2.2" fill="#f0abfc" />
-    <circle cx="13" cy="11.4" r=".8" fill="#fff" />
+const RepeatIcon = () => (
+  <Tile id="i-rep" from="#818cf8" to="#7c3aed" glow="rgba(129,140,248,.6)">
+    <path d="M5 10.5V9a3.5 3.5 0 0 1 3.5-3.5h9" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
+    <path d="m15 2.8 3 2.7-3 2.7" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M19 13.5V15a3.5 3.5 0 0 1-3.5 3.5h-9" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
+    <path d="m9 21.2-3-2.7 3-2.7" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
   </Tile>
 );
 const PlayIcon = () => (
@@ -63,10 +63,10 @@ export function AnnouncementBar() {
       cta: "Ver",
     },
     {
-      href: "/novedades",
-      icon: <CameraIcon />,
-      long: <>Haz una <b className="font-bold text-pink-300">foto al tique</b> y la IA rellena el gasto</>,
-      short: <>Gastos con <b className="font-bold text-pink-300">una foto</b></>,
+      href: "/funciones",
+      icon: <RepeatIcon />,
+      long: <>Nuevo: <b className="font-bold text-indigo-300">facturas recurrentes</b>, enlace de pago y hucha de impuestos</>,
+      short: <>Facturas que <b className="font-bold text-indigo-300">se emiten solas</b></>,
       cta: "Ver",
     },
     {
