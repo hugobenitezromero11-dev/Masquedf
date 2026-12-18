@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BRAND } from "@/lib/brand";
+import { BRAND, whatsappUrl } from "@/lib/brand";
 
 export function SiteFooter() {
   return (
@@ -19,6 +19,7 @@ export function SiteFooter() {
           <Link href="/cookies" className="hover:text-slate-900">Cookies</Link>
           <Link href="/aviso-legal" className="hover:text-slate-900">Aviso legal</Link>
           <Link href="/contacto" className="hover:text-slate-900">Contacto</Link>
+          <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900">WhatsApp {BRAND.phone}</a>
         </nav>
       </div>
     </footer>

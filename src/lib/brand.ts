@@ -8,6 +8,12 @@ export const BRAND = {
   city: "Málaga",
   country: "España",
   email: "thatre961@gmail.com",
+  /** WhatsApp Business: número en formato internacional sin «+» y cómo se muestra. */
+  whatsapp: "34617197240",
+  phone: "+34 617 19 72 40",
   /** Precio mostrado si Stripe aún no está conectado (en céntimos). */
   fallbackPriceCents: 499,
 } as const;
+
+/** Enlace para abrir un chat de WhatsApp, con un mensaje ya escrito. */
+export const whatsappUrl = (text = "Hola, tengo una consulta sobre Masquedf") => `https://wa.me/${BRAND.whatsapp}?text=${encodeURIComponent(text)}`;

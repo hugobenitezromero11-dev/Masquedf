@@ -113,7 +113,7 @@ export const config = {
       // Todo salvo estáticos, imágenes y el webhook de Stripe (que necesita el
       // cuerpo intacto y no usa sesión).
       source:
-        "/((?!_next/static|_next/image|favicon.ico|api/stripe/webhook|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
+        "/((?!_next/static|_next/image|favicon.ico|api/stripe/webhook|api/whatsapp|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
       missing: [
         { type: "header", key: "next-router-prefetch" },
         { type: "header", key: "purpose", value: "prefetch" },

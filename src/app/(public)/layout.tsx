@@ -1,5 +1,6 @@
 import { SiteHeader } from "@/components/site-header";
 import { StickyTrialCta } from "@/components/landing/sticky-trial-cta";
+import { WhatsAppButton } from "@/components/whatsapp-button";
 
 export default function PublicLayout({ children }: LayoutProps<"/">) {
   return (
@@ -9,6 +10,7 @@ export default function PublicLayout({ children }: LayoutProps<"/">) {
         {children}
       </main>
       <StickyTrialCta />
+      <WhatsAppButton />
     </>
   );
 }
