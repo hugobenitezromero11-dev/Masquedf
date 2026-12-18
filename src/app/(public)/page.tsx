@@ -64,6 +64,10 @@ export default async function LandingPage() {
       <JsonLd data={jsonLd} />
       <Hero open={open} priceLabel={priceLabel} />
 
+      <div className="mx-auto max-w-6xl px-4 pb-12 pt-8">
+        <EnergyPartnerCard medium="portada" className="w-full" />
+      </div>
+
       <Marquee />
 
       <TrialVideo open={open} priceLabel={priceLabel} />
@@ -105,10 +109,6 @@ export default async function LandingPage() {
           </ul>
         </div>
       </section>
-
-      <div className="mx-auto max-w-6xl px-4 pb-24">
-        <EnergyPartnerCard medium="portada" className="w-full" />
-      </div>
 
       <section aria-labelledby="como" className="aurora-dark">
         <div className="mx-auto max-w-6xl px-4 py-24">
