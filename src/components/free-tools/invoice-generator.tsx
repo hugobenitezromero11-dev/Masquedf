@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useState } from "react";
+import { useCallback, useEffect, useId, useState } from "react";
+import { LimitDialog } from "./limit-dialog";
 import { InvoiceDocument, type DocView } from "@/components/invoice/invoice-document";
 import { parseMoney } from "@/lib/tools/calculators";
 import { ACCENTS, EMPTY_BRAND, TEMPLATES, type TemplateId } from "@/lib/tools/invoice-brand";
@@ -91,6 +92,7 @@ export function InvoiceGenerator({ preset }: { preset?: InvoicePreset } = {}) {
   const [loaded, setLoaded] = useState(false);
   const [used, setUsed] = useState<string[]>([]);
   const [limitOpen, setLimitOpen] = useState(false);
+  const closeLimit = useCallback(() => setLimitOpen(false), []);
 
   useEffect(() => {
     try {
@@ -295,23 +297,7 @@ export function InvoiceGenerator({ preset }: { preset?: InvoicePreset } = {}) {
         </div>
       </div>
 
-      {limitOpen && (
-        <div role="dialog" aria-modal="true" aria-labelledby="limite-titulo" className="no-print fixed inset-0 z-50 grid place-items-center bg-slate-950/60 p-4 backdrop-blur-sm" onClick={() => setLimitOpen(false)}>
-          <div className="w-full max-w-md rounded-3xl bg-white p-6 text-center shadow-2xl" onClick={(e) => e.stopPropagation()}>
-            <p className="text-4xl" aria-hidden="true">🎁</p>
-            <h2 id="limite-titulo" className="mt-2 text-xl font-bold text-slate-900">Ya has hecho tus {FREE_LIMIT} facturas gratis</h2>
-            <p className="mt-2 text-sm text-slate-600">
-              Sigue facturando con Masquedf: facturas sin marca de agua y con tu logo, numeración automática, historial de cobros, IVA del trimestre y mucho más.
-            </p>
-            <Link href="/registro" data-track="Límite factura gratis → registro" className="mt-5 block rounded-xl bg-brand-600 px-5 py-3 font-semibold text-white hover:bg-brand-700">
-              Prueba 3 días gratis →
-            </Link>
-            <p className="mt-2 text-xs text-slate-500">Hoy no pagas nada · cancela cuando quieras</p>
-            <p className="mt-3 text-xs text-slate-500">Puedes volver a descargar las que ya hiciste (mismo número y cliente).</p>
-            <button type="button" onClick={() => setLimitOpen(false)} className="mt-4 text-sm font-medium text-slate-500 underline">Ahora no</button>
-          </div>
-        </div>
-      )}
+      <LimitDialog open={limitOpen} limit={FREE_LIMIT} onClose={closeLimit} />
 
       <div className="min-w-0">
         <p className="no-print mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">Vista previa</p>
