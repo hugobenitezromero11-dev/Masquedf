@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type ComponentType, type PointerEvent, type ReactNode, type SVGProps } from "react";
+import { Icon3D, type Tone } from "@/components/icon-3d";
 import { IconBox, IconCalc, IconChart, IconChat, IconCheck, IconConvert, IconInvoice, IconMic, IconNote, IconShield, IconSparkles, IconTable } from "@/components/icons";
 import { LIMITE_DIA } from "@/lib/ia/shared";
 import { CountUp } from "./count-up";
@@ -43,11 +44,11 @@ function Spotlight({ children, className }: { children: ReactNode; className?: s
   );
 }
 
-function Head({ icon: Icon, tint, title, text }: { icon: ComponentType<SVGProps<SVGSVGElement>>; tint: string; title: string; text: string }) {
+function Head({ icon, tint, title, text }: { icon: ComponentType<SVGProps<SVGSVGElement>>; tint: Tone; title: string; text: string }) {
   return (
     <>
-      <span className={`grid h-11 w-11 place-items-center rounded-2xl ${tint} transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110`}>
-        <Icon className="h-6 w-6" />
+      <span className="inline-block transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
+        <Icon3D icon={icon} tone={tint} />
       </span>
       <h3 className="mt-4 font-display text-xl font-bold text-slate-900">{title}</h3>
       <p className="mt-2 text-sm leading-relaxed text-slate-600">{text}</p>
@@ -666,7 +667,7 @@ export function Features({ verifactuListo = false }: { verifactuListo?: boolean 
     {
       span: "lg:col-span-6",
       icon: IconChat,
-      tint: "",
+      tint: "indigo" as Tone,
       title: "Asistente con inteligencia artificial",
       text: "",
       demo: <AiCard />,
@@ -675,7 +676,7 @@ export function Features({ verifactuListo = false }: { verifactuListo?: boolean 
     {
       span: "lg:col-span-4",
       icon: IconInvoice,
-      tint: "bg-brand-50 text-brand-600",
+      tint: "indigo" as Tone,
       title: "Facturas y presupuestos",
       text: "Con tu logo y tus colores, en tres diseños profesionales. IVA e IRPF al céntimo, numeración automática y PDF. Tus presupuestos, tu cliente los acepta con un clic y se convierten solos en factura.",
       demo: <InvoiceDemo />,
@@ -683,7 +684,7 @@ export function Features({ verifactuListo = false }: { verifactuListo?: boolean 
     {
       span: "lg:col-span-2",
       icon: IconCheck,
-      tint: "bg-emerald-50 text-emerald-600",
+      tint: "emerald" as Tone,
       title: "Tareas y hábitos",
       text: "Prioridades, fechas límite, rachas y recordatorios.",
       demo: <TasksDemo />,
@@ -691,7 +692,7 @@ export function Features({ verifactuListo = false }: { verifactuListo?: boolean 
     {
       span: "lg:col-span-2",
       icon: IconTable,
-      tint: "bg-rose-50 text-rose-600",
+      tint: "rose" as Tone,
       title: "Limpieza de datos",
       text: "Sube un CSV o un PDF y quita duplicados, normaliza emails y teléfonos.",
       demo: <DataDemo />,
@@ -699,7 +700,7 @@ export function Features({ verifactuListo = false }: { verifactuListo?: boolean 
     {
       span: "lg:col-span-4",
       icon: IconChart,
-      tint: "bg-sky-50 text-sky-600",
+      tint: "sky" as Tone,
       title: "Gastos, ingresos e inversiones",
       text: "Registra movimientos por categoría, mira tu balance mes a mes y sigue la rentabilidad de tus inversiones.",
       demo: <FinanceDemo />,
@@ -707,7 +708,7 @@ export function Features({ verifactuListo = false }: { verifactuListo?: boolean 
     {
       span: "lg:col-span-4",
       icon: IconConvert,
-      tint: "bg-violet-50 text-violet-600",
+      tint: "violet" as Tone,
       title: "Conversor de archivos",
       text: "PDF a Word, Excel a CSV, fotos del iPhone a JPG… 26 formatos y un buscador. Tus archivos no salen de tu dispositivo.",
       demo: <ConverterDemo />,
@@ -715,7 +716,7 @@ export function Features({ verifactuListo = false }: { verifactuListo?: boolean 
     {
       span: "lg:col-span-2",
       icon: IconMic,
-      tint: "bg-fuchsia-50 text-fuchsia-600",
+      tint: "fuchsia" as Tone,
       title: "Voz a texto",
       text: "Dicta en vez de escribir y guárdalo en tus notas. También te lee los textos en voz alta.",
       demo: <VoiceDemo />,
@@ -723,7 +724,7 @@ export function Features({ verifactuListo = false }: { verifactuListo?: boolean 
     {
       span: "lg:col-span-2",
       icon: IconCalc,
-      tint: "bg-indigo-50 text-indigo-600",
+      tint: "indigo" as Tone,
       title: "Calculadoras",
       text: "IVA, factura con IRPF, precio por hora, margen, plazos, porcentajes, préstamo y ahorro.",
       demo: <CalcDemo />,
@@ -731,7 +732,7 @@ export function Features({ verifactuListo = false }: { verifactuListo?: boolean 
     {
       span: "lg:col-span-4",
       icon: IconSparkles,
-      tint: "bg-amber-50 text-amber-600",
+      tint: "amber" as Tone,
       title: "Utilidades para el día a día",
       text: "Para tu negocio y para ti: QR de tu wifi, fotos que pesan menos, el MP3 de tus vídeos, contraseñas seguras y gastos compartidos con amigos.",
       demo: <UtilitiesDemo />,
@@ -739,7 +740,7 @@ export function Features({ verifactuListo = false }: { verifactuListo?: boolean 
     {
       span: "lg:col-span-4",
       icon: IconShield,
-      tint: "bg-slate-900 text-white",
+      tint: "slate" as Tone,
       title: verifactuListo ? "VERI*FACTU incluido" : "Preparado para VERI*FACTU",
       text: `Cada factura con su registro y huella encadenada, el QR tributario y el envío a Hacienda. Sin editar a escondidas: se corrige con una rectificativa en un clic.`,
       demo: <VerifactuDemo />,
@@ -747,7 +748,7 @@ export function Features({ verifactuListo = false }: { verifactuListo?: boolean 
     {
       span: "lg:col-span-2",
       icon: IconBox,
-      tint: "bg-teal-50 text-teal-600",
+      tint: "teal" as Tone,
       title: "Envíalo a la gestoría",
       text: "Facturas en PDF, Excel de ingresos y gastos y resumen del 303 y el 130, en un ZIP o por email.",
       demo: <GestoriaDemo />,
@@ -755,7 +756,7 @@ export function Features({ verifactuListo = false }: { verifactuListo?: boolean 
     {
       span: "lg:col-span-6 xl:col-span-6",
       icon: IconNote,
-      tint: "bg-amber-50 text-amber-600",
+      tint: "amber" as Tone,
       title: "Notas y citas",
       text: "Notas con etiquetas y búsqueda, citas con aviso y exportación a Markdown o a tu calendario.",
       demo: <NotesDemo />,

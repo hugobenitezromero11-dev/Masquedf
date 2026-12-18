@@ -2,6 +2,10 @@
 
 import { useRef, useState } from "react";
 import { CHAPTERS, MINUTE_VIDEO } from "@/lib/minute-video";
+import { Icon3D } from "@/components/icon-3d";
+import { IconBox, IconCamera, IconChart, IconChat, IconHandshake, IconInvoice, IconRocket, IconShield, IconWrench } from "@/components/icons";
+
+const ICONS = [IconRocket, IconInvoice, IconShield, IconHandshake, IconCamera, IconChart, IconBox, IconChat, IconWrench];
 
 const fmt = (t: number) => `0:${String(Math.floor(t)).padStart(2, "0")}`;
 
@@ -9,7 +13,7 @@ const fmt = (t: number) => `0:${String(Math.floor(t)).padStart(2, "0")}`;
  * Vídeo «Masquedf en 1 minuto» con capítulos. No descarga nada hasta que se pulsa play
  * (preload="none" + póster ligero), así la página carga igual de rápido.
  */
-export function MinuteVideo({ className = "" }: { className?: string }) {
+export function MinuteVideo({ className = "", dark = false }: { className?: string; dark?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [current, setCurrent] = useState(-1);
 
@@ -52,14 +56,18 @@ export function MinuteVideo({ className = "" }: { className?: string }) {
               onClick={() => jump(c.t)}
               data-track={`Capítulo vídeo: ${c.name}`}
               className={`flex w-full items-center gap-3 rounded-2xl border px-3.5 py-2.5 text-left transition-colors ${
-                i === current ? "border-brand-300 bg-brand-50 ring-1 ring-brand-200" : "border-slate-200 bg-white hover:border-brand-200 hover:bg-brand-50/50"
+                dark
+                  ? i === current
+                    ? "border-white/40 bg-white/15 ring-1 ring-white/30"
+                    : "glass border-white/10 hover:bg-white/10"
+                  : i === current
+                    ? "border-brand-300 bg-brand-50 ring-1 ring-brand-200"
+                    : "border-slate-200 bg-white/80 hover:border-brand-200 hover:bg-brand-50/50"
               }`}
             >
-              <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-50 to-fuchsia-50 text-lg ring-1 ring-brand-100">
-                {c.emoji}
-              </span>
-              <span className="min-w-0 flex-1 font-semibold text-slate-800">{c.name}</span>
-              <span className="text-xs font-semibold tabular-nums text-slate-400">{fmt(c.t)}</span>
+              <Icon3D icon={ICONS[i]} tone={c.tone} size="sm" float={false} />
+              <span className={`min-w-0 flex-1 font-semibold ${dark ? "text-white" : "text-slate-800"}`}>{c.name}</span>
+              <span className={`text-xs font-semibold tabular-nums ${dark ? "text-white/50" : "text-slate-400"}`}>{fmt(c.t)}</span>
             </button>
           </li>
         ))}

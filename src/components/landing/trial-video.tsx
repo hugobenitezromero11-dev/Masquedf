@@ -1,21 +1,23 @@
 import Link from "next/link";
 import { TRIAL_DAYS } from "@/lib/billing/trial";
 import { LazyVideo } from "./lazy-video";
+import { Icon3D, type Tone } from "@/components/icon-3d";
+import { IconBroom, IconCalc, IconCalendar, IconChart, IconCheck, IconConvert, IconInvoice, IconMic, IconSparkles, IconWrench } from "@/components/icons";
 import { Reveal } from "./reveal";
 
 /** Todo lo que incluye la suscripción (y, por tanto, la prueba gratis). */
 const TOOLS = [
-  { emoji: "✨", name: "Asistente con IA", text: "Redacta emails, traduce y resume" },
-  { emoji: "🧾", name: "Facturas con tu logo", text: "En PDF, listas para enviar" },
-  { emoji: "📊", name: "Finanzas", text: "Ingresos, gastos e IVA del trimestre" },
-  { emoji: "✅", name: "Tareas y hábitos", text: "Con recordatorios y rachas" },
-  { emoji: "🗒️", name: "Notas y citas", text: "Aviso antes de cada cita" },
-  { emoji: "🔄", name: "Convertir archivos", text: "26 formatos: PDF, Word, Excel…" },
-  { emoji: "🎙️", name: "Voz a texto", text: "Dicta y transcribe al momento" },
-  { emoji: "🧮", name: "Calculadoras", text: "IVA, IRPF, precio por hora…" },
-  { emoji: "🛠️", name: "Utilidades", text: "QR, imágenes, MP3, contraseñas" },
-  { emoji: "🧹", name: "Limpiar datos", text: "Ordena tus Excel y CSV" },
-] as const;
+  { icon: IconSparkles, tone: "fuchsia", name: "Asistente con IA", text: "Redacta emails, traduce y resume" },
+  { icon: IconInvoice, tone: "indigo", name: "Facturas con tu logo", text: "En PDF, listas para enviar" },
+  { icon: IconChart, tone: "sky", name: "Finanzas", text: "Ingresos, gastos e IVA del trimestre" },
+  { icon: IconCheck, tone: "emerald", name: "Tareas y hábitos", text: "Con recordatorios y rachas" },
+  { icon: IconCalendar, tone: "amber", name: "Notas y citas", text: "Aviso antes de cada cita" },
+  { icon: IconConvert, tone: "violet", name: "Convertir archivos", text: "26 formatos: PDF, Word, Excel…" },
+  { icon: IconMic, tone: "pink", name: "Voz a texto", text: "Dicta y transcribe al momento" },
+  { icon: IconCalc, tone: "teal", name: "Calculadoras", text: "IVA, IRPF, precio por hora…" },
+  { icon: IconWrench, tone: "rose", name: "Utilidades", text: "QR, imágenes, MP3, contraseñas" },
+  { icon: IconBroom, tone: "slate", name: "Limpiar datos", text: "Ordena tus Excel y CSV" },
+] as const satisfies readonly { icon: unknown; tone: Tone; name: string; text: string }[];
 
 /** Sección de la portada: vídeo de la prueba gratis y lista de herramientas incluidas. */
 export function TrialVideo({ open, priceLabel }: { open: boolean; priceLabel: string }) {
@@ -57,9 +59,7 @@ export function TrialVideo({ open, priceLabel }: { open: boolean; priceLabel: st
           <ul className="mt-8 grid gap-3 sm:grid-cols-2">
             {TOOLS.map((t, i) => (
               <Reveal as="li" key={t.name} delay={0.05 * i} y={18} className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm">
-                <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-50 to-fuchsia-50 text-xl ring-1 ring-brand-100">
-                  {t.emoji}
-                </span>
+                <Icon3D icon={t.icon} tone={t.tone} float={false} />
                 <span>
                   <span className="block font-semibold text-slate-900">{t.name}</span>
                   <span className="block text-sm text-slate-500">{t.text}</span>

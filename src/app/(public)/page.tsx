@@ -16,17 +16,17 @@ import { Faq, FinalCta, Marquee, PricingCard, Steps } from "@/components/landing
 
 export const metadata: Metadata = { alternates: { canonical: "/", languages: { es: "/", en: "/en", "x-default": "/" } } };
 
-function SectionTitle({ id, kicker, title, text }: { id: string; kicker: string; title: string; text?: string }) {
+function SectionTitle({ id, kicker, title, text, dark }: { id: string; kicker: string; title: string; text?: string; dark?: boolean }) {
   return (
     <div className="mx-auto max-w-2xl text-center">
-      <Reveal as="p" className="text-sm font-bold uppercase tracking-[0.18em] text-brand-600">
+      <Reveal as="p" className={`text-sm font-bold uppercase tracking-[0.18em] ${dark ? "text-fuchsia-300" : "text-brand-600"}`}>
         {kicker}
       </Reveal>
-      <Reveal as="h2" delay={0.08} className="mt-3 font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+      <Reveal as="h2" delay={0.08} className={`mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl ${dark ? "text-white" : "text-slate-900"}`}>
         <span id={id}>{title}</span>
       </Reveal>
       {text && (
-        <Reveal as="p" delay={0.16} className="mt-4 text-lg text-slate-600">
+        <Reveal as="p" delay={0.16} className={`mt-4 text-lg ${dark ? "text-white/70" : "text-slate-600"}`}>
           {text}
         </Reveal>
       )}
@@ -107,9 +107,9 @@ export default async function LandingPage() {
         </div>
       </section>
 
-      <section aria-labelledby="como" className="border-y border-slate-200 bg-white">
+      <section aria-labelledby="como" className="aurora-dark">
         <div className="mx-auto max-w-6xl px-4 py-24">
-          <SectionTitle id="como" kicker="Cómo funciona" title="Empieza en menos de dos minutos" />
+          <SectionTitle id="como" kicker="Cómo funciona" title="Empieza en menos de dos minutos" dark />
           <Steps />
         </div>
       </section>

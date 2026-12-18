@@ -17,7 +17,7 @@ export async function StickyTrialCta() {
         <Link
           href="/registro"
           data-track="Prueba gratis (barra fija)"
-          className="flex w-full items-center justify-center gap-2 rounded-full bg-slate-950 px-6 py-3.5 text-base font-semibold text-white transition active:scale-[0.98]"
+          className="relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-brand-600 via-violet-600 to-fuchsia-600 px-6 py-3.5 text-base font-semibold text-white shadow-[0_8px_24px_-8px_rgba(168,85,247,.8),inset_0_1px_0_rgba(255,255,255,.3)] transition active:scale-[0.98]"
         >
           Prueba gratis {TRIAL_DAYS} días <span aria-hidden="true">→</span>
         </Link>

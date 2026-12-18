@@ -67,16 +67,23 @@ export function Steps() {
   const progress = useSpring(scrollYProgress, { stiffness: 90, damping: 24 });
   return (
     <ol ref={ref} className="relative mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
-      <div aria-hidden="true" className="absolute left-6 right-6 top-6 hidden h-0.5 bg-slate-200 md:block">
+      <div aria-hidden="true" className="absolute left-6 right-6 top-7 hidden h-0.5 bg-white/15 md:block">
         <motion.div style={{ scaleX: progress }} className="h-full origin-left bg-gradient-to-r from-brand-500 via-fuchsia-500 to-amber-400" />
       </div>
       {STEPS.map((s, i) => (
-        <Reveal as="li" key={s.n} delay={i * 0.12} className="relative">
-          <span className="relative grid h-12 w-12 place-items-center rounded-2xl bg-brand-950 font-display text-lg font-bold text-white shadow-lg shadow-brand-900/30 ring-4 ring-slate-50">
-            {s.n}
+        <Reveal as="li" key={s.n} delay={i * 0.12} className="glass relative rounded-3xl p-6">
+          <span
+            className="icon3d relative grid h-14 w-14 place-items-center overflow-hidden rounded-[18px] font-display text-xl font-bold text-white"
+            style={{
+              backgroundImage: ["linear-gradient(145deg,#818cf8,#4f46e5)", "linear-gradient(145deg,#f0abfc,#c026d3)", "linear-gradient(145deg,#fcd34d,#f97316)"][i % 3],
+              boxShadow: "inset 0 -3px 6px rgba(0,0,0,.22), inset 0 2px 2px rgba(255,255,255,.55), 0 10px 24px -8px rgba(168,85,247,.6)",
+            }}
+          >
+            <span aria-hidden="true" className="absolute inset-x-[10%] top-[6%] h-[45%] rounded-[inherit] bg-gradient-to-b from-white/55 to-white/0" />
+            <span className="relative drop-shadow">{s.n}</span>
           </span>
-          <h3 className="mt-5 font-display text-xl font-bold text-slate-900">{s.t}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600">{s.d}</p>
+          <h3 className="mt-5 font-display text-xl font-bold text-white">{s.t}</h3>
+          <p className="mt-2 text-sm leading-relaxed text-white/65">{s.d}</p>
         </Reveal>
       ))}
     </ol>

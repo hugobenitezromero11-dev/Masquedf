@@ -1,26 +1,87 @@
 import Link from "next/link";
 import { BRAND, whatsappUrl } from "@/lib/brand";
 
+const COLS: { title: string; links: [string, string][] }[] = [
+  {
+    title: "Producto",
+    links: [
+      ["/masquedf-en-1-minuto", `${BRAND.name} en 1 minuto`],
+      ["/novedades", "Novedades"],
+      ["/verifactu", "VERI*FACTU"],
+      ["/alternativa-holded-quipu", "Alternativa a Holded y Quipu"],
+    ],
+  },
+  {
+    title: "Gratis",
+    links: [
+      ["/herramientas-gratis", "Herramientas gratis"],
+      ["/guias", "Guías para autónomos"],
+      ["/modelo-factura", "Modelos de factura"],
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      ["/privacidad", "Privacidad"],
+      ["/terminos", "Términos de uso"],
+      ["/cookies", "Cookies"],
+      ["/aviso-legal", "Aviso legal"],
+    ],
+  },
+];
+
 export function SiteFooter() {
   return (
-    <footer className="no-print mt-auto border-t border-slate-200 bg-white">
-      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 text-sm text-slate-600 sm:flex-row sm:items-center sm:justify-between">
-        <p>© {new Date().getFullYear()} {BRAND.name}{BRAND.owner !== BRAND.name ? ` · ${BRAND.owner}` : ""} · {BRAND.city}</p>
-        <nav aria-label="Enlaces del pie" className="flex flex-wrap gap-4">
-          <Link href="/herramientas-gratis" className="hover:text-slate-900">Herramientas gratis</Link>
-          <Link href="/guias" className="hover:text-slate-900">Guías</Link>
-          <Link href="/modelo-factura" className="hover:text-slate-900">Modelos de factura</Link>
-          <Link href="/alternativa-holded-quipu" className="hover:text-slate-900">Alternativa a Holded y Quipu</Link>
-          <Link href="/en" hrefLang="en" className="hover:text-slate-900">English</Link>
-          <Link href="/privacidad" className="hover:text-slate-900">Privacidad</Link>
-          <Link href="/terminos" className="hover:text-slate-900">Términos de uso</Link>
-          <Link href="/verifactu" className="hover:text-slate-900">VERI*FACTU</Link>
-          <Link href="/novedades" className="hover:text-slate-900">Novedades</Link>
-          <Link href="/cookies" className="hover:text-slate-900">Cookies</Link>
-          <Link href="/aviso-legal" className="hover:text-slate-900">Aviso legal</Link>
-          <Link href="/contacto" className="hover:text-slate-900">Contacto</Link>
-          <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900">WhatsApp {BRAND.phone}</a>
-        </nav>
+    <footer className="no-print aurora-dark mt-auto">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div>
+          <Link href="/" className="inline-flex items-center gap-2 font-display text-lg font-bold">
+            <span
+              aria-hidden="true"
+              className="relative grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-brand-500 via-brand-700 to-fuchsia-600 text-white shadow-[0_8px_20px_-6px_rgba(168,85,247,.7),inset_0_2px_2px_rgba(255,255,255,.4)]"
+            >
+              M
+              <span className="absolute right-[4px] top-[4px] h-[7px] w-[7px] rounded-full bg-yellow-400 shadow-[0_0_6px_rgba(250,204,21,0.8)]" />
+            </span>
+            {BRAND.name}
+          </Link>
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">
+            Facturas preparadas para VERI*FACTU, finanzas, gestoría y asistente con IA. Todo lo que necesitas como autónomo, en una sola app.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-2 text-sm">
+            <Link href="/contacto" className="glass rounded-full px-4 py-1.5 font-medium text-white/85 transition-colors hover:bg-white/15">
+              Contacto
+            </Link>
+            <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="glass rounded-full px-4 py-1.5 font-medium text-white/85 transition-colors hover:bg-white/15">
+              WhatsApp {BRAND.phone}
+            </a>
+          </div>
+        </div>
+        {COLS.map((c) => (
+          <nav key={c.title} aria-label={c.title}>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/40">{c.title}</p>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {c.links.map(([href, label]) => (
+                <li key={href}>
+                  <Link href={href} className="text-white/70 transition-colors hover:text-white">
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
+      </div>
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-5 text-xs text-white/45">
+          <p>
+            © {new Date().getFullYear()} {BRAND.name}
+            {BRAND.owner !== BRAND.name ? ` · ${BRAND.owner}` : ""} · {BRAND.city}
+          </p>
+          <Link href="/en" hrefLang="en" className="hover:text-white">
+            English
+          </Link>
+        </div>
       </div>
     </footer>
   );
