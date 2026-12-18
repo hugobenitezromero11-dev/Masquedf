@@ -12,7 +12,7 @@ const sans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta",
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", display: "swap" });
 
 const DESCRIPTION =
-  "Asistente con IA, facturas con tu logo, tareas y hábitos, finanzas, notas y citas, conversor de 26 formatos, voz a texto, calculadoras y utilidades. Más de 20 herramientas en una sola suscripción.";
+  "Facturas para autónomos preparadas para Verifactu (VERI*FACTU), con tu logo, IVA e IRPF. Asistente con IA, presupuestos, envío a la gestoría, tareas y hábitos, finanzas, notas y citas, conversor de 26 formatos, voz a texto, calculadoras y utilidades. Todo por 4,99 €/mes.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(appUrl()),
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   // Verificación de Google Search Console (opcional, no es secreta).
   ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
   title: {
-    default: `${BRAND.name} — ${BRAND.tagline}`,
+    default: `${BRAND.name}: facturas para autónomos preparadas para Verifactu`,
     template: `%s · ${BRAND.name}`,
   },
   description: DESCRIPTION,

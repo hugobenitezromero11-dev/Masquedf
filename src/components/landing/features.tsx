@@ -741,7 +741,7 @@ export function Features({ verifactuListo = false }: { verifactuListo?: boolean 
       icon: IconShield,
       tint: "bg-slate-900 text-white",
       title: verifactuListo ? "VERI*FACTU incluido" : "Preparado para VERI*FACTU",
-      text: `Cada factura con su registro y huella encadenada, el QR tributario y el envío a Hacienda. Sin editar a escondidas: se corrige con una rectificativa en un clic.${verifactuListo ? "" : " Activación muy pronto."}`,
+      text: `Cada factura con su registro y huella encadenada, el QR tributario y el envío a Hacienda. Sin editar a escondidas: se corrige con una rectificativa en un clic.`,
       demo: <VerifactuDemo />,
     },
     {

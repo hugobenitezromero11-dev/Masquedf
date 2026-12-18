@@ -3,7 +3,7 @@ import { declaracion, productor, SISTEMA_ID, SISTEMA_NOMBRE, SISTEMA_VERSION } f
 import { formatDate } from "@/lib/time";
 
 export const metadata: Metadata = {
-  title: "VERI*FACTU en Masquedf y declaración responsable",
+  title: "Verifactu en Masquedf: programa de facturas preparado para VERI*FACTU",
   description: "Cómo cumple Masquedf el Reglamento de sistemas de facturación (VERI*FACTU) y declaración responsable del sistema informático de facturación.",
   alternates: { canonical: "/verifactu" },
 };

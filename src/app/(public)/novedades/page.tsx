@@ -24,13 +24,13 @@ export default async function NovedadesPage() {
       <p className="mt-4 text-lg text-slate-600">Todo lo que hemos añadido para que factures y cumplas con Hacienda sin complicarte.</p>
 
       <section aria-labelledby="vf" className="mt-10 rounded-3xl bg-slate-900 p-6 text-white sm:p-8">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-amber-300">{listo ? "Ya disponible" : "Activación muy pronto"}</p>
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-amber-300">{listo ? "Ya disponible" : "Preparado para VERI*FACTU"}</p>
         <h2 id="vf" className="mt-2 font-display text-2xl font-bold sm:text-3xl">🛡️ {BRAND.name} y VERI*FACTU</h2>
         <p className="mt-3 text-slate-300">
           El Reglamento de sistemas de facturación obliga a que los programas de facturas registren cada factura con una huella, lleven un código QR y
-          no permitan cambiarlas a escondidas. {BRAND.name} ya lo hace: registro encadenado, QR tributario en la cabecera, envío a la Agencia
+          no permitan cambiarlas a escondidas. {BRAND.name} {listo ? "ya lo hace" : "está preparado para ello"}: registro encadenado, QR tributario en la cabecera, envío a la Agencia
           Tributaria y facturas rectificativas en un clic.{" "}
-          {listo ? "Actívalo desde «Mi cuenta»." : "Podrás activar el envío a Hacienda desde «Mi cuenta» muy pronto."}
+          {listo ? "Actívalo desde «Mi cuenta»." : "Lo activarás desde «Mi cuenta» con un clic, con tiempo de sobra antes de que sea obligatorio."}
         </p>
         <p className="mt-3 text-sm text-slate-400">
           La obligación para autónomos se ha aplazado y, según el Real Decreto-ley 43/2026 (pendiente de convalidación), será a partir del 6 de octubre
