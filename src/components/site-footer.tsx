@@ -9,6 +9,7 @@ const COLS: { title: string; links: [string, string][] }[] = [
       ["/novedades", "Novedades"],
       ["/verifactu", "VERI*FACTU"],
       ["/alternativa-holded-quipu", "Alternativa a Holded y Quipu"],
+      ["/gestorias", "Para gestorías"],
     ],
   },
   {
@@ -17,6 +18,7 @@ const COLS: { title: string; links: [string, string][] }[] = [
       ["/herramientas-gratis", "Herramientas gratis"],
       ["/guias", "Guías para autónomos"],
       ["/modelo-factura", "Modelos de factura"],
+      ["/calculadoras-para-tu-web", "Calculadoras para tu web"],
     ],
   },
   {

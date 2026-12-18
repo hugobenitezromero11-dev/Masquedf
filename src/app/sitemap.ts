@@ -35,6 +35,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/en`, lastModified: now, changeFrequency: "monthly", priority: 0.7, alternates: { languages: { es: `${base}/`, en: `${base}/en` } } },
     { url: `${base}/registro`, lastModified: now, changeFrequency: "yearly", priority: 0.5 },
     { url: `${base}/contacto`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${base}/gestorias`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${base}/calculadoras-para-tu-web`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/masquedf-en-1-minuto`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     ...["privacidad", "terminos", "cookies", "aviso-legal", "verifactu", "novedades"].map((p) => ({
       url: `${base}/${p}`,
