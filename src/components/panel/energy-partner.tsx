@@ -72,7 +72,7 @@ function Bill3D({ reduce }: { reduce: boolean }) {
               </motion.li>
             ))}
           </motion.ul>
-          <div className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-900">🕒 Diagnóstico rápido</div>
+          <div className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-900">🕒 Diagnóstico en menos de 24 h</div>
         </motion.div>
         {/* Iconos 3D flotando delante de la factura */}
         <motion.span
@@ -139,7 +139,7 @@ export function EnergyPartnerCard({ medium = "panel", className = "mb-6" }: { me
             proponen opciones para ahorrar.
           </p>
           <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-200">
-            {["Sin compromiso", "Diagnóstico rápido", "Luz y gas"].map((t) => (
+            {["Sin compromiso", "En menos de 24 h", "Luz y gas"].map((t) => (
               <li key={t} className="flex items-center gap-1.5">
                 <IconCheck className="h-4 w-4 text-amber-300" strokeWidth={2.6} /> {t}
               </li>
