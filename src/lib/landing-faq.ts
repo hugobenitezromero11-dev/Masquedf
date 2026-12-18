@@ -4,6 +4,10 @@ import { TRIAL_DAYS } from "@/lib/billing/trial";
 /** Preguntas frecuentes de la portada (también van a Google como datos estructurados). */
 export const LANDING_FAQ = [
   {
+    q: "¿Cuánto cuesta Masquedf?",
+    a: `4,99 € al mes, IVA incluido. Es un único plan con todo incluido (facturas VERI*FACTU, gastos con IA, presupuestos, envío a la gestoría, asistente con IA y más de 20 herramientas), sin cuota de alta ni permanencia. No hay planes más caros ni extras de pago. Los primeros ${TRIAL_DAYS} días son gratis.`,
+  },
+  {
     q: "¿Masquedf cumple con VERI*FACTU?",
     a: "Sí, está preparado: cada factura se registra con una huella encadenada, lleva el código QR tributario en la cabecera y queda listo para enviarse a la Agencia Tributaria (lo activas desde «Mi cuenta»), como pide el Reglamento de sistemas de facturación (RD 1007/2023). Las facturas emitidas no se pueden cambiar: se corrigen con una factura rectificativa en un clic. En la página VERI*FACTU tienes la declaración responsable del sistema.",
   },
