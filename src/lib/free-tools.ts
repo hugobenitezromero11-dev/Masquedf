@@ -57,8 +57,8 @@ export const FREE_TOOLS: FreeTool[] = [
     h1: "Generador de facturas gratis para autónomos",
     metaTitle: "Hacer una factura gratis online: generador de facturas en PDF",
     description:
-      "Crea tu factura o presupuesto gratis y descárgalo en PDF: IVA, retención de IRPF, tres diseños y tus colores. Gratis y sin registro.",
-    lead: "Haz una factura o un presupuesto en 2 minutos y descárgalo en PDF. Gratis y sin registrarte.",
+      "Crea tu factura o presupuesto gratis y descárgalo en PDF: IVA, retención de IRPF, tres diseños y tus colores. Las 3 primeras, gratis y sin registro.",
+    lead: "Haz una factura o un presupuesto en 2 minutos y descárgalo en PDF. Las 3 primeras, gratis y sin registrarte.",
     steps: [
       "Rellena tus datos y los de tu cliente.",
       "Añade los conceptos, el IVA y, si toca, la retención de IRPF.",
@@ -76,14 +76,14 @@ export const FREE_TOOLS: FreeTool[] = [
         h: "Gratis de verdad",
         p: [
           "No hace falta crear cuenta y tus datos no salen de tu navegador: se quedan guardados en tu dispositivo para la próxima vez.",
-          "La factura gratis lleva una marca de agua suave de Masquedf. Si haces facturas a menudo, en Masquedf salen sin marca de agua y tienes además tu logo, numeración automática, el historial de facturas cobradas y pendientes y el IVA del trimestre calculado solo.",
+          "Puedes descargar 3 facturas o presupuestos gratis, con una marca de agua discreta de Masquedf. Si haces facturas a menudo, en Masquedf salen sin marca de agua y tienes además tu logo, numeración automática, el historial de facturas cobradas y pendientes y el IVA del trimestre calculado solo.",
         ],
       },
     ],
     faqs: [
       {
         q: "¿Es realmente gratis?",
-        a: "Sí. Puedes hacer y descargar todas las facturas que quieras sin registrarte. Llevan una marca de agua suave de Masquedf; con una cuenta salen limpias y con tu logo.",
+        a: "Sí. Puedes hacer y descargar 3 facturas o presupuestos gratis sin registrarte, con una marca de agua discreta. Para seguir, prueba Masquedf 3 días gratis: tus facturas salen limpias y con tu logo.",
       },
       {
         q: "¿Qué retención de IRPF pongo?",

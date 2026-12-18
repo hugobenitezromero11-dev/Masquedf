@@ -31,6 +31,17 @@ type State = {
 };
 
 const KEY = "masquedf-factura-gratis";
+/** Facturas distintas (por número) que se pueden descargar gratis en este navegador. */
+export const FREE_LIMIT = 3;
+const USED_KEY = "masquedf-facturas-gratis-usadas";
+const readUsed = (): string[] => {
+  try {
+    const v = JSON.parse(localStorage.getItem(USED_KEY) ?? "[]");
+    return Array.isArray(v) ? v.filter((x) => typeof x === "string") : [];
+  } catch {
+    return [];
+  }
+};
 const today = () => new Date().toISOString().slice(0, 10);
 const plus30 = () => new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10);
 
@@ -78,6 +89,8 @@ export function InvoiceGenerator({ preset }: { preset?: InvoicePreset } = {}) {
   const [s, setS] = useState<State>(() => initial(preset));
   const key = preset ? `${KEY}-${preset.key}` : KEY;
   const [loaded, setLoaded] = useState(false);
+  const [used, setUsed] = useState<string[]>([]);
+  const [limitOpen, setLimitOpen] = useState(false);
 
   useEffect(() => {
     try {
@@ -90,6 +103,7 @@ export function InvoiceGenerator({ preset }: { preset?: InvoicePreset } = {}) {
     } catch {
       /* nada guardado */
     }
+    setUsed(readUsed());
     setLoaded(true);
   }, [key, preset]);
   useEffect(() => {
@@ -119,8 +133,29 @@ export function InvoiceGenerator({ preset }: { preset?: InvoicePreset } = {}) {
     totals: computeTotals(lines, s.vat, s.irpf),
   };
 
-  /** Imprime solo la factura: una copia suelta al final del body y el resto oculto. */
+  // Mismo documento = mismo tipo, número y cliente: así arreglar una errata no gasta otra descarga.
+  const docId = `${s.kind}:${s.number.trim()}:${(s.client.tax_id || s.client.name).trim().toUpperCase()}`;
+  const already = used.includes(docId);
+  const left = Math.max(0, FREE_LIMIT - used.length);
+
+  /** Cuenta la factura (volver a descargar la misma no gasta otra) y, pasado el límite, invita a la prueba. */
   function download() {
+    const now = readUsed();
+    if (!now.includes(docId)) {
+      if (now.length >= FREE_LIMIT) {
+        setUsed(now);
+        setLimitOpen(true);
+        return;
+      }
+      now.push(docId);
+      localStorage.setItem(USED_KEY, JSON.stringify(now));
+      setUsed(now);
+    }
+    print();
+  }
+
+  /** Imprime solo la factura: una copia suelta al final del body y el resto oculto. */
+  function print() {
     const source = document.querySelector<HTMLElement>("[data-factura] article.print-area");
     if (!source) return window.print();
     const holder = document.createElement("div");
@@ -234,6 +269,15 @@ export function InvoiceGenerator({ preset }: { preset?: InvoicePreset } = {}) {
             className="w-full rounded-xl bg-brand-600 px-5 py-3 font-semibold text-white transition hover:bg-brand-700">
             ⬇ Descargar PDF
           </button>
+          {loaded && (
+            <p className={`rounded-lg px-3 py-2 text-xs font-medium ${left === 0 && !already ? "bg-amber-50 text-amber-900 ring-1 ring-amber-200" : "bg-slate-50 text-slate-600"}`}>
+              {already
+                ? "Ya descargaste este documento: puedes volver a bajarlo sin gastar otro."
+                : left > 0
+                  ? `Te ${left === 1 ? "queda 1 descarga gratis" : `quedan ${left} descargas gratis`} (de ${FREE_LIMIT}).`
+                  : `Has usado tus ${FREE_LIMIT} descargas gratis. Prueba Masquedf 3 días gratis para seguir facturando.`}
+            </p>
+          )}
           <p className="text-xs text-slate-500">En la ventana que se abre elige «Guardar como PDF». Tus datos se quedan en este navegador; no se envían a ningún servidor. La versión gratis lleva una marca de agua suave de Masquedf.</p>
           <button type="button" onClick={() => { if (confirm("¿Empezar una factura nueva? Se borrarán los datos actuales.")) setS(initial(preset)); }}
             className="text-xs font-medium text-slate-500 underline">Empezar de cero</button>
@@ -250,6 +294,24 @@ export function InvoiceGenerator({ preset }: { preset?: InvoicePreset } = {}) {
           <p className="mt-2 text-xs text-slate-500">Hoy no pagas nada · cancela cuando quieras</p>
         </div>
       </div>
+
+      {limitOpen && (
+        <div role="dialog" aria-modal="true" aria-labelledby="limite-titulo" className="no-print fixed inset-0 z-50 grid place-items-center bg-slate-950/60 p-4 backdrop-blur-sm" onClick={() => setLimitOpen(false)}>
+          <div className="w-full max-w-md rounded-3xl bg-white p-6 text-center shadow-2xl" onClick={(e) => e.stopPropagation()}>
+            <p className="text-4xl" aria-hidden="true">🎁</p>
+            <h2 id="limite-titulo" className="mt-2 text-xl font-bold text-slate-900">Ya has hecho tus {FREE_LIMIT} facturas gratis</h2>
+            <p className="mt-2 text-sm text-slate-600">
+              Sigue facturando con Masquedf: facturas sin marca de agua y con tu logo, numeración automática, historial de cobros, IVA del trimestre y mucho más.
+            </p>
+            <Link href="/registro" data-track="Límite factura gratis → registro" className="mt-5 block rounded-xl bg-brand-600 px-5 py-3 font-semibold text-white hover:bg-brand-700">
+              Prueba 3 días gratis →
+            </Link>
+            <p className="mt-2 text-xs text-slate-500">Hoy no pagas nada · cancela cuando quieras</p>
+            <p className="mt-3 text-xs text-slate-500">Puedes volver a descargar las que ya hiciste (mismo número y cliente).</p>
+            <button type="button" onClick={() => setLimitOpen(false)} className="mt-4 text-sm font-medium text-slate-500 underline">Ahora no</button>
+          </div>
+        </div>
+      )}
 
       <div className="min-w-0">
         <p className="no-print mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">Vista previa</p>
