@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { TRIAL_DAYS } from "@/lib/billing/trial";
 import { LazyVideo } from "./lazy-video";
+import { MINUTE_VIDEO } from "@/lib/minute-video";
 import { Icon3D, type Tone } from "@/components/icon-3d";
 import { IconBroom, IconCalc, IconCalendar, IconChart, IconCheck, IconConvert, IconInvoice, IconMic, IconSparkles, IconWrench } from "@/components/icons";
 import { Reveal } from "./reveal";
@@ -28,14 +29,14 @@ export function TrialVideo({ open, priceLabel }: { open: boolean; priceLabel: st
           <div className="rounded-[2.6rem] bg-gradient-to-br from-slate-700 via-slate-900 to-slate-800 p-2.5 shadow-[0_40px_90px_-30px_rgba(192,38,211,0.55)] ring-1 ring-white/10">
             <LazyVideo
               className="aspect-[9/16] w-full rounded-[2.1rem] bg-black object-cover"
-              src="/video/masquedf-prueba-gratis-web.mp4"
-              poster="/video/masquedf-prueba-gratis-poster.jpg"
+              src={MINUTE_VIDEO.src}
+              poster={MINUTE_VIDEO.poster}
               autoPlay
               muted
               loop
               controls
               playsInline
-              aria-label={`Vídeo: prueba Masquedf gratis durante ${TRIAL_DAYS} días`}
+              aria-label="Vídeo: Masquedf en 1 minuto, todas las funciones"
             />
           </div>
           <p className="mt-3 text-center text-sm text-slate-500">
