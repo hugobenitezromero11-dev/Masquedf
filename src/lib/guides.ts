@@ -21,6 +21,186 @@ export const GUIDES_PATH = "/guias";
 
 export const GUIDES: Guide[] = [
   {
+    slug: "presentar-303-fuera-de-plazo",
+    title: "Qué pasa si presentas el 303 (o el 130) fuera de plazo",
+    metaTitle: "Presentar el 303 fuera de plazo: recargo, multa y qué hacer",
+    description:
+      "Se te ha pasado el plazo del modelo 303 o 130: cuánto es el recargo (1 % más 1 % por mes), la reducción del 25 %, la multa si sale a devolver y cómo presentarlo cuanto antes.",
+    emoji: "⌛",
+    updated: "2026-12-19",
+    minutes: 5,
+    intro:
+      "Se te ha pasado el día 20 y no has presentado el 303 o el 130. Tranquilo: si lo presentas por tu cuenta antes de que Hacienda te lo reclame, la cosa queda en un recargo pequeño. Te explicamos cuánto es y qué hacer ahora.",
+    sections: [
+      {
+        h: "Si te sale a pagar: recargo, no sanción",
+        p: [
+          "Si presentas tarde una autoliquidación con importe a ingresar y sin requerimiento previo de Hacienda, se aplica un recargo (artículo 27 de la Ley General Tributaria): un 1 % más otro 1 % por cada mes completo de retraso.",
+          "Pasados 12 meses, el recargo es del 15 % y se suman intereses de demora desde ese momento. No hay sanción en ningún caso mientras lo presentes tú antes de que te lo pidan.",
+        ],
+        list: [
+          "Menos de un mes de retraso: 1 %.",
+          "Entre 1 y 2 meses: 2 %… y así hasta el 12 %.",
+          "Más de 12 meses: 15 % más intereses de demora.",
+          "Con la reducción del 25 % si pagas en plazo, un 1 % se queda en un 0,75 %.",
+        ],
+      },
+      {
+        h: "Si te sale a devolver, a compensar o a cero",
+        p: [
+          "No hay recargo porque no hay nada que ingresar. Pero no presentar una declaración a tiempo es una infracción con multa fija: si la presentas tú sin requerimiento, es de 100 €, y se reduce si la pagas en plazo. Preséntala igualmente en cuanto te des cuenta.",
+        ],
+      },
+      {
+        h: "Qué hacer ahora, paso a paso",
+        list: [
+          "Presenta el modelo en la sede electrónica de la Agencia Tributaria como siempre, aunque esté fuera de plazo.",
+          "Paga el importe a la vez (domiciliación ya no es posible fuera de plazo: usa NRC o cargo en cuenta).",
+          "Espera la carta de Hacienda con la liquidación del recargo y págala en el plazo que indique para conservar la reducción del 25 %.",
+          "Si no puedes pagar todo, pide un aplazamiento al presentar el modelo.",
+        ],
+      },
+      {
+        h: "Si Hacienda te lo ha reclamado antes",
+        p: [
+          "Si ya has recibido un requerimiento, deja de ser un recargo y pasa a ser una sanción, que suele empezar en el 50 % de lo que dejaste de ingresar. Por eso conviene presentar cuanto antes.",
+        ],
+      },
+    ],
+    cta: {
+      text: "Calcula tu recargo exacto con nuestra calculadora gratis. Y para que no te vuelva a pasar, Masquedf te avisa de cada plazo y te dice cuánto apartar para el IVA y el IRPF.",
+      href: "/herramientas-gratis/calculadora-recargo-fuera-de-plazo",
+      label: "Calcular mi recargo",
+    },
+    faqs: [
+      { q: "¿Cuál es el plazo del modelo 303?", a: "Del 1 al 20 de abril, julio y octubre para el 1T, 2T y 3T, y del 1 al 30 de enero para el 4T. Si el último día es festivo o fin de semana, pasa al siguiente día hábil." },
+      { q: "¿Puedo domiciliar el pago fuera de plazo?", a: "No: la domiciliación solo vale dentro del plazo (y no los últimos días). Fuera de plazo pagas con NRC de tu banco o con cargo en cuenta al presentar." },
+      { q: "¿Me van a sancionar por presentarlo un día tarde?", a: "No, si lo presentas tú antes de que te lo reclamen. Solo hay un recargo del 1 % (0,75 % con la reducción)." },
+    ],
+  },
+  {
+    slug: "factura-sin-iva",
+    title: "Factura sin IVA: cuándo puedes hacerla y qué tiene que poner",
+    metaTitle: "Factura sin IVA: casos (exenta, UE, extranjero) y qué frase poner",
+    description:
+      "Cuándo un autónomo puede emitir una factura sin IVA (operaciones exentas, clientes de la UE, extranjero, inversión del sujeto pasivo, Canarias) y qué mención legal debe incluir.",
+    emoji: "🧮",
+    updated: "2026-12-19",
+    minutes: 5,
+    intro:
+      "Por norma general, tus facturas llevan IVA. Pero hay casos en los que la factura va sin IVA, y entonces tiene que decir por qué: si no, Hacienda puede entender que te faltó cobrarlo. Estos son los casos más habituales y la frase que debes poner.",
+    sections: [
+      {
+        h: "1. Actividades exentas de IVA",
+        p: [
+          "Algunas actividades están exentas por el artículo 20 de la Ley del IVA. La factura no lleva IVA y debe indicar «Operación exenta de IVA, artículo 20.Uno.[número] de la Ley 37/1992».",
+        ],
+        list: [
+          "Servicios sanitarios (médicos, fisioterapeutas, psicólogos sanitarios, dentistas…).",
+          "Enseñanza reglada y clases particulares impartidas por personas físicas sobre materias de planes oficiales.",
+          "Alquiler de vivienda (no de locales).",
+          "Seguros y la mayoría de servicios financieros.",
+        ],
+      },
+      {
+        h: "2. Clientes empresas de otro país de la UE",
+        p: [
+          "Si prestas un servicio a una empresa de otro país de la UE con NIF-IVA válido (inscrito en el VIES), normalmente la factura va sin IVA español porque lo declara tu cliente en su país. Pon «Inversión del sujeto pasivo» y su NIF-IVA, y declara la operación en el modelo 349.",
+        ],
+      },
+      {
+        h: "3. Clientes de fuera de la UE",
+        p: [
+          "Muchos servicios a empresas de fuera de la UE no están sujetos al IVA español (artículo 69 de la Ley del IVA). Las ventas de productos que salen de la UE son exportaciones exentas (artículo 21). Indica el artículo correspondiente en la factura.",
+        ],
+      },
+      {
+        h: "4. Inversión del sujeto pasivo en España",
+        p: [
+          "En algunos casos, como ciertas obras de construcción o rehabilitación para un empresario, es tu cliente quien declara el IVA. La factura va sin IVA y lleva la mención «Inversión del sujeto pasivo, artículo 84.Uno.2º de la Ley 37/1992».",
+        ],
+      },
+      {
+        h: "5. Canarias, Ceuta y Melilla",
+        p: [
+          "En Canarias no se aplica el IVA sino el IGIC, y en Ceuta y Melilla el IPSI. Si facturas desde la península a un cliente de Canarias, la operación puede no llevar IVA según lo que vendas: consulta nuestra guía del IGIC.",
+        ],
+      },
+      {
+        h: "Ojo: la retención de IRPF va aparte",
+        p: [
+          "Que la factura no lleve IVA no cambia la retención de IRPF: si tu cliente es una empresa o un autónomo en España y tú eres profesional, la sigues aplicando.",
+        ],
+      },
+    ],
+    cta: {
+      text: "Masquedf te deja elegir el tipo de IVA de cada línea (también 0 %), añade la mención legal que necesites y prepara tus facturas para VERI*FACTU. Pruébalo gratis 3 días.",
+      href: "/registro",
+      label: "Probar Masquedf gratis",
+    },
+    faqs: [
+      { q: "¿Puedo no cobrar IVA si facturo poco?", a: "En España no existe un mínimo de facturación por debajo del cual dejes de cobrar IVA: si tu actividad no está exenta, tus facturas llevan IVA aunque factures poco." },
+      { q: "¿Qué pasa si hago una factura sin IVA y debía llevarlo?", a: "Tendrías que corregirla con una factura rectificativa y declarar el IVA. Si Hacienda lo detecta antes, puede haber sanción." },
+      { q: "¿Una factura exenta va en el modelo 303?", a: "Sí, las operaciones exentas y no sujetas se declaran en sus casillas del 303 aunque no tengan cuota de IVA." },
+    ],
+  },
+  {
+    slug: "precio-hora-autonomo",
+    title: "Cuánto cobrar por hora siendo autónomo: cómo calcular tu precio",
+    metaTitle: "Cuánto cobrar por hora como autónomo: cálculo paso a paso",
+    description:
+      "Cómo calcular tu precio por hora como autónomo a partir del sueldo que quieres, tus gastos, la cuota, los impuestos y las horas que de verdad puedes facturar. Con ejemplo y calculadora gratis.",
+    emoji: "⏱️",
+    updated: "2026-12-19",
+    minutes: 5,
+    intro:
+      "El error más común al empezar es cobrar por hora lo mismo que ganabas por hora como asalariado. Como autónomo pagas tu cuota, tus gastos y tus impuestos, y no todas tus horas se pueden facturar. Así se calcula un precio que te salga a cuenta.",
+    sections: [
+      {
+        h: "1. Empieza por lo que quieres ganar",
+        p: [
+          "Piensa en el dinero limpio que quieres al mes, el que te quedaría en el bolsillo como un sueldo. Ese es el punto de partida, no el precio de la competencia.",
+        ],
+      },
+      {
+        h: "2. Suma lo que te cuesta trabajar",
+        list: [
+          "La cuota de autónomos de cada mes (depende de tus rendimientos).",
+          "Tus gastos fijos: software, teléfono, gestoría, alquiler, seguros, material…",
+          "Los impuestos sobre tu beneficio (IRPF): una buena aproximación es apartar un 20 % del beneficio.",
+        ],
+      },
+      {
+        h: "3. Cuenta las horas que de verdad facturas",
+        p: [
+          "No facturas 40 horas a la semana: también vendes, haces presupuestos, facturas, te formas y gestionas. Muchos autónomos facturan entre 20 y 30 horas reales a la semana. Y resta las semanas de vacaciones, festivos y bajas.",
+        ],
+      },
+      {
+        h: "4. Haz la cuenta",
+        p: [
+          "Precio por hora = (sueldo neto + gastos + cuota + impuestos al año) ÷ horas facturables al año. Ejemplo: si quieres 2.000 € limpios al mes, con 300 € de gastos y 300 € de cuota, y facturas 25 horas a la semana durante 46 semanas, y apartas un 20 % de impuestos, te sale un precio mínimo de unos 32 € la hora sin IVA.",
+        ],
+      },
+      {
+        h: "5. Compara y ajusta",
+        p: [
+          "Con tu precio mínimo calculado, compáralo con lo que cobra tu sector. Si estás por debajo, revisa tus gastos o tus horas. Si estás por encima, aporta algo que lo justifique (rapidez, especialización, garantía) o trabaja con presupuestos cerrados por proyecto.",
+        ],
+      },
+    ],
+    cta: {
+      text: "Calcula tu precio por hora en un minuto con nuestra calculadora gratis. Y cuando lo tengas, haz tus presupuestos y facturas con Masquedf.",
+      href: "/herramientas-gratis/calculadora-precio-hora-autonomo",
+      label: "Calcular mi precio por hora",
+    },
+    faqs: [
+      { q: "¿El precio por hora lleva IVA?", a: "Calcúlalo siempre sin IVA. El IVA lo cobras aparte y se lo das a Hacienda, no es tuyo." },
+      { q: "¿Cobro por hora o por proyecto?", a: "Por proyecto suele ser mejor si eres rápido o el resultado tiene mucho valor para el cliente. Calcula igualmente tu precio por hora para saber qué precio de proyecto te sale a cuenta." },
+      { q: "¿Cada cuánto subo mis precios?", a: "Revísalos al menos una vez al año, cuando suba la cuota de autónomos o tus gastos, y cada vez que ganes experiencia o especialización." },
+    ],
+  },
+  {
     slug: "reclamar-factura-impagada",
     title: "Cómo reclamar una factura impagada siendo autónomo, paso a paso",
     metaTitle: "Cómo reclamar una factura impagada: pasos, intereses y monitorio",

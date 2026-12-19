@@ -27,6 +27,7 @@ Funciona en el navegador (ordenador, tablet y móvil), sin instalar nada. Los pa
 - [Generador de facturas gratis](https://masquedf.es/herramientas-gratis/generador-facturas)
 - [Modelos de factura por profesión](https://masquedf.es/modelo-factura): 34 profesiones (diseñadores, peluqueros, entrenadores personales, reformas, psicólogos, fontaneros, abogados…) con su IVA y retención.
 - [Calculadora de intereses de demora](https://masquedf.es/herramientas-gratis/calculadora-intereses-demora): cuánto reclamar por una factura pagada tarde (Ley 3/2004: BCE + 8 puntos, 10,40 % en el 2.º semestre de 2026, y 40 € de costes de cobro).
+- [Calculadora del recargo por presentar fuera de plazo](https://masquedf.es/herramientas-gratis/calculadora-recargo-fuera-de-plazo): recargo del art. 27 LGT (1 % + 1 % por mes completo, 15 % tras 12 meses) y reducción del 25 %.
 - [Calculadora del modelo 303](https://masquedf.es/herramientas-gratis/calculadora-modelo-303)
 - [Calculadora del modelo 130](https://masquedf.es/herramientas-gratis/calculadora-modelo-130)
 - [Calculadora de la cuota de autónomos](https://masquedf.es/herramientas-gratis/calculadora-cuota-autonomos)
@@ -38,6 +39,9 @@ Funciona en el navegador (ordenador, tablet y móvil), sin instalar nada. Los pa
 ## Guías
 
 - [Guías para autónomos](https://masquedf.es/guias): Verifactu, gastos deducibles, modelo 303 paso a paso, alta de autónomo y más.
+- [Presentar el 303 fuera de plazo](https://masquedf.es/guias/presentar-303-fuera-de-plazo)
+- [Factura sin IVA: cuándo y qué poner](https://masquedf.es/guias/factura-sin-iva)
+- [Cuánto cobrar por hora siendo autónomo](https://masquedf.es/guias/precio-hora-autonomo)
 - [Cómo reclamar una factura impagada](https://masquedf.es/guias/reclamar-factura-impagada)
 - [IGIC para autónomos en Canarias](https://masquedf.es/guias/igic-autonomos-canarias)
 - [Cómo hacer la Renta siendo autónomo](https://masquedf.es/guias/renta-autonomos)

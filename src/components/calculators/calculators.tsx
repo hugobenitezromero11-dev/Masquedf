@@ -7,6 +7,7 @@ import {
   baseForNet,
   daysBetween,
   lateInterest,
+  lateFilingSurcharge,
   LATE_RATE,
   DEDUCTION_130,
   hourlyRate,
@@ -438,6 +439,44 @@ export function LateCalc() {
         />
       ) : (
         <p className="text-sm text-slate-500">Escribe el importe y las fechas.</p>
+      )}
+    </Grid>
+  );
+}
+
+export function SurchargeCalc() {
+  const today = new Date().toISOString().slice(0, 10);
+  const [amount, setAmount] = useState("850");
+  const [deadline, setDeadline] = useState("2026-10-20");
+  const [filed, setFiled] = useState(today);
+  const cents = parseMoney(amount);
+  const r = cents !== null && cents >= 0 && deadline && filed ? lateFilingSurcharge(cents, deadline, filed) : null;
+  const fmt = (n: number) => `${num(n, 0)} ${n === 1 ? "mes" : "meses"}`;
+  return (
+    <Grid>
+      <div className="space-y-4">
+        <Input label="Importe a ingresar del modelo" value={amount} onChange={setAmount} suffix="€" hint="Lo que te sale a pagar en el 303, 130, 111, 115… Si te sale a devolver o cero, no hay recargo." />
+        <div className="grid grid-cols-2 gap-3">
+          <Input label="Fin del plazo" value={deadline} onChange={setDeadline} type="date" hint="Por ejemplo, el 20 de octubre para el 3T." />
+          <Input label="Día en que lo presentas" value={filed} onChange={setFiled} type="date" />
+        </div>
+      </div>
+      {r && cents !== null ? (
+        r.late ? (
+          <Result
+            big={{ label: `Recargo del ${r.pct} %`, value: <Money cents={r.surcharge} /> }}
+            rows={[
+              { label: "Meses completos de retraso", value: fmt(r.months) },
+              { label: "Si lo pagas en plazo (−25 %)", value: <Money cents={r.reduced} />, tone: "good" },
+              { label: "Total a pagar con el recargo reducido", value: <Money cents={cents + r.reduced} /> },
+              ...(r.interest ? [{ label: "Además: intereses de demora", value: "desde el mes 12", tone: "bad" as const }] : []),
+            ]}
+          />
+        ) : (
+          <p className="rounded-2xl bg-emerald-50 p-4 text-sm text-emerald-800 ring-1 ring-emerald-200">Estás en plazo: no hay recargo.</p>
+        )
+      ) : (
+        <Invalid />
       )}
     </Grid>
   );

@@ -270,3 +270,21 @@ export function lateInterest(amountCents: number, dueDate: string, payDate: stri
   const fee = days > 0 ? LATE_FEE_CENTS : 0;
   return { days, interest, fee, total: amountCents + interest + fee };
 }
+
+/**
+ * Recargo por presentar una autoliquidación fuera de plazo sin requerimiento de Hacienda
+ * (art. 27 de la Ley General Tributaria, redacción de la Ley 11/2021): 1 % más un 1 % por cada
+ * mes completo de retraso; pasados 12 meses, 15 % más intereses de demora. Se reduce un 25 % si
+ * se paga en plazo (art. 27.5).
+ */
+export function lateFilingSurcharge(amountCents: number, deadline: string, filedOn: string) {
+  const d = new Date(utc(deadline));
+  const f = new Date(utc(filedOn));
+  if (f <= d) return { late: false, months: 0, pct: 0, surcharge: 0, reduced: 0, interest: false };
+  let months = (f.getUTCFullYear() - d.getUTCFullYear()) * 12 + (f.getUTCMonth() - d.getUTCMonth());
+  if (f.getUTCDate() < d.getUTCDate()) months--;
+  months = Math.max(0, months);
+  const pct = months >= 12 ? 15 : 1 + months;
+  const surcharge = Math.round((amountCents * pct) / 100);
+  return { late: true, months, pct, surcharge, reduced: Math.round(surcharge * 0.75), interest: months >= 12 };
+}

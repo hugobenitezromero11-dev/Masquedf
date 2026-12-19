@@ -16,6 +16,7 @@ export type FreeToolSlug =
   | "calculadora-interes-compuesto"
   | "calculadora-vencimiento-facturas"
   | "calculadora-intereses-demora"
+  | "calculadora-recargo-fuera-de-plazo"
   | "generador-qr"
   | "generador-contrasenas"
   | "dividir-gastos"
@@ -466,6 +467,52 @@ export const FREE_TOOLS: FreeTool[] = [
     category: "BusinessApplication",
   },
   {
+    slug: "calculadora-recargo-fuera-de-plazo",
+    name: "Recargo fuera de plazo",
+    emoji: "⌛",
+    color: "from-amber-500 to-red-400",
+    h1: "Calculadora del recargo por presentar fuera de plazo",
+    metaTitle: "Recargo por presentar el 303 o el 130 fuera de plazo: calculadora",
+    description:
+      "Calcula el recargo por presentar tarde el modelo 303, 130, 111 o 115 sin requerimiento de Hacienda: 1 % más 1 % por mes, 15 % tras un año, y la reducción del 25 %.",
+    lead: "Cuánto pagas de más si presentas un modelo de Hacienda tarde, antes de que te lo reclamen.",
+    steps: [
+      "Escribe lo que te sale a ingresar en el modelo.",
+      "Elige el último día del plazo y el día en que lo presentas.",
+      "Mira el recargo y cuánto se queda si lo pagas a tiempo.",
+    ],
+    body: [
+      {
+        h: "Cómo se calcula el recargo",
+        p: [
+          "Si presentas una autoliquidación tarde pero antes de que Hacienda te lo requiera, no hay sanción: hay un recargo (artículo 27 de la Ley General Tributaria). Es del 1 % más otro 1 % por cada mes completo de retraso.",
+          "Si han pasado más de 12 meses, el recargo es del 15 % y además se cobran intereses de demora desde el día siguiente a esos 12 meses.",
+        ],
+      },
+      {
+        h: "La reducción del 25 %",
+        p: [
+          "El recargo se reduce un 25 % si pagas a la vez el importe del modelo y, después, el recargo en el plazo que indique la carta de pago. Por eso conviene presentar y pagar en cuanto te des cuenta.",
+          "Si Hacienda ya te ha enviado un requerimiento, ya no se aplica este recargo sino una sanción, que es más cara.",
+        ],
+      },
+      {
+        h: "Para que no te vuelva a pasar",
+        p: [
+          "Masquedf te recuerda por email los plazos de cada trimestre y te dice en tu panel cuánto apartar para el IVA y el IRPF, con el resumen del 303 y el 130 listo para tu gestoría.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "¿Y si el modelo me sale a devolver o a cero?", a: "No hay recargo, porque no hay importe a ingresar. Presentar tarde una declaración sin ingreso puede suponer una multa fija (de 100 € si lo haces sin requerimiento), así que preséntala igualmente cuanto antes." },
+      { q: "¿Cuenta el mes completo desde el fin del plazo?", a: "Sí. Si el plazo acababa el 20 de octubre, el primer mes completo se cumple el 20 de noviembre. Antes de eso, el recargo es del 1 %." },
+      { q: "¿Es lo mismo que una sanción?", a: "No. El recargo se aplica cuando presentas tarde por tu cuenta. Si Hacienda te lo reclama antes, es una sanción, que suele empezar en el 50 % de lo que dejaste de ingresar." },
+      { q: "¿Puedo aplazar el pago?", a: "Sí, puedes pedir un aplazamiento al presentar el modelo. Pero la reducción del 25 % del recargo solo se mantiene si el aplazamiento tiene garantía de aval o seguro de caución y pagas en sus plazos." },
+    ],
+    related: ["calculadora-modelo-303", "calculadora-modelo-130", "calendario-fiscal-autonomos"],
+    category: "FinanceApplication",
+  },
+  {
     slug: "generador-qr",
     name: "Generador de QR",
     emoji: "▦",
@@ -875,6 +922,8 @@ export const EMBEDDABLE: Partial<Record<FreeToolSlug, number>> = {
   "calculadora-cuota-autonomos": 620,
   "calculadora-sueldo-neto-autonomo": 640,
   "calendario-fiscal-autonomos": 760,
+  "calculadora-intereses-demora": 560,
+  "calculadora-recargo-fuera-de-plazo": 600,
 };
 
 export const EMBED_PATH = "/embed";

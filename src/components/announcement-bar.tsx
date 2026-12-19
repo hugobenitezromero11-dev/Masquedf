@@ -34,12 +34,10 @@ const ShieldIcon = () => (
     <path d="m8.6 12.2 2.4 2.4 4.6-4.8" fill="none" stroke="#059669" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
   </Tile>
 );
-const RepeatIcon = () => (
-  <Tile id="i-rep" from="#818cf8" to="#7c3aed" glow="rgba(129,140,248,.6)">
-    <path d="M5 10.5V9a3.5 3.5 0 0 1 3.5-3.5h9" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
-    <path d="m15 2.8 3 2.7-3 2.7" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-    <path d="M19 13.5V15a3.5 3.5 0 0 1-3.5 3.5h-9" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
-    <path d="m9 21.2-3-2.7 3-2.7" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+const BellIcon = () => (
+  <Tile id="i-bell" from="#fb7185" to="#e11d48" glow="rgba(244,63,94,.6)">
+    <path d="M12 3.5a5.5 5.5 0 0 0-5.5 5.5v3.6L5 15.4c-.4.7.1 1.6.9 1.6h12.2c.8 0 1.3-.9.9-1.6l-1.5-2.8V9A5.5 5.5 0 0 0 12 3.5Z" fill="#fff" />
+    <path d="M9.8 19a2.3 2.3 0 0 0 4.4 0" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" />
   </Tile>
 );
 const PlayIcon = () => (
@@ -63,10 +61,10 @@ export function AnnouncementBar() {
       cta: "Ver",
     },
     {
-      href: "/funciones",
-      icon: <RepeatIcon />,
-      long: <>Nuevo: <b className="font-bold text-indigo-300">facturas recurrentes</b>, enlace de pago y hucha de impuestos</>,
-      short: <>Facturas que <b className="font-bold text-indigo-300">se emiten solas</b></>,
+      href: "/funciones/reclamar-impagos",
+      icon: <BellIcon />,
+      long: <>Nuevo: <b className="font-bold text-rose-300">reclamamos tus facturas impagadas</b> por ti</>,
+      short: <>Reclama <b className="font-bold text-rose-300">tus impagos</b></>,
       cta: "Ver",
     },
     {
