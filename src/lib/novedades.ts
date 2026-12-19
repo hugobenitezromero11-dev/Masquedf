@@ -6,6 +6,15 @@ export type Novedad = { id: string; fecha: string; emoji: string; titulo: string
 
 export const NOVEDADES: Novedad[] = [
   {
+    id: "reclamar-impagos",
+    fecha: "2026-12-19",
+    emoji: "🔔",
+    titulo: "Reclama tus facturas impagadas",
+    texto:
+      "Si una factura vence sin cobrar, Masquedf le envía a tu cliente tres avisos por email, cada vez más firmes, con el enlace para pagar. Y si no paga, te prepara la carta de reclamación en PDF.",
+    href: "/funciones/reclamar-impagos",
+  },
+  {
     id: "facturas-recurrentes",
     fecha: "2026-12-18",
     emoji: "🔁",

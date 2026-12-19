@@ -6,6 +6,7 @@ Funciona en el navegador (ordenador, tablet y móvil), sin instalar nada. Los pa
 
 ## Herramientas incluidas en la suscripción
 
+- [Reclamar impagos](https://masquedf.es/funciones/reclamar-impagos): si una factura vence sin cobrar, se envían al cliente tres avisos por email (amable, segundo y último aviso) con el enlace para pagar, y se genera una carta de reclamación en PDF (con los intereses y los 40 € de la Ley 3/2004 si el cliente es empresa o autónomo).
 - [Facturas recurrentes](https://masquedf.es/funciones/facturas-recurrentes): para cuotas fijas; se emiten solas cada mes, trimestre o año con numeración correlativa y, si se quiere, se envían por email al cliente con el enlace para pagar.
 - [Enlace de pago](https://masquedf.es/funciones/enlace-de-pago): el cliente abre la factura en el móvil, la descarga en PDF y paga con un botón (PayPal, Stripe, Revolut…) o por transferencia. Masquedf no cobra comisión ni gestiona el dinero.
 - [Hucha de impuestos](https://masquedf.es/funciones/hucha-de-impuestos): cuánto apartar cada trimestre para el IVA (modelo 303) y el IRPF (modelo 130), con el plazo de presentación.

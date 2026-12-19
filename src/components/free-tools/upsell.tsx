@@ -3,6 +3,7 @@ import { BRAND } from "@/lib/brand";
 import { TRIAL_DAYS } from "@/lib/billing/trial";
 
 const PERKS = [
+  "🔔 Reclamar impagos",
   "🔁 Facturas recurrentes",
   "💳 Enlace de pago",
   "🐷 Hucha de impuestos",

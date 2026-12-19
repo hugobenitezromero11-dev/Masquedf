@@ -28,6 +28,40 @@ export type FeaturePage = {
 
 export const FEATURE_PAGES: FeaturePage[] = [
   {
+    slug: "reclamar-impagos",
+    emoji: "🔔",
+    name: "Reclamar impagos",
+    teaser: "Si una factura vence sin cobrar, Masquedf avisa a tu cliente por ti. Sin llamadas incómodas.",
+    h1: "Reclama las facturas impagadas sin perseguir a nadie",
+    title: "Reclamar una factura impagada: avisos automáticos y carta de reclamación",
+    description:
+      "Cuando una factura vence sin cobrar, Masquedf le envía a tu cliente tres avisos por email (amable, segundo aviso y último aviso) con el enlace para pagar, y te prepara la carta de reclamación en PDF.",
+    intro:
+      "Perseguir a un cliente que no paga es incómodo y quita tiempo. Activa los avisos en la factura vencida y Masquedf le escribe por ti, en un tono cada vez más firme, con la factura y el enlace para pagar. Si aun así no paga, descarga la carta de reclamación lista para firmar.",
+    points: [
+      { t: "Tres avisos, cada vez más firmes", d: "Un recordatorio amable al día siguiente del vencimiento, un segundo aviso a la semana y un último aviso a los 15 días. Siempre con la factura y el botón para pagar." },
+      { t: "En tu nombre, a tu email", d: "El email sale con tu nombre y, si tu cliente responde, la respuesta te llega a ti. Tú decides cuándo pausar o quitar los avisos." },
+      { t: "Se paran solos al cobrar", d: "En cuanto marcas la factura como pagada o anulada, no se envía ningún aviso más. Y en tu lista de facturas ves de un vistazo cuánto te deben." },
+      { t: "Carta de reclamación en PDF", d: "Un requerimiento formal de pago con 10 días de plazo. Si tu cliente es una empresa o un autónomo, incluye los intereses de demora y los 40 € por costes de cobro de la Ley 3/2004." },
+    ],
+    steps: [
+      "Pon fecha de vencimiento y el email de tu cliente al hacer la factura.",
+      "Si vence sin cobrar, ábrela y pulsa «Activar avisos» (o «Reclamar ahora» para mandar el primero ya).",
+      "Cuando te pague, márcala como pagada. Si no paga, descarga la carta de reclamación.",
+    ],
+    shots: [
+      { src: "/img/funciones/reclamar-avisos.webp", alt: "Panel «Reclamar el pago» con los tres avisos, la fecha del próximo y la carta de reclamación", width: 760, height: 368 },
+      { src: "/img/funciones/reclamar-lista.webp", alt: "Lista «Te deben» con las facturas vencidas sin cobrar y los avisos enviados", width: 760, height: 222 },
+    ],
+    faqs: [
+      { q: "¿Cómo reclamo una factura impagada?", a: "Lo habitual es empezar por un recordatorio amable, seguir con avisos más firmes y, si no paga, enviar un requerimiento formal de pago por escrito (mejor por burofax, para que quede constancia). Masquedf hace los avisos por ti y te prepara el requerimiento." },
+      { q: "¿Puedo cobrar intereses por retraso?", a: "Si tu cliente es una empresa o un autónomo, la Ley 3/2004 de morosidad te permite reclamar intereses de demora y 40 € por costes de cobro desde el día siguiente al vencimiento. A un particular no se le aplica esa ley." },
+      { q: "¿Qué ve mi cliente?", a: "Un email con tu nombre, el número e importe de la factura, los días que lleva vencida y un botón para verla y pagarla. Si responde, te escribe a ti." },
+      { q: "¿Y si al final no paga?", a: "Con la carta de reclamación y los avisos enviados tienes un buen punto de partida. Después está el proceso monitorio: se pide en el juzgado con un formulario y para presentarlo no hace falta abogado ni procurador. Si la cantidad es grande o tu cliente se opone, consulta con tu gestoría o un abogado." },
+    ],
+    published: "2026-12-19",
+  },
+  {
     slug: "facturas-recurrentes",
     emoji: "🔁",
     name: "Facturas recurrentes",
