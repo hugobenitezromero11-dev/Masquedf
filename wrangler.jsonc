@@ -48,6 +48,7 @@
   // Dominios masquedf.es y www.masquedf.es (www redirige al principal).
   "routes": [
     { "pattern": "masquedf.es", "custom_domain": true },
-    { "pattern": "www.masquedf.es", "custom_domain": true }
+    { "pattern": "www.masquedf.es", "custom_domain": true },
+    { "pattern": "origin.masquedf.es", "custom_domain": true }
   ]
 }

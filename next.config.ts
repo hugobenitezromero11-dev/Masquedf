@@ -27,6 +27,8 @@ const nextConfig: NextConfig = {
     serverActions: {
       // Límite para subir ficheros al limpiador de datos (CSV/PDF).
       bodySizeLimit: "5mb",
+      // La web también llega a través del proxy de Netlify (ver worker.ts).
+      allowedOrigins: ["masquedf.es", "www.masquedf.es"],
     },
   },
   turbopack: {
