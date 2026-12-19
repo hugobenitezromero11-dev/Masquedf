@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { daysOverdue, nextReminderDate, reminderText } from "@/lib/reminders/core";
 import { claimLetterBlocks } from "@/lib/reminders/letter";
+import { lateInterest } from "@/lib/tools/calculators";
 import type { InvoiceRow } from "@/lib/tools/invoice";
 
 describe("reclamar impagos", () => {
@@ -51,5 +52,15 @@ describe("reclamar impagos", () => {
     expect(text(false)).not.toMatch(/Ley 3\/2004/);
     expect(text(false)).toMatch(/F-2026-0007/);
     expect(text(false)).toMatch(/17 días de retraso/);
+  });
+});
+
+describe("intereses de demora", () => {
+  it("calcula interés simple más 40 €", () => {
+    const r = lateInterest(100000, "2026-01-01", "2026-12-27", 10.4);
+    expect(r.days).toBe(360);
+    expect(r.interest).toBe(Math.round((100000 * 0.104 * 360) / 365));
+    expect(r.fee).toBe(4000);
+    expect(lateInterest(100000, "2026-02-01", "2026-01-01", 10.4)).toMatchObject({ days: 0, interest: 0, fee: 0 });
   });
 });

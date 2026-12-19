@@ -15,6 +15,7 @@ export type FreeToolSlug =
   | "calculadora-prestamo"
   | "calculadora-interes-compuesto"
   | "calculadora-vencimiento-facturas"
+  | "calculadora-intereses-demora"
   | "generador-qr"
   | "generador-contrasenas"
   | "dividir-gastos"
@@ -416,6 +417,52 @@ export const FREE_TOOLS: FreeTool[] = [
       },
     ],
     related: ["calculadora-factura-irpf", "calculadora-iva", "calculadora-precio-hora-autonomo"],
+    category: "BusinessApplication",
+  },
+  {
+    slug: "calculadora-intereses-demora",
+    name: "Intereses de demora",
+    emoji: "⏰",
+    color: "from-rose-500 to-orange-400",
+    h1: "Calculadora de intereses de demora de una factura",
+    metaTitle: "Calculadora de intereses de demora 2026 por factura impagada (Ley 3/2004)",
+    description:
+      "Calcula cuánto puedes reclamar a un cliente que te paga tarde: intereses de demora al 10,40 % y 40 € de costes de cobro según la Ley 3/2004. Gratis y sin registro.",
+    lead: "Cuánto puedes reclamar a una empresa o autónomo que te paga tarde.",
+    steps: [
+      "Escribe el importe de la factura, con IVA.",
+      "Elige la fecha de vencimiento y la de pago (o hoy, si aún no te ha pagado).",
+      "Mira cuánto suman los intereses y los 40 € de costes de cobro.",
+    ],
+    body: [
+      {
+        h: "Qué dice la ley de morosidad",
+        p: [
+          "La Ley 3/2004 de lucha contra la morosidad se aplica a las facturas entre empresas y autónomos. Si tu cliente paga después del vencimiento, debe intereses de demora desde el día siguiente, sin que tengas que avisarle antes.",
+          "Además, puedes reclamar una indemnización fija de 40 € por los costes de cobro de cada factura, y otros gastos de cobro que puedas justificar.",
+        ],
+      },
+      {
+        h: "Cuál es el tipo de interés",
+        p: [
+          "Es el tipo del Banco Central Europeo más 8 puntos. El Tesoro lo publica en el BOE cada semestre: en el segundo semestre de 2026 es el 10,40 % (en el primero fue el 10,15 %).",
+          "Los intereses se calculan por días: importe × tipo × días de retraso ÷ 365. Con un particular no se aplica esta ley, sino el interés legal del dinero.",
+        ],
+      },
+      {
+        h: "Cómo cobrar sin tener que llamar",
+        p: [
+          "Lo que mejor funciona es avisar pronto y con constancia. Con Masquedf, cuando una factura vence sin cobrar, tu cliente recibe tres avisos por email cada vez más firmes, con el enlace para pagar, y tienes lista la carta de reclamación en PDF con estos intereses.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "¿Tengo que avisar a mi cliente para cobrar intereses?", a: "No. Entre empresas y autónomos, los intereses se deben automáticamente desde el día siguiente al vencimiento. Aun así, conviene reclamarlos por escrito." },
+      { q: "¿Los 40 € son por cada factura?", a: "Sí, la indemnización de 40 € por costes de cobro es por cada factura pagada tarde, aunque sean del mismo cliente." },
+      { q: "¿Y si mi cliente es un particular?", a: "La ley de morosidad no se aplica a los consumidores. Puedes reclamar la factura y, si llegas a juicio, el interés legal del dinero (3,25 % en 2026), pero no los 40 €." },
+      { q: "¿Se calcula sobre el total con IVA?", a: "Se calcula sobre lo que te deben, que normalmente es el total de la factura con IVA. Si tienes dudas en tu caso, consúltalo con tu gestoría." },
+    ],
+    related: ["calculadora-vencimiento-facturas", "generador-facturas", "calculadora-factura-irpf"],
     category: "BusinessApplication",
   },
   {

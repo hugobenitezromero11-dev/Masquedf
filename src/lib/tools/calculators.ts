@@ -254,3 +254,19 @@ export function irpf130(i: Irpf130Input) {
     toPay: Math.max(0, result),
   };
 }
+
+/**
+ * Interés de demora en operaciones comerciales (Ley 3/2004, art. 7): tipo del BCE + 8 puntos,
+ * fijado cada semestre por el Tesoro. Revisa el tipo cada 1 de enero y 1 de julio.
+ */
+export const LATE_RATE = { rate: 10.4, period: "segundo semestre de 2026" };
+/** Indemnización fija por costes de cobro (Ley 3/2004, art. 8). */
+export const LATE_FEE_CENTS = 4000;
+
+/** Intereses de demora (interés simple, base 365) entre el vencimiento y el pago, en céntimos. */
+export function lateInterest(amountCents: number, dueDate: string, payDate: string, ratePct: number) {
+  const days = utc(payDate) > utc(dueDate) ? Math.round((utc(payDate) - utc(dueDate)) / DAY) : 0;
+  const interest = Math.round((amountCents * (ratePct / 100) * days) / 365);
+  const fee = days > 0 ? LATE_FEE_CENTS : 0;
+  return { days, interest, fee, total: amountCents + interest + fee };
+}

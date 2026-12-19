@@ -6,6 +6,8 @@ import {
   addDays,
   baseForNet,
   daysBetween,
+  lateInterest,
+  LATE_RATE,
   DEDUCTION_130,
   hourlyRate,
   invoiceNet,
@@ -402,6 +404,42 @@ export function DatesCalc() {
         )}
       </div>
     </div>
+  );
+}
+
+export function LateCalc() {
+  const today = new Date().toISOString().slice(0, 10);
+  const [amount, setAmount] = useState("1210");
+  const [due, setDue] = useState(addDays(today, -45));
+  const [pay, setPay] = useState(today);
+  const [rate, setRate] = useState(String(LATE_RATE.rate).replace(".", ","));
+  const cents = parseMoney(amount);
+  const r = parseNumber(rate);
+  const res = cents !== null && cents > 0 && r !== null && r >= 0 && due && pay ? lateInterest(cents, due, pay, r) : null;
+  return (
+    <Grid>
+      <div className="space-y-4">
+        <Input label="Importe de la factura (con IVA)" value={amount} onChange={setAmount} suffix="€" />
+        <div className="grid grid-cols-2 gap-3">
+          <Input label="Fecha de vencimiento" value={due} onChange={setDue} type="date" />
+          <Input label="Fecha de pago (o hoy)" value={pay} onChange={setPay} type="date" />
+        </div>
+        <Input label="Tipo de interés de demora" value={rate} onChange={setRate} suffix="%" hint={`${String(LATE_RATE.rate).replace(".", ",")} % en el ${LATE_RATE.period} (BCE + 8 puntos). Si el retraso abarca varios semestres, el tipo puede cambiar.`} />
+      </div>
+      {res ? (
+        <Result
+          big={{ label: "Puedes reclamar", value: <Money cents={res.total} /> }}
+          rows={[
+            { label: "Días de retraso", value: num(res.days, 0) },
+            { label: "Factura", value: <Money cents={cents as number} /> },
+            { label: "Intereses de demora", value: <Money cents={res.interest} />, tone: "bad" },
+            { label: "Costes de cobro (fijo)", value: <Money cents={res.fee} />, tone: "bad" },
+          ]}
+        />
+      ) : (
+        <p className="text-sm text-slate-500">Escribe el importe y las fechas.</p>
+      )}
+    </Grid>
   );
 }
 

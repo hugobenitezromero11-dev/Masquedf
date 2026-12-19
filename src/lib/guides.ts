@@ -21,6 +21,73 @@ export const GUIDES_PATH = "/guias";
 
 export const GUIDES: Guide[] = [
   {
+    slug: "reclamar-factura-impagada",
+    title: "Cómo reclamar una factura impagada siendo autónomo, paso a paso",
+    metaTitle: "Cómo reclamar una factura impagada: pasos, intereses y monitorio",
+    description:
+      "Qué hacer si un cliente no te paga una factura: recordatorios, requerimiento de pago por burofax, intereses de demora y 40 € de la Ley 3/2004, y el proceso monitorio.",
+    emoji: "🔔",
+    updated: "2026-12-19",
+    minutes: 6,
+    intro:
+      "Que un cliente no pague una factura es de lo más frustrante de ser autónomo. La buena noticia es que hay un camino claro, de menos a más: recordar, insistir, requerir por escrito y, si hace falta, ir al juzgado con un procedimiento sencillo. Te lo contamos paso a paso.",
+    sections: [
+      {
+        h: "1. Antes de nada: revisa la factura",
+        list: [
+          "Comprueba que la factura tiene fecha de vencimiento y que ya ha pasado.",
+          "Asegúrate de que la recibió la persona correcta y de que los datos (NIF, importe, IBAN) son correctos.",
+          "Si hay un error, corrígelo con una factura rectificativa: muchas veces el retraso viene de ahí.",
+        ],
+      },
+      {
+        h: "2. Recordatorios amables y luego más firmes",
+        p: [
+          "La mayoría de impagos son olvidos o facturas perdidas en un correo. Un recordatorio amable al día siguiente del vencimiento, con la factura adjunta y una forma fácil de pagar, resuelve gran parte de los casos.",
+          "Si no paga, insiste a la semana con un segundo aviso, y a los 15 días con un último aviso que deje claro que, si no paga, reclamarás formalmente. Guarda todos los correos: sirven como prueba.",
+        ],
+      },
+      {
+        h: "3. Requerimiento formal de pago",
+        p: [
+          "Si los avisos no funcionan, envía un requerimiento de pago por escrito: identifica la factura, el importe, la fecha de vencimiento y da un plazo (por ejemplo, 10 días) para pagar antes de iniciar acciones legales.",
+          "Lo mejor es enviarlo por burofax con certificación de contenido, o por otro medio que deje constancia de que lo recibió. Es la prueba de que reclamaste la deuda.",
+        ],
+      },
+      {
+        h: "4. Intereses de demora y 40 € de costes de cobro",
+        p: [
+          "Si tu cliente es una empresa o un autónomo, la Ley 3/2004 de morosidad te permite reclamar intereses de demora desde el día siguiente al vencimiento, sin avisar antes, y 40 € de costes de cobro por cada factura.",
+          "El tipo es el del BCE más 8 puntos: un 10,40 % en el segundo semestre de 2026. Con un particular no se aplica esta ley.",
+        ],
+      },
+      {
+        h: "5. El proceso monitorio",
+        p: [
+          "Si sigue sin pagar, el proceso monitorio es la vía judicial más sencilla para reclamar deudas de dinero documentadas, como una factura. Se presenta en el juzgado del domicilio del deudor con un formulario, y para presentarlo no necesitas abogado ni procurador.",
+          "El juzgado requiere al deudor para que pague en 20 días o explique por qué no debe. Si no hace nada, puedes pedir que se ejecute la deuda. Si se opone, el caso pasa a juicio, y ahí puede hacer falta abogado según la cantidad.",
+        ],
+      },
+      {
+        h: "6. Recupera el IVA si no cobras",
+        p: [
+          "Si emitiste la factura con IVA y no la cobras, puedes recuperar ese IVA con una factura rectificativa cuando se cumplen ciertos requisitos (plazos y reclamación judicial o notarial). Coméntalo con tu gestoría a tiempo, porque hay plazos.",
+        ],
+      },
+    ],
+    cta: {
+      text: "Masquedf reclama por ti: cuando una factura vence sin cobrar, tu cliente recibe tres avisos por email cada vez más firmes, con el enlace para pagar. Y si no paga, descargas la carta de reclamación en PDF.",
+      href: "/funciones/reclamar-impagos",
+      label: "Ver cómo funciona",
+    },
+    faqs: [
+      { q: "¿Cuánto tiempo tengo para reclamar una factura?", a: "En general, la acción para reclamar una deuda prescribe a los 5 años desde que se pudo exigir. Pero cuanto antes reclames, más fácil es cobrar." },
+      { q: "¿Es obligatorio enviar un burofax antes del monitorio?", a: "No es obligatorio, pero es muy recomendable: demuestra que reclamaste la deuda y da al cliente una última oportunidad de pagar." },
+      { q: "¿Puedo cobrar intereses a un particular?", a: "La ley de morosidad no se aplica a los consumidores. Puedes reclamar la factura y, si llegas a juicio, el interés legal del dinero, pero no los 40 € de costes de cobro." },
+      { q: "¿Cuánto cuesta el proceso monitorio?", a: "Para autónomos y particulares no hay tasa judicial, y para presentarlo no necesitas abogado ni procurador. Si el deudor se opone y hay juicio, sí puede haber costes." },
+    ],
+  },
+  {
     slug: "verifactu-autonomos",
     title: "Verifactu para autónomos: qué es, cuándo es obligatorio y qué tienes que hacer",
     metaTitle: "Verifactu autónomos: qué es, nueva fecha (2028) y cómo cumplir",
