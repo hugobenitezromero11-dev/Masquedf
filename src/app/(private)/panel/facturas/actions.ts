@@ -14,6 +14,9 @@ import { buildQuarterZip } from "@/lib/tools/gestoria-zip";
 import { qrUrlsDeUsuario } from "@/lib/verifactu/view";
 import { newPublicToken } from "@/lib/quotes/token";
 import { nextAfter, type RecurringInvoice } from "@/lib/recurring/core";
+import { MAX_REMINDERS, nextReminderDate, type InvoiceReminder } from "@/lib/reminders/core";
+import { cannotRemind, remindNow } from "@/lib/reminders/run";
+import type { Repo } from "@/lib/data/repo";
 import { activarVerifactu } from "@/lib/verifactu/store";
 import { comprobarAntesDeEmitir, estaRegistrada, MSG_INALTERABLE, trasAnular, trasEmitir } from "@/lib/verifactu/hooks";
 import {
@@ -275,4 +278,54 @@ export async function updateRecurring(_: ActionResult, fd: FormData) {
     await repo.update("recurring_invoices", id, values);
     return { ok: true, message: op === "pausar" ? "Pausada." : "Reanudada." };
   }, [...PATHS, ...(back.startsWith("/panel/facturas/") ? [back] : [])]);
+}
+
+/* ── Reclamar facturas impagadas ─────────────────────────────────────────── */
+
+async function reminderOf(repo: Repo, invoiceId: string): Promise<InvoiceReminder | null> {
+  const rows = await repo.list<InvoiceReminder>("invoice_reminders", { filters: [{ column: "invoice_id", op: "eq", value: invoiceId }], limit: 1 });
+  return rows[0] ?? null;
+}
+
+/**
+ * Activa, pausa, reanuda o quita los avisos automáticos de una factura, o manda
+ * ya el siguiente («ahora»). `id` es el de la factura.
+ */
+export async function updateReminders(_: ActionResult, fd: FormData) {
+  const schema = z.object({ id: idSchema, op: z.enum(["activar", "pausar", "reanudar", "quitar", "ahora"]) });
+  const id = String(fd.get("id") ?? "");
+  return subscriberAction(fd, schema, { id: fd.get("id"), op: fd.get("op") }, async ({ id, op }, { repo }) => {
+    const inv = await repo.get<InvoiceRow>("invoices", id);
+    const row = await reminderOf(repo, id);
+    if (op === "quitar") {
+      if (row) await repo.remove("invoice_reminders", row.id);
+      return { ok: true, message: "No se enviarán más avisos." };
+    }
+    if (op === "pausar") {
+      if (row) await repo.update("invoice_reminders", row.id, { active: false });
+      return { ok: true, message: "Avisos en pausa." };
+    }
+    const why = cannotRemind(inv);
+    if (why) return { ok: false, error: why };
+    const today = todayISO();
+    let current = row;
+    if (!current) {
+      current = await repo.insert<InvoiceReminder>("invoice_reminders", {
+        invoice_id: id,
+        active: true,
+        sent: 0,
+        next_date: nextReminderDate(inv!.due_date, 0, today) ?? today,
+      });
+    } else if (op === "activar" || op === "reanudar") {
+      const next = nextReminderDate(inv!.due_date, current.sent, today, current.last_sent_at ? todayISO(new Date(current.last_sent_at)) : null);
+      if (!next) return { ok: false, error: "Ya se enviaron los 3 avisos. Descarga la carta de reclamación." };
+      await repo.update("invoice_reminders", current.id, { active: true, next_date: next, last_error: null });
+    }
+    if (op === "ahora") {
+      const r = await remindNow(repo, current, inv!);
+      if (!r.ok) return { ok: false, error: r.error };
+      return { ok: true, message: `Aviso ${r.stage} de ${MAX_REMINDERS} enviado a ${inv!.client.email}.` };
+    }
+    return { ok: true, message: op === "reanudar" ? "Avisos reanudados." : "Listo: le avisaremos si no paga." };
+  }, [...PATHS, `/panel/facturas/${id}`]);
 }

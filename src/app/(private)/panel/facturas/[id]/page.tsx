@@ -25,6 +25,8 @@ import { RecurringForm } from "@/components/invoice/recurring-form";
 import { addMonths } from "@/lib/recurring/core";
 import { listRecurring } from "@/lib/recurring/view";
 import { addDays } from "@/lib/time";
+import { ReminderPanel } from "@/components/invoice/reminder-panel";
+import { listReminders } from "@/lib/reminders/view";
 
 export const metadata: Metadata = { title: "Documento" };
 
@@ -49,6 +51,8 @@ export default async function InvoicePage({ params, searchParams }: PageProps<"/
   const canCollect = Boolean(brand.pay_url || brand.iban);
   const recurringRows = isInvoice ? await listRecurring(repo) : null;
   const recurring = recurringRows?.find((r) => r.source_invoice_id === doc.id) ?? null;
+  const reminderRows = isInvoice ? await listReminders(repo) : null;
+  const reminder = reminderRows?.find((r) => r.invoice_id === doc.id) ?? null;
   const tomorrow = addDays(todayISO(), 1);
   let suggested = addMonths(doc.issue_date, 1);
   while (suggested < tomorrow) suggested = addMonths(suggested, 1, Number(doc.issue_date.slice(8, 10)));
@@ -204,6 +208,7 @@ export default async function InvoicePage({ params, searchParams }: PageProps<"/
             )}
           </section>
         )}
+        {isInvoice && reminderRows && doc.status === "pendiente" && <ReminderPanel doc={doc} row={reminder} today={todayISO()} />}
         {isInvoice && recurringRows && (recurring || doc.status !== "anulada") && (
           <section className="rounded-2xl border border-violet-200 bg-violet-50/50 p-4">
             <h2 className="font-semibold text-slate-900">🔁 {recurring ? "Factura recurrente" : "Repetir esta factura"}</h2>

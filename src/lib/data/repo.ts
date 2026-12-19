@@ -19,7 +19,8 @@ export type TableName =
   | "investments"
   | "notes"
   | "appointments"
-  | "recurring_invoices";
+  | "recurring_invoices"
+  | "invoice_reminders";
 
 export const ALL_TABLES: TableName[] = [
   "tasks",
@@ -31,6 +32,7 @@ export const ALL_TABLES: TableName[] = [
   "notes",
   "appointments",
   "recurring_invoices",
+  "invoice_reminders",
 ];
 
 export type Filter = { column: string; op: "eq" | "gte" | "lte" | "lt"; value: string | number | boolean };

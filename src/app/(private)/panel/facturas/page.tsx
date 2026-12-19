@@ -13,6 +13,8 @@ import type { InvoiceRow } from "@/lib/tools/invoice";
 import { StatusBadge } from "@/components/invoice-status";
 import { RecurringList } from "@/components/invoice/recurring-panel";
 import { listRecurring } from "@/lib/recurring/view";
+import { OverdueList } from "@/components/invoice/reminder-panel";
+import { listReminders } from "@/lib/reminders/view";
 
 export const metadata: Metadata = { title: "Facturas y presupuestos" };
 
@@ -34,7 +36,7 @@ export default async function InvoicesPage({ searchParams }: PageProps<"/panel/f
 
   const weekAgo = addDays(today, -7);
   const accepted = all.filter((d) => d.kind === "presupuesto" && d.accepted_at && d.accepted_at.slice(0, 10) >= weekAgo);
-  const [txs, recurring] = await Promise.all([repo.list<Transaction>("transactions"), listRecurring(repo)]);
+  const [txs, recurring, reminders] = await Promise.all([repo.list<Transaction>("transactions"), listRecurring(repo), listReminders(repo)]);
   const quarters = [previousQuarter(quarterOf(today)), quarterOf(today)].map((qt) => {
     const f = quarterFigures(all, txs, qt);
     return {
@@ -85,6 +87,8 @@ export default async function InvoicesPage({ searchParams }: PageProps<"/panel/f
       )}
 
       <GestoriaCard quarters={quarters} initial={quarters[today <= filingDeadline(previousQuarter(quarterOf(today))) ? 0 : 1].value} canEmail={canSendEmail()} />
+
+      {reminders && <OverdueList invoices={all} reminders={reminders} today={today} />}
 
       {recurring && <RecurringList rows={recurring} invoices={all} />}
 
