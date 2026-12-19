@@ -4,7 +4,8 @@
  * Nunca hace fallar el despliegue.
  */
 const HOST = "masquedf.es";
-const KEY = "d9c4318dd91f8224f39dbe50592e9b01";
+// Clave nueva: Bing seguía rechazando la anterior («UserForbiddedToAccessSite»).
+const KEY = "a5cb61331bb87cac2b324517bd3e078c";
 
 try {
   await new Promise((r) => setTimeout(r, 15000)); // que el deploy ya esté sirviendo
@@ -15,7 +16,8 @@ try {
     headers: { "Content-Type": "application/json; charset=utf-8" },
     body: JSON.stringify({ host: HOST, key: KEY, keyLocation: `https://${HOST}/${KEY}.txt`, urlList }),
   });
-  console.log(`[indexnow] ${urlList.length} URLs → ${res.status}`);
+  const detail = res.ok ? "" : ` ${(await res.text()).slice(0, 300)}`;
+  console.log(`[indexnow] ${urlList.length} URLs → ${res.status}${detail}`);
 } catch (err) {
   console.log("[indexnow] no se pudo avisar:", err?.message ?? err);
 }
