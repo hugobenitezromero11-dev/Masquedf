@@ -103,12 +103,41 @@ export type Stats = {
   /** Personas (por día) que pulsaron algún botón «Empezar». */
   empezar: number;
   facturasGratis: number;
+  /** De ellas, cuántas pulsan después un botón de la prueba gratis ese mismo día. */
+  facturasGratisPrueba?: number;
   dispositivos: Count[];
   registros: { total: number; confirmados: number; enPeriodo: number };
   suscripciones: { activas: number; seCancelan: number; impagadas: number; canceladas: number };
 };
 
 export type StoredEvent = AnalyticsEvent & { created_at: string; visitor: string };
+
+export const FREE_INVOICE = "Factura gratis (PDF)";
+
+/** Botones que llevan a la prueba gratis («Empezar…», «Prueba gratis…», «… → registro»; la flecha se pierde al guardar). */
+export function isTrialClick(name: string | null | undefined): boolean {
+  return !!name && /^(Empezar|Prueba gratis)|\sregistro$/.test(name.trim());
+}
+
+/**
+ * Personas (distintas por día) que descargan una factura gratis y, de ellas,
+ * cuántas pulsan después ese mismo día un botón de la prueba gratis.
+ */
+export function freeInvoiceFunnel(clicks: { created_at: string; visitor: string; name: string | null }[], desde: string): { facturasGratis: number; facturasGratisPrueba: number } {
+  const first = new Map<string, number>();
+  const trial = new Map<string, number>();
+  for (const e of clicks) {
+    const dia = madridDay(new Date(e.created_at));
+    if (dia < desde) continue;
+    const k = `${dia}|${e.visitor}`;
+    const t = Date.parse(e.created_at);
+    if (e.name === FREE_INVOICE) first.set(k, Math.min(first.get(k) ?? Infinity, t));
+    else if (isTrialClick(e.name)) trial.set(k, Math.max(trial.get(k) ?? -Infinity, t));
+  }
+  let prueba = 0;
+  for (const [k, t] of first) if ((trial.get(k) ?? -Infinity) > t) prueba++;
+  return { facturasGratis: first.size, facturasGratisPrueba: prueba };
+}
 
 /** Día (AAAA-MM-DD) en hora de Madrid. */
 export function madridDay(d: Date): string {
@@ -162,8 +191,8 @@ export function summarize(
     origenes: top(uniq(views, (e) => e.ref)),
     clics: top(uniq(clicks, (e) => e.name ?? "—")),
     empezar: new Set(clicks.filter((e) => e.name?.startsWith("Empezar")).map((e) => `${dayOf(e)}|${e.visitor}`)).size,
-    // Personas que descargan una factura gratis (botón «Factura gratis (PDF)»).
-    facturasGratis: new Set(clicks.filter((e) => e.name === "Factura gratis (PDF)").map((e) => `${dayOf(e)}|${e.visitor}`)).size,
+    // Personas que descargan una factura gratis y, de ellas, las que pulsan después la prueba.
+    ...freeInvoiceFunnel(clicks, days[0] ?? "0000-00-00"),
     dispositivos: top(uniq(views, (e) => e.device)),
     registros: {
       total: users.length,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cleanPath, deviceOf, isBot, normalizeRef, summarize, toEvent, type StoredEvent } from "@/lib/analytics/events";
+import { cleanPath, deviceOf, freeInvoiceFunnel, isBot, isTrialClick, normalizeRef, summarize, toEvent, type StoredEvent } from "@/lib/analytics/events";
 
 const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1";
 const MAC = "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 Chrome/131.0 Safari/537.36";
@@ -86,5 +86,31 @@ describe("estadísticas: resumen", () => {
     expect(s.empezar).toBe(1);
     expect(s.registros).toEqual({ total: 2, confirmados: 1, enPeriodo: 1 });
     expect(s.suscripciones).toEqual({ activas: 2, seCancelan: 1, impagadas: 1, canceladas: 1 });
+  });
+});
+
+describe("factura gratis → prueba", () => {
+  it("reconoce los botones de la prueba (con la flecha ya quitada)", () => {
+    expect(isTrialClick("Empezar (portada)")).toBe(true);
+    expect(isTrialClick("Prueba gratis (barra fija)")).toBe(true);
+    expect(isTrialClick("Límite factura gratis  registro")).toBe(true);
+    expect(isTrialClick("Factura gratis (registro)")).toBe(false);
+    expect(isTrialClick("Factura gratis (PDF)")).toBe(false);
+  });
+
+  it("cuenta solo a quien pulsa la prueba después de su factura, el mismo día", () => {
+    const at = (h: number) => `2026-12-18T${String(h).padStart(2, "0")}:00:00.000Z`;
+    const r = freeInvoiceFunnel(
+      [
+        { created_at: at(9), visitor: "a", name: "Factura gratis (PDF)" },
+        { created_at: at(10), visitor: "a", name: "Límite factura gratis  registro" },
+        { created_at: at(9), visitor: "b", name: "Empezar (portada)" },
+        { created_at: at(10), visitor: "b", name: "Factura gratis (PDF)" },
+        { created_at: at(11), visitor: "c", name: "Factura gratis (PDF)" },
+        { created_at: at(12), visitor: "c", name: "Factura gratis (PDF)" },
+      ],
+      "2026-12-01",
+    );
+    expect(r).toEqual({ facturasGratis: 3, facturasGratisPrueba: 1 });
   });
 });
