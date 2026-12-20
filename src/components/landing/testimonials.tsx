@@ -136,6 +136,117 @@ function ReviewCard({ t, i, reduce }: { t: Testimonial; i: number; reduce: boole
   );
 }
 
+/** Tarjeta 3D que invita a dejar una opinión en Google (el enlace es el mismo para todos: sin filtrar ni premiar). */
+function ReviewInvite({ reduce }: { reduce: boolean }) {
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const rx = useSpring(useTransform(my, [-0.5, 0.5], [8, -8]), { stiffness: 140, damping: 16 });
+  const ry = useSpring(useTransform(mx, [-0.5, 0.5], [-10, 10]), { stiffness: 140, damping: 16 });
+  const move = (e: PointerEvent<HTMLDivElement>) => {
+    if (reduce) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    mx.set((e.clientX - r.left) / r.width - 0.5);
+    my.set((e.clientY - r.top) / r.height - 0.5);
+  };
+  const leave = () => {
+    mx.set(0);
+    my.set(0);
+  };
+  return (
+    <motion.div
+      id="deja-tu-opinion"
+      className="mx-auto mt-16 max-w-4xl scroll-mt-24 [perspective:1400px]"
+      initial={reduce ? false : { opacity: 0, y: 70, rotateX: -30 }}
+      whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ type: "spring", stiffness: 70, damping: 14 }}
+      onPointerMove={move}
+      onPointerLeave={leave}
+    >
+      <motion.div
+        style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }}
+        className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-slate-900 via-indigo-950 to-fuchsia-950 p-7 text-white shadow-[0_40px_90px_-30px_rgba(168,85,247,.7)] sm:p-10"
+      >
+        {/* Estrellas que flotan al fondo */}
+        {[
+          ["8%", "18%", 0, "text-3xl"],
+          ["88%", "14%", 1.2, "text-4xl"],
+          ["78%", "78%", 0.6, "text-2xl"],
+          ["14%", "82%", 1.8, "text-xl"],
+          ["52%", "8%", 2.4, "text-lg"],
+        ].map(([left, top, d, size]) => (
+          <motion.span
+            key={`${left}${top}`}
+            aria-hidden="true"
+            className={`pointer-events-none absolute ${size} text-amber-300/70 drop-shadow-[0_0_12px_rgba(251,191,36,.8)]`}
+            style={{ left, top, transform: "translateZ(10px)" }}
+            animate={reduce ? undefined : { y: [0, -14, 0], rotate: [0, 25, 0], opacity: [0.5, 1, 0.5] }}
+            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: Number(d) }}
+          >
+            ★
+          </motion.span>
+        ))}
+        <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-fuchsia-500/30 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-sky-500/25 blur-3xl" />
+
+        <div className="relative grid items-center gap-8 sm:grid-cols-[auto_1fr]" style={{ transform: "translateZ(40px)" }}>
+          {/* Estrella 3D que gira */}
+          <div className="mx-auto [perspective:700px]">
+            <motion.div
+              aria-hidden="true"
+              className="grid h-28 w-28 place-items-center rounded-[1.75rem] bg-gradient-to-br from-amber-300 via-amber-400 to-orange-500 text-6xl shadow-[0_25px_50px_-12px_rgba(251,146,60,.8),inset_0_-8px_18px_rgba(0,0,0,.18),inset_0_6px_12px_rgba(255,255,255,.5)]"
+              style={{ transformStyle: "preserve-3d" }}
+              animate={reduce ? undefined : { rotateY: [0, 360], y: [0, -10, 0] }}
+              transition={{ rotateY: { duration: 5, repeat: Infinity, ease: "easeInOut", repeatDelay: 1.5 }, y: { duration: 3, repeat: Infinity, ease: "easeInOut" } }}
+            >
+              <span className="drop-shadow-[0_4px_6px_rgba(0,0,0,.25)]">⭐</span>
+            </motion.div>
+          </div>
+
+          <div className="text-center sm:text-left">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-300">Tu opinión cuenta</p>
+            <h3 className="mt-2 font-display text-2xl font-bold sm:text-3xl">¿Masquedf te hace la vida más fácil?</h3>
+            <p className="mt-3 text-slate-300">
+              Cuéntalo en Google: tardas menos de un minuto y ayudas a otros autónomos a decidir. Y si algo no te convence, dínoslo también: cada opinión
+              nos ayuda a mejorar.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:justify-start">
+              <motion.a
+                href={GOOGLE_REVIEWS.write}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track="Escribir reseña en Google"
+                className="relative inline-flex items-center gap-2 overflow-hidden rounded-2xl bg-white px-6 py-3.5 font-bold text-slate-900 shadow-xl shadow-amber-500/30"
+                whileHover={reduce ? undefined : { y: -3, scale: 1.03 }}
+                whileTap={reduce ? undefined : { scale: 0.97 }}
+              >
+                <motion.span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 skew-x-[-20deg] bg-gradient-to-r from-transparent via-amber-200/70 to-transparent"
+                  animate={reduce ? undefined : { x: ["0%", "450%"] }}
+                  transition={{ duration: 2.4, repeat: Infinity, repeatDelay: 1.6, ease: "easeInOut" }}
+                />
+                <GoogleG className="relative h-5 w-5" />
+                <span className="relative">Dejar mi opinión en Google</span>
+                <span aria-hidden="true" className="relative">→</span>
+              </motion.a>
+              <a
+                href={GOOGLE_REVIEWS.profile}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track="Ver reseñas en Google"
+                className="rounded-2xl px-4 py-3 text-sm font-semibold text-slate-200 ring-1 ring-white/25 transition-colors hover:bg-white/10"
+              >
+                Ver todas las reseñas ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
+
 /** Opiniones de usuarios (solo se muestra si hay alguna en src/lib/testimonials.ts). */
 export function Testimonials() {
   const reduce = useReducedMotion() ?? false;
@@ -182,32 +293,7 @@ export function Testimonials() {
         ))}
       </ul>
 
-      <motion.div
-        className="mt-10 flex flex-wrap items-center justify-center gap-3 text-sm"
-        initial={reduce ? false : { opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, delay: 0.5 }}
-      >
-        <a
-          href={GOOGLE_REVIEWS.profile}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-track="Ver reseñas en Google"
-          className="rounded-xl border border-slate-200 bg-white px-5 py-3 font-semibold text-slate-800 shadow-sm transition-transform hover:-translate-y-0.5 hover:shadow-md"
-        >
-          Ver las reseñas en Google ↗
-        </a>
-        <a
-          href={GOOGLE_REVIEWS.write}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-track="Escribir reseña en Google"
-          className="rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 px-5 py-3 font-semibold text-white shadow-lg shadow-orange-500/25 transition-transform hover:-translate-y-0.5"
-        >
-          ¿Ya usas Masquedf? Deja tu opinión ⭐
-        </a>
-      </motion.div>
+      <ReviewInvite reduce={reduce} />
     </section>
   );
 }
