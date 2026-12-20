@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { declaracion, productor, SISTEMA_ID, SISTEMA_NOMBRE, SISTEMA_VERSION } from "@/lib/verifactu/config";
 import { formatDate } from "@/lib/time";
 
@@ -34,6 +35,11 @@ export default function VerifactuPage() {
         Plazos: la obligación de usar sistemas adaptados se ha aplazado varias veces. Según el Real Decreto-ley 43/2026, la fecha para
         empresas y autónomos es el 6 de octubre de 2028 (pendiente de convalidación en el Congreso). Puedes activarlo antes de forma
         voluntaria desde «Mi cuenta».
+      </p>
+      <p className="mt-4 text-sm">
+        <Link href="/guias/verifactu-autonomos" className="font-semibold text-brand-700 underline">
+          Guía: Verifactu para autónomos, qué es, cuándo es obligatorio y qué tienes que hacer →
+        </Link>
       </p>
 
       <section id="declaracion" className="mt-12 rounded-2xl border border-slate-300 bg-white p-6 text-sm leading-relaxed text-slate-800 shadow-sm sm:p-8">

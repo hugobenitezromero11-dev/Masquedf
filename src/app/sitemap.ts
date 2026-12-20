@@ -1,3 +1,5 @@
+import { TEMPLATES, TEMPLATES_PATH } from "@/lib/templates";
+import { ESTUDIO_DATE, ESTUDIO_PATH } from "@/lib/estudio-2027";
 import type { MetadataRoute } from "next";
 import { appUrl } from "@/lib/env";
 import { FREE_TOOLS, FREE_TOOLS_PATH } from "@/lib/free-tools";
@@ -24,6 +26,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     })),
     { url: `${base}${GUIDES_PATH}`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${base}${TEMPLATES_PATH}`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    ...TEMPLATES.map((t) => ({ url: `${base}${TEMPLATES_PATH}/${t.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 })),
+    { url: `${base}${ESTUDIO_PATH}`, lastModified: new Date(`${ESTUDIO_DATE}T00:00:00Z`), changeFrequency: "monthly", priority: 0.8 },
     ...GUIDES.map((g) => ({
       url: `${base}${GUIDES_PATH}/${g.slug}`,
       lastModified: new Date(`${g.updated}T00:00:00Z`),

@@ -147,6 +147,33 @@ export default async function FreeToolPage({ params }: PageProps<"/herramientas-
               ))}
             </section>
           ))}
+          {tool.examples && (
+            <section>
+              <h2 className="font-display text-2xl font-bold text-slate-900">{tool.examples.h}</h2>
+              {tool.examples.intro && <p className="mt-3 leading-relaxed">{tool.examples.intro}</p>}
+              <div className="mt-4 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+                <table className="w-full min-w-[32rem] text-left text-sm">
+                  <thead className="bg-slate-50 text-slate-600">
+                    <tr>
+                      {tool.examples.head.map((h) => (
+                        <th key={h} scope="col" className="px-4 py-3 font-semibold">{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {tool.examples.rows.map((row) => (
+                      <tr key={row.join("|")}>
+                        {row.map((c, i) => (
+                          <td key={i} className={`px-4 py-2.5 tabular-nums ${i === 0 ? "font-semibold text-slate-900" : ""} ${i === row.length - 1 ? "font-semibold text-emerald-700" : ""}`}>{c}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              {tool.examples.note && <p className="mt-2 text-xs text-slate-500">{tool.examples.note}</p>}
+            </section>
+          )}
           <section>
             <h2 className="font-display text-2xl font-bold text-slate-900">Preguntas frecuentes</h2>
             <div className="mt-4 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
@@ -161,6 +188,21 @@ export default async function FreeToolPage({ params }: PageProps<"/herramientas-
               ))}
             </div>
           </section>
+          {tool.links && tool.links.length > 0 && (
+            <section>
+              <h2 className="font-display text-2xl font-bold text-slate-900">Te puede interesar</h2>
+              <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                {tool.links.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 transition-shadow hover:shadow-md">
+                      {l.label}
+                      <span aria-hidden="true" className="text-brand-600">→</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           <p className="text-xs text-slate-500">Resultados orientativos. Para decisiones fiscales o financieras, consulta con un profesional.</p>
         </article>
 

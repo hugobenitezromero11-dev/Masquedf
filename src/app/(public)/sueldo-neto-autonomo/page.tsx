@@ -53,6 +53,13 @@ export default function SueldoIndexPage() {
         </Link>
         .
       </p>
+      <p className="mt-3 text-slate-700">
+        📊 ¿Cuánto se va en cuota e IRPF y cuánto hay que facturar para ganar un sueldo? Míralo en el{" "}
+        <Link href="/estudios/sueldo-neto-autonomos-2027" className="font-semibold text-brand-700 hover:underline">
+          estudio de lo que le queda a un autónomo en 2027
+        </Link>
+        .
+      </p>
     </div>
   );
 }

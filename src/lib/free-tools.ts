@@ -5,6 +5,10 @@
  * src/components/free-tools/tool-widget.tsx.
  */
 
+import { SUELDO_PATH, sueldoCase, sueldoSlug } from "./sueldo-pages";
+
+const eur0 = (cents: number) => `${new Intl.NumberFormat("es-ES", { maximumFractionDigits: 0, useGrouping: "always" }).format(Math.round(cents / 100))} €`;
+
 export type FreeToolSlug =
   | "generador-facturas"
   | "calculadora-iva"
@@ -46,6 +50,10 @@ export type FreeTool = {
   /** Párrafos del texto explicativo. */
   body: { h: string; p: string[] }[];
   faqs: { q: string; a: string }[];
+  /** Tabla de ejemplos opcional, para responder de un vistazo. */
+  examples?: { h: string; intro?: string; head: string[]; rows: string[][]; note?: string };
+  /** Guías y páginas relacionadas del sitio. */
+  links?: { href: string; label: string }[];
   related: FreeToolSlug[];
   category: "FinanceApplication" | "BusinessApplication" | "UtilitiesApplication";
 };
@@ -269,16 +277,82 @@ export const FREE_TOOLS: FreeTool[] = [
           "Confundirlos hace que muchos negocios vendan más barato de lo que creen. Por ejemplo, sumar un 40 % al coste (84 €) solo deja un margen del 28,6 %.",
         ],
       },
+      {
+        h: "Las fórmulas del margen de beneficio",
+        p: [
+          "Margen (%) = (precio de venta − coste) ÷ precio de venta × 100. Con un coste de 60 € y un precio de 100 €: (100 − 60) ÷ 100 × 100 = 40 %.",
+          "Precio de venta = coste ÷ (1 − margen). Para ganar un 30 % sobre un coste de 60 €: 60 ÷ 0,70 = 85,71 €.",
+          "Para pasar de recargo a margen: margen = recargo ÷ (1 + recargo). Un recargo del 50 % equivale a un margen del 33,3 %. Y al revés: recargo = margen ÷ (1 − margen).",
+          "En Excel o Google Sheets, con el coste en A2 y el precio en B2: margen =(B2-A2)/B2 y, con el margen deseado en C2, precio =A2/(1-C2).",
+        ],
+      },
+      {
+        h: "Margen bruto y margen neto",
+        p: [
+          "El margen bruto solo resta lo que te cuesta directamente cada producto o servicio (material, mercancía, subcontratas). Es el que calcula esta herramienta.",
+          "El margen neto es lo que queda después de pagar también los gastos fijos (alquiler, programas, gestoría, cuota de autónomos) y los impuestos. Por eso conviene que el margen bruto sea bastante más alto que el beneficio que quieres ganar de verdad.",
+        ],
+      },
+      {
+        h: "Cómo calcular el margen si tu precio lleva IVA",
+        p: [
+          "El IVA no es ganancia tuya: se lo cobras al cliente y se lo pasas a Hacienda. Antes de calcular el margen, quita el IVA del precio. Si vendes a 121 € con un 21 % de IVA, tu precio real es 121 ÷ 1,21 = 100 €.",
+          "Haz lo mismo con el coste: si el IVA de tus compras te lo deduces en el modelo 303, usa el coste sin IVA.",
+        ],
+      },
+      {
+        h: "Si vendes servicios",
+        p: [
+          "En un servicio, tu coste principal es tu tiempo. Multiplica las horas que te lleva el trabajo por lo que te cuesta cada hora (gastos fijos, cuota y el sueldo que quieres) y suma el material. Sobre ese coste aplica el margen. La calculadora de precio por hora te ayuda a saber cuánto vale tu hora.",
+        ],
+      },
     ],
+    examples: {
+      h: "Precio de venta para cada margen (coste de 60 €)",
+      head: ["Margen que quieres", "Precio de venta", "Ganas por venta", "Recargo equivalente"],
+      rows: [
+        ["10 %", "66,67 €", "6,67 €", "11,1 %"],
+        ["20 %", "75,00 €", "15,00 €", "25,0 %"],
+        ["25 %", "80,00 €", "20,00 €", "33,3 %"],
+        ["30 %", "85,71 €", "25,71 €", "42,9 %"],
+        ["40 %", "100,00 €", "40,00 €", "66,7 %"],
+        ["50 %", "120,00 €", "60,00 €", "100,0 %"],
+        ["60 %", "150,00 €", "90,00 €", "150,0 %"],
+      ],
+      note: "Precios sin IVA. Para otro coste, cambia el importe en la calculadora de arriba.",
+    },
     faqs: [
+      {
+        q: "¿Cómo se calcula el margen de beneficio?",
+        a: "Resta el coste al precio de venta y divide el resultado entre el precio de venta. Multiplicado por 100 te da el porcentaje: (100 − 60) ÷ 100 = 0,40, es decir, un 40 %.",
+      },
       {
         q: "¿Cómo calculo el precio para tener un 40 % de margen?",
         a: "Divide el coste entre 1 menos el margen: 60 € ÷ 0,60 = 100 €. La calculadora lo hace por ti.",
       },
       {
-        q: "¿El precio incluye IVA?",
-        a: "No, los cálculos son sin IVA. Puedes añadirlo después con la calculadora de IVA.",
+        q: "¿Cómo paso un recargo a margen?",
+        a: "Divide el recargo entre 1 más el recargo. Un recargo del 25 % (0,25 ÷ 1,25) es un margen del 20 %; uno del 100 % es un margen del 50 %.",
       },
+      {
+        q: "¿Puede el margen ser mayor del 100 %?",
+        a: "No. El margen se calcula sobre el precio de venta, así que como mucho se acerca al 100 % cuando el coste es casi cero. El que sí puede pasar del 100 % es el recargo.",
+      },
+      {
+        q: "¿El precio incluye IVA?",
+        a: "No, los cálculos son sin IVA. Si tu precio lleva IVA, quítaselo antes (divide entre 1,21 si es el 21 %). Puedes hacerlo con la calculadora de IVA.",
+      },
+      {
+        q: "¿Qué margen debería tener?",
+        a: "Depende mucho del sector y de tus gastos fijos. Lo importante es que, después de pagar gastos, cuota de autónomos e impuestos, te quede el sueldo que necesitas. Compruébalo con la calculadora de sueldo neto.",
+      },
+    ],
+    links: [
+      { href: "/herramientas-gratis/calculadora-precio-hora-autonomo", label: "Calcula cuánto cobrar por hora" },
+      { href: "/guias/precio-hora-autonomo", label: "Guía: cómo poner precio a tu hora" },
+      { href: "/herramientas-gratis/calculadora-sueldo-neto-autonomo", label: "¿Cuánto te queda limpio al mes?" },
+      { href: "/guias/gastos-deducibles-autonomos", label: "Gastos que te puedes deducir" },
+      { href: "/plantillas/calculadora-margen-excel", label: "Plantilla Excel de margen y precio de venta" },
     ],
     related: ["calculadora-iva", "calculadora-porcentajes", "calculadora-precio-hora-autonomo"],
     category: "BusinessApplication",
@@ -857,16 +931,60 @@ export const FREE_TOOLS: FreeTool[] = [
           "La calculadora aplica la escala general del IRPF (estatal más una autonómica media), el mínimo personal y la reducción del 5 % de gastos de difícil justificación de la estimación directa simplificada. El resultado es orientativo: tu IRPF real depende de tu comunidad autónoma y tu situación familiar.",
         ],
       },
+      {
+        h: "La cuota de autónomos en 2027",
+        p: [
+          "Desde 2023 la cuota depende de lo que ganas de verdad: tus ingresos menos tus gastos, menos un 7 % de gastos genéricos. Con ese rendimiento mensual eliges un tramo y cada tramo tiene una base mínima sobre la que pagas el 31,6 %.",
+          "Si ganas menos de lo previsto, puedes cambiar de tramo hasta seis veces al año, y al final del año la Seguridad Social regulariza: te devuelve lo que pagaste de más o te reclama la diferencia. Si te das de alta por primera vez, la tarifa plana es de 80 € al mes durante el primer año.",
+        ],
+      },
+      {
+        h: "Cuánto apartar de cada factura",
+        p: [
+          "Un truco sencillo: cuando cobres una factura, aparta enseguida el IVA (no es tuyo) y un porcentaje para el IRPF. Con la tabla de abajo puedes ver qué parte de lo que facturas se va en cuota e impuestos según lo que ingresas.",
+          "Si tus clientes son empresas y te retienen el 15 % (o el 7 % los tres primeros años), parte del IRPF ya está pagado y en la Renta solo ajustas la diferencia.",
+        ],
+      },
     ],
+    examples: {
+      h: "Lo que le queda limpio a un autónomo según lo que factura",
+      intro: "Con unos gastos del 10 % de lo que facturas, cuota de autónomos de su tramo e IRPF aproximado (sin hijos ni deducciones autonómicas).",
+      head: ["Factura al mes", "Gastos al mes", "Cuota autónomos", "IRPF al mes", "Neto al mes"],
+      rows: [1000, 1500, 2000, 2500, 3000, 4000, 5000, 6000].map((m) => {
+        const c = sueldoCase(m, 10);
+        return [eur0(m * 100), eur0(c.gastos / 12), eur0(c.cuota), eur0(c.irpf / 12), eur0(c.netoMensual)];
+      }),
+      note: "Importes sin IVA, de 2027. Cada caso tiene su página con más detalle en «Sueldo neto según lo que facturas».",
+    },
     faqs: [
+      {
+        q: "¿Cuánto le queda limpio a un autónomo que factura 2.000 € al mes?",
+        a: `Con un 10 % de gastos, unos ${eur0(sueldoCase(2000, 10).netoMensual)} al mes, después de pagar ${eur0(sueldoCase(2000, 10).cuota)} de cuota de autónomos y el IRPF. Depende de tu comunidad y tu situación familiar.`,
+      },
       {
         q: "¿El IVA cuenta como ingreso?",
         a: "No. El IVA que cobras es de Hacienda: lo ingresas con el modelo 303. Por eso hay que poner los importes sin IVA.",
       },
       {
+        q: "¿La cuota de autónomos se puede deducir?",
+        a: "Sí. La cuota es un gasto deducible en el IRPF, por eso la calculadora la resta antes de calcular el impuesto.",
+      },
+      {
         q: "¿Por qué mi IRPF real puede ser distinto?",
         a: "Cada comunidad autónoma tiene su propia escala y hay deducciones por familia, vivienda o donativos. Aquí se usa una escala media y solo el mínimo personal.",
       },
+      {
+        q: "¿Es mejor ser autónomo o asalariado?",
+        a: "Para comparar, ten en cuenta que el autónomo paga su cuota, no tiene paga extra ni vacaciones pagadas y asume sus gastos. Como orientación, para igualar un sueldo de asalariado sueles necesitar facturar bastante más que el bruto de la nómina.",
+      },
+    ],
+    links: [
+      { href: SUELDO_PATH, label: "Sueldo neto según lo que facturas (tabla completa)" },
+      { href: `${SUELDO_PATH}/${sueldoSlug(2000)}`, label: "Si facturas 2.000 € al mes" },
+      { href: "/cuota-autonomos", label: "Cuota de autónomos 2027 por tramos" },
+      { href: "/estudios/sueldo-neto-autonomos-2027", label: "Estudio: cuánto le queda a un autónomo en 2027" },
+      { href: "/guias/gastos-deducibles-autonomos", label: "Gastos que te puedes deducir" },
+      { href: "/guias/renta-autonomos", label: "La Renta del autónomo" },
     ],
     related: ["calculadora-cuota-autonomos", "calculadora-precio-hora-autonomo", "calculadora-modelo-130"],
     category: "FinanceApplication",

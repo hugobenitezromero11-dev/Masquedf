@@ -274,8 +274,8 @@ export const GUIDES: Guide[] = [
     description:
       "Qué es Verifactu, a quién afecta, el nuevo aplazamiento al 6 de octubre de 2028 (Real Decreto-ley 43/2026) y cómo cumplir sin agobios con un programa preparado.",
     emoji: "🧾",
-    updated: "2026-12-18",
-    minutes: 6,
+    updated: "2026-12-20",
+    minutes: 8,
     intro:
       "Verifactu es el nuevo sistema de Hacienda para que los programas de facturación no permitan manipular facturas. Si haces tus facturas con un programa, te afecta. Te contamos qué es, desde cuándo es obligatorio y qué tienes que hacer, sin tecnicismos.",
     sections: [
@@ -323,6 +323,32 @@ export const GUIDES: Guide[] = [
           "Usar un programa que no cumpla puede suponer sanciones de hasta 50.000 € por ejercicio.",
         ],
       },
+      {
+        h: "Qué pasa con las facturas en Excel o Word",
+        p: [
+          "Es una de las dudas más habituales. Una hoja de cálculo o un procesador de textos usados como si fueran papel no son, en principio, un programa de facturación. Pero si usas plantillas que numeran, calculan y guardan tus facturas, la línea se vuelve fina.",
+          "La Agencia Tributaria responde a estos casos en sus preguntas frecuentes sobre sistemas de facturación. Si facturas con Excel o Word, revísalas o consulta con tu gestoría antes de la fecha obligatoria.",
+        ],
+      },
+      {
+        h: "Qué datos lleva un registro Verifactu",
+        list: [
+          "Tu NIF y el de tu cliente, el número, la fecha y el tipo de factura.",
+          "La base, el IVA y el total.",
+          "Una huella (hash) que se calcula con los datos de la factura y la huella del registro anterior, para que no se pueda cambiar ni borrar una factura sin que se note.",
+          "La fecha y hora en que se generó el registro.",
+        ],
+      },
+      {
+        h: "Paso a paso para estar preparado",
+        list: [
+          "1. Elige un programa de facturación que tenga declaración responsable de cumplir el reglamento (debe publicarla el fabricante).",
+          "2. Empieza una serie de numeración nueva en el programa, sin mezclarla con la que usabas antes.",
+          "3. Activa el modo VERI*FACTU: desde ese momento cada factura se envía sola a Hacienda.",
+          "4. Para corregir una factura, haz una rectificativa; no la edites ni la borres.",
+          "5. Guarda los PDF que envías a tus clientes como siempre: el QR les permite comprobarlos.",
+        ],
+      },
     ],
     cta: {
       text: "Masquedf está preparado para VERI*FACTU: registro con huella encadenada, QR tributario en la cabecera, envío a la AEAT y rectificativas en un clic.",
@@ -337,6 +363,22 @@ export const GUIDES: Guide[] = [
       {
         q: "¿Tengo que enviar algo yo a Hacienda?",
         a: "No manualmente. Es el programa de facturación el que genera y, en modo VERI*FACTU, envía los registros automáticamente.",
+      },
+      {
+        q: "¿Puedo seguir haciendo facturas en Excel?",
+        a: "Depende de cómo lo uses. Si la hoja de cálculo funciona como un programa de facturación (numera, calcula y guarda), podría considerarse un sistema informático de facturación. Revisa las preguntas frecuentes de la Agencia Tributaria o consulta con tu gestoría.",
+      },
+      {
+        q: "¿Tengo que cambiar las facturas que ya emití?",
+        a: "No. Verifactu se aplica a las facturas que emitas a partir de la fecha obligatoria o desde que lo actives voluntariamente.",
+      },
+      {
+        q: "¿Qué multa hay por no cumplir Verifactu?",
+        a: "La Ley General Tributaria prevé hasta 50.000 € por ejercicio para quien use un programa de facturación que no cumpla los requisitos, y multas mayores para quien los fabrica o vende.",
+      },
+      {
+        q: "¿Afecta a los autónomos en módulos?",
+        a: "Si emites facturas con un programa informático, sí. Lo que importa es cómo haces las facturas, no tu régimen de IRPF.",
       },
       {
         q: "¿Y si Hacienda vuelve a aplazarlo?",
