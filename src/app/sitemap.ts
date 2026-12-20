@@ -55,6 +55,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...REGIONS.map((r) => ({ url: `${base}${REGIONS_PATH}/${r.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.6 })),
     { url: `${base}/gestorias`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/calculadoras-para-tu-web`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${base}/calendario-fiscal-2027`, lastModified: new Date("2026-12-20T00:00:00Z"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/masquedf-en-1-minuto`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}${FEATURES_PATH}`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     ...FEATURE_PAGES.map((f) => ({ url: `${base}${FEATURES_PATH}/${f.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.8 })),

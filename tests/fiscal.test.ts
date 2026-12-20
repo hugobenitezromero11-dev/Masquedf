@@ -26,7 +26,7 @@ describe("cálculos fiscales", () => {
     expect(quarterOf("2026-12-16")).toEqual({ year: 2026, q: 4 });
     expect(previousQuarter({ year: 2027, q: 1 })).toEqual({ year: 2026, q: 4 });
     expect(filingDeadline({ year: 2026, q: 1 })).toBe("2026-04-20");
-    expect(filingDeadline({ year: 2026, q: 4 })).toBe("2027-01-30");
+    expect(filingDeadline({ year: 2026, q: 4 })).toBe("2027-02-01");
     expect(parseQuarter("2026-3")).toEqual({ year: 2026, q: 3 });
     expect(parseQuarter("2026-5")).toBeNull();
     expect(vatIncluded(12100, 21)).toBe(2100);
@@ -79,7 +79,7 @@ describe("hucha de impuestos", () => {
     // 130: (1000 − 100) × 20 % = 180 € − 150 € retenidos = 30 €
     expect(h.irpf_cents).toBe(3000);
     expect(h.total_cents).toBe(18900 + 3000);
-    expect(h.deadline).toBe("2027-01-30");
+    expect(h.deadline).toBe("2027-02-01");
     expect(h.por_cada_100).toBe(Math.round((21900 / 106000) * 100));
   });
 
@@ -176,5 +176,16 @@ describe("enlace de pago", () => {
     expect(brandSchema.parse({ pay_url: "paypal.me/ana" }).pay_url).toBe("https://paypal.me/ana");
     expect(brandSchema.safeParse({ pay_url: "http://inseguro.com/pagar" }).success).toBe(false);
     expect(brandSchema.safeParse({ pay_url: "javascript:alert(1)" }).success).toBe(false);
+  });
+});
+
+describe("filingDeadline con días hábiles", () => {
+  it("pasa al lunes si el plazo cae en fin de semana", async () => {
+    const { filingDeadline, nextWorkingDay } = await import("@/lib/tools/fiscal");
+    expect(filingDeadline({ year: 2026, q: 4 })).toBe("2027-02-01"); // 30/01/2027 es sábado
+    expect(filingDeadline({ year: 2027, q: 4 })).toBe("2028-01-31"); // 30/01/2028 es domingo
+    expect(filingDeadline({ year: 2027, q: 1 })).toBe("2027-04-20"); // martes
+    expect(filingDeadline({ year: 2026, q: 3 })).toBe("2026-10-20");
+    expect(nextWorkingDay("2027-02-28")).toBe("2027-03-01");
   });
 });

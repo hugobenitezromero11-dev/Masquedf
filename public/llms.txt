@@ -43,6 +43,7 @@ Funciona en el navegador (ordenador, tablet y móvil), sin instalar nada. Los pa
 ## Guías
 
 - [Guías para autónomos](https://masquedf.es/guias): Verifactu, gastos deducibles, modelo 303 paso a paso, alta de autónomo y más.
+- [Calendario fiscal del autónomo 2027](https://masquedf.es/calendario-fiscal-2027): todos los plazos de Hacienda de 2027 (el 303, 130 y 390 del 4T de 2026 hasta el 1 de febrero de 2027), con archivo para el calendario.
 - [Presentar el 303 fuera de plazo](https://masquedf.es/guias/presentar-303-fuera-de-plazo)
 - [Factura sin IVA: cuándo y qué poner](https://masquedf.es/guias/factura-sin-iva)
 - [Cuánto cobrar por hora siendo autónomo](https://masquedf.es/guias/precio-hora-autonomo)

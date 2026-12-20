@@ -9,8 +9,11 @@ export type EmailKind = "bienvenida" | "consejos" | "recordatorio" | "fin_prueba
 /** Emails que se mandan una sola vez a cada usuario (el de impuestos va aparte: taxCampaign). */
 export const EMAIL_KINDS: EmailKind[] = ["bienvenida", "consejos", "recordatorio", "fin_prueba", "cancelado"];
 
-/** Plazo del 303 y el 130 de cada trimestre (el del cuarto, en enero del año siguiente). */
-const TAX_DEADLINE: Record<1 | 2 | 3 | 4, string> = { 1: "20 de abril", 2: "20 de julio", 3: "20 de octubre", 4: "30 de enero" };
+import { filingDeadline } from "@/lib/tools/fiscal";
+
+const MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+/** «2027-02-01» → «1 de febrero». */
+const dayMonth = (iso: string) => `${Number(iso.slice(8, 10))} de ${MONTHS[Number(iso.slice(5, 7)) - 1]}`;
 
 /**
  * Campaña de recordatorio de impuestos que toca hoy, si hay alguna: del día 8 al 17
@@ -147,8 +150,9 @@ export function renderEmail(kind: EmailKind, o: { base: string; unsubscribe: str
     default: {
       const t = parseTaxKind(kind);
       if (!t) throw new Error(`Email desconocido: ${kind}`);
-      const deadline = TAX_DEADLINE[t.quarter];
-      const year = t.quarter === 4 ? t.year + 1 : t.year;
+      const iso = filingDeadline({ year: t.year, q: t.quarter });
+      const deadline = dayMonth(iso);
+      const year = Number(iso.slice(0, 4));
       subject = `Recordatorio: el ${deadline} acaba el plazo del ${t.quarter}T`;
       pre = `Modelos 303 y 130 del ${t.quarter}.º trimestre de ${t.year}.`;
       title = `Se acerca el plazo de tus impuestos 🗓️`;
@@ -159,7 +163,7 @@ export function renderEmail(kind: EmailKind, o: { base: string; unsubscribe: str
       ];
       btn = "Ver mi trimestre";
       url = `${base}/panel`;
-      note = "Si domicilias el pago, el plazo termina unos días antes. Si el último día cae en festivo o fin de semana, pasa al siguiente día hábil.";
+      note = "Si domicilias el pago, el plazo termina unos días antes.";
       break;
     }
   }

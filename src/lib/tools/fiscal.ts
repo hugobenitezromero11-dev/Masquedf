@@ -39,9 +39,18 @@ const inYearUpTo = (date: string, qt: Quarter) => {
   return x.year === qt.year && x.q <= qt.q;
 };
 
-/** Plazo de presentación de los modelos trimestrales. */
+/** Si el último día cae en sábado o domingo, el plazo pasa al lunes (siguiente día hábil). */
+export function nextWorkingDay(iso: string): string {
+  const d = new Date(`${iso}T12:00:00Z`);
+  const wd = d.getUTCDay();
+  if (wd === 6) d.setUTCDate(d.getUTCDate() + 2);
+  else if (wd === 0) d.setUTCDate(d.getUTCDate() + 1);
+  return d.toISOString().slice(0, 10);
+}
+
+/** Plazo de presentación de los modelos trimestrales (303 y 130): el 20 o, el del 4T, el 30 de enero; si es fin de semana, el lunes. */
 export function filingDeadline({ year, q }: Quarter): string {
-  return q === 4 ? `${year + 1}-01-30` : `${year}-${String(q * 3 + 1).padStart(2, "0")}-20`;
+  return nextWorkingDay(q === 4 ? `${year + 1}-01-30` : `${year}-${String(q * 3 + 1).padStart(2, "0")}-20`);
 }
 
 /** IVA que va incluido en un importe con IVA: 121 € al 21 % → 21 €. */

@@ -30,7 +30,7 @@ describe("emails automáticos", () => {
     expect(taxCampaign(new Date("2027-04-19T09:00:00Z"))).toBeNull();
     expect(taxCampaign(new Date("2027-05-10T09:00:00Z"))).toBeNull();
     const e = renderEmail("impuestos_2027_4", { base, unsubscribe });
-    expect(e.subject).toContain("30 de enero");
+    expect(e.subject).toContain("31 de enero"); // 30/01/2028 es domingo
     expect(e.html).toContain("2028");
     expect(e.html).toContain("390");
     expect(e.text).toContain(unsubscribe);

@@ -29,7 +29,17 @@ export default function GuidesPage() {
       <p className="mt-3 max-w-2xl text-lg text-slate-600">
         Impuestos, facturas y trámites explicados sin tecnicismos. Con calculadoras gratis para pasar de la teoría a los números.
       </p>
-      <ul className="mt-10 grid gap-4 sm:grid-cols-2">
+      <Link
+        href="/calendario-fiscal-2027"
+        className="mt-8 flex items-center gap-4 rounded-3xl bg-gradient-to-r from-brand-600 to-fuchsia-600 p-5 text-white shadow-lg shadow-fuchsia-500/25 transition-transform hover:-translate-y-0.5"
+      >
+        <span aria-hidden="true" className="text-4xl">📅</span>
+        <span>
+          <span className="block font-display text-lg font-bold">Calendario fiscal del autónomo 2027 →</span>
+          <span className="block text-sm text-white/85">Todos los plazos del año. El 303 del 4T de 2026 termina el 1 de febrero.</span>
+        </span>
+      </Link>
+      <ul className="mt-6 grid gap-4 sm:grid-cols-2">
         {GUIDES.map((g) => (
           <li key={g.slug}>
             <Link href={`${GUIDES_PATH}/${g.slug}`} className="group flex h-full gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">

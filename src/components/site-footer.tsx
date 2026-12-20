@@ -19,6 +19,7 @@ const COLS: { title: string; links: [string, string][] }[] = [
     links: [
       ["/herramientas-gratis", "Herramientas gratis"],
       ["/guias", "Guías para autónomos"],
+      ["/calendario-fiscal-2027", "Calendario fiscal 2027"],
       ["/cuota-autonomos", "Cuota de autónomos 2027"],
       ["/sueldo-neto-autonomo", "Sueldo neto de autónomo"],
       ["/iva", "IVA por profesión"],

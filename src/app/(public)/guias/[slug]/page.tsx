@@ -6,6 +6,21 @@ import { formatPlanPrice, getPlanPrice } from "@/lib/billing/price";
 import { appUrl, signupsOpen } from "@/lib/env";
 import { GUIDES, GUIDES_PATH, guide } from "@/lib/guides";
 import { FEATURES_PATH, GUIDE_FEATURE, featurePage } from "@/lib/features";
+
+/** Guías de modelos con plazos: enlazan al calendario fiscal. */
+const CALENDAR_GUIDES = new Set([
+  "modelo-303-paso-a-paso",
+  "modelo-130-paso-a-paso",
+  "modelo-390-resumen-anual-iva",
+  "modelo-111-paso-a-paso",
+  "modelo-115-alquiler-local",
+  "modelo-347-operaciones-terceros",
+  "modelo-349-operaciones-intracomunitarias",
+  "presentar-303-fuera-de-plazo",
+  "renta-autonomos",
+  "que-enviar-a-la-gestoria",
+  "igic-autonomos-canarias",
+]);
 import { JsonLd } from "@/components/free-tools/json-ld";
 import { ShareButtons } from "@/components/free-tools/share-buttons";
 import { Upsell } from "@/components/free-tools/upsell";
@@ -84,6 +99,14 @@ export default async function GuidePage({ params }: PageProps<"/guias/[slug]">) 
             Actualizada el {dateFmt.format(new Date(`${g.updated}T00:00:00Z`))} · {g.minutes} min de lectura
           </p>
           <p className="mt-5 text-lg leading-relaxed text-slate-700">{g.intro}</p>
+          {CALENDAR_GUIDES.has(g.slug) && (
+            <Link href="/calendario-fiscal-2027" className="mt-5 flex items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-amber-900 hover:bg-amber-100">
+              <span aria-hidden="true" className="text-2xl">📅</span>
+              <span className="text-sm">
+                <strong>Plazos de 2027:</strong> el 4T de 2026 se presenta hasta el lunes 1 de febrero. Ver el calendario fiscal completo →
+              </span>
+            </Link>
+          )}
         </header>
 
         <div className="mt-8 space-y-9 text-slate-700">

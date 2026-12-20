@@ -73,7 +73,7 @@ export const GUIDES: Guide[] = [
       label: "Calcular mi recargo",
     },
     faqs: [
-      { q: "¿Cuál es el plazo del modelo 303?", a: "Del 1 al 20 de abril, julio y octubre para el 1T, 2T y 3T, y del 1 al 30 de enero para el 4T. Si el último día es festivo o fin de semana, pasa al siguiente día hábil." },
+      { q: "¿Cuál es el plazo del modelo 303?", a: "Del 1 al 20 de abril, julio y octubre para el 1T, 2T y 3T, y del 1 al 30 de enero para el 4T. Si el último día es festivo o fin de semana, pasa al siguiente día hábil: en 2027, el 1 de febrero." },
       { q: "¿Puedo domiciliar el pago fuera de plazo?", a: "No: la domiciliación solo vale dentro del plazo (y no los últimos días). Fuera de plazo pagas con NRC de tu banco o con cargo en cuenta al presentar." },
       { q: "¿Me van a sancionar por presentarlo un día tarde?", a: "No, si lo presentas tú antes de que te lo reclamen. Solo hay un recargo del 1 % (0,75 % con la reducción)." },
     ],
@@ -426,7 +426,7 @@ export const GUIDES: Guide[] = [
     description:
       "Guía sencilla para presentar el modelo 303 del IVA: qué necesitas, cómo se calcula, cada paso en la sede de Hacienda y los errores más comunes.",
     emoji: "🧮",
-    updated: "2026-12-16",
+    updated: "2026-12-20",
     minutes: 6,
     intro:
       "El 303 es la declaración trimestral del IVA. Asusta la primera vez, pero en el fondo es una resta: el IVA que has cobrado menos el IVA que has pagado. Así se presenta paso a paso.",
@@ -477,7 +477,7 @@ export const GUIDES: Guide[] = [
     faqs: [
       {
         q: "¿Cuándo se presenta el modelo 303?",
-        a: "Del 1 al 20 de abril, julio y octubre, y del 1 al 30 de enero para el cuarto trimestre. Si domicilias el pago, el plazo termina 5 días antes.",
+        a: "Del 1 al 20 de abril, julio y octubre, y del 1 al 30 de enero para el cuarto trimestre (en 2027, hasta el 1 de febrero, porque el 30 es sábado). Si domicilias el pago, el plazo termina 5 días antes.",
       },
       {
         q: "¿Puedo presentarlo yo sin gestoría?",
@@ -492,7 +492,7 @@ export const GUIDES: Guide[] = [
     description:
       "Los pasos para hacerte autónomo en 2027: alta en Hacienda con el modelo 036, alta en la Seguridad Social, tarifa plana de 80 € y qué obligaciones tendrás después.",
     emoji: "🚀",
-    updated: "2026-12-16",
+    updated: "2026-12-20",
     minutes: 6,
     intro:
       "Hacerte autónomo se puede hacer en una mañana y desde casa. Estos son los pasos, en orden, y lo que tendrás que hacer después para estar al día.",
@@ -790,7 +790,7 @@ export const GUIDES: Guide[] = [
     description:
       "El IVA de Canarias explicado: tipo general del 7 %, cómo poner el IGIC en tus facturas, el modelo 420 y el régimen del pequeño empresario, que deja sin IGIC a quien factura hasta 50.000 € al año.",
     emoji: "🏝️",
-    updated: "2026-12-16",
+    updated: "2026-12-20",
     minutes: 7,
     intro:
       "Si eres autónomo en Canarias, en tus facturas no pones IVA, sino IGIC: el Impuesto General Indirecto Canario. Funciona de forma parecida, pero con tipos más bajos, otro modelo y otra administración. Te explicamos lo que cambia y lo que no.",
@@ -835,7 +835,7 @@ export const GUIDES: Guide[] = [
           "1.er trimestre: del 1 al 20 de abril.",
           "2.º trimestre: del 1 al 20 de julio.",
           "3.er trimestre: del 1 al 20 de octubre.",
-          "4.º trimestre: del 1 al 30 de enero.",
+          "4.º trimestre: del 1 al 30 de enero (si cae en fin de semana, el siguiente día hábil).",
         ],
       },
       {
@@ -1119,7 +1119,7 @@ export const GUIDES: Guide[] = [
     description:
       "Qué es el modelo 130, quién tiene que presentarlo y quién no, cómo se calcula el 20 % con un ejemplo, la deducción de hasta 100 € y los plazos de cada trimestre.",
     emoji: "🧮",
-    updated: "2026-12-18",
+    updated: "2026-12-20",
     minutes: 6,
     intro:
       "El modelo 130 es el adelanto trimestral de tu Renta. En vez de pagarlo todo en junio, vas ingresando cada trimestre el 20 % de lo que ganas. Te explicamos quién lo presenta, cómo se calcula y cuándo, con un ejemplo.",
@@ -1160,7 +1160,7 @@ export const GUIDES: Guide[] = [
           "Primer trimestre: del 1 al 20 de abril.",
           "Segundo trimestre: del 1 al 20 de julio.",
           "Tercer trimestre: del 1 al 20 de octubre.",
-          "Cuarto trimestre: del 1 al 30 de enero del año siguiente.",
+          "Cuarto trimestre: del 1 al 30 de enero del año siguiente. En 2027, hasta el lunes 1 de febrero, porque el 30 cae en sábado.",
         ],
         p: ["Si domicilias el pago, el plazo termina unos días antes. Si el último día cae en festivo o fin de semana, se pasa al siguiente día hábil."],
       },
@@ -1329,7 +1329,7 @@ export const GUIDES: Guide[] = [
     description:
       "El modelo 390 es el resumen anual de tus modelos 303. Qué incluye, quién está exonerado, cómo cuadrarlo y el plazo de presentación en enero.",
     emoji: "📚",
-    updated: "2026-12-18",
+    updated: "2026-12-20",
     minutes: 4,
     intro:
       "El 390 no es un pago: es la declaración informativa que resume todo el IVA del año que ya has declarado en tus cuatro modelos 303. Se presenta en enero.",
@@ -1350,7 +1350,7 @@ export const GUIDES: Guide[] = [
       },
       {
         h: "Plazo",
-        list: ["Del 1 al 30 de enero del año siguiente, a la vez que el 303 del cuarto trimestre."],
+        list: ["Del 1 al 30 de enero del año siguiente, a la vez que el 303 del cuarto trimestre.", "El 390 de 2026 se presenta hasta el lunes 1 de febrero de 2027, porque el 30 de enero cae en sábado."],
       },
       {
         h: "Cómo hacerlo sin errores",
@@ -1438,7 +1438,7 @@ export const GUIDES: Guide[] = [
     description:
       "Si vendes o prestas servicios a empresas de otros países de la UE sin IVA, tienes que estar en el ROI y presentar el modelo 349. Qué incluye, claves y plazos.",
     emoji: "🇪🇺",
-    updated: "2026-12-18",
+    updated: "2026-12-20",
     minutes: 5,
     intro:
       "Cuando facturas a una empresa de otro país de la UE con NIF-IVA válido, normalmente no le cobras IVA (inversión del sujeto pasivo). A cambio, informas de esas operaciones a Hacienda en el modelo 349.",
@@ -1461,7 +1461,7 @@ export const GUIDES: Guide[] = [
       {
         h: "Plazos",
         list: [
-          "Se presenta del 1 al 20 del mes siguiente al periodo; el de diciembre o del cuarto trimestre, hasta el 30 de enero.",
+          "Se presenta del 1 al 20 del mes siguiente al periodo; el de diciembre o del cuarto trimestre, hasta el 30 de enero (en 2027, hasta el 1 de febrero, porque el 30 es sábado).",
           "Es trimestral si tus entregas de bienes y prestaciones de servicios intracomunitarias no superan 50.000 € en el trimestre ni en ninguno de los cuatro anteriores. Si no, es mensual.",
           "Solo lo presentas en los periodos en que hayas tenido operaciones intracomunitarias.",
         ],
@@ -1501,7 +1501,7 @@ export const GUIDES: Guide[] = [
     description:
       "La lista de lo que tu gestoría necesita cada trimestre para presentar el IVA y el IRPF: facturas emitidas, gastos, extractos y casos especiales, y cómo mandarlo ordenado.",
     emoji: "📦",
-    updated: "2026-12-18",
+    updated: "2026-12-20",
     minutes: 5,
     intro:
       "Cada trimestre tu gestoría tiene que presentar tus impuestos y para eso necesita tus papeles a tiempo y ordenados. Esta es la lista de lo que suelen pedir, para que no te falte nada ni tengas que reenviar correos.",
@@ -1529,7 +1529,7 @@ export const GUIDES: Guide[] = [
       {
         h: "Cuándo enviarlo",
         p: [
-          "Los plazos de los modelos 303 y 130 terminan el día 20 de abril, julio y octubre, y el 30 de enero. Para que tu gestoría tenga margen, intenta mandarlo todo en los primeros 10 días del mes.",
+          "Los plazos de los modelos 303 y 130 terminan el día 20 de abril, julio y octubre, y el 30 de enero (en 2027, el 1 de febrero). Para que tu gestoría tenga margen, intenta mandarlo todo en los primeros 10 días del mes.",
         ],
       },
       {
