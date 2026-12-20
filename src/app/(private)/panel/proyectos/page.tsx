@@ -144,7 +144,7 @@ export default async function ProjectsPage({ searchParams }: PageProps<"/panel/p
 
                       {s.unbilled.length > 0 && (
                         <ButtonLink href={`/panel/facturas/nueva?proyecto=${p.id}`} className="mt-4 w-full sm:w-auto">
-                          Facturar <CountUp value={s.unbilledMinutes} format="hours" /> · {formatCents(s.unbilledCents)}
+                          Facturar {formatMinutes(s.unbilledMinutes)} · {formatCents(s.unbilledCents)}
                         </ButtonLink>
                       )}
                       {s.unbilled.length > 0 && p.hourly_rate_cents === 0 && (
