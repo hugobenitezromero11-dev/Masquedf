@@ -1,6 +1,6 @@
 "use client";
 
-import { Component, type ReactNode } from "react";
+import { Component, useEffect, type ReactNode } from "react";
 import { reportClientError } from "@/components/client-error-reporter";
 
 /**
@@ -31,4 +31,12 @@ export class ToolBoundary extends Component<{ children: ReactNode }, { failed: b
       </div>
     );
   }
+}
+
+/** Marca que React ya ha arrancado en la página (lo lee el diagnóstico de carga). */
+export function HydratedMark() {
+  useEffect(() => {
+    (window as unknown as { __mqh?: boolean }).__mqh = true;
+  }, []);
+  return null;
 }
