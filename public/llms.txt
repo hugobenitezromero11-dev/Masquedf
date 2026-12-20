@@ -25,7 +25,7 @@ Funciona en el navegador (ordenador, tablet y móvil), sin instalar nada. Los pa
 ## Herramientas gratis (sin registro)
 
 - [Generador de facturas gratis](https://masquedf.es/herramientas-gratis/generador-facturas)
-- [Modelos de factura por profesión](https://masquedf.es/modelo-factura): 34 profesiones (diseñadores, peluqueros, entrenadores personales, reformas, psicólogos, fontaneros, abogados…) con su IVA y retención.
+- [Modelos de factura por profesión](https://masquedf.es/modelo-factura): 47 profesiones (diseñadores, peluqueros, médicos, veterinarios, transportistas, reformas, psicólogos, fontaneros, abogados…) con su IVA y retención.
 - [Calculadora de intereses de demora](https://masquedf.es/herramientas-gratis/calculadora-intereses-demora): cuánto reclamar por una factura pagada tarde (Ley 3/2004: BCE + 8 puntos, 10,40 % en el 2.º semestre de 2026, y 40 € de costes de cobro).
 - [Calculadora del recargo por presentar fuera de plazo](https://masquedf.es/herramientas-gratis/calculadora-recargo-fuera-de-plazo): recargo del art. 27 LGT (1 % + 1 % por mes completo, 15 % tras 12 meses) y reducción del 25 %.
 - [Calculadora del modelo 303](https://masquedf.es/herramientas-gratis/calculadora-modelo-303)
