@@ -10,6 +10,7 @@ import { JsonLd } from "@/components/free-tools/json-ld";
 import { ShareButtons } from "@/components/free-tools/share-buttons";
 import { ToolWidget } from "@/components/free-tools/tool-widget";
 import { Upsell } from "@/components/free-tools/upsell";
+import { UsageNudge } from "@/components/free-tools/usage-nudge";
 
 export function generateStaticParams() {
   return FREE_TOOLS.map((t) => ({ slug: t.slug }));
@@ -95,7 +96,13 @@ export default async function FreeToolPage({ params }: PageProps<"/herramientas-
       </header>
 
       <section aria-label={tool.name} className="mt-8">
-        <ToolWidget slug={tool.slug} />
+        {tool.slug === "generador-facturas" ? (
+          <ToolWidget slug={tool.slug} />
+        ) : (
+          <UsageNudge slug={tool.slug} name={tool.name} open={signupsOpen()}>
+            <ToolWidget slug={tool.slug} />
+          </UsageNudge>
+        )}
       </section>
 
       {tool.slug === "generador-facturas" && (
