@@ -9,6 +9,7 @@ import { GUIDES_PATH } from "@/lib/guides";
 import { IVA_PATH } from "@/lib/iva-pages";
 import { REGIONS, REGIONS_PATH, region, regionFacts } from "@/lib/regions";
 import { SUELDO_PATH } from "@/lib/sueldo-pages";
+import { CITY_PROFESSIONS, cityPagePath, citiesIn } from "@/lib/cities";
 import { Upsell } from "@/components/free-tools/upsell";
 
 export function generateStaticParams() {
@@ -38,6 +39,7 @@ export default async function RegionPage({ params }: PageProps<"/autonomos/[comu
   ];
   if (r.tax === "IGIC") links.unshift([`${GUIDES_PATH}/igic-autonomos-canarias`, "Guía del IGIC para autónomos en Canarias"]);
   const showUpsell = r.foral !== "pv";
+  const cities = citiesIn(r.slug);
 
   return (
     <div className="mx-auto max-w-3xl px-4 pb-20 pt-8">
@@ -85,6 +87,21 @@ export default async function RegionPage({ params }: PageProps<"/autonomos/[comu
           ))}
         </ul>
       </section>
+
+      {cities.map((c) => (
+        <section key={c.slug} className="mt-10">
+          <h2 className="font-display text-2xl font-bold text-slate-900">Modelos de factura en {c.name}</h2>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {CITY_PROFESSIONS.map((p) => (
+              <li key={p.slug}>
+                <Link href={cityPagePath(p.slug, c.slug)} className="inline-flex rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:border-brand-300 hover:text-brand-800">
+                  {p.emoji} {p.plural}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
 
       <p className="mt-8 text-xs text-slate-500">Información general. Ante un caso concreto, consulta con tu gestoría o con la administración tributaria de tu comunidad.</p>
 

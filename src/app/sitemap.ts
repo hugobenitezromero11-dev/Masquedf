@@ -8,6 +8,7 @@ import { CUOTA_AMOUNTS, CUOTA_PATH, cuotaSlug } from "@/lib/cuota-pages";
 import { SUELDO_AMOUNTS, SUELDO_PATH, sueldoSlug } from "@/lib/sueldo-pages";
 import { IVA_PATH } from "@/lib/iva-pages";
 import { REGIONS, REGIONS_PATH } from "@/lib/regions";
+import { CITIES, CITY_PROFESSIONS, cityPagePath } from "@/lib/cities";
 import { FEATURES_PATH, FEATURE_PAGES } from "@/lib/features";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -51,6 +52,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...SUELDO_AMOUNTS.map((n) => ({ url: `${base}${SUELDO_PATH}/${sueldoSlug(n)}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 })),
     { url: `${base}${IVA_PATH}`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     ...PROFESSIONS.map((p) => ({ url: `${base}${IVA_PATH}/${p.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 })),
+    ...CITY_PROFESSIONS.flatMap((p) => CITIES.map((c) => ({ url: `${base}${cityPagePath(p.slug, c.slug)}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.5 }))),
     { url: `${base}${REGIONS_PATH}`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     ...REGIONS.map((r) => ({ url: `${base}${REGIONS_PATH}/${r.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.6 })),
     { url: `${base}/gestorias`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },

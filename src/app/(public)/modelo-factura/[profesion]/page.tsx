@@ -5,6 +5,7 @@ import { BRAND } from "@/lib/brand";
 import { formatPlanPrice, getPlanPrice } from "@/lib/billing/price";
 import { appUrl, signupsOpen } from "@/lib/env";
 import { PROFESSIONS, PROFESSIONS_PATH, profession } from "@/lib/invoice-professions";
+import { CITIES, cityPagePath, hasCityPages } from "@/lib/cities";
 import { InvoiceGenerator } from "@/components/free-tools/invoice-generator";
 import { JsonLd } from "@/components/free-tools/json-ld";
 import { ShareButtons } from "@/components/free-tools/share-buttons";
@@ -133,6 +134,20 @@ export default async function ProfessionPage({ params }: PageProps<"/modelo-fact
               ))}
             </div>
           </section>
+          {hasCityPages(p.slug) && (
+            <section>
+              <h2 className="font-display text-2xl font-bold text-slate-900">Factura para {p.plural} en tu ciudad</h2>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {CITIES.map((c) => (
+                  <li key={c.slug}>
+                    <Link href={cityPagePath(p.slug, c.slug)} className="inline-flex rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:border-brand-300 hover:text-brand-800">
+                      📍 {c.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           <p className="text-sm text-slate-600">
             Te puede interesar:{" "}
             <Link href="/guias/retencion-irpf-facturas" className="font-semibold text-brand-700 underline">retención de IRPF, ¿15 % o 7 %?</Link>
