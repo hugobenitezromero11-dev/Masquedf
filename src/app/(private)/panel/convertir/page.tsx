@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { requireSubscriber } from "@/lib/auth/guards";
-import { Converter } from "@/components/converter/converter";
+import { Converter } from "@/components/lazy-heavy";
 import { ToolHeader } from "@/components/panel/tool-header";
 
 export const metadata: Metadata = { title: "Conversor de archivos" };

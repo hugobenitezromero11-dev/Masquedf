@@ -2,8 +2,7 @@
 
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { useState } from "react";
-import { AudioTool } from "./audio-tool";
-import { ImageTool } from "./image-tool";
+import { AudioTool, ImageTool } from "@/components/lazy-heavy";
 import { PasswordTool } from "./password-tool";
 import { QrTool } from "./qr-tool";
 import { SplitTool } from "./split-tool";

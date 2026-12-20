@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { requireSubscriber } from "@/lib/auth/guards";
 import { ToolHeader } from "@/components/panel/tool-header";
-import { VoiceStudio } from "@/components/voice/voice-studio";
+import { VoiceStudio } from "@/components/lazy-heavy";
 
 export const metadata: Metadata = { title: "Voz a texto" };
 

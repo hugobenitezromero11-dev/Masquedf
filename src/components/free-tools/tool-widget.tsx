@@ -19,8 +19,7 @@ import {
   VatCalc,
 } from "@/components/calculators/calculators";
 import { InvoiceGenerator } from "./invoice-generator";
-import { AudioTool } from "@/components/utilities/audio-tool";
-import { ImageTool } from "@/components/utilities/image-tool";
+import { AudioTool, ImageTool } from "@/components/lazy-heavy";
 import { PasswordTool } from "@/components/utilities/password-tool";
 import { QrTool } from "@/components/utilities/qr-tool";
 import { SplitTool } from "@/components/utilities/split-tool";
