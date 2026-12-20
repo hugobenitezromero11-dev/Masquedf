@@ -5,7 +5,8 @@ import { BRAND } from "@/lib/brand";
 import { formatPlanPrice, getPlanPrice } from "@/lib/billing/price";
 import { TRIAL_DAYS } from "@/lib/billing/trial";
 import { appUrl, signupsOpen } from "@/lib/env";
-import { FEATURES_PATH, FEATURE_PAGES, featurePage } from "@/lib/features";
+import { FEATURES_PATH, FEATURE_PAGES, GESTION_VIDEO, featurePage, videoObject } from "@/lib/features";
+import { NovedadesVideo } from "@/components/landing/novedades-video";
 import { JsonLd } from "@/components/free-tools/json-ld";
 import { Upsell } from "@/components/free-tools/upsell";
 import { Float3D, Rise3D, Tilt3D } from "@/components/motion/three-d";
@@ -37,6 +38,7 @@ export default async function FeaturePageView({ params }: PageProps<"/funciones/
   const base = appUrl();
   const url = `${base}${FEATURES_PATH}/${f.slug}`;
   const others = FEATURE_PAGES.filter((o) => o.slug !== f.slug);
+  const withVideo = GESTION_VIDEO.slugs.includes(f.slug);
 
   return (
     <div className="mx-auto max-w-6xl px-4 pb-24 pt-8 sm:pt-12">
@@ -63,6 +65,7 @@ export default async function FeaturePageView({ params }: PageProps<"/funciones/
               "@type": "FAQPage",
               mainEntity: f.faqs.map((q) => ({ "@type": "Question", name: q.q, acceptedAnswer: { "@type": "Answer", text: q.a } })),
             },
+            ...(withVideo ? [videoObject(GESTION_VIDEO, base)] : []),
             {
               "@type": "BreadcrumbList",
               itemListElement: [
@@ -158,6 +161,19 @@ export default async function FeaturePageView({ params }: PageProps<"/funciones/
           </Tilt3D>
         )}
       </section>
+
+      {withVideo && (
+        <section aria-labelledby="video" className="mt-20 grid items-center gap-8 rounded-3xl border border-slate-200 bg-gradient-to-br from-brand-50 via-white to-fuchsia-50 p-6 sm:grid-cols-[1fr_auto] sm:p-10">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-fuchsia-600">En vídeo · {GESTION_VIDEO.seconds} segundos</p>
+            <h2 id="video" className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900">Míralo en acción</h2>
+            <p className="mt-3 max-w-md text-slate-600">
+              Las cuatro funciones nuevas (proyectos y horas, clientes, stock y equipo) con capturas reales de la app.
+            </p>
+          </div>
+          <NovedadesVideo video={GESTION_VIDEO} className="sm:w-[260px]" />
+        </section>
+      )}
 
       <section aria-labelledby="faq" className="mt-20 max-w-3xl">
         <h2 id="faq" className="font-display text-3xl font-bold tracking-tight text-slate-900">Preguntas frecuentes</h2>

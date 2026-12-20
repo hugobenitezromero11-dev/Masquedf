@@ -9,7 +9,7 @@ import { envioDisponible } from "@/lib/verifactu/sender";
 import { Upsell } from "@/components/free-tools/upsell";
 import { JsonLd } from "@/components/free-tools/json-ld";
 import { NovedadesVideo } from "@/components/landing/novedades-video";
-import { FEATURES_PATH, NOVEDADES_VIDEO } from "@/lib/features";
+import { FEATURES_PATH, GESTION_VIDEO, NOVEDADES_VIDEO, videoObject } from "@/lib/features";
 
 export const metadata: Metadata = {
   title: "Novedades: facturas recurrentes, enlace de pago y hucha de impuestos",
@@ -29,17 +29,25 @@ export default async function NovedadesPage() {
       <JsonLd
         data={{
           "@context": "https://schema.org",
-          "@type": "VideoObject",
-          name: `Novedades en ${BRAND.name}`,
-          description: "Facturas recurrentes, enlace de pago, hucha de impuestos y revisión gratuita de la factura de luz y gas, en un minuto.",
-          thumbnailUrl: `${appUrl()}${NOVEDADES_VIDEO.poster}`,
-          contentUrl: `${appUrl()}${NOVEDADES_VIDEO.src}`,
-          uploadDate: NOVEDADES_VIDEO.uploadDate,
-          duration: `PT${NOVEDADES_VIDEO.seconds}S`,
-          inLanguage: "es-ES",
+          "@graph": [videoObject(GESTION_VIDEO, appUrl()), videoObject(NOVEDADES_VIDEO, appUrl())],
         }}
       />
-      <section aria-labelledby="video-novedades" className="mt-10 grid items-center gap-8 rounded-3xl border border-slate-200 bg-gradient-to-br from-brand-50 via-white to-fuchsia-50 p-6 sm:grid-cols-[1fr_auto] sm:p-8">
+      <section aria-labelledby="video-gestion" className="mt-10 grid items-center gap-8 rounded-3xl border border-slate-200 bg-gradient-to-br from-indigo-50 via-white to-sky-50 p-6 sm:grid-cols-[1fr_auto] sm:p-8">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-fuchsia-600">Lo más nuevo · en vídeo</p>
+          <h2 id="video-gestion" className="mt-2 font-display text-2xl font-bold text-slate-900 sm:text-3xl">Proyectos, clientes, stock y equipo</h2>
+          <ul className="mt-4 space-y-2 text-slate-700">
+            <li>⏱️ <Link href={`${FEATURES_PATH}/proyectos-y-horas`} className="font-semibold hover:underline">Proyectos y horas</Link>: factúralas en un clic</li>
+            <li>🤝 <Link href={`${FEATURES_PATH}/crm-clientes`} className="font-semibold hover:underline">CRM</Link>: del primer contacto al «sí»</li>
+            <li>📦 <Link href={`${FEATURES_PATH}/inventario`} className="font-semibold hover:underline">Inventario</Link> que se descuenta solo al facturar</li>
+            <li>👥 <Link href={`${FEATURES_PATH}/equipo-y-permisos`} className="font-semibold hover:underline">Equipo y permisos</Link> para tu gestoría y tu equipo</li>
+          </ul>
+          <Link href={FEATURES_PATH} className="mt-5 inline-block text-sm font-semibold text-brand-700 hover:underline">Ver todas las funciones →</Link>
+        </div>
+        <NovedadesVideo video={GESTION_VIDEO} className="sm:w-[260px]" />
+      </section>
+
+      <section aria-labelledby="video-novedades" className="mt-6 grid items-center gap-8 rounded-3xl border border-slate-200 bg-gradient-to-br from-brand-50 via-white to-fuchsia-50 p-6 sm:grid-cols-[1fr_auto] sm:p-8">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-fuchsia-600">Nuevo · en vídeo</p>
           <h2 id="video-novedades" className="mt-2 font-display text-2xl font-bold text-slate-900 sm:text-3xl">4 novedades en 1 minuto</h2>

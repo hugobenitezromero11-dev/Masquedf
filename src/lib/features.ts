@@ -307,7 +307,37 @@ export const NOVEDADES_VIDEO = {
   posterWeb: "/video/masquedf-novedades-poster.webp",
   seconds: 61,
   uploadDate: "2026-12-18",
+  label: "Vídeo: las novedades de Masquedf en un minuto",
+  name: "Novedades en Masquedf",
+  description: "Facturas recurrentes, enlace de pago, hucha de impuestos y revisión gratuita de la factura de luz y gas, en un minuto.",
 };
+
+/** Vídeo de proyectos y horas, CRM, inventario y equipo (/novedades, /funciones y sus páginas). */
+export const GESTION_VIDEO = {
+  src: "/video/masquedf-gestion.mp4",
+  poster: "/video/masquedf-gestion-poster.jpg",
+  posterWeb: "/video/masquedf-gestion-poster.webp",
+  seconds: 39,
+  uploadDate: "2026-12-20",
+  label: "Vídeo: proyectos y horas, CRM, inventario y equipo en Masquedf",
+  name: "Proyectos, clientes, stock y equipo en Masquedf",
+  description: "Apunta horas y factúralas en un clic, sigue a cada cliente hasta que te contrata, descuenta el stock al facturar y da acceso a tu gestoría y a tu equipo.",
+  slugs: ["proyectos-y-horas", "crm-clientes", "inventario", "equipo-y-permisos"],
+};
+
+export type PromoVideo = typeof NOVEDADES_VIDEO;
+
+/** Datos estructurados (schema.org) de un vídeo. */
+export const videoObject = (v: PromoVideo, base: string) => ({
+  "@type": "VideoObject",
+  name: v.name,
+  description: v.description,
+  thumbnailUrl: `${base}${v.poster}`,
+  contentUrl: `${base}${v.src}`,
+  uploadDate: v.uploadDate,
+  duration: `PT${v.seconds}S`,
+  inLanguage: "es-ES",
+});
 
 /** Funciones que ya tenía Masquedf, con la página donde se explican. */
 export const CORE_FEATURES: { emoji: string; name: string; text: string; href: string }[] = [

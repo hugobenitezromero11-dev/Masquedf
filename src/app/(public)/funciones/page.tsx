@@ -4,7 +4,7 @@ import { BRAND } from "@/lib/brand";
 import { formatPlanPrice, getPlanPrice } from "@/lib/billing/price";
 import { TRIAL_DAYS } from "@/lib/billing/trial";
 import { appUrl, signupsOpen } from "@/lib/env";
-import { CORE_FEATURES, FEATURES_PATH, FEATURE_PAGES, NOVEDADES_VIDEO } from "@/lib/features";
+import { CORE_FEATURES, FEATURES_PATH, FEATURE_PAGES, GESTION_VIDEO, NOVEDADES_VIDEO, videoObject } from "@/lib/features";
 import { JsonLd } from "@/components/free-tools/json-ld";
 import { Upsell } from "@/components/free-tools/upsell";
 import { NovedadesVideo } from "@/components/landing/novedades-video";
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: "Funciones para autónomos: facturas recurrentes, enlace de pago y más",
   description: `Todo lo que hace ${BRAND.name}: facturas recurrentes, enlace de pago, hucha de impuestos, VERI*FACTU, presupuestos, gastos con una foto, gestoría y asistente con IA. Pruébalo gratis ${TRIAL_DAYS} días.`,
   alternates: { canonical: FEATURES_PATH },
-  openGraph: { images: [{ url: NOVEDADES_VIDEO.poster, width: 720, height: 1280 }] },
+  openGraph: { images: [{ url: GESTION_VIDEO.poster, width: 720, height: 1280 }] },
 };
 
 export default async function FuncionesPage() {
@@ -31,16 +31,8 @@ export default async function FuncionesPage() {
               name: `Funciones de ${BRAND.name}`,
               itemListElement: FEATURE_PAGES.map((f, i) => ({ "@type": "ListItem", position: i + 1, name: f.name, url: `${base}${FEATURES_PATH}/${f.slug}` })),
             },
-            {
-              "@type": "VideoObject",
-              name: `Novedades en ${BRAND.name}`,
-              description: "Facturas recurrentes, enlace de pago, hucha de impuestos y revisión gratuita de la factura de luz y gas, en un minuto.",
-              thumbnailUrl: `${base}${NOVEDADES_VIDEO.poster}`,
-              contentUrl: `${base}${NOVEDADES_VIDEO.src}`,
-              uploadDate: NOVEDADES_VIDEO.uploadDate,
-              duration: `PT${NOVEDADES_VIDEO.seconds}S`,
-              inLanguage: "es-ES",
-            },
+            videoObject(GESTION_VIDEO, base),
+            videoObject(NOVEDADES_VIDEO, base),
           ],
         }}
       />
@@ -83,7 +75,7 @@ export default async function FuncionesPage() {
             </li>
           </ul>
         </div>
-        <NovedadesVideo />
+        <NovedadesVideo video={GESTION_VIDEO} />
       </div>
 
       <section aria-labelledby="incluido" className="mt-20">
