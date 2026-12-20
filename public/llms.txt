@@ -51,6 +51,8 @@ Funciona en el navegador (ordenador, tablet y móvil), sin instalar nada. Los pa
 ## Comparativa
 
 - [Masquedf frente a Holded y Quipu](https://masquedf.es/alternativa-holded-quipu): comparativa de precios para autónomos (Masquedf cuesta 4,99 €/mes con IVA incluido).
+- [Alternativa a Holded](https://masquedf.es/alternativa-holded): Masquedf frente a Holded para autónomos.
+- [Alternativa a Quipu](https://masquedf.es/alternativa-quipu): Masquedf frente a Quipu para autónomos.
 
 ## Otros
 
