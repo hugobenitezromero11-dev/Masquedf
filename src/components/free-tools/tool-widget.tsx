@@ -25,6 +25,7 @@ import { PasswordTool } from "@/components/utilities/password-tool";
 import { QrTool } from "@/components/utilities/qr-tool";
 import { SplitTool } from "@/components/utilities/split-tool";
 import type { FreeToolSlug } from "@/lib/free-tools";
+import { ToolBoundary } from "./tool-boundary";
 
 const WIDGETS: Record<FreeToolSlug, () => ReactNode> = {
   "generador-facturas": () => <InvoiceGenerator />,
@@ -54,7 +55,7 @@ const WIDGETS: Record<FreeToolSlug, () => ReactNode> = {
 const OWN_CARD = new Set<FreeToolSlug>(["generador-qr", "generador-contrasenas", "dividir-gastos", "comprimir-imagenes", "video-a-mp3", "generador-facturas"]);
 
 export function ToolWidget({ slug, bare = false }: { slug: FreeToolSlug; bare?: boolean }) {
-  const el = WIDGETS[slug]();
+  const el = <ToolBoundary>{WIDGETS[slug]()}</ToolBoundary>;
   if (bare || OWN_CARD.has(slug)) return <div>{el}</div>;
   return <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">{el}</div>;
 }

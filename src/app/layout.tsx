@@ -41,10 +41,17 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   // Leer las cabeceras hace el renderizado dinámico, necesario para que
   // Next.js aplique el nonce de la CSP generada en el proxy.
-  await headers();
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
     <html lang="es" className={`h-full ${sans.variable} ${display.variable}`}>
       <body className="flex min-h-full flex-col">
+        {/* Avisa de errores de JavaScript desde el primer momento (antes de que React arranque). */}
+        <script
+          nonce={nonce}
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var n=0;function s(m,st,src){if(n++>=5)return;try{var d=JSON.stringify({m:String(m).slice(0,400),s:String(st||"").slice(0,1500),src:String(src||"").slice(0,200),p:location.pathname});navigator.sendBeacon&&navigator.sendBeacon("/api/client-error",new Blob([d],{type:"application/json"}))}catch(e){}}addEventListener("error",function(e){if(e.message)s(e.message,e.error&&e.error.stack,e.filename+":"+e.lineno+":"+e.colno);else if(e.target&&e.target.src)s("No carga el recurso",null,e.target.src)},true);addEventListener("unhandledrejection",function(e){var r=e.reason;s(r&&r.message||r,r&&r.stack,"promise")})})();`,
+          }}
+        />
         <a
           href="#contenido"
           className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2"
