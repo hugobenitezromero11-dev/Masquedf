@@ -4,6 +4,7 @@ import { formatPlanPrice, getPlanPrice } from "@/lib/billing/price";
 import { BRAND } from "@/lib/brand";
 import { appUrl, signupsOpen } from "@/lib/env";
 import { FREE_TOOLS, FREE_TOOLS_PATH } from "@/lib/free-tools";
+import { PROFESSIONS } from "@/lib/invoice-professions";
 import { JsonLd } from "@/components/free-tools/json-ld";
 import { Upsell } from "@/components/free-tools/upsell";
 
@@ -62,7 +63,7 @@ export default async function FreeToolsIndex() {
           {[
             { href: "/verifactu", emoji: "🛡️", title: "Preparado para VERI*FACTU", text: "Registro con huella, QR tributario y envío a Hacienda en tus facturas, con la suscripción." },
             { href: "/novedades", emoji: "🆕", title: "Novedades de Masquedf", text: "Presupuestos que se aceptan con un clic, envío a la gestoría y asistente con tus datos." },
-            { href: "/modelo-factura", emoji: "🧾", title: "34 modelos de factura por profesión", text: "Peluqueros, entrenadores, reformas, psicólogos y más, con su IVA y retención." },
+            { href: "/modelo-factura", emoji: "🧾", title: `${PROFESSIONS.length} modelos de factura por profesión`, text: "Peluqueros, médicos, transportistas, reformas, psicólogos y más, con su IVA y retención." },
             { href: "/herramientas-gratis/generador-facturas", emoji: "🏝️", title: "Facturas con IGIC para Canarias", text: "En el generador, elige IGIC y el tipo del 7 %, 3 % o 0 %." },
             { href: "/guias", emoji: "📚", title: "Guías para autónomos", text: "IGIC en Canarias, la Renta, la factura rectificativa y la retención de IRPF." },
             { href: "/alternativa-holded-quipu", emoji: "⚖️", title: "Masquedf frente a Holded y Quipu", text: "Comparativa de precios para autónomos, con el IVA incluido." },
