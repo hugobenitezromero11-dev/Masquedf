@@ -28,6 +28,142 @@ export type FeaturePage = {
 
 export const FEATURE_PAGES: FeaturePage[] = [
   {
+    slug: "proyectos-y-horas",
+    emoji: "⏱️",
+    name: "Proyectos y control de horas",
+    teaser: "Apunta las horas de cada proyecto y factúralas con un clic, sin dejarte ninguna.",
+    h1: "Controla tus horas por proyecto y factúralas con un clic",
+    title: "Control de horas para autónomos: apunta horas por proyecto y factúralas",
+    description:
+      "Crea un proyecto con su tarifa por hora, apunta lo que dedicas cada día y Masquedf te prepara la factura con todas las horas pendientes. Las horas facturadas quedan marcadas para no cobrarlas dos veces.",
+    intro:
+      "Si cobras por horas, cada hora que no apuntas es dinero que pierdes. Crea un proyecto por cliente, apunta el tiempo en segundos (escribe «1,5» o «1:30») y, cuando toque cobrar, pulsa «Facturar»: la factura sale con una línea por cada día trabajado.",
+    points: [
+      { t: "Apuntar horas en segundos", d: "Eliges el proyecto, el día y escribes las horas como te salga: 1,5 · 1:30 · 90m · 2h15. Con una nota opcional de lo que hiciste." },
+      { t: "Sabes lo que te deben", d: "Cada proyecto muestra las horas totales, las que faltan por facturar y cuánto dinero son a tu tarifa por hora." },
+      { t: "Factura con un clic", d: "El botón «Facturar» abre la factura con el cliente, las horas como cantidad y tu tarifa como precio. Revisas y la emites." },
+      { t: "Nunca cobras dos veces", d: "Al emitir la factura, esas horas quedan marcadas como facturadas y enlazadas a la factura. Las nuevas empiezan de cero." },
+    ],
+    steps: [
+      "En «Proyectos y horas», crea un proyecto con el cliente y tu tarifa por hora.",
+      "Cada día, apunta las horas que le dedicas (o pídeselo a tu equipo con su enlace).",
+      "Cuando toque cobrar, pulsa «Facturar» y emite la factura con todas las horas pendientes.",
+    ],
+    shots: [
+      { src: "/img/funciones/proyectos-horas.webp", alt: "Proyecto «Rediseño de marca» con 11 h sin facturar, 440 € por cobrar y el botón Facturar", width: 760, height: 727 },
+      { src: "/img/funciones/proyectos-apuntar.webp", alt: "Formulario «Apuntar horas» con el proyecto, el día y las horas", width: 760, height: 779 },
+    ],
+    faqs: [
+      { q: "¿Cómo controlo las horas que dedico a cada cliente?", a: "Crea un proyecto por cliente o encargo y apunta cada día el tiempo que le dedicas. Masquedf suma las horas y te dice cuántas faltan por facturar y cuánto dinero son." },
+      { q: "¿Cómo se ven las horas en la factura?", a: "Una línea por cada registro, con la fecha y lo que hiciste, las horas como cantidad (1,5 h = 1,5) y tu tarifa por hora como precio. Puedes cambiar cualquier cosa antes de emitirla." },
+      { q: "¿Pueden apuntar horas mis empleados?", a: "Sí. Desde «Equipo y permisos» le das un enlace a cada empleado y apunta sus horas sin crear cuenta. Verás quién apuntó cada una." },
+      { q: "¿Puedo poner la tarifa con IVA?", a: "La tarifa por hora va sin IVA. El IVA y la retención de IRPF se añaden en la factura, como siempre." },
+    ],
+    published: "2026-12-20",
+  },
+  {
+    slug: "crm-clientes",
+    emoji: "🤝",
+    name: "CRM de clientes",
+    teaser: "Sigue a cada posible cliente del primer contacto al «sí», con avisos de seguimiento.",
+    h1: "Un CRM sencillo para no perder ningún cliente",
+    title: "CRM sencillo para autónomos: sigue a tus clientes potenciales",
+    description:
+      "Apunta a cada posible cliente, muévelo por etapas (nuevo, contactado, presupuesto enviado, ganado) y Masquedf te avisa el día que toca hacer seguimiento. Con el presupuesto a un clic.",
+    intro:
+      "La mayoría de clientes se pierden por no volver a llamar. Con el CRM de Masquedf ves en un tablero a todos los que te han pedido información, cuánto dinero hay en juego y a quién te toca escribir hoy. Sin hojas de cálculo ni programas complicados.",
+    points: [
+      { t: "Tablero por etapas", d: "Nuevos, contactados, presupuesto enviado, ganados y perdidos. Un botón pasa cada contacto a la siguiente etapa." },
+      { t: "Avisos de seguimiento", d: "Pon la fecha del próximo contacto y el día que toca te aparece arriba: «Hoy toca seguimiento»." },
+      { t: "Del contacto al presupuesto", d: "«Hacer presupuesto» abre uno con sus datos ya puestos, y el contacto pasa solo a «Presupuesto enviado»." },
+      { t: "Llamar, email o WhatsApp", d: "Desde cada tarjeta, un toque para llamar, escribir un email o abrir WhatsApp. Y ves cuánto has ganado y tu tasa de éxito." },
+    ],
+    steps: [
+      "Cuando alguien te pida información, añádelo en «Clientes (CRM)» con lo que vale el trabajo.",
+      "Ponle fecha de seguimiento y muévelo de etapa a medida que avanzáis.",
+      "Haz el presupuesto desde su tarjeta y márcalo como ganado cuando te diga que sí.",
+    ],
+    shots: [
+      { src: "/img/funciones/crm-columnas.webp", alt: "Tarjetas de contactos nuevos y contactados con su valor, avisos de seguimiento y botones", width: 760, height: 1111 },
+      { src: "/img/funciones/crm-tablero.webp", alt: "Tablero del CRM con las columnas Nuevos, Contactados, Presupuesto enviado y Ganados", width: 760, height: 549 },
+    ],
+    faqs: [
+      { q: "¿Qué es un CRM y para qué lo quiere un autónomo?", a: "Es una lista de tus clientes y posibles clientes con el punto en el que está cada uno. Sirve para acordarte de hacer seguimiento y no perder trabajos por olvidarte de responder." },
+      { q: "¿Tengo que pagar aparte por el CRM?", a: "No. Está incluido en la suscripción de Masquedf, igual que las facturas, los proyectos y el inventario." },
+      { q: "¿Mis empleados pueden añadir contactos?", a: "Sí, con su enlace de «Equipo y permisos» pueden añadir contactos y moverlos de etapa, sin ver tus facturas ni tus números." },
+      { q: "¿Puedo importar mis contactos?", a: "De momento se añaden uno a uno desde el formulario. Si tienes muchos, escríbenos y te ayudamos." },
+    ],
+    published: "2026-12-20",
+  },
+  {
+    slug: "inventario",
+    emoji: "📦",
+    name: "Inventario y stock",
+    teaser: "Tus productos con su stock, que baja solo al facturar y te avisa cuando toca reponer.",
+    h1: "Inventario sencillo que se descuenta solo al facturar",
+    title: "Control de stock para autónomos: inventario que se descuenta al facturar",
+    description:
+      "Da de alta tus productos con su precio y stock. Cuando haces una factura con ese producto, Masquedf descuenta las unidades vendidas y te avisa cuando quedan pocas.",
+    intro:
+      "Si vendes productos, saber qué te queda no debería costarte una tarde de recuento. Apunta tus productos una vez; cada factura descuenta lo vendido, registras las entradas del proveedor en un clic y ves de un vistazo qué toca reponer.",
+    points: [
+      { t: "Se descuenta al facturar", d: "Si una línea de la factura se llama igual que tu producto, se restan esas unidades. Sin hacer nada más." },
+      { t: "Aviso de stock bajo", d: "Para cada producto eliges a partir de cuántas unidades quieres el aviso. Arriba te sale la lista de lo que toca reponer." },
+      { t: "Entradas y salidas", d: "Registra lo que te llega del proveedor, roturas o regalos con su motivo. Queda todo en el historial de movimientos." },
+      { t: "Unidades, kilos o cajas", d: "Admite decimales (25,5 kg) y la unidad que uses. Y ves el valor de tu stock a precio de venta." },
+    ],
+    steps: [
+      "En «Inventario», añade tus productos con su precio, stock actual y el mínimo para avisarte.",
+      "Factura como siempre, escribiendo el concepto igual que el nombre del producto.",
+      "Registra las entradas cuando te llegue mercancía y repón lo que te marque en amarillo.",
+    ],
+    shots: [
+      { src: "/img/funciones/inventario-stock.webp", alt: "Lista de productos con su stock, el aviso de stock bajo y el formulario de entradas y salidas", width: 760, height: 1198 },
+      { src: "/img/funciones/inventario-resumen.webp", alt: "Resumen del inventario con el valor del stock y el aviso «Toca reponer»", width: 760, height: 584 },
+    ],
+    faqs: [
+      { q: "¿Cómo lleva el stock un autónomo sin programa?", a: "Normalmente con una hoja de cálculo que hay que actualizar a mano. En Masquedf el stock baja solo con cada factura y solo tienes que apuntar lo que entra." },
+      { q: "¿Cómo sabe qué producto he vendido?", a: "Por el nombre: si el concepto de la línea es igual que el nombre del producto (da igual mayúsculas o espacios), descuenta la cantidad de esa línea." },
+      { q: "¿Y si anulo la factura?", a: "Registra una entrada con el motivo «Devolución» o «Factura anulada» para dejar el stock como estaba. Así queda constancia en el historial." },
+      { q: "¿Sirve para una tienda con miles de referencias?", a: "Está pensado para negocios pequeños: hasta 1.000 productos. Si necesitas lectores de código de barras o varios almacenes, te conviene un programa de gestión de almacén." },
+    ],
+    published: "2026-12-20",
+  },
+  {
+    slug: "equipo-y-permisos",
+    emoji: "👥",
+    name: "Equipo y permisos",
+    teaser: "Dale acceso a tu gestoría o a tus empleados con permisos, sin que creen cuenta.",
+    h1: "Da acceso a tu gestoría y a tu equipo, con permisos",
+    title: "Acceso para tu gestoría y empleados con permisos | Masquedf",
+    description:
+      "Crea un enlace privado para tu gestoría (solo lectura: facturas, gastos e impuestos del trimestre y el ZIP) o para un empleado (apunta horas, contactos y stock, sin ver tus números). Lo quitas cuando quieras.",
+    intro:
+      "Tu gestoría no debería tener que pedirte las facturas cada trimestre, y tu equipo no necesita ver tus números para apuntar sus horas. Crea un acceso para cada uno con lo que puede hacer, envíale el enlace por WhatsApp o email y quítalo con un clic cuando quieras.",
+    points: [
+      { t: "Gestoría: solo lectura", d: "Ve tus facturas y gastos de cada trimestre, el resumen del IVA (303) y del pago fraccionado (130), y descarga el ZIP del trimestre cuando quiera." },
+      { t: "Empleado: solo lo suyo", d: "Apunta horas en tus proyectos, añade contactos al CRM y registra entradas y salidas de stock. No ve tus facturas, importes ni finanzas." },
+      { t: "Sin cuentas ni contraseñas", d: "Cada acceso es un enlace privado y secreto. No tienen que registrarse ni pagar nada." },
+      { t: "Tú tienes el control", d: "Ves cuándo lo usó cada uno por última vez. Puedes cambiar el enlace o quitar el acceso al momento." },
+    ],
+    steps: [
+      "En «Equipo y permisos», escribe a quién das acceso y elige «Gestoría» o «Empleado».",
+      "Envíale el enlace por WhatsApp o email desde el mismo panel.",
+      "Cuando ya no deba entrar, pulsa «Quitar acceso» y el enlace deja de funcionar.",
+    ],
+    shots: [
+      { src: "/img/funciones/equipo-gestoria.webp", alt: "Vista de la gestoría con el trimestre, el IVA a ingresar, el modelo 130 y la lista de facturas", width: 760, height: 731 },
+      { src: "/img/funciones/equipo-permisos.webp", alt: "Permisos de los roles Gestoría (solo lectura) y Empleado", width: 760, height: 178 },
+    ],
+    faqs: [
+      { q: "¿Cómo le paso las facturas a mi gestoría?", a: "Dale un acceso de gestoría: con su enlace ve tus facturas y gastos de cada trimestre y descarga el ZIP con todo cuando lo necesite, sin que tengas que enviarle nada." },
+      { q: "¿Mi gestoría puede cambiar algo?", a: "No. El acceso de gestoría es de solo lectura: no puede crear, cambiar ni borrar facturas ni gastos." },
+      { q: "¿Qué ve un empleado?", a: "Solo los proyectos activos para apuntar horas, los contactos del CRM y los productos para registrar stock. No ve importes de facturas, tarifas ni tus finanzas." },
+      { q: "¿Es seguro un acceso por enlace?", a: "El enlace es un código aleatorio imposible de adivinar, no aparece en buscadores y deja de funcionar en cuanto lo quitas o lo cambias. Envíaselo solo a esa persona." },
+    ],
+    published: "2026-12-20",
+  },
+  {
     slug: "reclamar-impagos",
     emoji: "🔔",
     name: "Reclamar impagos",

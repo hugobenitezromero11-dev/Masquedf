@@ -18,6 +18,8 @@ const INCLUDED = [
   "Gastos con una foto del tique: la IA rellena proveedor, fecha, base e IVA",
   "Hucha de impuestos y calculadoras de los modelos 303 y 130",
   "Envío del trimestre a tu gestoría, con todo ordenado",
+  "Proyectos con control de horas que se facturan con un clic",
+  "CRM sencillo, inventario que se descuenta al facturar y accesos con permisos para tu gestoría o tu equipo",
 ]
 
 const PICK_US = [

@@ -52,8 +52,8 @@ export type ComparisonPageConfig = {
 };
 
 const PICK_HOLDED = [
-  "Necesitas un programa de gestión completo: inventario y almacenes, CRM, proyectos o recursos humanos.",
-  "Tienes un equipo y quieres usuarios con permisos distintos.",
+  "Necesitas un programa de gestión completo de empresa: varios almacenes, nóminas o recursos humanos.",
+  "Tienes un equipo grande y cada persona necesita su propia cuenta con permisos a medida.",
   "Quieres contabilidad completa (libro diario, balances, cuentas anuales), por ejemplo, porque tienes una sociedad.",
   "Quieres conectar tu banco y conciliar los movimientos automáticamente.",
 ];
@@ -80,7 +80,7 @@ export const COMPARISON_PAGES: Record<"both" | "holded" | "quipu", ComparisonPag
       "Necesitas contabilidad completa (libro diario, balances, cuentas anuales), por ejemplo, porque tienes una sociedad.",
       "Quieres conectar tu banco y conciliar los movimientos automáticamente.",
       "Quieres presentar los impuestos directamente desde el programa o contratar su gestoría.",
-      "Gestionas stock, varios almacenes, un equipo con permisos o un volumen alto de facturas.",
+      "Gestionas varios almacenes, nóminas, un equipo grande con cuentas propias o un volumen muy alto de facturas.",
     ],
     faqs: [],
   },
@@ -98,7 +98,7 @@ export const COMPARISON_PAGES: Record<"both" | "holded" | "quipu", ComparisonPag
     faqs: [
       {
         q: "¿Por qué buscar una alternativa a Holded siendo autónomo?",
-        a: "Porque Holded está pensado como programa de gestión para empresas: inventario, CRM, proyectos, equipos. Es muy completo, pero si trabajas solo y lo que haces es facturar, controlar gastos y preparar los impuestos, un programa más sencillo y barato suele bastar.",
+        a: "Porque Holded está pensado como programa de gestión para empresas, con un precio a la altura. Masquedf también tiene proyectos con control de horas, un CRM sencillo, inventario y accesos con permisos para tu gestoría o empleados, pero pensado para autónomos y pequeños negocios, y por mucho menos.",
       },
       {
         q: "¿Puedo pasar mis clientes de Holded a Masquedf?",

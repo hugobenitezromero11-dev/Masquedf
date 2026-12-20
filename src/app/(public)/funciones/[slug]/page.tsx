@@ -8,6 +8,7 @@ import { appUrl, signupsOpen } from "@/lib/env";
 import { FEATURES_PATH, FEATURE_PAGES, featurePage } from "@/lib/features";
 import { JsonLd } from "@/components/free-tools/json-ld";
 import { Upsell } from "@/components/free-tools/upsell";
+import { Float3D, Rise3D, Tilt3D } from "@/components/motion/three-d";
 
 export function generateStaticParams() {
   return FEATURE_PAGES.map((f) => ({ slug: f.slug }));
@@ -107,26 +108,33 @@ export default async function FeaturePageView({ params }: PageProps<"/funciones/
         </div>
         <div className="relative mx-auto w-full max-w-sm">
           <div aria-hidden="true" className="absolute -inset-6 -z-10 rounded-[3rem] bg-gradient-to-br from-brand-200 via-fuchsia-100 to-amber-100 blur-2xl" />
-          {/* eslint-disable-next-line @next/next/no-img-element -- captura estática ya optimizada (webp) */}
-          <img
-            src={f.shots[0].src}
-            alt={f.shots[0].alt}
-            width={f.shots[0].width}
-            height={f.shots[0].height}
-            fetchPriority="high"
-            className="w-full rounded-3xl border border-slate-200 bg-white shadow-2xl shadow-slate-900/15"
-          />
+          <Float3D>
+            {/* eslint-disable-next-line @next/next/no-img-element -- captura estática ya optimizada (webp) */}
+            <img
+              src={f.shots[0].src}
+              alt={f.shots[0].alt}
+              width={f.shots[0].width}
+              height={f.shots[0].height}
+              fetchPriority="high"
+              className="w-full rounded-3xl border border-slate-200 bg-white shadow-2xl shadow-slate-900/20"
+            />
+          </Float3D>
+          <span aria-hidden="true" className="absolute -right-3 -top-4 grid h-14 w-14 place-items-center rounded-2xl bg-white text-3xl shadow-xl shadow-fuchsia-500/20 ring-1 ring-slate-200 motion-safe:animate-bounce">
+            {f.emoji}
+          </span>
         </div>
       </div>
 
       <section aria-labelledby="ventajas" className="mt-20">
         <h2 id="ventajas" className="font-display text-3xl font-bold tracking-tight text-slate-900">Qué hace por ti</h2>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-          {f.points.map((p) => (
-            <li key={p.t} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-              <h3 className="font-display text-lg font-bold text-slate-900">{p.t}</h3>
-              <p className="mt-2 text-slate-600">{p.d}</p>
-            </li>
+          {f.points.map((p, i) => (
+            <Rise3D as="li" key={p.t} delay={i * 0.08} className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+              <span aria-hidden="true" className="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-gradient-to-br from-brand-100 to-fuchsia-100 opacity-70" />
+              <span aria-hidden="true" className="relative grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-fuchsia-500 text-sm font-bold text-white shadow-lg shadow-fuchsia-500/30">{i + 1}</span>
+              <h3 className="relative mt-3 font-display text-lg font-bold text-slate-900">{p.t}</h3>
+              <p className="relative mt-2 text-slate-600">{p.d}</p>
+            </Rise3D>
           ))}
         </ul>
       </section>
@@ -136,23 +144,18 @@ export default async function FeaturePageView({ params }: PageProps<"/funciones/
           <h2 id="pasos" className="font-display text-3xl font-bold tracking-tight text-slate-900">Cómo se usa</h2>
           <ol className="mt-6 space-y-4">
             {f.steps.map((s, i) => (
-              <li key={s} className="flex gap-4">
+              <Rise3D as="li" key={s} delay={i * 0.1} hover={false} className="flex gap-4">
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-600 font-bold text-white">{i + 1}</span>
                 <p className="pt-1.5 text-slate-700">{s}</p>
-              </li>
+              </Rise3D>
             ))}
           </ol>
         </div>
         {f.shots[1] && (
-          // eslint-disable-next-line @next/next/no-img-element -- captura estática ya optimizada (webp)
-          <img
-            src={f.shots[1].src}
-            alt={f.shots[1].alt}
-            width={f.shots[1].width}
-            height={f.shots[1].height}
-            loading="lazy"
-            className="mx-auto w-full max-w-md rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-900/10"
-          />
+          <Tilt3D className="mx-auto w-full max-w-md rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-900/10">
+            {/* eslint-disable-next-line @next/next/no-img-element -- captura estática ya optimizada (webp) */}
+            <img src={f.shots[1].src} alt={f.shots[1].alt} width={f.shots[1].width} height={f.shots[1].height} loading="lazy" className="w-full rounded-3xl" />
+          </Tilt3D>
         )}
       </section>
 

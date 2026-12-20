@@ -6,6 +6,42 @@ export type Novedad = { id: string; fecha: string; emoji: string; titulo: string
 
 export const NOVEDADES: Novedad[] = [
   {
+    id: "equipo-y-permisos",
+    fecha: "2026-12-20",
+    emoji: "👥",
+    titulo: "Equipo y permisos: acceso para tu gestoría y empleados",
+    texto:
+      "Crea un enlace privado para tu gestoría (solo lectura, con el ZIP del trimestre) o para cada empleado (apunta horas, contactos y stock sin ver tus números). Lo quitas con un clic.",
+    href: "/funciones/equipo-y-permisos",
+  },
+  {
+    id: "proyectos-y-horas",
+    fecha: "2026-12-20",
+    emoji: "⏱️",
+    titulo: "Proyectos y control de horas",
+    texto:
+      "Apunta las horas de cada proyecto y factúralas con un clic: la factura sale con una línea por día y las horas quedan marcadas para no cobrarlas dos veces.",
+    href: "/funciones/proyectos-y-horas",
+  },
+  {
+    id: "crm-clientes",
+    fecha: "2026-12-20",
+    emoji: "🤝",
+    titulo: "CRM sencillo para tus clientes",
+    texto:
+      "Un tablero con tus posibles clientes por etapas, avisos el día que toca hacer seguimiento y el presupuesto a un clic desde cada tarjeta.",
+    href: "/funciones/crm-clientes",
+  },
+  {
+    id: "inventario",
+    fecha: "2026-12-20",
+    emoji: "📦",
+    titulo: "Inventario que se descuenta al facturar",
+    texto:
+      "Tus productos con su stock: cada factura descuenta lo vendido, registras las entradas en un clic y te avisa cuando toca reponer.",
+    href: "/funciones/inventario",
+  },
+  {
     id: "reclamar-impagos",
     fecha: "2026-12-19",
     emoji: "🔔",

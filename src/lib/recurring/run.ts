@@ -1,4 +1,5 @@
 import "server-only";
+import { afterInvoiceCreated } from "@/lib/invoices/side-effects";
 import { hasActiveAccess } from "@/lib/billing/access";
 import { getSubscriptionStore } from "@/lib/billing/store";
 import { getSystemRepo } from "@/lib/data/repo";
@@ -107,6 +108,7 @@ export async function runRecurringInvoices(now = new Date()): Promise<RecurringS
         }
       }
       if (!created) throw new Error("No se pudo crear la factura.");
+      await afterInvoiceCreated(repo, created);
       try {
         await trasEmitir(row.user_id, created);
       } catch (err) {

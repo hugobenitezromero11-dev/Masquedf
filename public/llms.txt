@@ -6,6 +6,10 @@ Funciona en el navegador (ordenador, tablet y móvil), sin instalar nada. Los pa
 
 ## Herramientas incluidas en la suscripción
 
+- [Proyectos y control de horas](https://masquedf.es/funciones/proyectos-y-horas): horas por proyecto con tarifa por hora; se facturan con un clic (una línea por día) y quedan marcadas para no cobrarlas dos veces.
+- [CRM de clientes](https://masquedf.es/funciones/crm-clientes): tablero de posibles clientes por etapas (nuevo, contactado, presupuesto enviado, ganado, perdido), con avisos de seguimiento y presupuesto a un clic.
+- [Inventario y stock](https://masquedf.es/funciones/inventario): productos con stock que se descuenta al facturar, entradas y salidas con motivo y aviso de stock bajo.
+- [Equipo y permisos](https://masquedf.es/funciones/equipo-y-permisos): enlaces privados para la gestoría (solo lectura: facturas, gastos, modelos 303 y 130 y ZIP del trimestre) o para empleados (apuntar horas, contactos y stock sin ver importes).
 - [Reclamar impagos](https://masquedf.es/funciones/reclamar-impagos): si una factura vence sin cobrar, se envían al cliente tres avisos por email (amable, segundo y último aviso) con el enlace para pagar, y se genera una carta de reclamación en PDF (con los intereses y los 40 € de la Ley 3/2004 si el cliente es empresa o autónomo).
 - [Facturas recurrentes](https://masquedf.es/funciones/facturas-recurrentes): para cuotas fijas; se emiten solas cada mes, trimestre o año con numeración correlativa y, si se quiere, se envían por email al cliente con el enlace para pagar.
 - [Enlace de pago](https://masquedf.es/funciones/enlace-de-pago): el cliente abre la factura en el móvil, la descarga en PDF y paga con un botón (PayPal, Stripe, Revolut…) o por transferencia. Masquedf no cobra comisión ni gestiona el dinero.

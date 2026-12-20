@@ -18,6 +18,7 @@ import { MAX_REMINDERS, nextReminderDate, type InvoiceReminder } from "@/lib/rem
 import { cannotRemind, remindNow } from "@/lib/reminders/run";
 import type { Repo } from "@/lib/data/repo";
 import { activarVerifactu } from "@/lib/verifactu/store";
+import { afterInvoiceCreated } from "@/lib/invoices/side-effects";
 import { comprobarAntesDeEmitir, estaRegistrada, MSG_INALTERABLE, trasAnular, trasEmitir } from "@/lib/verifactu/hooks";
 import {
   computeTotals,
@@ -108,6 +109,7 @@ export async function saveInvoice(_: ActionResult, fd: FormData) {
     if (problema) return { ok: false, error: problema };
     const created = await repo.insert<InvoiceRow>("invoices", { ...row, ...(tax === "igic" ? { tax } : {}), status: "pendiente" });
     await trasEmitir(user.id, created);
+    await afterInvoiceCreated(repo, created, String(fd.get("time_entries") ?? ""), String(fd.get("lead_id") ?? ""));
     // Desde «Primeros pasos»: la ficha muestra la celebración y lo siguiente que hacer.
     const primera = fd.get("onboarding") === "1" ? "?primera=1" : "";
     return { ok: true, redirectTo: `/panel/facturas/${created.id}${primera}` };
@@ -147,6 +149,7 @@ export async function convertQuoteToInvoice(_: ActionResult, fd: FormData) {
     if (problema) return { ok: false, error: problema };
     const created = await repo.insert<InvoiceRow>("invoices", invoiceFromQuote(quote, number, today));
     await trasEmitir(user.id, created);
+    await afterInvoiceCreated(repo, created);
     if (quote.status === "pendiente") await repo.update("invoices", id, { status: "aceptado" });
     // Si la columna existe (migración aplicada), se enlaza el presupuesto con su factura.
     if ("invoice_id" in quote) await repo.update("invoices", id, { invoice_id: created.id });

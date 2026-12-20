@@ -119,6 +119,7 @@ export function InvoiceForm({ action, defaults }: { action: Action; defaults: In
   return (
     <form ref={formRef} action={formAction} className="space-y-6" noValidate onInput={readForm} onChange={readForm}>
       {defaults.id && <input type="hidden" name="id" value={defaults.id} />}
+      {Object.entries(defaults.extra ?? {}).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
       <input
         type="hidden"
         name="lines"

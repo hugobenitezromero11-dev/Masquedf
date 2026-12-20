@@ -1,4 +1,5 @@
 import "server-only";
+import { afterInvoiceCreated } from "@/lib/invoices/side-effects";
 import { hasActiveAccess } from "@/lib/billing/access";
 import { getSubscriptionStore } from "@/lib/billing/store";
 import { getSystemRepo } from "@/lib/data/repo";
@@ -121,6 +122,7 @@ export async function acceptSharedQuote(token: string, name: string): Promise<Ac
     }
   }
   if (invoice) {
+    await afterInvoiceCreated(repo, invoice);
     try {
       await trasEmitir(quote.user_id, invoice);
     } catch (err) {

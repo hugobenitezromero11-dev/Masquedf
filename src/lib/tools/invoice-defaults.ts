@@ -18,6 +18,8 @@ export type InvoiceFormDefaults = {
   notes: string;
   /** Solo en rectificativas: la factura que se corrige. */
   rectifica?: { number: string; issue_date: string } | null;
+  /** Campos ocultos extra (p. ej. las horas de un proyecto que se facturan). */
+  extra?: Record<string, string>;
 };
 
 const emptyParty: Party = { name: "", tax_id: "", address: "", email: "" };
