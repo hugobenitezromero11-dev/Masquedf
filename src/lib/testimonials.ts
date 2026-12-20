@@ -15,6 +15,19 @@ export const GOOGLE_REVIEWS = {
 export const TESTIMONIALS: Testimonial[] = [
   {
     quote:
+      "No tenía ni idea de esta página, me salió un anuncio y desde ahí me dio curiosidad, la probé y es increíble lo completa que es aún no estoy pagando estoy con el plan gratis pero sin duda lo activaré en cuanto se me acabe el plazo",
+    name: "Eduar S.",
+    role: "Reseña en Google",
+    stars: 5,
+  },
+  {
+    quote: "Muy útil solo pequeños detalles a mejorará pero en general bastante bien y barata para todas las ventajas que te da muchísimas herramientas",
+    name: "Juan R.",
+    role: "Reseña en Google",
+    stars: 4,
+  },
+  {
+    quote:
       "Esta web es muy diferente a todas las! y te ofrece las mejores condiciones y todo en una misma web, siempre que tenga que resolver algo a cerca de mis cuentas e ingresos acudir…",
     name: "Kassandra P.",
     role: "Reseña en Google",

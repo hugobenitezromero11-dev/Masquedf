@@ -287,7 +287,7 @@ export function Testimonials() {
         </p>
       </motion.div>
 
-      <ul className="mt-12 grid gap-7 md:grid-cols-3">
+      <ul className="mt-12 grid gap-7 md:grid-cols-2 lg:grid-cols-6 lg:[&>li:nth-child(-n+2)]:col-span-3 lg:[&>li]:col-span-2">
         {TESTIMONIALS.map((t, i) => (
           <ReviewCard key={t.name} t={t} i={i} reduce={reduce} />
         ))}
