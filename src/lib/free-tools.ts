@@ -140,6 +140,8 @@ export const FREE_TOOLS: FreeTool[] = [
       },
     ],
     links: [
+      { href: "/salario-neto", label: "Salario neto: de bruto a neto (tabla de 15.000 € a 100.000 €)" },
+      { href: "/salario-neto/30000-euros-brutos", label: "30.000 € brutos, ¿cuánto es en neto?" },
       { href: "/guias/darse-de-alta-autonomo", label: "Cómo darse de alta como autónomo" },
       { href: "/cuota-autonomos", label: "Cuota de autónomos 2027 por tramos" },
       { href: "/estudios/sueldo-neto-autonomos-2027", label: "Estudio: cuánto le queda a un autónomo en 2027" },

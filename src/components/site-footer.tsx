@@ -24,6 +24,7 @@ const COLS: { title: string; links: [string, string][] }[] = [
       ["/calendario-fiscal-2027", "Calendario fiscal 2027"],
       ["/cuota-autonomos", "Cuota de autónomos 2027"],
       ["/sueldo-neto-autonomo", "Sueldo neto de autónomo"],
+      ["/salario-neto", "Salario neto: de bruto a neto"],
       ["/iva", "IVA por profesión"],
       ["/autonomos", "Autónomos por comunidad"],
       ["/modelo-factura", "Modelos de factura"],
