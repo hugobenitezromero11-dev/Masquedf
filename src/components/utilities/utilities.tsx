@@ -23,7 +23,7 @@ export function Utilities({ initial }: { initial: UtilityTab }) {
     window.history.replaceState(null, "", `?h=${t}`);
   };
   return (
-    <div className="space-y-6">
+    <div className="tool-press space-y-6">
       <LayoutGroup id="util">
         <div role="tablist" aria-label="Utilidades" className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-5">
           {UTILITY_TABS.map((t, i) => {

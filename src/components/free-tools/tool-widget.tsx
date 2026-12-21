@@ -55,6 +55,6 @@ const OWN_CARD = new Set<FreeToolSlug>(["generador-qr", "generador-contrasenas",
 
 export function ToolWidget({ slug, bare = false }: { slug: FreeToolSlug; bare?: boolean }) {
   const el = <ToolBoundary>{WIDGETS[slug]()}</ToolBoundary>;
-  if (bare || OWN_CARD.has(slug)) return <div>{el}</div>;
-  return <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">{el}</div>;
+  if (bare || OWN_CARD.has(slug)) return <div className="tool-press">{el}</div>;
+  return <div className="tool-press tool-card-in rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_24px_60px_-30px_rgba(15,23,42,0.35)] sm:p-7">{el}</div>;
 }

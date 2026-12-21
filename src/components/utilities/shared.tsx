@@ -28,17 +28,19 @@ export function Segmented<T extends string>({ label, options, value, onChange, i
   return (
     <div role="radiogroup" aria-label={label} className="inline-flex flex-wrap gap-1 rounded-xl bg-slate-100 p-1">
       {options.map((o) => (
-        <button
+        <motion.button
           key={o.id}
           type="button"
           role="radio"
           aria-checked={value === o.id}
           onClick={() => onChange(o.id)}
+          whileTap={{ scale: 0.93, y: 1 }}
+          transition={{ type: "spring", stiffness: 600, damping: 28 }}
           className={cx("relative rounded-lg px-3 py-1.5 text-sm font-semibold transition-colors", value === o.id ? "text-slate-900" : "text-slate-600 hover:text-slate-900")}
         >
-          {value === o.id && <motion.span layoutId={`seg-${id}`} className="absolute inset-0 rounded-lg bg-white shadow-sm" transition={{ type: "spring", stiffness: 500, damping: 36 }} />}
+          {value === o.id && <motion.span layoutId={`seg-${id}`} className="absolute inset-0 rounded-lg bg-white shadow-[0_2px_0_0_#cbd5e1,0_6px_14px_-6px_rgba(15,23,42,0.25)]" transition={{ type: "spring", stiffness: 500, damping: 36 }} />}
           <span className="relative">{o.label}</span>
-        </button>
+        </motion.button>
       ))}
     </div>
   );

@@ -420,13 +420,14 @@ export const FREE_TOOLS: FreeTool[] = [
     emoji: "↗",
     color: "from-violet-500 to-purple-400",
     h1: "Calculadora de porcentajes",
-    metaTitle: "Calculadora de porcentajes: % de una cantidad, descuentos y subidas",
+    metaTitle: "Calculadora de porcentajes: % de un número, descuentos, subidas y precio original",
     description:
-      "Calcula el porcentaje de una cantidad, qué porcentaje es un número de otro y cuánto ha subido o bajado un precio. Rápida, gratis y sin registro.",
-    lead: "El % de una cantidad, qué % representa un número y cuánto ha subido o bajado algo.",
+      "Calcula el porcentaje de un número, aplica un descuento o una subida, averigua el precio original y cuánto ha variado algo en %. Con fórmulas y ejemplos. Gratis.",
+    lead: "El % de una cantidad, descuentos y subidas, el precio original y cuánto ha cambiado algo en %.",
     steps: [
       "Para saber el X % de una cantidad, escribe el porcentaje y la cantidad.",
-      "Para ver la variación, escribe el valor de antes y el de después.",
+      "Para un descuento o una subida, escribe el precio y el porcentaje: verás el precio final y el original.",
+      "Para ver cuánto ha cambiado algo, escribe el valor de antes y el de después.",
       "Los resultados se actualizan mientras escribes.",
     ],
     body: [
@@ -437,16 +438,78 @@ export const FREE_TOOLS: FreeTool[] = [
           "La variación entre dos valores es (después − antes) ÷ antes × 100. Si un precio pasa de 80 € a 100 €, ha subido un 25 %; si baja de 100 € a 80 €, ha bajado un 20 %.",
         ],
       },
+      {
+        h: "Cómo calcular un porcentaje con regla de tres",
+        p: [
+          "Si 200 es el 100 %, ¿cuánto es el 15 %? Multiplica en cruz y divide: 200 × 15 ÷ 100 = 30. Es lo mismo que multiplicar por el porcentaje en decimal (0,15).",
+          "Para saber qué porcentaje es una parte del total, divide la parte entre el total y multiplica por 100: 45 de 180 es 45 ÷ 180 × 100 = 25 %.",
+        ],
+      },
+      {
+        h: "Descuentos, subidas y precio original",
+        p: [
+          "Para aplicar un descuento, multiplica por 1 menos el porcentaje: 80 € con un 25 % de descuento son 80 × 0,75 = 60 €. Para una subida, multiplica por 1 más el porcentaje: 80 € con una subida del 10 % son 80 × 1,10 = 88 €.",
+          "Para saber el precio original de algo que ya está rebajado, divide entre 1 menos el descuento: si pagas 60 € con un 25 % de descuento, el precio original era 60 ÷ 0,75 = 80 €. El mismo truco sirve para quitar el IVA: 121 ÷ 1,21 = 100 €.",
+        ],
+      },
+      {
+        h: "Porcentaje y puntos porcentuales",
+        p: [
+          "Si un tipo pasa del 10 % al 12 %, ha subido 2 puntos porcentuales, pero un 20 % en términos relativos (2 ÷ 10). Las noticias económicas usan mucho los puntos porcentuales para evitar confusiones.",
+        ],
+      },
+      {
+        h: "Porcentajes en Excel o Google Sheets",
+        p: [
+          "Con la cantidad en A1 y el porcentaje en B1 (escrito como 15 %): =A1*B1 da el porcentaje de la cantidad, =A1*(1-B1) el precio con descuento y =A1*(1+B1) el precio con subida. Para la variación entre A1 (antes) y B1 (después): =(B1-A1)/A1 con formato de porcentaje.",
+        ],
+      },
     ],
+    examples: {
+      h: "Precio final con los descuentos más habituales",
+      head: ["Descuento", "Sobre 50 €", "Sobre 100 €", "Sobre 250 €"],
+      rows: [
+        ["10 %", "45,00 €", "90,00 €", "225,00 €"],
+        ["15 %", "42,50 €", "85,00 €", "212,50 €"],
+        ["20 %", "40,00 €", "80,00 €", "200,00 €"],
+        ["25 %", "37,50 €", "75,00 €", "187,50 €"],
+        ["30 %", "35,00 €", "70,00 €", "175,00 €"],
+        ["40 %", "30,00 €", "60,00 €", "150,00 €"],
+        ["50 %", "25,00 €", "50,00 €", "125,00 €"],
+      ],
+      note: "Para otros importes o porcentajes, usa la calculadora de arriba.",
+    },
     faqs: [
       {
+        q: "¿Cómo se calcula el porcentaje de un número?",
+        a: "Multiplica el número por el porcentaje y divide entre 100. El 15 % de 200 es 200 × 15 ÷ 100 = 30.",
+      },
+      {
+        q: "¿Cómo sé qué porcentaje es un número de otro?",
+        a: "Divide la parte entre el total y multiplica por 100. 30 de 200 es 30 ÷ 200 × 100 = 15 %.",
+      },
+      {
         q: "¿Cómo calculo un descuento?",
-        a: "Calcula el porcentaje del precio y réstalo. Un 20 % de descuento sobre 50 € son 10 €, así que pagas 40 €.",
+        a: "Calcula el porcentaje del precio y réstalo, o multiplica por 1 menos el descuento. Un 20 % de descuento sobre 50 € son 10 €, así que pagas 40 € (50 × 0,80).",
+      },
+      {
+        q: "¿Cómo saco el precio original antes del descuento?",
+        a: "Divide el precio rebajado entre 1 menos el descuento. Si pagas 40 € con un 20 % de descuento, el original era 40 ÷ 0,80 = 50 €. No sirve sumar el 20 % a 40 € (daría 48 €).",
+      },
+      {
+        q: "¿Cómo calculo el porcentaje de subida de un precio?",
+        a: "Resta el precio antiguo al nuevo, divide entre el antiguo y multiplica por 100. De 80 € a 100 € es (100 − 80) ÷ 80 × 100 = 25 %.",
       },
       {
         q: "¿Por qué subir un 20 % y bajar un 20 % no deja el mismo precio?",
         a: "Porque cada porcentaje se calcula sobre una base distinta. 100 € + 20 % = 120 €, y 120 € − 20 % = 96 €.",
       },
+    ],
+    links: [
+      { href: "/herramientas-gratis/calculadora-iva", label: "Calculadora de IVA: añadir o quitar el IVA" },
+      { href: "/herramientas-gratis/calculadora-margen-beneficio", label: "Margen de beneficio y precio de venta" },
+      { href: "/herramientas-gratis/calculadora-factura-irpf", label: "Factura con retención de IRPF" },
+      { href: "/plantillas/calculadora-margen-excel", label: "Plantilla Excel de margen y precio" },
     ],
     related: ["calculadora-margen-beneficio", "calculadora-iva", "calculadora-interes-compuesto"],
     category: "UtilitiesApplication",

@@ -270,3 +270,53 @@ body:has(main[data-embed]) > a[href="#contenido"] {
     padding-bottom: 7rem;
   }
 }
+
+/* ── Herramientas: entrada en 3D, botones que se hunden y campos que se elevan ── */
+@keyframes tool-enter-3d {
+  from { opacity: 0; transform: perspective(900px) rotateX(16deg) translateY(14px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes tool-row-in {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes tool-orb {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-14px, 10px, 0) scale(1.12); }
+}
+@keyframes tool-card-in {
+  from { opacity: 0; transform: perspective(1200px) rotateX(10deg) translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+.tool-enter-3d { animation: tool-enter-3d 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.tool-row { animation: tool-row-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.tool-orb { animation: tool-orb 7s ease-in-out infinite; }
+.tool-card-in { animation: tool-card-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+.tool-press button:not(:disabled),
+.tool-press a[role="button"],
+.tool-press label[for] {
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s, filter 0.14s;
+}
+.tool-press button:not(:disabled):hover { filter: brightness(1.04); }
+.tool-press button:not(:disabled):active {
+  transform: translateY(2px) scale(0.96);
+  filter: brightness(0.96);
+}
+.tool-press input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+.tool-press select,
+.tool-press textarea {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s, border-color 0.2s;
+}
+.tool-press input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):focus,
+.tool-press select:focus,
+.tool-press textarea:focus {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -14px rgba(79, 70, 229, 0.55), 0 0 0 4px rgba(224, 231, 255, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tool-enter-3d, .tool-row, .tool-orb, .tool-card-in { animation: none; }
+  .tool-press button:not(:disabled):active,
+  .tool-press input:focus, .tool-press select:focus, .tool-press textarea:focus { transform: none; }
+}

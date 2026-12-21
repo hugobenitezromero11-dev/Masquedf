@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, LayoutGroup, animate, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, LayoutGroup, animate, motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import {
   addDays,
@@ -51,17 +51,87 @@ function AnimatedValue({ value, format }: { value: number; format: (n: number) =
   const reduce = useReducedMotion();
   const [shown, setShown] = useState(value);
   const prev = useRef(value);
+  const el = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     if (reduce) {
       const id = requestAnimationFrame(() => setShown(value));
       prev.current = value;
       return () => cancelAnimationFrame(id);
     }
+    const changed = prev.current !== value;
     const c = animate(prev.current, value, { duration: 0.5, ease: EASE, onUpdate: setShown });
     prev.current = value;
+    if (changed && el.current) {
+      // Pequeño «salto» del número y aviso a la tarjeta 3D para que se balancee.
+      animate(el.current, { scale: [1, 1.08, 1], y: [0, -3, 0] }, { duration: 0.45, ease: EASE });
+      el.current.dispatchEvent(new CustomEvent("calcpulse", { bubbles: true }));
+    }
     return () => c.stop();
   }, [value, reduce]);
-  return <span style={{ fontVariantNumeric: "tabular-nums" }}>{format(shown)}</span>;
+  return (
+    <span ref={el} style={{ display: "inline-block", fontVariantNumeric: "tabular-nums" }}>
+      {format(shown)}
+    </span>
+  );
+}
+
+/**
+ * Tarjeta con profundidad: se inclina siguiendo el ratón (con brillo), se
+ * balancea en 3D cuando cambia un resultado y entra girando. Sin movimiento si
+ * el usuario lo tiene desactivado en su sistema.
+ */
+function Tilt3D({ children, className = "" }: { children: ReactNode; className?: string }) {
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const rx = useSpring(0, { stiffness: 220, damping: 18 });
+  const ry = useSpring(0, { stiffness: 220, damping: 18 });
+  const wobble = useMotionValue(0);
+  const rotateX = useTransform(() => rx.get() + wobble.get());
+  const gx = useMotionValue(50);
+  const gy = useMotionValue(30);
+  const glare = useMotionTemplate`radial-gradient(circle at ${gx}% ${gy}%, rgba(255,255,255,0.55), rgba(255,255,255,0) 55%)`;
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node || reduce) return;
+    let stop: (() => void) | undefined;
+    const onPulse = () => {
+      stop?.();
+      stop = animate(wobble, [0, -7, 4, 0], { duration: 0.6, ease: "easeOut" }).stop;
+    };
+    node.addEventListener("calcpulse", onPulse);
+    return () => {
+      node.removeEventListener("calcpulse", onPulse);
+      stop?.();
+    };
+  }, [reduce, wobble]);
+
+  return (
+    <div style={{ perspective: 900 }} className={className}>
+      <motion.div
+        ref={ref}
+        className="tool-enter-3d group/tilt relative"
+        style={reduce ? undefined : { rotateX, rotateY: ry, transformStyle: "preserve-3d" }}
+        onPointerMove={(e) => {
+          if (reduce || e.pointerType === "touch") return;
+          const r = e.currentTarget.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width;
+          const py = (e.clientY - r.top) / r.height;
+          ry.set((px - 0.5) * 12);
+          rx.set(-(py - 0.5) * 10);
+          gx.set(px * 100);
+          gy.set(py * 100);
+        }}
+        onPointerLeave={() => {
+          rx.set(0);
+          ry.set(0);
+        }}
+      >
+        {children}
+        <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300 group-hover/tilt:opacity-100" style={{ background: glare }} />
+      </motion.div>
+    </div>
+  );
 }
 
 function Money({ cents }: { cents: number }) {
@@ -99,10 +169,19 @@ function Chips<T extends string | number>({ label, options, value, onChange, for
       <div className="mt-1 flex flex-wrap gap-1.5">
         <LayoutGroup id={group}>
           {options.map((o) => (
-            <button key={String(o)} type="button" aria-pressed={value === o} onClick={() => onChange(o)} className={`relative rounded-xl px-3 py-2 text-sm font-semibold ring-1 transition-colors ${value === o ? "text-white ring-brand-600" : "bg-white text-slate-700 ring-slate-200 hover:bg-slate-50"}`}>
-              {value === o && <motion.span layoutId="chip" className="absolute inset-0 rounded-xl bg-brand-600" transition={{ type: "spring", stiffness: 450, damping: 34 }} />}
+            <motion.button
+              key={String(o)}
+              type="button"
+              aria-pressed={value === o}
+              onClick={() => onChange(o)}
+              whileHover={{ y: -2 }}
+              whileTap={{ y: 2, scale: 0.94 }}
+              transition={{ type: "spring", stiffness: 600, damping: 28 }}
+              className={`relative rounded-xl px-3 py-2 text-sm font-semibold ring-1 transition-[color,box-shadow] ${value === o ? "text-white shadow-[0_3px_0_0_#3730a3] ring-brand-600" : "bg-white text-slate-700 shadow-[0_3px_0_0_#cbd5e1] ring-slate-200 hover:bg-slate-50 active:shadow-[0_1px_0_0_#cbd5e1]"}`}
+            >
+              {value === o && <motion.span layoutId="chip" className="absolute inset-0 rounded-xl bg-gradient-to-b from-brand-500 to-brand-700" transition={{ type: "spring", stiffness: 450, damping: 34 }} />}
               <span className="relative">{format(o)}</span>
-            </button>
+            </motion.button>
           ))}
         </LayoutGroup>
       </div>
@@ -112,22 +191,25 @@ function Chips<T extends string | number>({ label, options, value, onChange, for
 
 function Result({ rows, big }: { rows: { label: string; value: ReactNode; tone?: "muted" | "good" | "bad" }[]; big?: { label: string; value: ReactNode } }) {
   return (
-    <div className="rounded-2xl bg-gradient-to-br from-slate-50 to-brand-50/60 p-4 ring-1 ring-slate-200/70" aria-live="polite">
+    <Tilt3D>
+    <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-white via-slate-50 to-brand-50 p-4 shadow-[0_18px_40px_-18px_rgba(79,70,229,0.45)] ring-1 ring-slate-200/70" aria-live="polite">
+      <span aria-hidden="true" className="tool-orb pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-gradient-to-br from-brand-300/50 to-fuchsia-300/40 blur-2xl" />
       {big && (
-        <div className="mb-3 border-b border-slate-200 pb-3">
+        <div className="relative mb-3 border-b border-slate-200 pb-3">
           <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">{big.label}</p>
-          <p className="font-display text-3xl font-bold text-slate-900 sm:text-4xl">{big.value}</p>
+          <p className="font-display text-3xl font-bold text-slate-900 sm:text-4xl" style={{ transform: "translateZ(40px)" }}>{big.value}</p>
         </div>
       )}
-      <dl className="space-y-1.5 text-sm">
-        {rows.map((r) => (
-          <div key={r.label} className="flex items-baseline justify-between gap-3">
+      <dl className="relative space-y-1.5 text-sm" style={{ transform: "translateZ(18px)" }}>
+        {rows.map((r, i) => (
+          <div key={r.label} className="tool-row flex items-baseline justify-between gap-3" style={{ animationDelay: `${0.08 + i * 0.06}s` }}>
             <dt className="text-slate-600">{r.label}</dt>
             <dd className={`font-semibold ${r.tone === "good" ? "text-emerald-700" : r.tone === "bad" ? "text-rose-600" : r.tone === "muted" ? "text-slate-500" : "text-slate-900"}`}>{r.value}</dd>
           </div>
         ))}
       </dl>
     </div>
+    </Tilt3D>
   );
 }
 
@@ -260,38 +342,88 @@ export function MarginCalc() {
   );
 }
 
+function PercentCard({ title, children, result }: { title: string; children: ReactNode; result: ReactNode }) {
+  return (
+    <Tilt3D className="h-full">
+      <div className="relative h-full space-y-3 overflow-hidden rounded-2xl bg-gradient-to-br from-white via-slate-50 to-violet-50 p-4 shadow-[0_18px_40px_-20px_rgba(124,58,237,0.45)] ring-1 ring-slate-200">
+        <span aria-hidden="true" className="tool-orb pointer-events-none absolute -right-10 -top-12 h-28 w-28 rounded-full bg-gradient-to-br from-violet-300/50 to-fuchsia-300/40 blur-2xl" />
+        <h3 className="relative text-sm font-bold uppercase tracking-wider text-violet-700">{title}</h3>
+        <div className="relative space-y-3">{children}</div>
+        <div className="relative text-sm text-slate-600" style={{ transform: "translateZ(30px)" }} aria-live="polite">{result}</div>
+      </div>
+    </Tilt3D>
+  );
+}
+
 export function PercentCalc() {
   const [a, setA] = useState("15");
   const [b, setB] = useState("200");
   const [c, setC] = useState("80");
   const [d, setD] = useState("100");
-  const na = parseNumber(a), nb = parseNumber(b), nc = parseNumber(c), nd = parseNumber(d);
+  const [e, setE] = useState("50");
+  const [f, setF] = useState("20");
+  const na = parseNumber(a), nb = parseNumber(b), nc = parseNumber(c), nd = parseNumber(d), ne = parseNumber(e), nf = parseNumber(f);
   const ch = nc !== null && nd !== null ? percentChange(nc, nd) : null;
   const wp = na !== null && nb !== null ? whatPercent(na, nb) : null;
+  const disc = ne !== null && nf !== null ? ne - percentOf(nf, ne) : null;
+  const inc = ne !== null && nf !== null ? ne + percentOf(nf, ne) : null;
+  const orig = ne !== null && nf !== null && nf < 100 ? ne / (1 - nf / 100) : null;
+  const big = "font-display text-2xl font-bold text-slate-900";
   return (
-    <div className="grid gap-5 md:grid-cols-2">
-      <div className="space-y-3 rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-200">
+    <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+      <PercentCard
+        title="Porcentaje de una cantidad"
+        result={
+          <>
+            <p>
+              El {a || "…"} % de {b || "…"} es <b className={big}>{na !== null && nb !== null ? <AnimatedValue value={percentOf(na, nb)} format={(n) => num(n)} /> : "…"}</b>
+            </p>
+            <p className="mt-1">
+              {a || "…"} es el <b className="text-slate-900">{wp !== null ? <AnimatedValue value={wp} format={(n) => `${num(n)} %`} /> : "…"}</b> de {b || "…"}
+            </p>
+          </>
+        }
+      >
         <div className="grid grid-cols-2 gap-3">
           <Input label="Porcentaje" value={a} onChange={setA} suffix="%" />
           <Input label="de la cantidad" value={b} onChange={setB} />
         </div>
-        <p className="text-sm text-slate-600">
-          El {a || "…"} % de {b || "…"} es <b className="text-slate-900">{na !== null && nb !== null ? <AnimatedValue value={percentOf(na, nb)} format={(n) => num(n)} /> : "…"}</b>
-        </p>
-        <p className="text-sm text-slate-600">
-          {a || "…"} es el <b className="text-slate-900">{wp !== null ? <AnimatedValue value={wp} format={(n) => `${num(n)} %`} /> : "…"}</b> de {b || "…"}
-        </p>
-      </div>
-      <div className="space-y-3 rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-200">
+      </PercentCard>
+      <PercentCard
+        title="Descuento o subida"
+        result={
+          <>
+            <p>
+              Con un {f || "…"} % de descuento: <b className={big}>{disc !== null ? <AnimatedValue value={disc} format={(n) => num(n)} /> : "…"}</b>
+            </p>
+            <p className="mt-1">
+              Con una subida del {f || "…"} %: <b className="text-slate-900">{inc !== null ? <AnimatedValue value={inc} format={(n) => num(n)} /> : "…"}</b>
+            </p>
+            <p className="mt-1">
+              Si {e || "…"} ya tiene el descuento, el precio original era <b className="text-slate-900">{orig !== null ? <AnimatedValue value={orig} format={(n) => num(n)} /> : "…"}</b>
+            </p>
+          </>
+        }
+      >
+        <div className="grid grid-cols-2 gap-3">
+          <Input label="Precio o cantidad" value={e} onChange={setE} />
+          <Input label="Porcentaje" value={f} onChange={setF} suffix="%" />
+        </div>
+      </PercentCard>
+      <PercentCard
+        title="Cuánto ha subido o bajado"
+        result={
+          <p>
+            Variación:{" "}
+            <b className={`font-display text-2xl font-bold ${ch !== null && ch < 0 ? "text-rose-600" : "text-emerald-700"}`}>{ch !== null ? <AnimatedValue value={ch} format={(n) => `${n > 0 ? "+" : ""}${num(n)} %`} /> : "…"}</b>
+          </p>
+        }
+      >
         <div className="grid grid-cols-2 gap-3">
           <Input label="Antes" value={c} onChange={setC} />
           <Input label="Después" value={d} onChange={setD} />
         </div>
-        <p className="text-sm text-slate-600">
-          Variación:{" "}
-          <b className={ch !== null && ch < 0 ? "text-rose-600" : "text-emerald-700"}>{ch !== null ? <AnimatedValue value={ch} format={(n) => `${n > 0 ? "+" : ""}${num(n)} %`} /> : "…"}</b>
-        </p>
-      </div>
+      </PercentCard>
     </div>
   );
 }
@@ -697,7 +829,7 @@ export function Calculators() {
   const [active, setActive] = useState<(typeof CALCS)[number]["id"]>("iva");
   const current = CALCS.find((c) => c.id === active)!;
   return (
-    <div className="space-y-6">
+    <div className="tool-press space-y-6">
       <LayoutGroup id="calcs">
         <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Calculadoras">
           {CALCS.map((c, i) => (
