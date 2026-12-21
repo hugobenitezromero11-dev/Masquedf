@@ -888,43 +888,109 @@ export const FREE_TOOLS: FreeTool[] = [
     emoji: "🧮",
     color: "from-indigo-500 to-blue-400",
     h1: "Calculadora del modelo 303: el IVA de tu trimestre",
-    metaTitle: "Calculadora modelo 303 gratis: cuánto IVA pagar este trimestre",
+    metaTitle: "Calculadora modelo 303 (2027): cuánto IVA pagar este trimestre, plazos, casillas y ejemplos",
     description:
-      "Calcula el resultado de tu modelo 303 en segundos: IVA repercutido al 21, 10 y 4 %, menos el IVA soportado y lo que tengas a compensar. Gratis y sin registro.",
-    lead: "Sabe cuánto IVA vas a pagar este trimestre antes de presentar el 303.",
+      "Calcula tu modelo 303: IVA repercutido al 21, 10 y 4 %, menos el soportado y lo que tengas a compensar. Con plazos de 2027, casillas principales y ejemplos. Gratis.",
+    lead: "Sabe cuánto IVA vas a pagar este trimestre, y hasta cuándo tienes, antes de presentar el 303.",
     steps: [
       "Escribe las bases (sin IVA) de lo que has facturado en el trimestre, según el tipo de IVA.",
       "Añade el IVA de tus facturas de gastos del negocio.",
-      "Si tenías importes a compensar de otros trimestres, súmalos y verás el resultado.",
+      "Si tenías importes a compensar de otros trimestres, escríbelos.",
+      "Elige el trimestre: verás el resultado, el plazo y en qué se va el IVA que has cobrado.",
     ],
     body: [
       {
         h: "Cómo se calcula el modelo 303",
         p: [
           "El 303 es la declaración trimestral del IVA. Se resta el IVA que has pagado en tus gastos del negocio (soportado) al IVA que has cobrado a tus clientes (repercutido). Si sale positivo, lo ingresas a Hacienda; si sale negativo, lo compensas en los siguientes trimestres o pides la devolución en el último.",
-          "Se presenta del 1 al 20 de abril, julio y octubre, y del 1 al 30 de enero para el cuarto trimestre.",
+          "Fórmula: resultado = IVA repercutido − IVA soportado deducible − cuotas a compensar de trimestres anteriores.",
+        ],
+      },
+      {
+        h: "Ejemplo paso a paso",
+        p: [
+          "En el trimestre has facturado 6.000 € de base al 21 %: has cobrado 1.260 € de IVA. En tus gastos (software, material, gestoría) has pagado 420 € de IVA con factura completa.",
+          "Resultado: 1.260 € − 420 € = 840 € a ingresar. Si en el trimestre anterior te hubiera salido −200 €, ahora pagarías 640 €.",
+        ],
+      },
+      {
+        h: "Plazos del modelo 303 en 2027",
+        p: [
+          "4.º trimestre de 2026: del 1 de enero al 1 de febrero de 2027 (el 30 de enero cae en sábado). 1.er trimestre: del 1 al 20 de abril. 2.º trimestre: del 1 al 20 de julio. 3.er trimestre: del 1 al 20 de octubre.",
+          "Si domicilias el pago, el plazo termina 5 días antes. Si se te pasa, presenta cuanto antes: el recargo empieza en el 1 % más un 1 % por cada mes completo de retraso.",
+        ],
+      },
+      {
+        h: "Casillas principales del modelo 303",
+        p: [
+          "IVA devengado (lo que cobras): casillas 01-03 para el 4 %, 04-06 para el 10 % y 07-09 para el 21 % (base, tipo y cuota). La casilla 27 suma todo el IVA devengado.",
+          "IVA deducible (lo que pagas): casillas 28 y 29 para las compras y gastos corrientes, y 30 y 31 para los bienes de inversión. La casilla 45 suma todo lo deducible y la 46 es la diferencia.",
+          "Compensación y resultado: en la 110 aparecen las cuotas pendientes de compensar de otros trimestres, en la 78 lo que aplicas ahora, y la 71 es el resultado final de la liquidación.",
         ],
       },
       {
         h: "Qué IVA puedes deducirte",
         p: [
-          "Solo el de gastos relacionados con tu actividad y con factura completa a tu nombre: material, software, gestoría, suministros afectos, etc. Los tickets simplificados no sirven para deducir el IVA.",
+          "Solo el de gastos relacionados con tu actividad y con factura completa a tu nombre: material, software, gestoría, suministros afectos, publicidad, equipos… Los tickets simplificados no sirven para deducir el IVA.",
+          "No suelen ser deducibles el IVA de comidas y regalos sin relación clara con la actividad, ni el 100 % del coche si también lo usas para tu vida personal (Hacienda acepta, como norma general, el 50 %).",
+        ],
+      },
+      {
+        h: "Quién no presenta el modelo 303",
+        p: [
+          "Los autónomos con actividades exentas de IVA (muchos sanitarios, formación reglada, seguros) no presentan el 303 si toda su actividad está exenta. Tampoco los que están en recargo de equivalencia (comercio minorista): sus proveedores ya les cobran el IVA y el recargo.",
         ],
       },
     ],
+    examples: {
+      h: "Ejemplos de resultado del 303 en un trimestre",
+      head: ["Caso", "IVA cobrado", "IVA de gastos", "A compensar", "Resultado"],
+      rows: [
+        ["Diseñador: 6.000 € al 21 %", "1.260 €", "420 €", "0 €", "840 € a ingresar"],
+        ["Bar: 15.000 € al 10 %", "1.500 €", "900 €", "0 €", "600 € a ingresar"],
+        ["Mixto: 4.000 € al 21 % + 2.000 € al 10 %", "1.040 €", "300 €", "0 €", "740 € a ingresar"],
+        ["Trimestre con compra de equipo: 3.000 € al 21 %", "630 €", "1.100 €", "0 €", "−470 € a compensar"],
+        ["Trimestre siguiente: 5.000 € al 21 %", "1.050 €", "250 €", "470 €", "330 € a ingresar"],
+      ],
+      note: "Cálculos orientativos. Prueba con tus cifras en la calculadora de arriba.",
+    },
     faqs: [
       {
         q: "¿Cuándo se presenta el modelo 303?",
-        a: "Del 1 al 20 de abril (1T), julio (2T) y octubre (3T), y del 1 al 30 de enero (4T). Si domicilias el pago, el plazo termina unos días antes.",
+        a: "Del 1 al 20 de abril (1T), julio (2T) y octubre (3T), y del 1 al 30 de enero (4T). Si el último día cae en fin de semana, pasa al lunes. Si domicilias el pago, el plazo termina 5 días antes.",
       },
       {
         q: "¿Qué pasa si me sale negativo?",
         a: "Puedes dejarlo a compensar en los siguientes trimestres. En el 4.º trimestre puedes elegir entre compensar o pedir la devolución.",
       },
       {
+        q: "¿Tengo que presentar el 303 si no he facturado nada?",
+        a: "Sí. Si estás dado de alta en IVA, presentas el 303 aunque el trimestre salga a cero (declaración «sin actividad»).",
+      },
+      {
+        q: "¿Puedo deducir el IVA de un ticket?",
+        a: "No. Para deducir el IVA necesitas una factura completa con tus datos (nombre y NIF). Pide siempre factura a nombre de tu actividad.",
+      },
+      {
+        q: "¿Qué pasa si presento el 303 fuera de plazo?",
+        a: "Si lo presentas tú antes de que Hacienda te requiera, pagas un recargo del 1 % más un 1 % por cada mes completo de retraso durante el primer año, sin sanción. Pasados 12 meses, el recargo es del 15 % más intereses de demora.",
+      },
+      {
+        q: "¿Qué diferencia hay entre el 303 y el 390?",
+        a: "El 303 es la declaración trimestral en la que pagas o compensas el IVA. El 390 es el resumen anual informativo, que se presenta en enero junto con el 303 del 4.º trimestre (salvo exoneraciones).",
+      },
+      {
         q: "¿Esta calculadora presenta el modelo?",
         a: "No. Te da el resultado orientativo para que sepas cuánto apartar. La presentación se hace en la sede de la Agencia Tributaria o a través de tu gestoría.",
       },
+    ],
+    links: [
+      { href: "/guias/modelo-303-paso-a-paso", label: "Guía: modelo 303 paso a paso" },
+      { href: "/guias/presentar-303-fuera-de-plazo", label: "Guía: presentar el 303 fuera de plazo" },
+      { href: "/guias/modelo-390-resumen-anual-iva", label: "Guía: modelo 390, resumen anual del IVA" },
+      { href: "/herramientas-gratis/calculadora-recargo-fuera-de-plazo", label: "Calculadora de recargo fuera de plazo" },
+      { href: "/herramientas-gratis/calendario-fiscal-autonomos", label: "Calendario fiscal 2027" },
+      { href: "/plantillas/libro-ingresos-gastos-excel", label: "Plantilla Excel: libro de ingresos y gastos con resumen del 303" },
     ],
     related: ["calculadora-modelo-130", "calculadora-iva", "calculadora-factura-irpf"],
     category: "FinanceApplication",

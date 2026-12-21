@@ -35,6 +35,7 @@ import {
   cuotaAutonomos,
   fiscalCalendar,
   GASTOS_GENERICOS,
+  nextBusinessDay,
   sueldoNetoAutonomo,
   TARIFA_PLANA_CENTS,
   TRAMOS,
@@ -640,12 +641,62 @@ export function SurchargeCalc() {
   );
 }
 
+const Q303_YEAR = 2027;
+const Q303_MONTH = { "1T": 4, "2T": 7, "3T": 10 } as const;
+/** Último día del 303 de cada trimestre (el 4T se presenta hasta el 30 de enero del año siguiente). */
+function q303Deadline(q: "1T" | "2T" | "3T" | "4T") {
+  const iso = q === "4T" ? nextBusinessDay(Q303_YEAR + 1, 1, 30) : nextBusinessDay(Q303_YEAR, Q303_MONTH[q], 20);
+  const d = new Date(`${iso}T12:00:00Z`);
+  return `hasta el ${d.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}`;
+}
+
+/** Barra 3D: del IVA cobrado, cuánto se va en lo soportado, la compensación y lo que pagas. */
+function Vat303Bar({ charged, deductible, carryOver }: { charged: number; deductible: number; carryOver: number }) {
+  const ded = Math.min(deductible, charged);
+  const comp = Math.min(carryOver, charged - ded);
+  const pay = Math.max(0, charged - ded - comp);
+  const parts = [
+    { k: "soportado", v: ded, c: "from-emerald-500 to-emerald-400", l: "Lo recuperas (soportado)" },
+    { k: "comp", v: comp, c: "from-sky-500 to-sky-400", l: "Compensas" },
+    { k: "pagar", v: pay, c: "from-indigo-600 to-violet-500", l: "Pagas a Hacienda" },
+  ].filter((x) => x.v > 0);
+  return (
+    <div className="rounded-2xl bg-slate-50 p-3 ring-1 ring-slate-200">
+      <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Qué pasa con el IVA que has cobrado</p>
+      <div className="mt-2 flex h-7 overflow-hidden rounded-lg shadow-[0_4px_0_0_#cbd5e1]" style={{ perspective: 500 }}>
+        {parts.map((x) => (
+          <motion.div
+            key={x.k}
+            layout
+            initial={false}
+            animate={{ flexGrow: x.v }}
+            transition={{ type: "spring", stiffness: 160, damping: 22 }}
+            whileHover={{ rotateX: 18, y: -2 }}
+            className={`h-full min-w-[6px] bg-gradient-to-b ${x.c}`}
+            style={{ flexBasis: 0 }}
+            title={`${x.l}: ${money(x.v)}`}
+          />
+        ))}
+      </div>
+      <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-slate-600">
+        {parts.map((x) => (
+          <li key={x.k} className="flex items-center gap-1.5">
+            <span className={`h-2.5 w-2.5 rounded-sm bg-gradient-to-b ${x.c}`} />
+            {x.l}: <b className="text-slate-800">{money(x.v)}</b>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function Vat303Calc() {
   const [b21, setB21] = useState("6000");
   const [b10, setB10] = useState("0");
   const [b4, setB4] = useState("0");
   const [sop, setSop] = useState("420");
   const [comp, setComp] = useState("0");
+  const [q, setQ] = useState<"1T" | "2T" | "3T" | "4T">("1T");
   const vals = [b21, b10, b4, sop, comp].map((v) => (v.trim() === "" ? 0 : parseMoney(v)));
   const ok = vals.every((v) => v !== null && v >= 0);
   const [v21, v10, v4, vs, vc] = vals as number[];
@@ -661,11 +712,14 @@ export function Vat303Calc() {
         </div>
         <Input label="IVA de tus gastos (soportado)" value={sop} onChange={setSop} suffix="€" hint="La suma del IVA de las facturas de tus compras y gastos del negocio del trimestre." />
         <Input label="A compensar de trimestres anteriores" value={comp} onChange={setComp} suffix="€" hint="Si en otro 303 te salió negativo, ese importe se resta aquí." />
+        <Chips label={`Trimestre de ${Q303_YEAR}`} options={["1T", "2T", "3T", "4T"] as const} value={q} onChange={setQ} format={(v) => v} />
+        {r && r.charged > 0 && <Vat303Bar charged={r.charged} deductible={r.deductible} carryOver={r.carryOver} />}
       </div>
       {r ? (
         <Result
-          big={{ label: r.result > 0 ? "A ingresar a Hacienda" : r.result < 0 ? "A compensar (o devolver en el 4T)" : "Resultado", value: <Money cents={Math.abs(r.result)} /> }}
+          big={{ label: r.result > 0 ? "A ingresar a Hacienda" : r.result < 0 ? (q === "4T" ? "A devolver o compensar" : "A compensar en el siguiente trimestre") : "Resultado", value: <Money cents={Math.abs(r.result)} /> }}
           rows={[
+            { label: "Plazo para presentarlo", value: q303Deadline(q) },
             ...r.lines.filter((l) => l.base > 0).map((l) => ({ label: `IVA repercutido ${l.rate} %`, value: <Money cents={l.vat} /> })),
             { label: "Total IVA repercutido", value: <Money cents={r.charged} /> },
             { label: "− IVA soportado deducible", value: <>−<Money cents={r.deductible} /></>, tone: "good" as const },
