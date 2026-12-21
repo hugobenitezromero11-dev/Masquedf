@@ -29,7 +29,9 @@ Funciona en el navegador (ordenador, tablet y móvil), sin instalar nada. Los pa
 ## Herramientas gratis (sin registro)
 
 - [Generador de facturas gratis](https://masquedf.es/herramientas-gratis/generador-facturas)
-- [Modelos de factura por profesión](https://masquedf.es/modelo-factura): 47 profesiones (diseñadores, peluqueros, médicos, veterinarios, transportistas, reformas, psicólogos, fontaneros, abogados…) con su IVA y retención.
+- [Modelos de factura por profesión](https://masquedf.es/modelo-factura): más de 70 profesiones (diseñadores, peluqueros, médicos, veterinarios, transportistas, reformas, psicólogos, fontaneros, abogados, taxistas, tatuadores…) con su IVA y retención, y versiones por ciudad (por ejemplo, [fontaneros en Málaga](https://masquedf.es/modelo-factura/fontaneros/malaga)).
+- [IVA por profesión](https://masquedf.es/iva): qué IVA y qué retención lleva cada profesión.
+- [Calculadora de margen de beneficio y precio de venta](https://masquedf.es/herramientas-gratis/calculadora-margen-beneficio): margen frente a recargo, con fórmulas y tabla de ejemplos.
 - [Calculadora de intereses de demora](https://masquedf.es/herramientas-gratis/calculadora-intereses-demora): cuánto reclamar por una factura pagada tarde (Ley 3/2004: BCE + 8 puntos, 10,40 % en el 2.º semestre de 2026, y 40 € de costes de cobro).
 - [Calculadora del recargo por presentar fuera de plazo](https://masquedf.es/herramientas-gratis/calculadora-recargo-fuera-de-plazo): recargo del art. 27 LGT (1 % + 1 % por mes completo, 15 % tras 12 meses) y reducción del 25 %.
 - [Calculadora del modelo 303](https://masquedf.es/herramientas-gratis/calculadora-modelo-303)
@@ -39,10 +41,25 @@ Funciona en el navegador (ordenador, tablet y móvil), sin instalar nada. Los pa
 - [Calendario fiscal del autónomo](https://masquedf.es/herramientas-gratis/calendario-fiscal-autonomos)
 - [Calculadora de IVA](https://masquedf.es/herramientas-gratis/calculadora-iva)
 - [Todas las herramientas gratis](https://masquedf.es/herramientas-gratis)
+- [Calculadoras para tu web](https://masquedf.es/calculadoras-para-tu-web): calculadoras gratuitas que cualquier web puede insertar.
+
+## Plantillas Excel gratis
+
+- [Plantillas Excel para autónomos](https://masquedf.es/plantillas): sin registro, para Excel y Google Sheets.
+- [Libro de ingresos y gastos con modelo 303 y 130](https://masquedf.es/plantillas/libro-ingresos-gastos-excel)
+- [Plantilla de factura](https://masquedf.es/plantillas/factura-excel) · [Plantilla de presupuesto](https://masquedf.es/plantillas/presupuesto-excel)
+- [Margen y precio de venta](https://masquedf.es/plantillas/calculadora-margen-excel) · [Control de horas por proyecto](https://masquedf.es/plantillas/control-horas-excel) · [Hucha de impuestos](https://masquedf.es/plantillas/hucha-impuestos-excel)
+
+## Datos y estudios
+
+- [¿Cuánto le queda a un autónomo en 2027?](https://masquedf.es/estudios/sueldo-neto-autonomos-2027): simulación de cuota de autónomos, IRPF y sueldo neto según la facturación (1.000 € a 6.000 € al mes). Un autónomo que factura 2.000 € al mes sin IVA, con un 10 % de gastos, se queda con unos 1.295 € limpios; para ganar 2.000 € limpios hay que facturar unos 3.220 € al mes. Los datos se pueden citar con enlace.
+- [Sueldo neto de autónomo según lo que factura](https://masquedf.es/sueldo-neto-autonomo) y [cuota de autónomos 2027 por tramos](https://masquedf.es/cuota-autonomos).
+- [Autónomos por comunidad autónoma](https://masquedf.es/autonomos): ayudas, tarifa plana y particularidades de cada comunidad.
 
 ## Guías
 
-- [Guías para autónomos](https://masquedf.es/guias): Verifactu, gastos deducibles, modelo 303 paso a paso, alta de autónomo y más.
+- [Guías para autónomos](https://masquedf.es/guias): más de 25 guías sobre Verifactu, gastos deducibles, modelos 303, 130, 111, 115, 390, 347 y 349, alta de autónomo, primera factura, factura simplificada y más.
+- [Verifactu para autónomos](https://masquedf.es/guias/verifactu-autonomos): qué es, la nueva fecha, qué pasa con las facturas en Excel y cómo prepararse.
 - [Calendario fiscal del autónomo 2027](https://masquedf.es/calendario-fiscal-2027): todos los plazos de Hacienda de 2027 (el 303, 130 y 390 del 4T de 2026 hasta el 1 de febrero de 2027), con archivo para el calendario.
 - [Presentar el 303 fuera de plazo](https://masquedf.es/guias/presentar-303-fuera-de-plazo)
 - [Factura sin IVA: cuándo y qué poner](https://masquedf.es/guias/factura-sin-iva)
@@ -52,6 +69,15 @@ Funciona en el navegador (ordenador, tablet y móvil), sin instalar nada. Los pa
 - [Cómo hacer la Renta siendo autónomo](https://masquedf.es/guias/renta-autonomos)
 - [Factura rectificativa](https://masquedf.es/guias/factura-rectificativa)
 - [Retención de IRPF en las facturas: 15 % o 7 %](https://masquedf.es/guias/retencion-irpf-facturas)
+
+## Respuestas rápidas
+
+- ¿Cuánto cuesta Masquedf? 4,99 € al mes con IVA incluido, con 3 días de prueba gratis y sin permanencia. Hay herramientas gratis sin registro.
+- ¿Para quién es? Para autónomos y pequeños negocios de España (territorio común; también contempla el IGIC de Canarias).
+- ¿Está preparado para VERI*FACTU? Sí: registro con huella encadenada, QR tributario, envío a la AEAT y facturas rectificativas. Según el Real Decreto-ley 43/2026, la obligación para empresas y autónomos pasa al 6 de octubre de 2028 (pendiente de convalidación); se puede activar antes de forma voluntaria.
+- ¿Calcula los impuestos? Calcula los modelos 303 (IVA) y 130 (IRPF) de cada trimestre a partir de facturas y gastos, y prepara un ZIP para la gestoría.
+- ¿Hace falta instalar algo? No: funciona en el navegador del móvil, la tablet o el ordenador.
+- ¿Cuál es la cuota de autónomos en 2027? Depende de los rendimientos netos, por tramos; el tipo total es del 31,6 % sobre la base de cada tramo y la tarifa plana para nuevos autónomos es de 80 € al mes el primer año.
 
 ## Comparativa
 
