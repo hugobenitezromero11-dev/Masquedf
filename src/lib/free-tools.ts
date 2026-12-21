@@ -8,6 +8,9 @@
 import { SUELDO_PATH, sueldoCase, sueldoSlug } from "./sueldo-pages";
 import { CUOTA_RATE, TRAMOS } from "./tools/autonomos";
 import { facturaQueda } from "./tools/factura-queda";
+import { autonomoVsAsalariado } from "./tools/vs-asalariado";
+
+const vs = (bruto: number) => autonomoVsAsalariado({ brutoAnual: bruto * 100, gastosPct: 10, meses: 11, cuotaMensual: null });
 
 const queda1000 = (mensual: number) => facturaQueda({ base: 100000, vat: 21, retencion: 15, mensual: mensual * 100, gastosPct: 10, cuotaMensual: null });
 
@@ -37,7 +40,8 @@ export type FreeToolSlug =
   | "calculadora-cuota-autonomos"
   | "calculadora-sueldo-neto-autonomo"
   | "calendario-fiscal-autonomos"
-  | "cuanto-me-queda-de-una-factura";
+  | "cuanto-me-queda-de-una-factura"
+  | "autonomo-o-asalariado";
 
 export type FreeTool = {
   slug: FreeToolSlug;
@@ -66,6 +70,83 @@ export type FreeTool = {
 };
 
 export const FREE_TOOLS: FreeTool[] = [
+  {
+    slug: "autonomo-o-asalariado",
+    name: "¿Autónomo o asalariado?",
+    emoji: "⚖️",
+    color: "from-indigo-600 to-emerald-500",
+    h1: "Simulador: ¿autónomo o asalariado?",
+    metaTitle: "Autónomo o asalariado: cuánto facturar para ganar lo mismo que con nómina",
+    description:
+      "Compara un sueldo de asalariado con trabajar como autónomo: neto, IRPF, cuota y cuánto tendrías que facturar para quedarte lo mismo. Gratis y al momento.",
+    lead: "¿Te pasas a autónomo? Mira cuánto tendrías que facturar para no perder dinero.",
+    steps: [
+      "Escribe el sueldo bruto anual de la nómina (o de la oferta de trabajo).",
+      "Elige tus gastos como autónomo y si descuentas un mes de vacaciones sin facturar.",
+      "Mira cuánto tendrías que facturar y compara las dos columnas.",
+    ],
+    body: [
+      {
+        h: "El mismo dinero no deja lo mismo",
+        p: [
+          "Con nómina, la empresa paga su parte de Seguridad Social (más de un 30 % encima de tu bruto) y a ti solo te descuentan un 6,5 %. Como autónomo pagas tú toda la cuota, asumes tus gastos y nadie te paga las vacaciones ni las pagas extra.",
+          "Por eso, facturando lo mismo que el bruto de una nómina, como autónomo te queda bastante menos. El simulador calcula cuánto tendrías que facturar para quedarte el mismo neto al año.",
+        ],
+      },
+      {
+        h: "Cómo se calcula",
+        p: [
+          "Para el asalariado se resta la cotización del trabajador y el IRPF con la reducción por rendimientos del trabajo. Para el autónomo se restan los gastos, la cuota de su tramo y el IRPF de la estimación directa simplificada. Ambos con la escala general media y el mínimo personal, sin hijos ni deducciones autonómicas.",
+          "Si marcas el mes de vacaciones, la facturación mensual se reparte en 11 meses: el mes que descansas no cobras.",
+        ],
+      },
+      {
+        h: "Lo que no sale en los números",
+        p: [
+          "El asalariado tiene paro, indemnización por despido y bajas mejor cubiertas. El autónomo tiene libertad de horarios y clientes, puede deducir gastos y, si le va bien, ganar mucho más. Úsalo para saber tu precio mínimo antes de dar el salto.",
+        ],
+      },
+    ],
+    examples: {
+      h: "Cuánto facturar como autónomo para igualar un sueldo",
+      intro: "Con un 10 % de gastos, cuota de autónomos de tu tramo y un mes de vacaciones sin facturar.",
+      head: ["Sueldo bruto", "Neto asalariado", "Facturar al año", "Facturar al mes", "Más que el bruto"],
+      rows: [18000, 24000, 30000, 40000, 50000, 60000].map((b) => {
+        const v = vs(b);
+        return [eur0(b * 100), eur0(v.nomina.neto), eur0(v.igual.ingresos), eur0(v.facturarMes), `+${Math.round(v.extraPct)} %`];
+      }),
+      note: "Orientativo, con cifras de 2027. Cada comunidad autónoma tiene su escala de IRPF.",
+    },
+    faqs: [
+      {
+        q: "¿Cuánto tengo que facturar como autónomo para ganar lo mismo que con 30.000 € brutos?",
+        a: `Unos ${eur0(vs(30000).igual.ingresos)} al año (${eur0(vs(30000).facturarMes)} al mes en 11 meses) para quedarte el mismo neto, unos ${eur0(vs(30000).nomina.neto)}, con un 10 % de gastos.`,
+      },
+      {
+        q: "¿Cuánto le cuesto a la empresa?",
+        a: `Tu bruto más su parte de Seguridad Social, alrededor de un 32 %. Con 30.000 € brutos, unos ${eur0(vs(30000).nomina.costeEmpresa)}. Por eso muchas empresas pueden pagar más a un autónomo que a un empleado.`,
+      },
+      {
+        q: "¿Y si tengo tarifa plana?",
+        a: "Escribe 80 € en la cuota de autónomos: el primer año pagarás mucho menos y necesitarás facturar menos para igualar la nómina.",
+      },
+      {
+        q: "¿Se puede ser asalariado y autónomo a la vez?",
+        a: "Sí, es el pluriempleo o pluriactividad. Pagas la cuota de autónomos y, si cotizas por las dos, puedes pedir la devolución de parte de lo que pagas de más.",
+      },
+      {
+        q: "¿Cuánto cobrar por hora como autónomo?",
+        a: "Divide lo que tienes que facturar al año entre las horas que de verdad puedes cobrar (unas 1.200-1.500 al año). Tienes la calculadora de precio por hora para hacerlo al detalle.",
+      },
+    ],
+    links: [
+      { href: "/guias/darse-de-alta-autonomo", label: "Cómo darse de alta como autónomo" },
+      { href: "/cuota-autonomos", label: "Cuota de autónomos 2027 por tramos" },
+      { href: "/estudios/sueldo-neto-autonomos-2027", label: "Estudio: cuánto le queda a un autónomo en 2027" },
+    ],
+    related: ["calculadora-sueldo-neto-autonomo", "calculadora-precio-hora-autonomo", "cuanto-me-queda-de-una-factura"],
+    category: "FinanceApplication",
+  },
   {
     slug: "cuanto-me-queda-de-una-factura",
     name: "¿Cuánto me queda de una factura?",
@@ -1440,6 +1521,7 @@ export const EMBEDDABLE: Partial<Record<FreeToolSlug, number>> = {
   "calculadora-sueldo-neto-autonomo": 640,
   "calendario-fiscal-autonomos": 760,
   "cuanto-me-queda-de-una-factura": 1100,
+  "autonomo-o-asalariado": 1200,
   "calculadora-intereses-demora": 560,
   "calculadora-recargo-fuera-de-plazo": 600,
 };

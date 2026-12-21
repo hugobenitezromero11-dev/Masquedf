@@ -43,6 +43,7 @@ import {
 import { buildIcs } from "@/lib/tools/ics";
 import { facturaQueda } from "@/lib/tools/factura-queda";
 import { drawShareCard } from "@/lib/tools/share-card";
+import { autonomoVsAsalariado } from "@/lib/tools/vs-asalariado";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const eur = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", useGrouping: "always" });
@@ -1130,6 +1131,120 @@ export function QuedaCalc() {
                 Enviar por WhatsApp
               </a>
             </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ---------- ¿Autónomo o asalariado? ---------- */
+
+type Seg = { label: string; value: number; color: string };
+
+/** Columna 3D apilada: cara frontal con los tramos y un lateral más oscuro. */
+function Column3D({ title, segs, max, accent }: { title: string; segs: Seg[]; max: number; accent: string }) {
+  const H = 300;
+  const total = segs.reduce((n, s) => n + Math.max(0, s.value), 0);
+  return (
+    <div className="flex flex-col items-center">
+      <div style={{ perspective: 800, height: H + 30 }} className="flex items-end">
+        <motion.div
+          className="relative w-28 sm:w-32"
+          style={{ transformStyle: "preserve-3d", rotateY: -22, rotateX: 6 }}
+          initial={{ scaleY: 0.2, opacity: 0 }}
+          animate={{ scaleY: 1, opacity: 1, height: Math.max(24, (total / max) * H) }}
+          transition={{ type: "spring", stiffness: 120, damping: 16 }}
+        >
+          <div className="absolute inset-0 flex flex-col-reverse overflow-hidden rounded-t-xl shadow-[0_20px_40px_-15px_rgba(15,23,42,0.5)]">
+            {segs.map((s) => (
+              <motion.div key={s.label} title={`${s.label}: ${money(s.value)}`} className="relative w-full" style={{ background: s.color }}
+                animate={{ height: `${total > 0 ? (Math.max(0, s.value) / total) * 100 : 0}%` }} transition={{ type: "spring", stiffness: 140, damping: 20 }}>
+                <span className="absolute inset-0 bg-gradient-to-r from-white/30 to-transparent" />
+              </motion.div>
+            ))}
+          </div>
+          <div aria-hidden="true" className="absolute right-0 top-0 h-full w-5 origin-left rounded-tr-md bg-slate-900/35" style={{ transform: "translateX(100%) skewY(-30deg) translateY(4px)", transformOrigin: "left top" }} />
+          <div aria-hidden="true" className="absolute left-0 top-0 h-4 w-full rounded-t-xl" style={{ background: segs[segs.length - 1]?.color ?? accent, transform: "translateY(-100%) skewX(-45deg) translateX(8px)", transformOrigin: "left bottom", filter: "brightness(1.15)" }} />
+        </motion.div>
+      </div>
+      <p className="mt-3 font-display text-lg font-bold text-slate-900">{title}</p>
+      <ul className="mt-2 w-full space-y-1 text-sm">
+        {segs.map((s) => (
+          <li key={s.label} className="flex items-center justify-between gap-2">
+            <span className="flex items-center gap-2 text-slate-600"><span className="h-3 w-3 rounded" style={{ background: s.color }} />{s.label}</span>
+            <span className="font-semibold text-slate-900"><Money cents={s.value} /></span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+const VS_URL = "https://masquedf.es/herramientas-gratis/autonomo-o-asalariado";
+
+export function VsCalc() {
+  const [bruto, setBruto] = useState("30000");
+  const [gastosPct, setGastosPct] = useState<number>(10);
+  const [vac, setVac] = useState<"si" | "no">("si");
+  const [cuota, setCuota] = useState("");
+  const b = parseMoney(bruto);
+  const vc = cuota.trim() ? parseMoney(cuota) : null;
+  const ok = b !== null && b > 0 && (cuota.trim() === "" || (vc !== null && vc >= 0));
+  const r = ok ? autonomoVsAsalariado({ brutoAnual: b, gastosPct, meses: vac === "si" ? 11 : 12, cuotaMensual: vc }) : null;
+  const max = r ? Math.max(r.nomina.bruto, r.mismoBruto.ingresos) : 1;
+  return (
+    <div className="space-y-8">
+      <Grid>
+        <div className="space-y-4">
+          <Input label="Sueldo bruto anual como asalariado" value={bruto} onChange={setBruto} suffix="€" hint="El bruto de tu nómina (o de la oferta) al año, con pagas extra." />
+          <Chips label="Tus gastos como autónomo" options={[0, 5, 10, 20, 30] as const} value={gastosPct as 10} onChange={setGastosPct} />
+          <Chips label="¿Descuento un mes de vacaciones sin facturar?" options={["si", "no"] as const} value={vac} onChange={setVac} format={(v) => (v === "si" ? "Sí (11 meses)" : "No (12 meses)")} />
+          <Input label="Cuota de autónomos al mes" value={cuota} onChange={setCuota} suffix="€" hint={r ? `Vacío = la de tu tramo (${money(r.igual.cuotaMes)}). Pon 80 si tienes tarifa plana.` : undefined} />
+        </div>
+        {r ? (
+          <Result
+            big={{ label: "Para quedarte lo mismo, como autónomo factura al año", value: <Money cents={r.igual.ingresos} /> }}
+            rows={[
+              { label: `Al mes (${vac === "si" ? "11" : "12"} meses facturando)`, value: <Money cents={r.facturarMes} /> },
+              { label: "Es más que tu bruto de asalariado", value: <>+{num(r.extraPct, 0)} %</>, tone: "bad" },
+              { label: "Neto de la nómina al año", value: <Money cents={r.nomina.neto} />, tone: "good" },
+              { label: "Neto al mes (12 pagas)", value: <Money cents={Math.round(r.nomina.neto / 12)} />, tone: "muted" },
+              { label: "Lo que le cuestas a la empresa", value: <Money cents={r.nomina.costeEmpresa} />, tone: "muted" },
+            ]}
+          />
+        ) : (
+          <Invalid />
+        )}
+      </Grid>
+
+      {r && (
+        <div className="rounded-3xl bg-gradient-to-br from-slate-50 via-white to-brand-50 p-5 ring-1 ring-slate-200 sm:p-7">
+          <p className="text-center font-display text-xl font-bold text-slate-900 sm:text-2xl">Con el mismo dinero: {money(r.nomina.bruto)} al año</p>
+          <p className="mt-1 text-center text-sm text-slate-500">Así se reparte si lo cobras en nómina o si lo facturas como autónomo.</p>
+          <div className="mt-6 grid gap-8 sm:grid-cols-2">
+            <Column3D title="Asalariado" max={max} accent="#22c55e" segs={[
+              { label: "Te queda", value: r.nomina.neto, color: "#22c55e" },
+              { label: "IRPF", value: r.nomina.irpf, color: "#f97316" },
+              { label: "Seguridad Social", value: r.nomina.ss, color: "#ec4899" },
+            ]} />
+            <Column3D title="Autónomo" max={max} accent="#22c55e" segs={[
+              { label: "Te queda", value: r.mismoBruto.neto, color: "#22c55e" },
+              { label: "IRPF", value: r.mismoBruto.irpf, color: "#f97316" },
+              { label: "Cuota de autónomos", value: r.mismoBruto.cuota, color: "#ec4899" },
+              { label: "Gastos", value: r.mismoBruto.gastos, color: "#38bdf8" },
+            ]} />
+          </div>
+          <p className="mt-6 text-center text-sm text-slate-600">
+            Facturando lo mismo, como autónomo te quedan <b className="text-rose-600">{money(r.nomina.neto - r.mismoBruto.neto)} menos</b> al año, sin contar
+            vacaciones pagadas, paro ni bajas mejor cubiertas. Por eso hay que cobrar más.
+          </p>
+          <div className="mt-5 flex justify-center">
+            <a href={`https://wa.me/?text=${encodeURIComponent(`Para cobrar lo mismo que con un sueldo de ${money(r.nomina.bruto)}, como autónomo tendría que facturar ${money(r.igual.ingresos)} al año 😳 Calcúlalo tú: ${VS_URL}`)}`}
+              target="_blank" rel="noopener noreferrer" data-track="VS: WhatsApp"
+              className="tool-press rounded-xl bg-emerald-500 px-5 py-3 font-semibold text-white shadow-[0_4px_0_0_#047857] hover:bg-emerald-600">
+              Compartir el resultado por WhatsApp
+            </a>
           </div>
         </div>
       )}

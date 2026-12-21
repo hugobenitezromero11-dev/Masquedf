@@ -54,7 +54,7 @@ export const IRPF_SCALE = [
 ] as const;
 export const MINIMO_PERSONAL = 5550;
 
-function scaleTax(baseEur: number) {
+export function scaleTax(baseEur: number) {
   let tax = 0;
   let prev = 0;
   for (const t of IRPF_SCALE) {
