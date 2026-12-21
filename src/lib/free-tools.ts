@@ -6,7 +6,10 @@
  */
 
 import { SUELDO_PATH, sueldoCase, sueldoSlug } from "./sueldo-pages";
+import { CUOTA_RATE, TRAMOS } from "./tools/autonomos";
 
+const eur2 = (euros: number) => `${new Intl.NumberFormat("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: "always" }).format(euros)} €`;
+const cuotaTramo = (base: number) => Math.round(base * CUOTA_RATE) / 100;
 const eur0 = (cents: number) => `${new Intl.NumberFormat("es-ES", { maximumFractionDigits: 0, useGrouping: "always" }).format(Math.round(cents / 100))} €`;
 
 export type FreeToolSlug =
@@ -1053,14 +1056,15 @@ export const FREE_TOOLS: FreeTool[] = [
     emoji: "🧾",
     color: "from-orange-500 to-amber-400",
     h1: "Calculadora de la cuota de autónomos 2027 por ingresos reales",
-    metaTitle: "Calculadora cuota de autónomos 2027: tu tramo según lo que ganas",
+    metaTitle: "Calculadora cuota de autónomos 2027: tu tramo, base y cuota según lo que ganas (tabla)",
     description:
-      "Calcula cuánto pagarás de cuota de autónomos en 2027 según tus ingresos reales: tu tramo, tu base mínima y la cuota mensual. Gratis y actualizada.",
-    lead: "Escribe lo que ganas al mes y te decimos tu tramo y tu cuota de 2027.",
+      "Calcula tu cuota de autónomos 2027 según tus ingresos reales: tramo, base mínima y cuota mensual. Con la tabla de los 15 tramos, tarifa plana, regularización y ejemplos.",
+    lead: "Escribe lo que ganas al mes y te decimos tu tramo, tu base y tu cuota de 2027, y cuánto te falta para cambiar de tramo.",
     steps: [
       "Calcula lo que ganas al mes de media: ingresos menos gastos del negocio.",
       "Escríbelo en la calculadora.",
       "Verás tu tramo, la base mínima y la cuota que pagarás cada mes.",
+      "En la escala de tramos ves dónde estás; pulsa otro tramo para ver su cuota.",
     ],
     body: [
       {
@@ -1071,13 +1075,56 @@ export const FREE_TOOLS: FreeTool[] = [
         ],
       },
       {
+        h: "Ejemplo paso a paso",
+        p: [
+          "Facturas 2.500 € al mes sin IVA y tienes 500 € de gastos del negocio: tu rendimiento neto es 2.000 €. Le restas el 7 % de gastos genéricos (140 €) y te quedan 1.860 € de rendimiento computable.",
+          "1.860 € está entre 1.850 € y 2.030 €, así que te corresponde el tramo 8, con una base mínima de 1.209,15 €. Tu cuota es 1.209,15 € × 31,6 % = 382,09 € al mes, unos 4.585 € al año.",
+        ],
+      },
+      {
+        h: "Qué gastos cuentan para el rendimiento neto",
+        p: [
+          "Restas los gastos deducibles de tu actividad: material, software, local, suministros en la parte afectada, gestoría, publicidad, desplazamientos de trabajo, amortizaciones… La propia cuota de autónomos no se resta para buscar el tramo.",
+          "Si eres autónomo societario (administrador de una sociedad), la deducción por gastos genéricos es del 3 % en lugar del 7 %, y la base mínima no puede ser inferior a la del tramo 1 de la tabla general.",
+        ],
+      },
+      {
         h: "La regularización",
         p: [
           "Al principio eliges tu tramo con una previsión. Cuando Hacienda conoce tus ingresos reales del año, la Seguridad Social regulariza: te devuelve lo que pagaste de más o te reclama la diferencia. Puedes cambiar de tramo hasta 6 veces al año.",
+          "Si tus ingresos cambian mucho a lo largo del año, conviene ajustar el tramo en la sede de la Seguridad Social (Importass) para que la regularización no te dé un susto.",
+        ],
+      },
+      {
+        h: "Tarifa plana de 80 €",
+        p: [
+          "Si te das de alta por primera vez o no has sido autónomo en los 2 años anteriores (3 si ya disfrutaste de la tarifa plana), pagas 80 € al mes durante los primeros 12 meses, sea cual sea tu tramo. Puedes alargarla otros 12 meses si tus rendimientos del primer año quedan por debajo del salario mínimo.",
+        ],
+      },
+      {
+        h: "La cuota es deducible en el IRPF",
+        p: [
+          "Todo lo que pagas de cuota de autónomos es gasto deducible de tu actividad: reduce tu rendimiento neto en la renta y en los pagos del modelo 130. Para saber lo que te queda limpio después de cuota e IRPF, usa la calculadora de sueldo neto de autónomo.",
         ],
       },
     ],
+    examples: {
+      h: "Tabla de tramos y cuotas de autónomos 2027",
+      intro: "Rendimiento computable al mes (ingresos − gastos − 7 %), base mínima de cada tramo y cuota mensual con el tipo del 31,6 %.",
+      head: ["Tramo", "Rendimiento al mes", "Base mínima", "Cuota mensual"],
+      rows: TRAMOS.map((t, i) => [
+        `${i + 1} (${t.tabla})`,
+        i === 0 ? `hasta ${eur2(t.hasta)}` : t.hasta === Infinity ? `más de ${eur2(TRAMOS[i - 1].hasta)}` : `${eur2(TRAMOS[i - 1].hasta)} – ${eur2(t.hasta)}`,
+        eur2(t.base),
+        eur2(cuotaTramo(t.base)),
+      ]),
+      note: "Cuotas mínimas estimadas con las bases vigentes y el tipo de 2027. Si eliges una base mayor, la cuota sube en proporción.",
+    },
     faqs: [
+      {
+        q: "¿Cuánto paga un autónomo en 2027?",
+        a: "Depende de lo que gane. La cuota mínima va de unos 206,53 € al mes (rendimientos de hasta 670 €) a unos 609,28 € (más de 6.000 €). Los nuevos autónomos pagan 80 € con la tarifa plana.",
+      },
       {
         q: "¿Existe la tarifa plana en 2027?",
         a: "Sí. Los nuevos autónomos pagan 80 € al mes durante los primeros 12 meses, ampliables otros 12 si sus ingresos quedan por debajo del salario mínimo.",
@@ -1087,9 +1134,29 @@ export const FREE_TOOLS: FreeTool[] = [
         a: "Tus ingresos de la actividad menos los gastos deducibles, sin contar la propia cuota de autónomos, y después se resta el 7 % de gastos genéricos (3 % si eres autónomo societario).",
       },
       {
+        q: "¿Qué pasa si elijo un tramo más bajo del que me toca?",
+        a: "Al regularizar, la Seguridad Social te reclamará la diferencia. Si eliges uno más alto, te devolverá lo que pagaste de más.",
+      },
+      {
+        q: "¿Cuántas veces puedo cambiar de tramo?",
+        a: "Hasta 6 veces al año. El cambio tiene efecto el mes siguiente según el plazo en que lo solicites.",
+      },
+      {
+        q: "¿Se paga cuota si no facturo nada un mes?",
+        a: "Sí. Mientras estés de alta pagas al menos la cuota del tramo 1. La cuota se calcula con la media del año, no mes a mes.",
+      },
+      {
         q: "¿Es una cifra oficial?",
         a: "Es una estimación con las bases mínimas y el tipo publicados. La cuota exacta la fija la Seguridad Social, y puede variar si eliges una base superior a la mínima.",
       },
+    ],
+    links: [
+      { href: "/cuota-autonomos", label: "Cuota de autónomos según lo que ganas (tabla por importe)" },
+      { href: "/cuota-autonomos/gano-1500-euros", label: "Cuota si gano 1.500 € al mes" },
+      { href: "/cuota-autonomos/gano-2000-euros", label: "Cuota si gano 2.000 € al mes" },
+      { href: "/herramientas-gratis/calculadora-sueldo-neto-autonomo", label: "Sueldo neto de autónomo tras cuota e IRPF" },
+      { href: "/estudios/sueldo-neto-autonomos-2027", label: "Estudio: cuánto le queda neto a un autónomo en 2027" },
+      { href: "/plantillas/hucha-impuestos-excel", label: "Plantilla Excel: hucha de impuestos" },
     ],
     related: ["calculadora-sueldo-neto-autonomo", "calculadora-modelo-130", "calendario-fiscal-autonomos"],
     category: "FinanceApplication",

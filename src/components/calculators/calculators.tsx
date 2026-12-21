@@ -37,12 +37,13 @@ import {
   GASTOS_GENERICOS,
   sueldoNetoAutonomo,
   TARIFA_PLANA_CENTS,
+  TRAMOS,
 } from "@/lib/tools/autonomos";
 import { buildIcs } from "@/lib/tools/ics";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-const eur = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" });
-const num = (n: number, d = 2) => n.toLocaleString("es-ES", { maximumFractionDigits: d });
+const eur = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", useGrouping: "always" });
+const num = (n: number, d = 2) => n.toLocaleString("es-ES", { maximumFractionDigits: d, useGrouping: "always" });
 const money = (c: number) => eur.format(c / 100);
 
 /* ---------- Piezas comunes ---------- */
@@ -716,6 +717,43 @@ export function Irpf130Calc() {
   );
 }
 
+/** Escala de los 15 tramos: barras en 3D con la cuota de cada uno; pulsar uno pone un importe de ese tramo. */
+function TramoScale({ current, onPick }: { current: number; onPick: (eurMes: number) => void }) {
+  const max = TRAMOS[TRAMOS.length - 1].base;
+  return (
+    <div className="rounded-2xl bg-slate-50 p-3 ring-1 ring-slate-200">
+      <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Tu tramo en la escala</p>
+      <div className="mt-3 flex h-24 items-end gap-1" style={{ perspective: 600 }}>
+        {TRAMOS.map((t, i) => {
+          const n = i + 1;
+          const on = n === current;
+          const desde = i === 0 ? 0 : TRAMOS[i - 1].hasta;
+          const mid = t.hasta === Infinity ? 7000 : Math.round(((desde + t.hasta) / 2) / (1 - GASTOS_GENERICOS / 100));
+          return (
+            <motion.button
+              key={n}
+              type="button"
+              onClick={() => onPick(mid)}
+              aria-label={`Tramo ${n}: cuota de unos ${money(Math.round(t.base * CUOTA_RATE))} al mes`}
+              title={`Tramo ${n} · ${money(Math.round(t.base * CUOTA_RATE))}/mes`}
+              whileHover={{ y: -3, rotateX: 12 }}
+              whileTap={{ y: 2, scale: 0.9 }}
+              animate={{ scaleY: on ? 1.06 : 1 }}
+              style={{ height: `${Math.max(18, (t.base / max) * 100)}%`, transformOrigin: "bottom" }}
+              className={`flex-1 rounded-t-md ${on ? "bg-gradient-to-t from-orange-600 to-amber-400 shadow-[0_3px_0_0_#9a3412]" : "bg-gradient-to-t from-slate-300 to-slate-200 shadow-[0_3px_0_0_#94a3b8] hover:from-orange-300 hover:to-amber-200"}`}
+            />
+          );
+        })}
+      </div>
+      <div className="mt-1.5 flex justify-between text-[11px] text-slate-500">
+        <span>Tramo 1</span>
+        <span className="font-semibold text-orange-700">Estás en el {current}</span>
+        <span>Tramo 15</span>
+      </div>
+    </div>
+  );
+}
+
 export function CuotaCalc() {
   const [net, setNet] = useState("1500");
   const cents = parseMoney(net);
@@ -728,6 +766,7 @@ export function CuotaCalc() {
         <p className="text-xs text-slate-500">
           Se resta un {GASTOS_GENERICOS} % por gastos genéricos y se busca tu tramo. Tipo de cotización {CUOTA_YEAR}: {num(CUOTA_RATE, 1)} % sobre la base mínima del tramo.
         </p>
+        {r && <TramoScale current={r.tramo} onPick={(eurMes) => setNet(String(eurMes))} />}
         <p className="rounded-xl bg-amber-50 p-3 text-xs text-amber-900 ring-1 ring-amber-200">
           🆕 Si te das de alta por primera vez (o no has sido autónomo en los últimos 2 años), pagas la tarifa plana de {money(TARIFA_PLANA_CENTS)} al mes durante 12 meses.
         </p>
@@ -741,6 +780,9 @@ export function CuotaCalc() {
             { label: "Ingresos del tramo", value: r.hasta === Infinity ? `más de ${eurN(r.desde)} €` : `${eurN(r.desde)} – ${eurN(r.hasta)} €` },
             { label: "Base mínima de cotización", value: <Money cents={r.base} /> },
             { label: "Al año", value: <Money cents={r.anual} />, tone: "muted" },
+            ...(r.hasta !== Infinity
+              ? [{ label: "Para subir al tramo siguiente", value: `+${money(Math.max(1, Math.round((r.hasta / (1 - GASTOS_GENERICOS / 100)) * 100 - (cents ?? 0))))}/mes`, tone: "muted" as const }]
+              : []),
           ]}
         />
       ) : (
