@@ -7,6 +7,9 @@
 
 import { SUELDO_PATH, sueldoCase, sueldoSlug } from "./sueldo-pages";
 import { CUOTA_RATE, TRAMOS } from "./tools/autonomos";
+import { facturaQueda } from "./tools/factura-queda";
+
+const queda1000 = (mensual: number) => facturaQueda({ base: 100000, vat: 21, retencion: 15, mensual: mensual * 100, gastosPct: 10, cuotaMensual: null });
 
 const eur2 = (euros: number) => `${new Intl.NumberFormat("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: "always" }).format(euros)} €`;
 const cuotaTramo = (base: number) => Math.round(base * CUOTA_RATE) / 100;
@@ -33,7 +36,8 @@ export type FreeToolSlug =
   | "video-a-mp3"
   | "calculadora-cuota-autonomos"
   | "calculadora-sueldo-neto-autonomo"
-  | "calendario-fiscal-autonomos";
+  | "calendario-fiscal-autonomos"
+  | "cuanto-me-queda-de-una-factura";
 
 export type FreeTool = {
   slug: FreeToolSlug;
@@ -62,6 +66,82 @@ export type FreeTool = {
 };
 
 export const FREE_TOOLS: FreeTool[] = [
+  {
+    slug: "cuanto-me-queda-de-una-factura",
+    name: "¿Cuánto me queda de una factura?",
+    emoji: "🥲",
+    color: "from-violet-600 to-fuchsia-500",
+    h1: "¿Cuánto me queda de una factura?",
+    metaTitle: "¿Cuánto me queda de una factura? Calculadora para autónomos (con imagen)",
+    description:
+      "Mira qué parte de cada factura es tuya de verdad después del IVA, el IRPF, la cuota de autónomos y los gastos. Y compártelo con una imagen. Gratis.",
+    lead: "Lo que cobras no es lo que ganas. Mira cuánto es tuyo de verdad… y compártelo.",
+    steps: [
+      "Escribe la base de la factura y elige el IVA y la retención.",
+      "Pon lo que facturas al mes de media y tus gastos: con eso se calculan tu IRPF y tu cuota.",
+      "Descarga o comparte la imagen con tu resultado.",
+    ],
+    body: [
+      {
+        h: "Por qué lo que cobras no es lo que ganas",
+        p: [
+          "Cuando un cliente te paga una factura, en tu cuenta entra la base más el IVA menos la retención. Pero el IVA no es tuyo: lo ingresas a Hacienda con el modelo 303. Y de la base todavía tienes que pagar tus gastos, la cuota de autónomos y el IRPF.",
+          "Esta calculadora reparte cada factura en la misma proporción que todo lo que facturas en el año: si la cuota de autónomos es el 12 % de tus ingresos, cada factura «paga» un 12 % de cuota. Así ves cuánto es tuyo de verdad y cuánto deberías apartar.",
+        ],
+      },
+      {
+        h: "La retención no es un impuesto extra",
+        p: [
+          "Si tu cliente es una empresa o un profesional, te retiene un 15 % (un 7 % los tres primeros años) y lo ingresa a Hacienda por ti: es un adelanto de tu IRPF. En la Renta se descuenta lo que ya te retuvieron. Si tu IRPF real es mayor, aparta la diferencia; si es menor, te devolverán.",
+        ],
+      },
+      {
+        h: "Compártelo: la imagen que todo autónomo entiende",
+        p: [
+          "Debajo del resultado tienes una imagen vertical lista para stories, TikTok o el grupo de WhatsApp de autónomos, con tu factura, lo que te queda y en qué se va el resto. Se genera en tu navegador: no se guarda ni se envía ningún dato.",
+        ],
+      },
+    ],
+    examples: {
+      h: "Cuánto te queda de una factura de 1.000 € según lo que facturas al mes",
+      intro: "Base de 1.000 € con IVA del 21 %, retención del 15 %, gastos del 10 % y cuota de autónomos de tu tramo.",
+      head: ["Facturas al mes", "Cuota (parte)", "IRPF", "Te queda", "% tuyo"],
+      rows: [1000, 1500, 2000, 3000, 4000, 6000].map((m) => {
+        const q = queda1000(m);
+        return [eur0(m * 100), eur2(q.cuota / 100), eur2(q.irpf / 100), eur2(q.queda / 100), `${Math.round(q.pct)} %`];
+      }),
+      note: "Orientativo, con la escala de IRPF general y el mínimo personal (sin hijos ni deducciones autonómicas). Importes de 2027.",
+    },
+    faqs: [
+      {
+        q: "¿Cuánto me queda de una factura de 1.000 €?",
+        a: `Depende de lo que factures en total. Si facturas unos 2.000 € al mes con un 10 % de gastos, te quedan unos ${eur2(queda1000(2000).queda / 100)}; si facturas 4.000 € al mes, unos ${eur2(queda1000(4000).queda / 100)}, porque el IRPF sube con los ingresos.`,
+      },
+      {
+        q: "¿El IVA que cobro es mío?",
+        a: "No. Lo cobras a tu cliente, pero lo ingresas a Hacienda cada trimestre con el modelo 303 (restando el IVA de tus gastos). Lo mejor es apartarlo nada más cobrar.",
+      },
+      {
+        q: "¿Cuánto debería apartar de cada factura?",
+        a: "Todo el IVA, más la parte de IRPF que no te hayan retenido y la parte de la cuota de autónomos. La calculadora te dice la cifra exacta en «aparta para Hacienda».",
+      },
+      {
+        q: "¿Se guardan mis datos o la imagen?",
+        a: "No. Todo se calcula y se dibuja en tu navegador; la imagen solo sale de tu móvil si tú la compartes.",
+      },
+      {
+        q: "¿Por qué mi IRPF real puede ser distinto?",
+        a: "Cada comunidad autónoma tiene su escala y hay deducciones por familia, vivienda o planes de pensiones. Aquí se usa una escala media para darte una idea rápida.",
+      },
+    ],
+    links: [
+      { href: "/guias/retencion-irpf-facturas", label: "La retención de IRPF en las facturas" },
+      { href: "/funciones/hucha-de-impuestos", label: "Hucha de impuestos: aparta lo de Hacienda sin pensar" },
+      { href: "/cuota-autonomos", label: "Cuota de autónomos 2027 por tramos" },
+    ],
+    related: ["calculadora-sueldo-neto-autonomo", "calculadora-factura-irpf", "calculadora-cuota-autonomos"],
+    category: "FinanceApplication",
+  },
   {
     slug: "generador-facturas",
     name: "Generador de facturas",
@@ -1359,6 +1439,7 @@ export const EMBEDDABLE: Partial<Record<FreeToolSlug, number>> = {
   "calculadora-cuota-autonomos": 620,
   "calculadora-sueldo-neto-autonomo": 640,
   "calendario-fiscal-autonomos": 760,
+  "cuanto-me-queda-de-una-factura": 1100,
   "calculadora-intereses-demora": 560,
   "calculadora-recargo-fuera-de-plazo": 600,
 };

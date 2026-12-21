@@ -13,6 +13,7 @@ import {
   MarginCalc,
   NetoCalc,
   PercentCalc,
+  QuedaCalc,
   RateCalc,
   SavingsCalc,
   Vat303Calc,
@@ -48,6 +49,7 @@ const WIDGETS: Record<FreeToolSlug, () => ReactNode> = {
   "calculadora-cuota-autonomos": () => <CuotaCalc />,
   "calculadora-sueldo-neto-autonomo": () => <NetoCalc />,
   "calendario-fiscal-autonomos": () => <FiscalCalendar />,
+  "cuanto-me-queda-de-una-factura": () => <QuedaCalc />,
 };
 
 /** Herramientas que ya traen su propia tarjeta (no se envuelven en otra). */

@@ -41,6 +41,8 @@ import {
   TRAMOS,
 } from "@/lib/tools/autonomos";
 import { buildIcs } from "@/lib/tools/ics";
+import { facturaQueda } from "@/lib/tools/factura-queda";
+import { drawShareCard } from "@/lib/tools/share-card";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const eur = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", useGrouping: "always" });
@@ -991,6 +993,146 @@ export function Calculators() {
         </motion.section>
       </AnimatePresence>
       <p className="text-xs text-slate-500">Resultados orientativos. Para decisiones fiscales, consulta con tu gestoría.</p>
+    </div>
+  );
+}
+
+/* ---------- ¿Cuánto me queda de una factura? (con imagen para compartir) ---------- */
+
+const QUEDA_URL = "masquedf.es/herramientas-gratis/cuanto-me-queda-de-una-factura";
+
+export function QuedaCalc() {
+  const [amount, setAmount] = useState("1000");
+  const [vat, setVat] = useState<number>(21);
+  const [ret, setRet] = useState<number>(15);
+  const [monthly, setMonthly] = useState("2500");
+  const [gastosPct, setGastosPct] = useState<number>(10);
+  const [cuota, setCuota] = useState("");
+  const [img, setImg] = useState<string | null>(null);
+  const [canShareFile, setCanShareFile] = useState(false);
+  const canvas = useRef<HTMLCanvasElement | null>(null);
+
+  const base = parseMoney(amount);
+  const mensual = parseMoney(monthly);
+  const vc = cuota.trim() ? parseMoney(cuota) : null;
+  const ok = base !== null && base > 0 && mensual !== null && mensual > 0 && (cuota.trim() === "" || (vc !== null && vc >= 0));
+  const r = ok ? facturaQueda({ base, vat, retencion: ret, mensual, gastosPct, cuotaMensual: vc }) : null;
+
+  useEffect(() => {
+    if (!r) return;
+    let cancel = false;
+    const t = setTimeout(async () => {
+      await document.fonts?.ready;
+      if (cancel) return;
+      const c = canvas.current ?? document.createElement("canvas");
+      canvas.current = c;
+      drawShareCard(c, r, QUEDA_URL);
+      setImg(c.toDataURL("image/png"));
+    }, 250);
+    return () => {
+      cancel = true;
+      clearTimeout(t);
+    };
+    // r cambia en cada render; dependemos de sus cifras.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [r?.base, r?.queda, r?.irpf, r?.cuota, r?.gastos, r?.iva]);
+
+  useEffect(() => {
+    try {
+      const f = new File([new Blob(["x"], { type: "image/png" })], "x.png", { type: "image/png" });
+      const id = requestAnimationFrame(() => setCanShareFile(Boolean(navigator.canShare?.({ files: [f] }))));
+      return () => cancelAnimationFrame(id);
+    } catch {
+      /* sin Web Share */
+    }
+  }, []);
+
+  async function blob(): Promise<Blob | null> {
+    const c = canvas.current;
+    if (!c) return null;
+    return new Promise((res) => c.toBlob((b) => res(b), "image/png"));
+  }
+  async function download() {
+    const b = await blob();
+    if (!b) return;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(b);
+    a.download = "lo-que-me-queda-de-una-factura.png";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+  async function share() {
+    const b = await blob();
+    if (!b || !r) return;
+    const file = new File([b], "lo-que-me-queda-de-una-factura.png", { type: "image/png" });
+    try {
+      await navigator.share({ files: [file], text: `De una factura de ${money(r.base)} me quedan ${money(r.queda)} 🥲 ¿Y a ti? https://${QUEDA_URL}` });
+    } catch {
+      /* cancelado */
+    }
+  }
+
+  return (
+    <div className="space-y-8">
+      <Grid>
+        <div className="space-y-4">
+          <Input label="Base de la factura (sin IVA)" value={amount} onChange={setAmount} suffix="€" />
+          <Chips label="IVA" options={IVA_RATES} value={vat as 21} onChange={setVat} />
+          <Chips label="Retención IRPF del cliente" options={IRPF_RATES} value={ret as 15} onChange={setRet} />
+          <Input label="Lo que facturas al mes, más o menos (sin IVA)" value={monthly} onChange={setMonthly} suffix="€" hint="Sirve para calcular tu IRPF y tu cuota de autónomos." />
+          <Chips label="Gastos del negocio" options={[0, 5, 10, 20, 30] as const} value={gastosPct as 10} onChange={setGastosPct} />
+          <Input label="Cuota de autónomos al mes" value={cuota} onChange={setCuota} suffix="€" hint={r ? `Vacío = la de tu tramo (${money(r.cuotaMes)}). Pon 80 si tienes tarifa plana.` : undefined} />
+        </div>
+        {r ? (
+          <Result
+            big={{ label: `De ${money(r.base)} te quedan (${num(r.pct, 0)} %)`, value: <Money cents={r.queda} /> }}
+            rows={[
+              { label: "Te ingresa el cliente", value: <Money cents={r.cobras} /> },
+              { label: `− IVA ${vat} % (para el 303)`, value: <>−<Money cents={r.iva} /></>, tone: "muted" },
+              { label: `− Gastos (${gastosPct} %)`, value: <>−<Money cents={r.gastos} /></>, tone: "bad" },
+              { label: "− Parte de la cuota de autónomos", value: <>−<Money cents={r.cuota} /></>, tone: "bad" },
+              { label: `− IRPF (${num(r.tipoEfectivo, 1)} % efectivo)`, value: <>−<Money cents={r.irpf} /></>, tone: "bad" },
+              ...(ret ? [{ label: "· ya te lo retuvo el cliente", value: <Money cents={Math.min(r.retenido, r.irpf)} />, tone: "muted" as const }] : []),
+              { label: "· aparta para Hacienda (IRPF)", value: <Money cents={r.irpfApartar} />, tone: "muted" },
+              { label: "Lo que es tuyo de verdad", value: <Money cents={r.queda} />, tone: "good" },
+            ]}
+          />
+        ) : (
+          <Invalid />
+        )}
+      </Grid>
+
+      {r && img && (
+        <div className="grid items-center gap-6 rounded-3xl bg-gradient-to-br from-brand-50 via-white to-fuchsia-50 p-5 ring-1 ring-brand-100 sm:grid-cols-[minmax(0,280px)_1fr] sm:p-7">
+          <Tilt3D>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={img} alt={`Imagen para compartir: de una factura de ${money(r.base)} me quedan ${money(r.queda)}`} className="w-full rounded-2xl shadow-[0_24px_50px_-20px_rgba(76,29,149,0.6)]" />
+          </Tilt3D>
+          <div>
+            <p className="font-display text-2xl font-bold text-slate-900">Tu imagen para compartir 📸</p>
+            <p className="mt-2 text-slate-600">
+              Súbela a tus stories, TikTok o al grupo de autónomos y pregunta: «¿Y a ti cuánto te queda?». Se actualiza sola con tus cifras.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {canShareFile && (
+                <motion.button type="button" onClick={share} data-track="Queda: compartir imagen" whileHover={{ y: -2 }} whileTap={{ y: 2, scale: 0.96 }}
+                  className="rounded-xl bg-gradient-to-b from-brand-500 to-brand-700 px-5 py-3 font-semibold text-white shadow-[0_4px_0_0_#3730a3]">
+                  Compartir imagen
+                </motion.button>
+              )}
+              <motion.button type="button" onClick={download} data-track="Queda: descargar imagen" whileHover={{ y: -2 }} whileTap={{ y: 2, scale: 0.96 }}
+                className={`rounded-xl px-5 py-3 font-semibold shadow-[0_4px_0_0_#cbd5e1] ring-1 ring-slate-200 ${canShareFile ? "bg-white text-slate-800" : "bg-gradient-to-b from-brand-500 to-brand-700 text-white shadow-[0_4px_0_0_#3730a3] ring-brand-600"}`}>
+                Descargar imagen
+              </motion.button>
+              <a href={`https://wa.me/?text=${encodeURIComponent(`De una factura de ${money(r.base)} me quedan ${money(r.queda)} 🥲 ¿Y a ti? Calcúlalo gratis: https://${QUEDA_URL}`)}`}
+                target="_blank" rel="noopener noreferrer" data-track="Queda: WhatsApp"
+                className="tool-press rounded-xl bg-emerald-500 px-5 py-3 font-semibold text-white shadow-[0_4px_0_0_#047857] hover:bg-emerald-600">
+                Enviar por WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
