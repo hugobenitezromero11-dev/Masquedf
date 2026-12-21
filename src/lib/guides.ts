@@ -1077,12 +1077,12 @@ export const GUIDES: Guide[] = [
   {
     slug: "retencion-irpf-facturas",
     title: "Retención de IRPF en las facturas: ¿15 % o 7 %? Quién la aplica y cuándo",
-    metaTitle: "Retención IRPF en facturas de autónomos: 15 % o 7 % y cuándo aplicarla",
+    metaTitle: "Factura con retención IRPF: 15 % o 7 %, cuándo aplicarla y ejemplo",
     description:
       "Cuándo lleva retención una factura de autónomo, por qué es del 15 % o del 7 % los primeros años, quién no la aplica (particulares, actividades empresariales, clientes extranjeros) y un ejemplo de cálculo.",
     emoji: "➗",
-    updated: "2026-12-16",
-    minutes: 5,
+    updated: "2026-12-21",
+    minutes: 7,
     intro:
       "La retención de IRPF es la parte de tu factura que tu cliente no te paga a ti, sino a Hacienda, como adelanto de tu Renta. No todas las facturas la llevan y no siempre es del mismo porcentaje. Aquí tienes las reglas claras.",
     sections: [
@@ -1129,6 +1129,26 @@ export const GUIDES: Guide[] = [
           "La retención se calcula siempre sobre la base, sin IVA. Tu cliente ingresa los 150 € en Hacienda con su modelo 111 y tú los restas en tu Renta: no es dinero perdido, es un adelanto.",
         ],
       },
+      {
+        h: "Cuánto facturar para cobrar una cantidad limpia",
+        p: [
+          "Divide lo que quieres cobrar (sin IVA) entre 1 menos la retención. Para que te queden 1.000 € con un 15 %: 1.000 ÷ 0,85 = 1.176,47 € de base. Con el 7 %: 1.000 ÷ 0,93 = 1.075,27 €. Luego suma el IVA a esa base.",
+        ],
+      },
+      {
+        h: "Totales con retención del 15 % y del 7 %",
+        list: [
+          "Base 500 €: con IVA del 21 % y retención del 15 %, cobras 530 €; con el 7 %, 570 €.",
+          "Base 1.000 €: 1.060 € con el 15 % y 1.140 € con el 7 %.",
+          "Base 2.000 €: 2.120 € con el 15 % y 2.280 € con el 7 %.",
+        ],
+      },
+      {
+        h: "La retención y el modelo 130",
+        p: [
+          "Si al menos el 70 % de tus ingresos del año anterior llevaron retención, normalmente no tienes que presentar el modelo 130 cada trimestre: las retenciones ya hacen de pago a cuenta. Si te retienen poco, sí lo presentas y en él restas las retenciones que te han hecho.",
+        ],
+      },
     ],
     cta: {
       text: "Calcula el total de una factura con IVA y retención en un momento.",
@@ -1147,6 +1167,14 @@ export const GUIDES: Guide[] = [
       {
         q: "¿La retención se calcula con IVA?",
         a: "No: siempre sobre la base imponible, sin IVA.",
+      },
+      {
+        q: "¿Qué pasa si mi cliente no me aplica la retención?",
+        a: "Si estaba obligado y no la aplica, el responsable ante Hacienda es él. Lo mejor es corregirlo con una factura rectificativa con la retención correcta.",
+      },
+      {
+        q: "¿Cómo se pone la retención en la factura?",
+        a: "En una línea debajo del IVA, en negativo y con el porcentaje: «Retención IRPF (15 %): −150,00 €». El total es lo que te paga el cliente.",
       },
       {
         q: "¿Qué hago con las retenciones en la Renta?",

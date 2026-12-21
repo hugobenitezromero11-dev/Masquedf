@@ -168,10 +168,10 @@ export const FREE_TOOLS: FreeTool[] = [
     name: "Factura con IRPF",
     emoji: "🧾",
     color: "from-fuchsia-500 to-pink-400",
-    h1: "Calculadora de factura con IVA e IRPF",
-    metaTitle: "Calculadora de factura de autónomo con IVA e IRPF (15 % y 7 %)",
+    h1: "Calculadora de factura con retención de IRPF e IVA",
+    metaTitle: "Factura con retención IRPF: calculadora con IVA, 15 % y 7 % y ejemplos",
     description:
-      "Calcula el total de tu factura de autónomo con IVA y retención de IRPF (15 % o 7 %), o cuánto facturar para cobrar una cantidad limpia. Gratis.",
+      "Calcula una factura con retención de IRPF (15 % o 7 %) e IVA: el total, cuánto es para Hacienda y cuánto facturar para cobrar una cantidad limpia. Con ejemplos.",
     lead: "Descubre cuánto te pagan de verdad, cuánto es para Hacienda y cuánto es tuyo.",
     steps: [
       "Elige si partes de la base de la factura o de lo que quieres cobrar limpio.",
@@ -193,11 +193,60 @@ export const FREE_TOOLS: FreeTool[] = [
           "A particulares no se les aplica retención. Confirma tu caso con tu gestoría.",
         ],
       },
+      {
+        h: "Cómo se pone la retención en la factura",
+        p: [
+          "Debajo de la base y del IVA se añade una línea con la retención en negativo, indicando el porcentaje: «Retención IRPF (15 %): −150,00 €». El total de la factura es lo que el cliente te paga de verdad.",
+          "La retención se calcula siempre sobre la base imponible, nunca sobre el total con IVA. Si en la factura hay gastos suplidos (pagos que haces en nombre del cliente), no llevan ni IVA ni retención.",
+        ],
+      },
+      {
+        h: "Cuánto facturar para cobrar una cantidad limpia",
+        p: [
+          "Si quieres que te queden 1.000 € después de la retención (sin contar el IVA), divide entre 1 menos la retención: 1.000 ÷ 0,85 = 1.176,47 € de base con el 15 %, o 1.000 ÷ 0,93 = 1.075,27 € con el 7 %. Sobre esa base se suma después el IVA.",
+        ],
+      },
+      {
+        h: "Qué pasa después con la retención",
+        p: [
+          "Tu cliente ingresa la retención en Hacienda con su modelo 111 y a principios de año te envía un certificado con lo que te retuvo. Tú la restas en tu declaración de la Renta: es un adelanto de tu IRPF, no un impuesto extra.",
+          "Si al menos el 70 % de tus ingresos llevan retención, normalmente no tienes que presentar el modelo 130 cada trimestre.",
+        ],
+      },
     ],
+    examples: {
+      h: "Ejemplos de factura con retención de IRPF",
+      intro: "Con un IVA del 21 %. La última columna es lo que cobras si aplicas el 7 % de los primeros años.",
+      head: ["Base", "IVA 21 %", "Retención 15 %", "Total con 15 %", "Total con 7 %"],
+      rows: [
+        ["100,00 €", "21,00 €", "−15,00 €", "106,00 €", "114,00 €"],
+        ["500,00 €", "105,00 €", "−75,00 €", "530,00 €", "570,00 €"],
+        ["1.000,00 €", "210,00 €", "−150,00 €", "1.060,00 €", "1.140,00 €"],
+        ["1.500,00 €", "315,00 €", "−225,00 €", "1.590,00 €", "1.710,00 €"],
+        ["2.000,00 €", "420,00 €", "−300,00 €", "2.120,00 €", "2.280,00 €"],
+      ],
+      note: "Para otros importes, usa la calculadora de arriba.",
+    },
     faqs: [
       {
+        q: "¿Cómo se calcula una factura con retención de IRPF?",
+        a: "Base imponible + IVA − retención. Con 1.000 € de base, 21 % de IVA y 15 % de retención: 1.000 + 210 − 150 = 1.060 € a cobrar.",
+      },
+      {
+        q: "¿La retención se calcula sobre el total con IVA?",
+        a: "No. Siempre sobre la base imponible, sin IVA.",
+      },
+      {
+        q: "¿Cuándo lleva retención una factura?",
+        a: "Cuando eres profesional (abogados, diseñadores, consultores, programadores…) y facturas a una empresa o a un autónomo español. A particulares y a clientes extranjeros no se les aplica, y las actividades empresariales en estimación directa tampoco la llevan.",
+      },
+      {
         q: "¿Cuánto tengo que facturar para cobrar 1.000 € limpios?",
-        a: "Elige «cuánto facturar para cobrar X», escribe 1.000 € y la calculadora te dirá la base que debes poner en la factura según el IVA y la retención que elijas.",
+        a: "Con un 15 % de retención, una base de 1.176,47 € (1.000 ÷ 0,85), más el IVA. En la calculadora, elige «cuánto facturar para cobrar X» y escribe 1.000 €.",
+      },
+      {
+        q: "¿Cuándo puedo aplicar el 7 %?",
+        a: "El año en que empiezas tu actividad profesional y los dos siguientes, si no ejerciste ninguna actividad profesional el año anterior. Tienes que comunicárselo por escrito a tu cliente.",
       },
       {
         q: "¿La retención de IRPF se pierde?",
@@ -205,8 +254,16 @@ export const FREE_TOOLS: FreeTool[] = [
       },
       {
         q: "¿Puedo hacer la factura en PDF?",
-        a: "En Masquedf puedes crear facturas con tu logo, numeración automática y PDF listo para enviar, con estos cálculos ya hechos.",
+        a: "Sí: con el generador de facturas gratis haces la factura con la retención y la descargas en PDF. En Masquedf además tienes numeración automática, logo y los modelos trimestrales calculados.",
       },
+    ],
+    links: [
+      { href: "/guias/retencion-irpf-facturas", label: "Guía: retención de IRPF, 15 % o 7 %" },
+      { href: "/herramientas-gratis/generador-facturas", label: "Generador de facturas gratis en PDF" },
+      { href: "/plantillas/factura-excel", label: "Plantilla de factura en Excel" },
+      { href: "/iva", label: "IVA y retención por profesión" },
+      { href: "/herramientas-gratis/calculadora-modelo-130", label: "Calculadora del modelo 130" },
+      { href: "/guias/modelo-111-paso-a-paso", label: "Modelo 111: cómo ingresa tu cliente la retención" },
     ],
     related: ["calculadora-iva", "calculadora-precio-hora-autonomo", "calculadora-vencimiento-facturas"],
     category: "FinanceApplication",
