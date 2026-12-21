@@ -231,6 +231,31 @@ export function VatCalc() {
         <Chips label="Tengo el precio…" options={["base", "total"] as const} value={mode} onChange={setMode} format={(v) => (v === "base" ? "sin IVA" : "con IVA incluido")} />
         <Input label={mode === "base" ? "Precio sin IVA" : "Precio con IVA"} value={amount} onChange={setAmount} suffix="€" />
         <Chips label="Tipo de IVA" options={IVA_RATES} value={rate as 21} onChange={setRate} />
+        {cents !== null && cents > 0 && (
+          <div className="rounded-2xl bg-slate-50 p-3 ring-1 ring-slate-200">
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-500">El mismo importe con cada tipo</p>
+            <div className="mt-2 grid grid-cols-3 gap-2">
+              {([21, 10, 4] as const).map((t) => {
+                const x = mode === "base" ? vatFromBase(cents, t) : vatFromTotal(cents, t);
+                return (
+                  <motion.button
+                    key={t}
+                    type="button"
+                    onClick={() => setRate(t)}
+                    whileHover={{ y: -2 }}
+                    whileTap={{ y: 2, scale: 0.95 }}
+                    className={`rounded-xl px-2 py-2 text-center transition-colors ${rate === t ? "bg-white shadow-[0_3px_0_0_#a5b4fc] ring-2 ring-brand-400" : "bg-white shadow-[0_3px_0_0_#cbd5e1] ring-1 ring-slate-200"}`}
+                    aria-label={`Usar IVA del ${t} %`}
+                  >
+                    <span className="block text-xs font-semibold text-slate-500">{t} %</span>
+                    <span className="block text-sm font-bold text-slate-900">{money(mode === "base" ? x.total : x.base)}</span>
+                    <span className="block text-[11px] text-slate-500">IVA {money(x.vat)}</span>
+                  </motion.button>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </div>
       {r ? (
         <Result big={{ label: mode === "base" ? "Precio con IVA" : "Precio sin IVA", value: <Money cents={mode === "base" ? r.total : r.base} /> }} rows={[{ label: "Base imponible", value: <Money cents={r.base} /> }, { label: `IVA (${rate} %)`, value: <Money cents={r.vat} /> }, { label: "Total", value: <Money cents={r.total} /> }]} />

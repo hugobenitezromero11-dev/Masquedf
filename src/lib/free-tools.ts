@@ -120,45 +120,111 @@ export const FREE_TOOLS: FreeTool[] = [
     name: "Calculadora de IVA",
     emoji: "％",
     color: "from-brand-500 to-indigo-400",
-    h1: "Calculadora de IVA online",
-    metaTitle: "Calculadora de IVA gratis: añadir o quitar IVA (21 %, 10 %, 4 %)",
+    h1: "Calculadora de IVA: añadir o quitar el IVA",
+    metaTitle: "Calculadora de IVA: añadir o quitar IVA al 21 %, 10 % y 4 % con fórmula y ejemplos",
     description:
-      "Calcula al instante el precio con IVA o sin IVA al 21 %, 10 % o 4 %. Gratis, sin registro y pensada para autónomos y pequeños negocios en España.",
-    lead: "Añade o quita el IVA de cualquier precio al momento: 21 %, 10 %, 4 % o 0 %.",
+      "Añade o quita el IVA de cualquier precio al 21 %, 10 % o 4 % y compara los tres tipos. Con la fórmula, ejemplos, Excel y qué IVA aplica cada actividad. Gratis.",
+    lead: "Añade o quita el IVA de cualquier precio al momento y compara el 21 %, el 10 % y el 4 % de un vistazo.",
     steps: [
       "Elige si tu precio es sin IVA o con el IVA ya incluido.",
       "Escribe el importe.",
-      "Selecciona el tipo de IVA y verás la base, el IVA y el total al instante.",
+      "Selecciona el tipo de IVA: verás la base, la cuota de IVA y el total.",
+      "Debajo tienes el mismo importe con cada tipo; pulsa uno para usarlo.",
     ],
     body: [
       {
-        h: "Cómo se calcula el IVA",
+        h: "Cómo añadir el IVA a un precio",
         p: [
-          "Para añadir el IVA a un precio, multiplica la base por el tipo: 100 € al 21 % son 21 € de IVA, así que el total es 121 €.",
-          "Para quitar el IVA de un precio que ya lo incluye, divide entre 1 más el tipo: 121 € ÷ 1,21 = 100 € de base. Restar directamente el 21 % al total es un error muy común y da un resultado incorrecto.",
+          "Multiplica la base por 1 más el tipo de IVA: al 21 %, por 1,21; al 10 %, por 1,10; y al 4 %, por 1,04. Así, 100 € sin IVA son 121 € al 21 %, 110 € al 10 % y 104 € al 4 %.",
+          "Si solo quieres la cuota de IVA, multiplica la base por el tipo: 100 € × 0,21 = 21 € de IVA.",
+        ],
+      },
+      {
+        h: "Cómo quitar el IVA de un precio (sacar la base)",
+        p: [
+          "Divide el precio con IVA entre 1 más el tipo: 121 € ÷ 1,21 = 100 € de base y 21 € de IVA. Con 100 € con IVA incluido, la base es 82,64 € al 21 %, 90,91 € al 10 % y 96,15 € al 4 %.",
+          "No restes el 21 % al total: el IVA se calcula sobre la base, no sobre el precio final. A 121 € le quitarías 25,41 € y te saldrían 95,59 €, cuando la base real es 100 €.",
         ],
       },
       {
         h: "Tipos de IVA en España",
         p: [
-          "El tipo general es el 21 % y se aplica a la mayoría de productos y servicios. El reducido del 10 % se usa, por ejemplo, en hostelería y transporte de viajeros, y el superreducido del 4 % en productos básicos como el pan, la leche, los libros o los medicamentos.",
-          "Algunas actividades están exentas (0 %), como muchos servicios sanitarios o educativos. Si dudas de qué tipo aplicar, consúltalo con tu gestoría.",
+          "El tipo general es el 21 % y se aplica a la mayoría de productos y servicios: consultoría, diseño, programación, reformas, peluquería, comercio en general…",
+          "El reducido del 10 % se usa, por ejemplo, en hostelería y restauración, transporte de viajeros y obras de renovación de vivienda para particulares (con condiciones). El superreducido del 4 % se aplica a productos básicos como el pan, la leche, la fruta, los libros o los medicamentos.",
+          "Algunas actividades están exentas: muchos servicios sanitarios (médicos, psicólogos sanitarios, fisioterapeutas), la enseñanza reglada y algunas clases particulares, o los seguros. Exento no es lo mismo que 0 %: la factura no lleva IVA y debe indicar el motivo de la exención.",
+        ],
+      },
+      {
+        h: "IVA e IRPF en la misma factura",
+        p: [
+          "Si eres autónomo profesional y facturas a empresas u otros autónomos, además del IVA aplicas una retención de IRPF (normalmente el 15 %, o el 7 % los primeros años). Ambos se calculan sobre la base: una factura de 1.000 € lleva 210 € de IVA y −150 € de retención, así que el cliente paga 1.060 €.",
+          "Para calcular facturas con retención usa la calculadora de factura con IRPF, que te dice también cuánto es tuyo de verdad.",
+        ],
+      },
+      {
+        h: "El IVA no es tuyo: guárdalo para el modelo 303",
+        p: [
+          "El IVA que cobras en tus facturas (repercutido) lo ingresas a Hacienda cada trimestre en el modelo 303, restándole el IVA que has pagado en los gastos de tu actividad (soportado). Apartarlo en cuanto cobras evita sustos en enero, abril, julio y octubre.",
+        ],
+      },
+      {
+        h: "Calcular el IVA en Excel o Google Sheets",
+        p: [
+          "Con la base en A1 y el tipo en B1 (escrito como 21 %): =A1*B1 da la cuota de IVA y =A1*(1+B1) el total. Para quitar el IVA de un precio con IVA en A1: =A1/(1+B1). Redondea con =REDONDEAR(…;2) para que cuadre al céntimo.",
         ],
       },
     ],
+    examples: {
+      h: "Precio con IVA según el tipo",
+      intro: "Lo que cuesta con IVA un precio sin IVA en cada tipo.",
+      head: ["Precio sin IVA", "Con IVA 21 %", "Con IVA 10 %", "Con IVA 4 %"],
+      rows: [
+        ["50 €", "60,50 €", "55,00 €", "52,00 €"],
+        ["100 €", "121,00 €", "110,00 €", "104,00 €"],
+        ["250 €", "302,50 €", "275,00 €", "260,00 €"],
+        ["500 €", "605,00 €", "550,00 €", "520,00 €"],
+        ["1.000 €", "1.210,00 €", "1.100,00 €", "1.040,00 €"],
+        ["2.000 €", "2.420,00 €", "2.200,00 €", "2.080,00 €"],
+      ],
+      note: "Para quitar el IVA, divide el precio con IVA entre 1,21, 1,10 o 1,04, o usa la calculadora de arriba.",
+    },
     faqs: [
       {
         q: "¿Cómo quito el IVA de un precio?",
         a: "Divide el precio final entre 1,21 si el IVA es del 21 % (entre 1,10 si es del 10 % y entre 1,04 si es del 4 %). Por ejemplo, 60,50 € ÷ 1,21 = 50 € de base imponible y 10,50 € de IVA.",
       },
       {
+        q: "¿Cómo añado el 21 % de IVA a un precio?",
+        a: "Multiplica el precio sin IVA por 1,21. 200 € × 1,21 = 242 €, de los que 42 € son IVA.",
+      },
+      {
         q: "¿Por qué no puedo restar el 21 % al total?",
         a: "Porque el 21 % se calcula sobre la base, no sobre el total. Si a 121 € le restas el 21 %, obtienes 95,59 €, cuando la base real es 100 €.",
+      },
+      {
+        q: "¿Qué IVA tengo que poner en mis facturas?",
+        a: "La mayoría de autónomos aplican el 21 %. Hostelería y algunas reformas de vivienda van al 10 %, ciertos productos básicos al 4 %, y servicios sanitarios o educativos pueden estar exentos. En la tabla de IVA por profesión tienes los casos más habituales.",
+      },
+      {
+        q: "¿Qué es la base imponible?",
+        a: "Es el importe sin impuestos sobre el que se calcula el IVA (y la retención de IRPF, si la hay). En una factura de 121 € con IVA al 21 %, la base imponible es 100 €.",
+      },
+      {
+        q: "¿El IVA que cobro es mío?",
+        a: "No. Lo cobras en nombre de Hacienda y lo declaras cada trimestre en el modelo 303, descontando el IVA de tus gastos deducibles. Conviene apartarlo en cuanto te pagan.",
       },
       {
         q: "¿La calculadora es gratis?",
         a: "Sí, es gratis, no necesita registro y los cálculos se hacen en tu propio navegador.",
       },
+    ],
+    links: [
+      { href: "/iva", label: "¿Qué IVA cobra cada profesión?" },
+      { href: "/herramientas-gratis/calculadora-factura-irpf", label: "Factura con IVA y retención de IRPF" },
+      { href: "/herramientas-gratis/calculadora-modelo-303", label: "Calculadora del modelo 303" },
+      { href: "/guias/factura-sin-iva", label: "Guía: cuándo se factura sin IVA" },
+      { href: "/guias/modelo-303-paso-a-paso", label: "Guía: modelo 303 paso a paso" },
+      { href: "/plantillas/libro-ingresos-gastos-excel", label: "Plantilla Excel: libro de ingresos y gastos con IVA" },
     ],
     related: ["calculadora-factura-irpf", "calculadora-margen-beneficio", "calculadora-porcentajes"],
     category: "FinanceApplication",
