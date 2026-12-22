@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { formatPlanPrice, getPlanPrice } from "@/lib/billing/price";
@@ -32,8 +33,8 @@ export default async function FreeToolsIndex() {
     <div className="mx-auto max-w-6xl px-4 pb-20 pt-10">
       <JsonLd data={jsonLd} />
       <header className="mx-auto max-w-2xl text-center">
-        <p className="text-sm font-bold uppercase tracking-[0.18em] text-brand-600">Gratis · Sin registro</p>
-        <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">{TITLE}</h1>
+        <p className="text-base font-bold text-brand-600">Gratis · Sin registro</p>
+        <h1 className="mt-3 font-display text-4xl font-bold text-brand-950 sm:text-5xl leading-[1.1]"><Title3D text={TITLE} /></h1>
         <p className="mt-4 text-lg text-slate-600">
           Calculadoras y utilidades que funcionan al momento en tu navegador. Sin anuncios, sin instalar nada y sin darnos tu email.
         </p>

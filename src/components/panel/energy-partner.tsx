@@ -106,18 +106,18 @@ export function EnergyPartnerCard({ medium = "panel", className = "mb-6" }: { me
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ type: "spring", stiffness: 120, damping: 18 }}
-      className={`relative mx-auto max-w-6xl overflow-hidden ${className} rounded-3xl bg-[#14120b] p-6 text-white shadow-xl ring-1 ring-amber-300/20 sm:p-8`}
+      className={`relative mx-auto max-w-6xl overflow-hidden ${className} rounded-3xl bg-brand-900 p-6 text-white shadow-[0_9px_0_#1b0b4d,0_34px_40px_-18px_rgba(44,18,128,.5)] sm:p-8`}
     >
       {/* Halos de color animados */}
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-amber-400/30 blur-3xl"
+        className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-500/60 blur-3xl"
         animate={reduce ? undefined : { scale: [1, 1.25, 1], opacity: [0.6, 1, 0.6] }}
         transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
       />
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-28 left-10 h-64 w-64 rounded-full bg-orange-500/20 blur-3xl"
+        className="pointer-events-none absolute -bottom-28 left-10 h-64 w-64 rounded-full bg-brand-600/60 blur-3xl"
         animate={reduce ? undefined : { x: [0, 40, 0], opacity: [0.5, 0.9, 0.5] }}
         transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
       />
@@ -152,9 +152,8 @@ export function EnergyPartnerCard({ medium = "panel", className = "mb-6" }: { me
             data-track={`${medium === "portada" ? "Portada" : "Panel"} → revisa tu factura de luz y gas`}
             whileHover={reduce ? undefined : { scale: 1.04, y: -2 }}
             whileTap={reduce ? undefined : { scale: 0.97 }}
-            className="group relative mt-6 inline-flex items-center gap-2 overflow-hidden rounded-2xl bg-gradient-to-r from-amber-300 to-yellow-400 px-6 py-3.5 text-base font-extrabold text-slate-900 shadow-[0_10px_30px_-8px_rgba(250,204,21,.7)]"
+            className="cta3d group mt-6"
           >
-            <span className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-white/50 blur-sm transition-transform duration-700 group-hover:translate-x-[300%] motion-reduce:hidden" />
             ⚡ Revisar mi factura gratis
             <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
           </motion.a>

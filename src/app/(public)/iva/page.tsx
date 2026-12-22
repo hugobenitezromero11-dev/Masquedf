@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PROFESSION_GROUPS, PROFESSIONS } from "@/lib/invoice-professions";
@@ -12,8 +13,8 @@ export const metadata: Metadata = {
 export default function IvaIndexPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 pb-20 pt-8">
-      <p className="text-sm font-bold uppercase tracking-[0.18em] text-brand-600">IVA para autónomos</p>
-      <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">¿Qué IVA cobra cada profesión?</h1>
+      <p className="text-base font-bold text-brand-600">IVA para autónomos</p>
+      <h1 className="mt-3 font-display text-4xl font-bold text-brand-950 sm:text-5xl leading-[1.1]"><Title3D text="¿Qué IVA cobra cada profesión?" /></h1>
       <p className="mt-4 text-lg text-slate-600">Busca tu profesión para ver qué IVA pones en tus facturas, las excepciones y un ejemplo con el cálculo.</p>
       {PROFESSION_GROUPS.map((g) => (
         <section key={g.id} className="mt-10">

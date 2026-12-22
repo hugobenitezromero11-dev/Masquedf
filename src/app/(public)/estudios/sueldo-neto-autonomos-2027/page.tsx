@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BRAND } from "@/lib/brand";
@@ -90,8 +91,8 @@ export default function EstudioPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 pb-20 pt-8">
       <JsonLd data={jsonLd} />
-      <p className="text-sm font-bold uppercase tracking-[0.18em] text-brand-600">Estudio · Autónomos 2027</p>
-      <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">{TITLE}</h1>
+      <p className="text-base font-bold text-brand-600">Estudio · Autónomos 2027</p>
+      <h1 className="mt-3 font-display text-4xl font-bold text-brand-950 sm:text-5xl leading-[1.1]"><Title3D text={TITLE} /></h1>
       <p className="mt-4 text-lg text-slate-600">
         Hemos calculado cuánto se queda limpio un autónomo en 2027 según lo que factura, después de pagar la cuota de autónomos y el
         IRPF. Estas son las cifras.

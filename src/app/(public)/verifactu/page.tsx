@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { declaracion, productor, SISTEMA_ID, SISTEMA_NOMBRE, SISTEMA_VERSION } from "@/lib/verifactu/config";
@@ -16,7 +17,7 @@ export default function VerifactuPage() {
   const d = declaracion();
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:py-16">
-      <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">VERI*FACTU en Masquedf</h1>
+      <h1 className="font-display text-3xl font-bold text-brand-950 sm:text-4xl leading-[1.1]"><Title3D text="VERI*FACTU en Masquedf" /></h1>
       <p className="mt-4 text-lg text-slate-600">
         Masquedf funciona como sistema <strong>VERI*FACTU</strong>: cada factura genera un registro con huella encadenada, lleva el
         código QR tributario y se envía al momento a la Agencia Tributaria, como pide el Reglamento de los sistemas informáticos de

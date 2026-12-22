@@ -2,14 +2,13 @@ import type { Metadata, Viewport } from "next";
 import { BRAND } from "@/lib/brand";
 import { appUrl } from "@/lib/env";
 import { headers } from "next/headers";
-import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { TestModeBanner } from "@/components/test-mode-banner";
 import { SiteFooter } from "@/components/site-footer";
 import { AnalyticsTracker } from "@/components/analytics-tracker";
 
 const sans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
-const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", display: "swap" });
 
 const DESCRIPTION =
   "Facturas para autónomos preparadas para Verifactu (VERI*FACTU), con tu logo, IVA e IRPF. Asistente con IA, presupuestos, envío a la gestoría, tareas y hábitos, finanzas, notas y citas, conversor de 26 formatos, voz a texto, calculadoras y utilidades. Todo por 4,99 €/mes.";
@@ -35,7 +34,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#4f46e5",
+  themeColor: "#4b1fc9",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
@@ -43,7 +42,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   // Next.js aplique el nonce de la CSP generada en el proxy.
   const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
-    <html lang="es" className={`h-full ${sans.variable} ${display.variable}`}>
+    <html lang="es" className={`h-full ${sans.variable}`}>
       <body className="flex min-h-full flex-col">
         {/* Avisa de errores de JavaScript desde el primer momento (antes de que React arranque). */}
         <script

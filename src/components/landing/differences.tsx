@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import type { PointerEvent } from "react";
+import { Title3D } from "@/components/motion/title-3d";
 
 /**
  * «Lo que nos hace diferentes»: lo habitual en otras apps (tachado) frente a lo
@@ -10,7 +11,7 @@ import type { PointerEvent } from "react";
  * está en /alternativa-holded-quipu.
  */
 
-type Diff = { emoji: string; others: string; title: string; text: string; tone: string };
+type Diff = { emoji: string; others: string; title: string; text: string; };
 
 const DIFFS: Diff[] = [
   {
@@ -18,42 +19,36 @@ const DIFFS: Diff[] = [
     others: "Planes por niveles y funciones de pago aparte",
     title: "Un solo precio, todo incluido",
     text: "4,99 €/mes con IVA incluido. Sin planes, sin extras y sin permanencia.",
-    tone: "from-brand-500 to-violet-500",
   },
   {
     emoji: "🐷",
     others: "Te enteras de lo que debes a Hacienda al final del trimestre",
     title: "Hucha de impuestos",
     text: "Ves en todo momento cuánto apartar para el IVA y el IRPF del trimestre. Sin sustos.",
-    tone: "from-pink-500 to-rose-500",
   },
   {
     emoji: "📤",
     others: "Exportas, ordenas y mandas tú los papeles",
     title: "El trimestre, a tu gestoría en un clic",
     text: "Facturas en PDF, Excel y resumen del 303 y el 130 en un solo envío.",
-    tone: "from-sky-500 to-cyan-500",
   },
   {
     emoji: "🤖",
     others: "La inteligencia artificial, si la hay, se paga aparte",
     title: "Asistente con IA incluido",
     text: "Te redacta emails a clientes, presupuestos y resúmenes, y resuelve tus dudas.",
-    tone: "from-violet-500 to-fuchsia-500",
   },
   {
     emoji: "🗂️",
     others: "Solo facturas: lo demás, en otras cinco apps",
     title: "Tu oficina entera en un sitio",
     text: "Facturas, gastos con foto, tareas, citas, notas y archivos en la misma app.",
-    tone: "from-amber-500 to-orange-500",
   },
   {
     emoji: "🎁",
     others: "Formularios y llamadas comerciales antes de poder probar",
     title: "Pruébalo sin compromiso",
     text: "Haz una factura gratis sin registrarte o prueba todo 3 días gratis.",
-    tone: "from-emerald-500 to-teal-500",
   },
 ];
 
@@ -88,14 +83,13 @@ function Card({ d, i }: { d: Diff; i: number }) {
         onPointerMove={move}
         onPointerLeave={leave}
         style={reduce ? undefined : { rotateX: rx, rotateY: ry }}
-        className="group relative h-full overflow-hidden rounded-3xl bg-white p-6 shadow-[0_20px_60px_-25px_rgba(76,29,149,0.35)] ring-1 ring-slate-200/80"
+        className="group relative h-full overflow-hidden card3d rounded-3xl p-6"
       >
         {!reduce && <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" style={{ background: glare }} />}
-        <div aria-hidden="true" className={`absolute -right-10 -top-10 h-32 w-32 rounded-full bg-gradient-to-br ${d.tone} opacity-15 blur-2xl`} />
 
         {/* Lo de otras apps, tachado con una línea que se dibuja al aparecer */}
-        <p className="relative flex items-start gap-2 text-sm text-slate-400">
-          <span aria-hidden="true" className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-slate-100 text-[11px] font-bold text-slate-400">✕</span>
+        <p className="relative flex items-start gap-2 text-sm text-slate-500">
+          <span aria-hidden="true" className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-slate-100 text-[11px] font-bold text-slate-500">✕</span>
           <motion.span
             className="line-through decoration-1"
             initial={reduce ? false : { textDecorationColor: "rgba(148,163,184,0)" }}
@@ -111,7 +105,7 @@ function Card({ d, i }: { d: Diff; i: number }) {
         <div className="relative mt-5 flex items-center gap-3">
           <motion.span
             aria-hidden="true"
-            className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br ${d.tone} text-2xl shadow-lg`}
+            className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-brand-100 text-[1.7rem] shadow-[0_4px_0_#c4adff]"
             initial={reduce ? false : { scale: 0, rotate: -25 }}
             whileInView={{ scale: 1, rotate: 0 }}
             viewport={{ once: true }}
@@ -132,12 +126,12 @@ function Card({ d, i }: { d: Diff; i: number }) {
 
 export function Differences() {
   return (
-    <section aria-labelledby="diferentes" className="relative overflow-hidden bg-gradient-to-b from-white via-brand-50/40 to-white">
+    <section aria-labelledby="diferentes" className="relative overflow-hidden bg-brand-50">
       <div className="mx-auto max-w-6xl px-4 py-24">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-bold uppercase tracking-[0.18em] text-brand-600">Por qué Masquedf</p>
-          <h2 id="diferentes" className="mt-3 font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
-            Lo que no te da <span className="bg-gradient-to-r from-brand-600 to-fuchsia-600 bg-clip-text text-transparent">otra app de facturas</span>
+          <p className="text-base font-bold text-brand-600">Por qué Masquedf</p>
+          <h2 id="diferentes" className="mt-3 font-display text-4xl font-bold leading-[1.08] text-brand-950 sm:text-[3.4rem]">
+            <Title3D text="Lo que no te da otra app de facturas" />
           </h2>
           <p className="mt-4 text-lg text-slate-600">Hecha en España para autónomos que quieren facturar, cobrar y cumplir con Hacienda sin complicarse ni pagar de más.</p>
         </div>
@@ -148,7 +142,7 @@ export function Differences() {
           ))}
         </ul>
 
-        <p className="mt-10 text-center text-sm text-slate-500">
+        <p className="mt-10 text-center text-sm text-slate-600">
           ¿Vienes de otro programa?{" "}
           <Link href="/alternativa-holded-quipu" data-track="Ver comparativa (portada)" className="font-semibold text-brand-700 hover:underline">
             Mira la comparativa de precios →

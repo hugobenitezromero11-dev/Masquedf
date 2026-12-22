@@ -31,6 +31,19 @@ export async function recordEvent(e: AnalyticsEvent, visitor: string): Promise<v
   if (error) console.error("[estadisticas] no se pudo guardar el evento:", error.message);
 }
 
+/** Cuántas veces ha pasado algo desde una fecha (para los topes de uso). Lanza si no se puede contar. */
+export async function countEvents(name: string, since: Date, visitor?: string): Promise<number> {
+  if (authMode() === "supabase") {
+    let q = createSupabaseAdminClient().from("analytics_events").select("id", { count: "exact", head: true }).eq("name", name).gte("created_at", since.toISOString());
+    if (visitor) q = q.eq("visitor", visitor);
+    const { count, error } = await q;
+    if (error || count === null) throw new Error(`No se pudieron contar los usos: ${error?.message ?? "sin recuento"}`);
+    return count;
+  }
+  const events = mockCollection("analytics_events") as unknown as StoredEvent[];
+  return events.filter((e) => e.name === name && e.created_at >= since.toISOString() && (!visitor || e.visitor === visitor)).length;
+}
+
 export async function getStats(dias: number): Promise<Stats> {
   if (authMode() === "supabase") {
     const { data, error } = await createSupabaseAdminClient().rpc("estadisticas", { p_dias: dias });

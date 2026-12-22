@@ -2,12 +2,12 @@
 
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import type { PointerEvent } from "react";
+import { Title3D } from "@/components/motion/title-3d";
 import { GOOGLE_REVIEWS, TESTIMONIALS, type Testimonial } from "@/lib/testimonials";
 
 const TONES = [
-  { from: "#6366f1", to: "#d946ef", glow: "rgba(168,85,247,.35)" },
-  { from: "#0ea5e9", to: "#10b981", glow: "rgba(14,165,233,.35)" },
-  { from: "#f59e0b", to: "#f43f5e", glow: "rgba(244,63,94,.3)" },
+  { from: "#9470ff", to: "#4b1fc9", glow: "rgba(75,31,201,.35)" },
+  { from: "#ffe07a", to: "#ffb000", glow: "rgba(200,130,0,.3)" },
 ];
 
 const GoogleG = ({ className }: { className: string }) => (
@@ -35,7 +35,7 @@ function GoogleBadge({ reduce }: { reduce: boolean }) {
 
 function Stars({ n, delay, reduce }: { n: number; delay: number; reduce: boolean }) {
   return (
-    <p className="flex gap-1 text-2xl leading-none" aria-label={`${n} de 5 estrellas`}>
+    <p role="img" className="flex gap-1 text-2xl leading-none" aria-label={`${n} de 5 estrellas`}>
       {Array.from({ length: 5 }, (_, i) => (
         <motion.span
           key={i}
@@ -89,15 +89,8 @@ function ReviewCard({ t, i, reduce }: { t: Testimonial; i: number; reduce: boole
         transition={{ y: { duration: 5 + i * 0.7, repeat: Infinity, ease: "easeInOut", delay: i * 0.6 } }}
         className="relative h-full"
       >
-        {/* Borde con degradado que brilla */}
         <div
-          aria-hidden="true"
-          className="absolute -inset-px rounded-[1.75rem] opacity-80 blur-[1px]"
-          style={{ background: `linear-gradient(135deg, ${tone.from}, ${tone.to})` }}
-        />
-        <div
-          className="relative flex h-full flex-col overflow-hidden rounded-[1.7rem] bg-white p-6 sm:p-7"
-          style={{ boxShadow: `0 30px 60px -25px ${tone.glow}, 0 10px 25px -15px rgba(15,23,42,.25)` }}
+          className="card3d relative flex h-full flex-col overflow-hidden rounded-[1.7rem] p-6 sm:p-7"
         >
           <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: glare, opacity: reduce ? 0 : 0.6 }} />
           {/* Comillas gigantes en 3D */}
@@ -165,7 +158,7 @@ function ReviewInvite({ reduce }: { reduce: boolean }) {
     >
       <motion.div
         style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }}
-        className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-slate-900 via-indigo-950 to-fuchsia-950 p-7 text-white shadow-[0_40px_90px_-30px_rgba(168,85,247,.7)] sm:p-10"
+        className="relative overflow-hidden rounded-[2rem] studio p-7 text-white shadow-[0_11px_0_#2c1280,0_40px_50px_-20px_rgba(44,18,128,.55)] sm:p-10"
       >
         {/* Estrellas que flotan al fondo */}
         {[
@@ -186,15 +179,13 @@ function ReviewInvite({ reduce }: { reduce: boolean }) {
             ★
           </motion.span>
         ))}
-        <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-fuchsia-500/30 blur-3xl" />
-        <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-sky-500/25 blur-3xl" />
 
         <div className="relative grid items-center gap-8 sm:grid-cols-[auto_1fr]" style={{ transform: "translateZ(40px)" }}>
           {/* Estrella 3D que gira */}
           <div className="mx-auto [perspective:700px]">
             <motion.div
               aria-hidden="true"
-              className="grid h-28 w-28 place-items-center rounded-[1.75rem] bg-gradient-to-br from-amber-300 via-amber-400 to-orange-500 text-6xl shadow-[0_25px_50px_-12px_rgba(251,146,60,.8),inset_0_-8px_18px_rgba(0,0,0,.18),inset_0_6px_12px_rgba(255,255,255,.5)]"
+              className="grid h-28 w-28 place-items-center rounded-[1.75rem] bg-gradient-to-br from-amber-300 via-amber-400 to-amber-400 text-6xl shadow-[0_25px_50px_-12px_rgba(10,0,50,.6),inset_0_-8px_18px_rgba(0,0,0,.18),inset_0_6px_12px_rgba(255,255,255,.5)]"
               style={{ transformStyle: "preserve-3d" }}
               animate={reduce ? undefined : { rotateY: [0, 360], y: [0, -10, 0] }}
               transition={{ rotateY: { duration: 5, repeat: Infinity, ease: "easeInOut", repeatDelay: 1.5 }, y: { duration: 3, repeat: Infinity, ease: "easeInOut" } }}
@@ -204,32 +195,24 @@ function ReviewInvite({ reduce }: { reduce: boolean }) {
           </div>
 
           <div className="text-center sm:text-left">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-300">Tu opinión cuenta</p>
+            <p className="text-base font-bold text-amber-400">Tu opinión cuenta</p>
             <h3 className="mt-2 font-display text-2xl font-bold sm:text-3xl">¿Masquedf te hace la vida más fácil?</h3>
-            <p className="mt-3 text-slate-300">
+            <p className="mt-3 text-brand-100">
               Cuéntalo en Google: tardas menos de un minuto y ayudas a otros autónomos a decidir. Y si algo no te convence, dínoslo también: cada opinión
               nos ayuda a mejorar.
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:justify-start">
-              <motion.a
+              <a
                 href={GOOGLE_REVIEWS.write}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-track="Escribir reseña en Google"
-                className="relative inline-flex items-center gap-2 overflow-hidden rounded-2xl bg-white px-6 py-3.5 font-bold text-slate-900 shadow-xl shadow-amber-500/30"
-                whileHover={reduce ? undefined : { y: -3, scale: 1.03 }}
-                whileTap={reduce ? undefined : { scale: 0.97 }}
+                className="cta3d"
               >
-                <motion.span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 skew-x-[-20deg] bg-gradient-to-r from-transparent via-amber-200/70 to-transparent"
-                  animate={reduce ? undefined : { x: ["0%", "450%"] }}
-                  transition={{ duration: 2.4, repeat: Infinity, repeatDelay: 1.6, ease: "easeInOut" }}
-                />
                 <GoogleG className="relative h-5 w-5" />
                 <span className="relative">Dejar mi opinión en Google</span>
                 <span aria-hidden="true" className="relative">→</span>
-              </motion.a>
+              </a>
               <a
                 href={GOOGLE_REVIEWS.profile}
                 target="_blank"
@@ -253,20 +236,7 @@ export function Testimonials() {
   if (TESTIMONIALS.length === 0) return null;
   const avg = TESTIMONIALS.reduce((a, t) => a + (t.stars ?? 5), 0) / TESTIMONIALS.length;
   return (
-    <section aria-labelledby="opiniones" className="relative mx-auto max-w-6xl overflow-hidden px-4 pb-24 pt-4">
-      {/* Halos de fondo que se mueven */}
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-24 top-10 -z-10 h-72 w-72 rounded-full bg-fuchsia-300/30 blur-3xl"
-        animate={reduce ? undefined : { x: [0, 60, 0], y: [0, 30, 0] }}
-        transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-24 bottom-10 -z-10 h-72 w-72 rounded-full bg-sky-300/30 blur-3xl"
-        animate={reduce ? undefined : { x: [0, -60, 0], y: [0, -30, 0] }}
-        transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
-      />
+    <section aria-labelledby="opiniones" className="relative mx-auto max-w-6xl px-4 pb-24 pt-24">
 
       <motion.div
         className="flex flex-col items-center text-center"
@@ -278,8 +248,8 @@ export function Testimonials() {
         <div className="[perspective:600px]">
           <GoogleBadge reduce={reduce} />
         </div>
-        <h2 id="opiniones" className="mt-4 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-          Lo que dicen otros autónomos
+        <h2 id="opiniones" className="mt-4 font-display text-4xl font-bold leading-[1.08] text-brand-950 sm:text-[3.4rem]">
+          <Title3D text="Lo que dicen otros autónomos" />
         </h2>
         <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-slate-200">
           <span className="text-amber-400" aria-hidden="true">★</span>

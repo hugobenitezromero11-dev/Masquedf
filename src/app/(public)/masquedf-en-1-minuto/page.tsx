@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BRAND } from "@/lib/brand";
@@ -46,9 +47,7 @@ export default async function MinutePage() {
         <p className="inline-flex items-center gap-2 rounded-full bg-amber-100 px-3 py-1 text-sm font-bold text-amber-800 ring-1 ring-amber-200">
           <span aria-hidden="true">🎁</span> Prueba gratis · {TRIAL_DAYS} días
         </p>
-        <h1 className="mt-4 font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-6xl">
-          {BRAND.name} <span className="bg-gradient-to-r from-brand-600 to-fuchsia-600 bg-clip-text text-transparent">en 1 minuto</span>
-        </h1>
+        <h1 className="mt-4 font-display text-4xl font-bold text-brand-950 sm:text-6xl leading-[1.1]"><Title3D text={`${BRAND.name} en 1 minuto`} /></h1>
         <p className="mt-4 text-lg text-slate-600">
           Todo lo que necesitas como autónomo, en una sola app. Mira cómo funciona y empieza hoy sin pagar nada.
         </p>
@@ -65,7 +64,7 @@ export default async function MinutePage() {
           <Link
             href="/registro"
             data-track="Empezar prueba (1 minuto)"
-            className="mt-7 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand-500 to-fuchsia-500 px-7 py-4 text-lg font-semibold text-white shadow-lg shadow-fuchsia-500/30 transition-transform duration-300 hover:-translate-y-0.5"
+            className="cta3d mt-7"
           >
             Empezar prueba gratis <span aria-hidden="true">→</span>
           </Link>

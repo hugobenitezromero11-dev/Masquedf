@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -58,15 +59,13 @@ export default async function SueldoAmountPage({ params }: PageProps<"/sueldo-ne
         </Link>{" "}
         › Factura {fmtInt(n)} €
       </nav>
-      <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl">
-        Sueldo neto de un autónomo que factura {fmtInt(n)} € al mes
-      </h1>
+      <h1 className="mt-3 font-display text-3xl font-bold text-brand-950 sm:text-5xl leading-[1.1]"><Title3D text={`Sueldo neto de un autónomo que factura ${fmtInt(n)} € al mes`} /></h1>
       <p className="mt-4 text-lg text-slate-600">
         Lo que te queda limpio cada mes después de gastos, cuota de autónomos e IRPF, con las cifras de {CUOTA_YEAR}. Facturación sin IVA.
       </p>
 
       <section aria-label="Resultado" className="aurora-dark mt-8 rounded-[1.75rem] p-6 sm:p-8">
-        <p className="text-sm font-semibold uppercase tracking-[0.16em] text-white/60">Te queda limpio (con un 10 % de gastos)</p>
+        <p className="text-base font-semibold text-white/60">Te queda limpio (con un 10 % de gastos)</p>
         <p className="mt-2 font-display text-5xl font-bold tracking-tight sm:text-6xl">
           {fmtEur(main.netoMensual, 0)} <span className="text-2xl font-semibold text-white/60">/mes</span>
         </p>

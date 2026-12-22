@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -72,15 +73,13 @@ export default async function CuotaAmountPage({ params }: PageProps<"/cuota-auto
         </Link>{" "}
         › Si gano {fmtInt(n)} €
       </nav>
-      <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl">
-        Cuota de autónomos {c.year} si gano {fmtInt(n)} € al mes
-      </h1>
+      <h1 className="mt-3 font-display text-3xl font-bold text-brand-950 sm:text-5xl leading-[1.1]"><Title3D text={`Cuota de autónomos ${c.year} si gano ${fmtInt(n)} € al mes`} /></h1>
       <p className="mt-4 text-lg text-slate-600">
         Cuánto pagas a la Seguridad Social con un rendimiento neto de {fmtInt(n)} € al mes, cómo se calcula y lo que te queda limpio después.
       </p>
 
       <section aria-label="Resultado" className="aurora-dark mt-8 rounded-[1.75rem] p-6 sm:p-8">
-        <p className="text-sm font-semibold uppercase tracking-[0.16em] text-white/60">Tu cuota mínima en {c.year}</p>
+        <p className="text-base font-semibold text-white/60">Tu cuota mínima en {c.year}</p>
         <p className="mt-2 font-display text-5xl font-bold tracking-tight sm:text-6xl">
           {fmtEur(c.cuota)} <span className="text-2xl font-semibold text-white/60">/mes</span>
         </p>

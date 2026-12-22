@@ -27,6 +27,7 @@ export default function PrivacyPage() {
         <li><strong>Datos de suscripción y pago:</strong> estado de la suscripción e identificadores de cliente de Stripe. Los datos de la tarjeta los trata directamente Stripe: nunca llegan a nuestros servidores.</li>
         <li><strong>Asistente de IA:</strong> los mensajes que escribes al asistente se envían a Anthropic para generar la respuesta. No guardamos el contenido de tus conversaciones (se quedan solo en tu dispositivo); solo contamos cuántos mensajes usas para aplicar los límites. No escribas datos especialmente sensibles (salud, contraseñas, datos bancarios).</li>
         <li><strong>Datos técnicos:</strong> dirección IP y registros técnicos necesarios para la seguridad del servicio.</li>
+        <li><strong>Foto a un papel:</strong> la foto o el PDF que subes se envía a Anthropic para leerlo y explicártelo. No guardamos el archivo ni la respuesta. Para limitar los usos gratis usamos una cookie técnica y un contador anónimo diario. Tapa antes los datos que no hagan falta (DNI, cuenta bancaria, datos de salud).</li>
         <li><strong>Estadísticas de visitas:</strong> contamos de forma anónima las páginas vistas, la web de procedencia, el tipo de dispositivo y los clics en los botones principales. No usamos cookies para ello ni guardamos tu IP: solo un código aleatorio que cambia cada día y no permite identificarte.</li>
       </ul>
       <p>
@@ -60,7 +61,7 @@ export default function PrivacyPage() {
         <li><strong>Supabase</strong>: base de datos y autenticación.</li>
         <li><strong>Stripe</strong>: cobro de la suscripción y gestión de pagos.</li>
         <li><strong>Netlify</strong>: alojamiento del sitio web.</li>
-        <li><strong>Anthropic</strong>: genera las respuestas del asistente de IA. Según sus condiciones comerciales, no usa estos datos para entrenar sus modelos.</li>
+        <li><strong>Anthropic</strong>: genera las respuestas del asistente de IA y lee las fotos y documentos que subes para que te los expliquemos. Según sus condiciones comerciales, no usa estos datos para entrenar sus modelos.</li>
       </ul>
       <p>
         Algunos de estos proveedores pueden tratar datos fuera del Espacio Económico Europeo. En

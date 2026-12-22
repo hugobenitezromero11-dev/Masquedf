@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BRAND } from "@/lib/brand";
@@ -38,11 +39,8 @@ export default async function FuncionesPage() {
       />
       <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]">
         <div>
-          <p className="text-sm font-bold uppercase tracking-[0.18em] text-brand-600">Funciones</p>
-          <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-6xl">
-            Todo lo que hace{" "}
-            <span className="bg-gradient-to-r from-brand-600 to-fuchsia-600 bg-clip-text text-transparent">{BRAND.name}</span> por ti
-          </h1>
+          <p className="text-base font-bold text-brand-600">Funciones</p>
+          <h1 className="mt-3 font-display text-4xl font-bold text-brand-950 sm:text-6xl leading-[1.1]"><Title3D text={`Todo lo que hace ${BRAND.name} por ti`} /></h1>
           <p className="mt-5 text-lg text-slate-600">
             Facturas que se emiten solas, clientes que pagan con un botón y la tranquilidad de saber cuánto apartar para Hacienda. Todo en una app, por {priceLabel}.
           </p>

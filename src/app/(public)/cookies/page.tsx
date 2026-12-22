@@ -29,6 +29,11 @@ export default function CookiesPage() {
               <td className="py-2 pr-4">Mantener tu sesión iniciada de forma segura (Supabase).</td>
               <td className="py-2">Hasta cerrar sesión o caducar</td>
             </tr>
+            <tr className="border-b border-slate-100">
+              <td className="py-2 pr-4 font-mono text-xs">masquedf_papeles</td>
+              <td className="py-2 pr-4">Contar tus 3 usos gratis de «Foto a un papel». Solo guarda ese número.</td>
+              <td className="py-2">1 año</td>
+            </tr>
           </tbody>
         </table>
       </div>

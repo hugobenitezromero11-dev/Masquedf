@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import { useId, useRef, useState } from "react";
 import { IconCheck } from "@/components/icons";
 import { LANDING_FAQ as FAQ } from "@/lib/landing-faq";
+import { Title3D } from "@/components/motion/title-3d";
 import { Reveal } from "./reveal";
 import { TRIAL_DAYS } from "@/lib/billing/trial";
 
@@ -36,8 +37,8 @@ export function Marquee() {
   const row = (hidden: boolean) => (
     <ul aria-hidden={hidden || undefined} className="flex shrink-0 items-center gap-10 pr-10">
       {PERKS.map((p) => (
-        <li key={p} className="flex items-center gap-3 whitespace-nowrap font-display text-lg font-semibold text-slate-500">
-          <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-brand-500 to-fuchsia-500" />
+        <li key={p} className="flex items-center gap-3 whitespace-nowrap font-display text-xl font-bold text-brand-950">
+          <span className="h-3 w-3 rounded-full bg-sun shadow-[0_2px_0_#b97a00]" />
           {p}
         </li>
       ))}
@@ -68,22 +69,22 @@ export function Steps() {
   return (
     <ol ref={ref} className="relative mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
       <div aria-hidden="true" className="absolute left-6 right-6 top-7 hidden h-0.5 bg-white/15 md:block">
-        <motion.div style={{ scaleX: progress }} className="h-full origin-left bg-gradient-to-r from-brand-500 via-fuchsia-500 to-amber-400" />
+        <motion.div style={{ scaleX: progress }} className="h-full origin-left bg-gradient-to-r from-amber-300 to-amber-400" />
       </div>
       {STEPS.map((s, i) => (
         <Reveal as="li" key={s.n} delay={i * 0.12} className="glass relative rounded-3xl p-6">
           <span
-            className="icon3d relative grid h-14 w-14 place-items-center overflow-hidden rounded-[18px] font-display text-xl font-bold text-white"
+            className="icon3d relative grid h-14 w-14 place-items-center overflow-hidden rounded-[18px] font-display text-xl font-bold text-[#2a1600]"
             style={{
-              backgroundImage: ["linear-gradient(145deg,#818cf8,#4f46e5)", "linear-gradient(145deg,#f0abfc,#c026d3)", "linear-gradient(145deg,#fcd34d,#f97316)"][i % 3],
-              boxShadow: "inset 0 -3px 6px rgba(0,0,0,.22), inset 0 2px 2px rgba(255,255,255,.55), 0 10px 24px -8px rgba(168,85,247,.6)",
+              backgroundImage: "linear-gradient(145deg,#ffe07a,#ffb000)",
+              boxShadow: "inset 0 -3px 6px rgba(0,0,0,.22), inset 0 2px 2px rgba(255,255,255,.55), 0 5px 0 #b97a00, 0 16px 22px -6px rgba(10,0,50,.6)",
             }}
           >
             <span aria-hidden="true" className="absolute inset-x-[10%] top-[6%] h-[45%] rounded-[inherit] bg-gradient-to-b from-white/55 to-white/0" />
             <span className="relative drop-shadow">{s.n}</span>
           </span>
           <h3 className="mt-5 font-display text-xl font-bold text-white">{s.t}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-white/65">{s.d}</p>
+          <p className="mt-2 leading-relaxed text-brand-100">{s.d}</p>
         </Reveal>
       ))}
     </ol>
@@ -96,18 +97,17 @@ export function PricingCard({ open, priceLabel, planName }: { open: boolean; pri
   const [amount, per] = priceLabel.split("/");
   return (
     <Reveal className="relative mx-auto mt-12 max-w-md">
-      <div aria-hidden="true" className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-gradient-to-br from-brand-400/30 via-fuchsia-400/20 to-amber-300/30 blur-2xl" />
       <motion.div
         whileHover={{ y: -6 }}
         transition={{ type: "spring", stiffness: 260, damping: 20 }}
-        className="glow-border rounded-[2rem] p-8 shadow-2xl shadow-brand-900/10"
+        className="card3d rounded-[2rem] p-8 !shadow-[0_0_0_3px_#5a2be0,0_13px_0_#3a179f,0_44px_50px_-20px_rgba(44,18,128,.5)]"
       >
         <div className="flex items-center justify-between">
-          <p className="text-sm font-bold uppercase tracking-wider text-brand-700">Plan {planName}</p>
+          <p className="text-base font-bold text-brand-700">Plan {planName}</p>
           <span className="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">Todo incluido</span>
         </div>
         <p className="mt-5 flex items-baseline gap-1">
-          <span className="font-display text-6xl font-bold tracking-tight text-slate-900">{amount}</span>
+          <span className="font-display text-7xl font-bold text-brand-950">{amount}</span>
           {per && <span className="text-lg font-medium text-slate-500">/{per}</span>}
         </p>
         <p className="mt-2 text-sm text-slate-500">Los primeros {TRIAL_DAYS} días son gratis. Después, suscripción mensual en euros, IVA incluido. Sin permanencia: cancela cuando quieras.</p>
@@ -137,9 +137,8 @@ export function PricingCard({ open, priceLabel, planName }: { open: boolean; pri
           <Link
             href="/registro"
             data-track="Empezar (precio)"
-            className="group relative mt-8 flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-brand-600 px-6 py-3.5 font-semibold text-white transition-colors hover:bg-brand-700"
+            className="cta3d group mt-8 w-full"
           >
-            <span className="animate-shimmer absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/30 to-transparent" aria-hidden="true" />
             <span className="relative">Probar {TRIAL_DAYS} días gratis</span>
             <span className="relative transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
           </Link>
@@ -168,7 +167,7 @@ export function Faq() {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
   const base = useId();
   return (
-    <div className="mx-auto mt-12 max-w-3xl divide-y divide-slate-200 rounded-3xl border border-slate-200 bg-white px-2 shadow-sm">
+    <div className="mx-auto mt-12 max-w-3xl card3d divide-y divide-brand-100 rounded-3xl px-2">
       {FAQ.map((f, i) => {
         const open = openIdx === i;
         return (
@@ -221,35 +220,26 @@ export function Faq() {
 export function FinalCta({ open }: { open: boolean }) {
   return (
     <section className="px-2 pb-2 sm:px-3 sm:pb-3" aria-labelledby="cta-titulo">
-      <div className="relative isolate overflow-hidden rounded-[2rem] bg-brand-950 px-6 py-20 text-center text-white sm:py-24">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-          <div className="animate-aurora absolute -left-20 top-0 h-80 w-80 rounded-full bg-fuchsia-500/35 blur-[100px]" />
-          <div className="animate-aurora absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-brand-500/45 blur-[100px] [animation-delay:-8s]" />
-          <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]" />
-        </div>
-        <Reveal>
-          <h2 id="cta-titulo" className="mx-auto max-w-2xl font-display text-4xl font-bold tracking-tight sm:text-5xl">
-            Menos aplicaciones. Más tiempo para tu negocio.
-          </h2>
-        </Reveal>
+      <div className="relative isolate overflow-hidden studio rounded-[2rem] px-6 py-20 text-center text-white sm:py-24">
+        <h2 id="cta-titulo" className="mx-auto max-w-4xl font-display text-4xl font-bold leading-[1.08] sm:text-6xl">
+          <Title3D dark text="Menos aplicaciones. Más tiempo para tu negocio." />
+        </h2>
         <Reveal delay={0.15}>
-          <p className="mx-auto mt-5 max-w-xl text-lg text-brand-100/80">
+          <p className="mx-auto mt-5 max-w-xl text-lg text-brand-100">
             Empieza hoy y ten tus tareas, facturas, finanzas, notas y tu asistente con IA en un solo sitio.
           </p>
         </Reveal>
         <Reveal delay={0.3} className="mt-9 flex justify-center">
           {open ? (
-            <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
-              <Link
+            <Link
                 href="/registro"
                 data-track="Empezar (final)"
-                className="relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-white px-7 py-4 text-base font-semibold text-brand-950 shadow-[0_10px_50px_-10px_rgba(236,72,153,0.7)] focus-visible:outline-white"
+                className="cta3d focus-visible:outline-white"
               >
-                <span className="animate-shimmer absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-fuchsia-200/70 to-transparent" aria-hidden="true" />
                 <span className="relative">Crear mi cuenta</span>
                 <span className="relative" aria-hidden="true">→</span>
               </Link>
-            </motion.div>
+
           ) : (
             <span className="rounded-xl bg-white/10 px-7 py-4 font-semibold ring-1 ring-white/20">Muy pronto disponible</span>
           )}

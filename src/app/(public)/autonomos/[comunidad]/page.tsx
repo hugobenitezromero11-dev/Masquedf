@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -49,7 +50,7 @@ export default async function RegionPage({ params }: PageProps<"/autonomos/[comu
         </Link>{" "}
         › {r.name}
       </nav>
-      <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl">Autónomos {r.en}</h1>
+      <h1 className="mt-3 font-display text-3xl font-bold text-brand-950 sm:text-5xl leading-[1.1]"><Title3D text={`Autónomos ${r.en}`} /></h1>
       <p className="mt-4 text-lg text-slate-600">Impuestos, facturas y cuota: lo que cambia si tu actividad está {r.en} y lo que es igual en toda España.</p>
 
       <section aria-label="Resumen" className="aurora-dark mt-8 rounded-[1.75rem] p-6 sm:p-8">

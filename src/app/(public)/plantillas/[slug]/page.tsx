@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -76,7 +77,7 @@ export default async function TemplatePage({ params }: PageProps<"/plantillas/[s
       <header className="mt-6 flex items-start gap-4">
         <span aria-hidden="true" className={`grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br ${t.color} text-2xl text-white shadow-lg`}>{t.emoji}</span>
         <div>
-          <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{t.h1}</h1>
+          <h1 className="font-display text-3xl font-bold text-brand-950 sm:text-4xl leading-[1.1]"><Title3D text={t.h1} /></h1>
           <p className="mt-2 text-lg text-slate-600">{t.lead}</p>
           <ul className="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
             <li className="rounded-full bg-emerald-50 px-2.5 py-1 text-emerald-700">✓ Gratis</li>

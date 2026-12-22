@@ -6,6 +6,8 @@ import { mockCollection, mockWrite } from "@/lib/mock/db";
 import { madridDay } from "@/lib/analytics/events";
 import { FISCAL_RULES } from "./fiscal-context";
 import { LIMITE_DIA, LIMITE_MES, type ChatMessage } from "./shared";
+import { normalizePaper, PAPER_PROMPT, PAPER_SCHEMA } from "./paper";
+import { PAPER_EXAMPLES, type PaperResult, type PaperType } from "./paper-shared";
 import { normalizeScan, sampleScan, SCAN_PROMPT, SCAN_SCHEMA, type ScanType, type ScannedExpense } from "./expense-scan";
 
 export const IA_MODEL = "claude-haiku-5-5";
@@ -243,5 +245,35 @@ export async function extractExpense(file: { type: ScanType; base64: string }, t
     return { expense: normalizeScan(JSON.parse(text), today), ...usage };
   } catch {
     return { expense: null, ...usage };
+  }
+}
+
+/* ---------------- Foto a un papel ---------------- */
+
+/** Lee cualquier documento (foto o PDF) y lo explica. El archivo no se guarda: solo se envía para leerlo. */
+export async function readPaper(file: { type: PaperType; base64: string }, today: string): Promise<{ paper: PaperResult | null; input: number; output: number }> {
+  if (iaSimulated()) {
+    await new Promise((r) => setTimeout(r, 600));
+    return { paper: { ...PAPER_EXAMPLES[0].result, tipo: "Modo de prueba" }, input: 0, output: 0 };
+  }
+  const media: Anthropic.ContentBlockParam =
+    file.type === "application/pdf"
+      ? { type: "document", source: { type: "base64", media_type: "application/pdf", data: file.base64 } }
+      : { type: "image", source: { type: "base64", media_type: file.type, data: file.base64 } };
+  const res = await getClient().messages.create({
+    model: IA_MODEL,
+    max_tokens: 2500,
+    output_config: { effort: "low", format: { type: "json_schema", schema: PAPER_SCHEMA } },
+    system: PAPER_PROMPT,
+    messages: [{ role: "user", content: [media, { type: "text", text: `Explica este documento. Hoy es ${today}.` }] }],
+  });
+  const usage = { input: res.usage.input_tokens, output: res.usage.output_tokens };
+  if (res.stop_reason === "refusal" || res.stop_reason === "max_tokens") return { paper: null, ...usage };
+  const text = res.content.find((b) => b.type === "text")?.text;
+  if (!text) return { paper: null, ...usage };
+  try {
+    return { paper: normalizePaper(JSON.parse(text)), ...usage };
+  } catch {
+    return { paper: null, ...usage };
   }
 }

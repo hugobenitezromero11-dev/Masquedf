@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BRAND } from "@/lib/brand";
@@ -35,10 +36,7 @@ export default function EmbedLandingPage() {
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-emerald-300 shadow-[0_0_8px_#6ee7b7]" />
               Para webs, blogs y gestorías
             </p>
-            <h1 className="mt-5 font-display text-4xl font-bold tracking-tight sm:text-6xl">
-              Calculadoras gratis{" "}
-              <span className="bg-gradient-to-r from-amber-200 via-fuchsia-300 to-sky-300 bg-clip-text text-transparent">para tu web</span>
-            </h1>
+            <h1 className="mt-5 font-display text-4xl font-bold sm:text-6xl leading-[1.1]"><Title3D dark text="Calculadoras gratis para tu web" /></h1>
             <p className="mt-5 max-w-xl text-lg text-white/70">
               IVA, factura con IRPF, modelos 303 y 130, cuota de autónomos y más. Insértalas en tu web con un código: gratis, sin registro y siempre actualizadas.
             </p>

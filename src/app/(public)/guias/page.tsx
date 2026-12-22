@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { appUrl } from "@/lib/env";
@@ -25,7 +26,7 @@ export default function GuidesPage() {
         }}
       />
       <p className="text-sm font-semibold uppercase tracking-wider text-brand-600">Guías</p>
-      <h1 className="mt-2 font-display text-4xl font-bold tracking-tight text-slate-900">Guías para autónomos</h1>
+      <h1 className="mt-2 font-display text-4xl font-bold text-brand-950 leading-[1.1]"><Title3D text="Guías para autónomos" /></h1>
       <p className="mt-3 max-w-2xl text-lg text-slate-600">
         Impuestos, facturas y trámites explicados sin tecnicismos. Con calculadoras gratis para pasar de la teoría a los números.
       </p>
