@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FREE_TOOLS_PATH } from "@/lib/free-tools";
@@ -14,8 +15,8 @@ export const metadata: Metadata = {
 export default function SueldoIndexPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 pb-20 pt-8">
-      <p className="text-sm font-bold uppercase tracking-[0.18em] text-brand-600">Autónomos · {CUOTA_YEAR}</p>
-      <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">Sueldo neto de autónomo según lo que facturas</h1>
+      <p className="text-base font-bold text-brand-600">Autónomos · {CUOTA_YEAR}</p>
+      <h1 className="mt-3 font-display text-4xl font-bold text-brand-950 sm:text-5xl leading-[1.1]"><Title3D text="Sueldo neto de autónomo según lo que facturas" /></h1>
       <p className="mt-4 text-lg text-slate-600">Facturación mensual sin IVA, con un 10 % de gastos. Pulsa en tu cantidad para ver el desglose y compararlo con más o menos gastos.</p>
       <div className="mt-8 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
         <table className="w-full min-w-[520px] text-left text-sm">

@@ -10,6 +10,7 @@ const items = [
   { href: "/panel", label: "Resumen", icon: IconHome, exact: true },
   { href: "/panel/asistente", label: "Asistente IA", icon: IconChat },
   { href: "/panel/tareas", label: "Tareas y hábitos", icon: IconCheck },
+  { href: "/panel/papeles", label: "Foto a un papel", icon: IconNote, isNew: true },
   { href: "/panel/facturas", label: "Facturas", icon: IconInvoice },
   { href: "/panel/proyectos", label: "Proyectos y horas", icon: IconClock, isNew: true },
   { href: "/panel/crm", label: "Clientes (CRM)", icon: IconHandshake, isNew: true },

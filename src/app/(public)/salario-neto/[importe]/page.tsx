@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -69,11 +70,11 @@ export default async function SalarioPage({ params }: PageProps<"/salario-neto/[
         </Link>{" "}
         › {fmtInt(n)} € brutos
       </nav>
-      <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl">{fmtInt(n)} € brutos al año: ¿cuánto es en neto?</h1>
+      <h1 className="mt-3 font-display text-3xl font-bold text-brand-950 sm:text-5xl leading-[1.1]"><Title3D text={`${fmtInt(n)} € brutos al año: ¿cuánto es en neto?`} /></h1>
       <p className="mt-4 text-lg text-slate-600">Tu nómina después de la Seguridad Social y el IRPF, con las cifras de {CUOTA_YEAR}, y lo que tendrías que facturar si fueras autónomo.</p>
 
       <section aria-label="Resultado" className="aurora-dark mt-8 rounded-[1.75rem] p-6 sm:p-8">
-        <p className="text-sm font-semibold uppercase tracking-[0.16em] text-white/60">Neto al mes en 14 pagas</p>
+        <p className="text-base font-semibold text-white/60">Neto al mes en 14 pagas</p>
         <p className="mt-2 font-display text-5xl font-bold tracking-tight sm:text-6xl">
           {fmtEur(s.mes14, 0)} <span className="text-2xl font-semibold text-white/60">/mes</span>
         </p>

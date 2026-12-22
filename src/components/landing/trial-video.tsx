@@ -4,6 +4,7 @@ import { LazyVideo } from "./lazy-video";
 import { MINUTE_VIDEO } from "@/lib/minute-video";
 import { Icon3D, type Tone } from "@/components/icon-3d";
 import { IconBroom, IconCalc, IconCalendar, IconChart, IconCheck, IconConvert, IconInvoice, IconMic, IconSparkles, IconWrench } from "@/components/icons";
+import { Title3D } from "@/components/motion/title-3d";
 import { Reveal } from "./reveal";
 
 /** Todo lo que incluye la suscripción (y, por tanto, la prueba gratis). */
@@ -26,7 +27,7 @@ export function TrialVideo({ open, priceLabel }: { open: boolean; priceLabel: st
     <section id="prueba-gratis" aria-labelledby="prueba-titulo" className="mx-auto max-w-6xl scroll-mt-24 px-4 pb-24 pt-20">
       <div className="grid items-center gap-12 lg:grid-cols-[auto_1fr] lg:gap-16">
         <Reveal className="mx-auto w-[15rem] sm:w-[18rem]">
-          <div className="rounded-[2.6rem] bg-gradient-to-br from-slate-700 via-slate-900 to-slate-800 p-2.5 shadow-[0_40px_90px_-30px_rgba(192,38,211,0.55)] ring-1 ring-white/10">
+          <div className="rounded-[2.6rem] bg-gradient-to-br from-slate-700 via-slate-900 to-slate-800 p-2.5 shadow-[0_40px_90px_-30px_rgba(75,31,201,0.6)] ring-1 ring-white/10">
             <LazyVideo
               className="aspect-[9/16] w-full rounded-[2.1rem] bg-black object-cover"
               src={MINUTE_VIDEO.src}
@@ -45,21 +46,19 @@ export function TrialVideo({ open, priceLabel }: { open: boolean; priceLabel: st
         </Reveal>
 
         <div>
-          <Reveal as="p" className="inline-flex items-center gap-2 rounded-full bg-amber-100 px-3 py-1 text-sm font-bold text-amber-800 ring-1 ring-amber-200">
+          <Reveal as="p" className="inline-flex items-center gap-2 rounded-full bg-sun px-4 py-1.5 text-sm font-bold text-[#2a1600] shadow-[0_3px_0_#b97a00]">
             <span aria-hidden="true">🎁</span> Prueba gratis · {TRIAL_DAYS} días
           </Reveal>
-          <Reveal as="h2" delay={0.08} className="mt-4 font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
-            <span id="prueba-titulo">
-              Pruébalo todo <span className="bg-gradient-to-r from-brand-600 to-fuchsia-600 bg-clip-text text-transparent">gratis</span>
-            </span>
-          </Reveal>
+          <h2 id="prueba-titulo" className="mt-4 font-display text-4xl font-bold leading-[1.08] text-brand-950 sm:text-6xl">
+            <Title3D text="Pruébalo todo gratis" />
+          </h2>
           <Reveal as="p" delay={0.14} className="mt-4 max-w-xl text-lg text-slate-600">
             Durante {TRIAL_DAYS} días tienes acceso completo a todas las herramientas. Hoy no pagas nada y puedes cancelar cuando quieras.
           </Reveal>
 
-          <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2">
             {TOOLS.map((t, i) => (
-              <Reveal as="li" key={t.name} delay={0.05 * i} y={18} className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm">
+              <Reveal as="li" key={t.name} delay={0.05 * i} y={18} className="flex items-start gap-3 card3d rounded-2xl p-3.5">
                 <Icon3D icon={t.icon} tone={t.tone} float={false} />
                 <span>
                   <span className="block font-semibold text-slate-900">{t.name}</span>
@@ -74,7 +73,7 @@ export function TrialVideo({ open, priceLabel }: { open: boolean; priceLabel: st
               <Link
                 href="/registro"
                 data-track="Empezar prueba (vídeo)"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand-600 to-fuchsia-600 px-6 py-3.5 font-semibold text-white shadow-lg shadow-brand-600/30 transition-transform duration-300 hover:-translate-y-0.5"
+                className="cta3d"
               >
                 Empezar prueba gratis <span aria-hidden="true">→</span>
               </Link>

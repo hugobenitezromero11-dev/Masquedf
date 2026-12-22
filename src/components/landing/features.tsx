@@ -32,12 +32,12 @@ function Spotlight({ children, className }: { children: ReactNode; className?: s
   return (
     <div
       onPointerMove={onMove}
-      className={`group relative h-full overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-500/10 sm:p-7 ${className ?? ""}`}
+      className={`group relative h-full overflow-hidden card3d rounded-3xl p-6 transition-transform duration-500 hover:-translate-y-1.5 sm:p-7 ${className ?? ""}`}
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-        style={{ background: "radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgba(99,102,241,0.10), transparent 60%)" }}
+        style={{ background: "radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgba(116,70,245,0.12), transparent 60%)" }}
       />
       <div className="relative flex h-full flex-col">{children}</div>
     </div>
@@ -87,7 +87,7 @@ function TasksDemo() {
             key={i}
             className="h-6 flex-1 rounded-md"
             initial={{ backgroundColor: "#e2e8f0" }}
-            whileInView={{ backgroundColor: i < 6 ? "#6366f1" : "#e2e8f0" }}
+            whileInView={{ backgroundColor: i < 6 ? "#5a2be0" : "#e2e8f0" }}
             viewport={{ once: true }}
             transition={{ delay: 0.3 + i * 0.1 }}
           />
@@ -206,8 +206,8 @@ function FinanceDemo() {
           <CountUp value={1240.5} signed className="font-display text-3xl font-bold text-emerald-600" />
         </div>
         <div className="flex gap-4 pb-1.5 text-xs text-slate-500">
-          <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-[#257de0]" />Ingresos</span>
-          <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-[#f47230]" />Gastos</span>
+          <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-[#5a2be0]" />Ingresos</span>
+          <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-[#ffc61a]" />Gastos</span>
         </div>
         <motion.span
           initial={{ opacity: 0, y: 8 }}
@@ -223,7 +223,7 @@ function FinanceDemo() {
         {data.map(([a, b], i) => (
           <div key={i} className="flex h-full flex-1 items-end justify-center gap-1">
             <motion.span
-              className="w-full max-w-4 origin-bottom rounded-t bg-[#257de0]"
+              className="w-full max-w-4 origin-bottom rounded-t bg-[#5a2be0]"
               style={{ height: `${a}%` }}
               initial={{ scaleY: 0 }}
               whileInView={{ scaleY: 1 }}
@@ -231,7 +231,7 @@ function FinanceDemo() {
               transition={{ duration: 0.9, ease: EASE, delay: 0.1 + i * 0.07 }}
             />
             <motion.span
-              className="w-full max-w-4 origin-bottom rounded-t bg-[#f47230]"
+              className="w-full max-w-4 origin-bottom rounded-t bg-[#ffc61a]"
               style={{ height: `${b}%` }}
               initial={{ scaleY: 0 }}
               whileInView={{ scaleY: 1 }}
@@ -355,7 +355,7 @@ function VoiceDemo() {
           {Array.from({ length: 22 }).map((_, i) => (
             <motion.span
               key={i}
-              className="w-full rounded-full bg-gradient-to-t from-violet-500 to-sky-400"
+              className="w-full rounded-full bg-gradient-to-t from-brand-600 to-brand-300"
               animate={{ height: [6, 10 + ((i * 7) % 26), 6] }}
               transition={{ duration: 0.9, repeat: Infinity, delay: (i % 6) * 0.1, ease: "easeInOut" }}
             />
@@ -454,7 +454,6 @@ function AiDemo() {
   const phase = step % 5;
   return (
     <div ref={ref} aria-hidden="true" className="relative mx-auto w-full max-w-md">
-      <div className="absolute -inset-4 -z-10 rounded-[2rem] bg-gradient-to-br from-brand-400/25 via-fuchsia-400/20 to-amber-300/25 blur-2xl" />
       <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-brand-900/10">
         <div className="flex items-center gap-2 border-b border-slate-100 px-4 py-3">
           <span className="grid h-7 w-7 place-items-center rounded-lg bg-gradient-to-br from-brand-500 to-fuchsia-500 text-white">
@@ -560,7 +559,7 @@ function AiCard() {
           <span className="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-brand-500 to-fuchsia-500 text-white transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
             <IconChat className="h-6 w-6" />
           </span>
-          <span className="rounded-full bg-gradient-to-r from-brand-600 to-fuchsia-600 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">Nuevo</span>
+          <span className="rounded-full bg-gradient-to-r from-brand-600 to-fuchsia-600 px-3 py-1 text-xs font-bold text-white">Nuevo</span>
         </div>
         <h3 className="mt-4 font-display text-2xl font-bold text-slate-900 sm:text-3xl">Asistente con inteligencia artificial</h3>
         <p className="mt-2 leading-relaxed text-slate-600">
@@ -774,7 +773,7 @@ export function Features({ verifactuListo = false }: { verifactuListo?: boolean 
     >
       {cards.map((c) => (
         <motion.li key={c.title} variants={staggerChild} className={c.span}>
-          <Spotlight className={c.custom ? "border-brand-200 bg-gradient-to-br from-white via-white to-brand-50/60 ring-1 ring-brand-100" : undefined}>
+          <Spotlight className={c.custom ? "" : undefined}>
             {c.custom ? (
               c.demo
             ) : c.wide ? (

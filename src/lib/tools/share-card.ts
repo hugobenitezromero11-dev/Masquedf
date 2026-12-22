@@ -36,7 +36,7 @@ export function drawShareCard(canvas: HTMLCanvasElement, r: FacturaQueda, url: s
   const g = canvas.getContext("2d");
   if (!g) return;
   const css = getComputedStyle(document.documentElement);
-  const display = `${css.getPropertyValue("--font-bricolage").trim() || ""}, ui-sans-serif, system-ui, sans-serif`.replace(/^, /, "");
+  const display = `${css.getPropertyValue("--font-jakarta").trim() || ""}, ui-sans-serif, system-ui, sans-serif`.replace(/^, /, "");
   const sans = `${css.getPropertyValue("--font-jakarta").trim() || ""}, ui-sans-serif, system-ui, sans-serif`.replace(/^, /, "");
 
   // Fondo

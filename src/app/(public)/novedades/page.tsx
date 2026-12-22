@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BRAND } from "@/lib/brand";
@@ -22,8 +23,8 @@ export default async function NovedadesPage() {
   const listo = envioDisponible();
   return (
     <div className="mx-auto max-w-3xl px-4 pb-20 pt-10 sm:pt-14">
-      <p className="text-sm font-bold uppercase tracking-[0.18em] text-brand-600">Novedades</p>
-      <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">Lo último en {BRAND.name}</h1>
+      <p className="text-base font-bold text-brand-600">Novedades</p>
+      <h1 className="mt-3 font-display text-4xl font-bold text-brand-950 sm:text-5xl leading-[1.1]"><Title3D text={`Lo último en ${BRAND.name}`} /></h1>
       <p className="mt-4 text-lg text-slate-600">Todo lo que hemos añadido para que factures y cumplas con Hacienda sin complicarte.</p>
 
       <JsonLd

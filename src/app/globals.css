@@ -1,20 +1,37 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-50: #eef2ff;
-  --color-brand-100: #e0e7ff;
-  --color-brand-200: #c7d2fe;
-  --color-brand-500: #6366f1;
-  --color-brand-600: #4f46e5;
-  --color-brand-700: #4338ca;
-  --color-brand-900: #312e81;
-  --color-brand-300: #a5b4fc;
-  --color-brand-400: #818cf8;
-  --color-brand-800: #3730a3;
-  --color-brand-950: #1e1b4b;
+  /* Violeta de marca (principal), lila (apoyo) y amarillo (solo lo que se pulsa o importa). */
+  --color-brand-50: #f5f1ff;
+  --color-brand-100: #eae2ff;
+  --color-brand-200: #d6c7ff;
+  --color-brand-300: #b79cff;
+  --color-brand-400: #9470ff;
+  --color-brand-500: #7446f5;
+  --color-brand-600: #5a2be0;
+  --color-brand-700: #4b1fc9;
+  --color-brand-800: #3a179f;
+  --color-brand-900: #2c1280;
+  --color-brand-950: #1b0b4d;
+  --color-fuchsia-50: #f7f3ff;
+  --color-fuchsia-100: #eee6ff;
+  --color-fuchsia-200: #ddd0ff;
+  --color-fuchsia-300: #c4adff;
+  --color-fuchsia-400: #a684ff;
+  --color-fuchsia-500: #8352ff;
+  --color-fuchsia-600: #6a35ee;
+  --color-fuchsia-700: #5527c9;
+  --color-fuchsia-800: #4320a0;
+  --color-fuchsia-900: #341a7c;
+  --color-fuchsia-950: #200d55;
+  --color-violet-500: #7d4bff;
+  --color-violet-600: #6232ea;
+  --color-amber-300: #ffd75a;
+  --color-amber-400: #ffc61a;
+  --color-sun: #ffc61a;
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, "Noto Sans", sans-serif;
-  --font-display: var(--font-bricolage), var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 
   --animate-aurora: aurora 18s ease-in-out infinite alternate;
   --animate-marquee: marquee 40s linear infinite;
@@ -41,49 +58,137 @@ html {
 }
 
 body {
-  @apply bg-slate-50 text-slate-900 antialiased;
-  /* Malla de color muy suave detrás de todas las páginas */
-  background-image:
-    radial-gradient(60rem 30rem at 10% -5%, rgb(99 102 241 / 0.10), transparent 60%),
-    radial-gradient(50rem 28rem at 95% 5%, rgb(217 70 239 / 0.08), transparent 60%),
-    radial-gradient(60rem 40rem at 50% 110%, rgb(16 185 129 / 0.06), transparent 60%);
-  background-attachment: fixed;
+  @apply bg-[#fbfaff] text-brand-950 antialiased;
 }
 
-/* Secciones oscuras con aurora en movimiento (vídeo, pasos, pie) */
+/* Titulares: la misma letra que el texto, en su peso más grueso. */
+.font-display.font-bold {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/* Secciones oscuras: estudio violeta con un foco de luz (pasos, pie) */
 .aurora-dark {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background-color: #0b0a1a;
   color: white;
+  background: radial-gradient(60% 80% at 72% 0%, #4d22c4, #2c1280 58%, #230c6b);
 }
-.aurora-dark::before {
-  content: "";
-  position: absolute;
-  inset: -20%;
-  z-index: -1;
-  background:
-    radial-gradient(35% 45% at 20% 30%, rgb(99 102 241 / 0.45), transparent 70%),
-    radial-gradient(30% 40% at 80% 20%, rgb(217 70 239 / 0.32), transparent 70%),
-    radial-gradient(35% 45% at 65% 85%, rgb(16 185 129 / 0.25), transparent 70%);
-  animation: aurora-drift 22s ease-in-out infinite alternate;
+
+/* Escenario de la portada y del cierre */
+.studio {
+  background: radial-gradient(56% 74% at 72% 44%, #7d4bff, #5a28de 56%, #4319b8);
 }
-@keyframes aurora-drift {
-  0% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
-  50% { transform: translate3d(6%, -4%, 0) scale(1.12) rotate(6deg); }
-  100% { transform: translate3d(-5%, 5%, 0) scale(0.96) rotate(-5deg); }
+
+/* Botón principal con relieve: se levanta al pasar y se hunde al pulsar */
+.cta3d {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.5rem;
+  padding: 0 1.7rem;
+  border-radius: 1.1rem;
+  background: linear-gradient(#ffdf6e, #ffc010);
+  color: #2a1600;
+  font-weight: 800;
+  font-size: 1.06rem;
+  box-shadow:
+    inset 0 2px 0 #fff3bf,
+    inset 0 -2px 0 #eaa400,
+    0 7px 0 #b97a00,
+    0 18px 24px -4px rgb(27 11 77 / 0.38);
+  transition: transform 0.13s, box-shadow 0.13s;
 }
-.aurora-dark::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(70% 60% at 50% 40%, black, transparent);
+.cta3d:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 2px 0 #fff3bf,
+    inset 0 -2px 0 #eaa400,
+    0 9px 0 #b97a00,
+    0 24px 30px -4px rgb(27 11 77 / 0.4);
+}
+.cta3d:active {
+  transform: translateY(6px);
+  box-shadow:
+    inset 0 2px 0 #fff3bf,
+    inset 0 -2px 0 #eaa400,
+    0 1px 0 #b97a00,
+    0 4px 8px rgb(27 11 77 / 0.35);
+}
+
+/* Botón normal de toda la web: el mismo relieve, en violeta */
+.btn3d {
+  background: linear-gradient(#7446f5, #5324d6);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 #b79cff,
+    0 4px 0 #3a179f,
+    0 10px 16px -6px rgb(44 18 128 / 0.5);
+  transition: transform 0.12s, box-shadow 0.12s, filter 0.12s;
+}
+.btn3d:not(:disabled):hover {
+  filter: brightness(1.08);
+}
+.btn3d:not(:disabled):active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 1px 0 #b79cff,
+    0 1px 0 #3a179f,
+    0 3px 6px -2px rgb(44 18 128 / 0.5);
+}
+
+/* Tarjeta con canto, como una pieza de verdad */
+.card3d {
+  border: 0;
+  background-color: #fff;
+  box-shadow:
+    0 0 0 1px #e8dfff,
+    0 7px 0 #ddd0fb,
+    0 26px 32px -14px rgb(44 18 128 / 0.2);
+}
+
+/* Titulares en 3D: letras con canto que entran girando una a una */
+.t3d {
+  --side: #cdbbff;
+  --side2: #a88aff;
+  --cast: rgb(44 18 128 / 0.12);
+  letter-spacing: -0.02em;
+}
+.t3d-dark {
+  --side: #c9b5ff;
+  --side2: #9b76ff;
+  --cast: rgb(20 3 79 / 0.45);
+}
+.t3d-w {
+  display: inline-block;
+  white-space: nowrap;
+  perspective: 5em;
+}
+.t3d-l {
+  display: inline-block;
+  transform-origin: 50% 88%;
+  text-shadow:
+    0 0.012em 0 var(--side),
+    0 0.024em 0 var(--side),
+    0 0.036em 0 var(--side),
+    0 0.048em 0 var(--side2),
+    0 0.06em 0 var(--side2),
+    0 0.072em 0 var(--side2),
+    0 0.16em 0.14em var(--cast);
+  animation: t3d-in 0.85s cubic-bezier(0.2, 1.35, 0.35, 1) calc(var(--i) * var(--step, 30ms)) backwards;
+}
+.t3d[data-wait] .t3d-l {
+  animation: none;
+  opacity: 0;
+}
+@keyframes t3d-in {
+  from { opacity: 0; transform: translateY(0.35em) rotateX(-105deg) rotateY(-28deg) scale(0.8); }
+  35% { opacity: 1; }
+  to { opacity: 1; transform: none; }
 }
 
 /* Tarjeta de cristal para fondos oscuros */
@@ -94,7 +199,6 @@ body {
   backdrop-filter: blur(12px);
 }
 
-/* Borde de luz giratorio (tarjeta de precio) */
 @property --angle {
   syntax: "<angle>";
   initial-value: 0deg;
@@ -103,23 +207,13 @@ body {
 @keyframes border-spin {
   to { --angle: 360deg; }
 }
-.glow-border {
-  background:
-    linear-gradient(var(--color-white), var(--color-white)) padding-box,
-    conic-gradient(from var(--angle), #6366f1, #a855f7, #ec4899, #f59e0b, #22d3ee, #6366f1) border-box;
-  border: 2px solid transparent;
-  animation: border-spin 6s linear infinite;
-}
 
 /* Barra de novedades: fondo oscuro con aurora, iconos 3D que flotan y mensajes que rotan (12 s, 4 s cada uno) */
 .announce-bg {
-  background: #0b0a1a;
+  background: #230c6b;
 }
 .announce-aurora {
-  background:
-    radial-gradient(40% 160% at 15% 50%, rgb(99 102 241 / 0.55), transparent 70%),
-    radial-gradient(35% 160% at 50% 50%, rgb(217 70 239 / 0.35), transparent 70%),
-    radial-gradient(40% 160% at 85% 50%, rgb(16 185 129 / 0.35), transparent 70%);
+  background: radial-gradient(45% 200% at 50% 50%, rgb(116 70 245 / 0.75), transparent 70%);
   background-size: 200% 100%;
   animation: announce-flow 16s ease-in-out infinite alternate;
 }
@@ -128,7 +222,7 @@ body {
   to { background-position: 100% 0; }
 }
 .announce-new {
-  background: conic-gradient(from var(--angle), #34d399, #6366f1, #d946ef, #f59e0b, #34d399);
+  background: conic-gradient(from var(--angle), #ffc61a, #b79cff, #7446f5, #ffc61a);
   animation: border-spin 4s linear infinite;
 }
 .icon3d {
@@ -181,6 +275,125 @@ body {
   100% { opacity: 0; visibility: hidden; }
 }
 
+/* «Foto a un papel»: hoja en 3D, luz del escáner y fichas */
+.paper-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 27rem;
+  overflow: hidden;
+  color: #1b0b4d;
+  perspective: 1100px;
+  background-position: center;
+}
+.paper3d {
+  width: min(15.5rem, 62vw);
+  aspect-ratio: 210 / 297;
+  transform: rotateX(14deg) rotateY(-20deg) rotateZ(4deg);
+  transform-style: preserve-3d;
+  animation: paper-float 7s ease-in-out infinite alternate;
+}
+.paper3d-in {
+  animation: paper-in 0.95s cubic-bezier(0.2, 1.2, 0.35, 1), paper-float 7s ease-in-out 0.95s infinite alternate;
+}
+.paper-stage[data-phase="scan"] .paper3d-sheet {
+  transform: rotateY(14deg) rotateX(-10deg) scale(1.08);
+}
+.paper3d-sheet {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 3px;
+  background: linear-gradient(105deg, #fff 45%, #f1ecfb 62%, #fff 78%);
+  transition: transform 0.9s cubic-bezier(0.2, 1.1, 0.35, 1);
+  box-shadow:
+    0 0 0 0.5px #d9ccfa,
+    2px 3px 0 #ded3f7,
+    34px 46px 44px -8px rgb(20 3 79 / 0.55);
+}
+.paper3d-beam {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 32%;
+  opacity: 0;
+  background: linear-gradient(transparent, rgb(255 198 26 / 0.5));
+  border-bottom: 3px solid #fff0a0;
+  box-shadow: 0 6px 22px rgb(255 198 26 / 0.85);
+}
+.paper-stage[data-phase="scan"] .paper3d-beam {
+  opacity: 1;
+  animation: paper-beam 1.5s cubic-bezier(0.6, 0, 0.4, 1) 0.6s infinite alternate backwards;
+}
+.paper3d-mark {
+  position: absolute;
+  inset: 3px -7px;
+  border-radius: 4px;
+  background: #ffdc3d;
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.6, 0, 0.2, 1) 0.15s;
+}
+.paper-stage[data-phase="scan"] .paper3d-mark {
+  transform: scaleX(0);
+  transition: none;
+}
+.paper-progress {
+  transform-origin: left;
+  animation: paper-progress 9s cubic-bezier(0.1, 0.7, 0.2, 1) both;
+}
+@keyframes paper-progress {
+  from { transform: scaleX(0.03); }
+  to { transform: scaleX(0.94); }
+}
+@keyframes paper-beam {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(212%); }
+}
+@keyframes paper-float {
+  to { transform: rotateX(8deg) rotateY(-9deg) rotateZ(1deg) translateY(-10px); }
+}
+@keyframes paper-in {
+  from { opacity: 0; transform: translate3d(-22rem, 5rem, -300px) rotateY(100deg) rotateX(-40deg) rotateZ(-30deg); }
+}
+.coin3d {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: #8a5200;
+  text-shadow: 0 1px 0 #fff3bf;
+  background: radial-gradient(circle at 34% 28%, #fff3bf, #ffcb2e 42%, #e39d00);
+  box-shadow:
+    inset 0 0 0 3px #ffdf6e,
+    inset 0 0 0 4px #c98500,
+    0 4px 0 #a96d00,
+    0 12px 14px rgb(20 3 79 / 0.45);
+  transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s 0.35s;
+}
+.coin3d[data-off] {
+  opacity: 0;
+  transform: perspective(300px) translate(6rem, 9rem) rotateY(900deg) scale(0.4);
+}
+.trial-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  overflow: auto;
+}
+.trial-dialog[open] {
+  animation: trial-open 0.6s cubic-bezier(0.2, 1, 0.3, 1);
+}
+@keyframes trial-open {
+  from { clip-path: circle(0 at 50% 55%); }
+  to { clip-path: circle(100% at 50% 55%); }
+}
+
 /* Rejilla sutil de fondo */
 .bg-grid {
   background-image:
@@ -196,6 +409,9 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .t3d-l {
+    animation: none !important;
+  }
   *,
   *::before,
   *::after {
@@ -312,7 +528,7 @@ body:has(main[data-embed]) > a[href="#contenido"] {
 .tool-press select:focus,
 .tool-press textarea:focus {
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px -14px rgba(79, 70, 229, 0.55), 0 0 0 4px rgba(224, 231, 255, 1);
+  box-shadow: 0 10px 24px -14px rgba(90, 43, 224, 0.55), 0 0 0 4px rgba(234, 226, 255, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {

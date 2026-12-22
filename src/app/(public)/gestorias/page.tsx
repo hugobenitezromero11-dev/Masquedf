@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BRAND, whatsappUrl } from "@/lib/brand";
@@ -37,10 +38,7 @@ export default function GestoriasPage() {
             <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-teal-300 shadow-[0_0_8px_#5eead4]" />
             Para gestorías y asesorías
           </p>
-          <h1 className="mt-5 font-display text-4xl font-bold tracking-tight sm:text-6xl">
-            Tus clientes autónomos te mandan{" "}
-            <span className="bg-gradient-to-r from-teal-200 via-sky-300 to-fuchsia-300 bg-clip-text text-transparent">el trimestre ordenado</span>
-          </h1>
+          <h1 className="mt-5 font-display text-4xl font-bold sm:text-6xl leading-[1.1]"><Title3D dark text="Tus clientes autónomos te mandan el trimestre ordenado" /></h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg text-white/70">
             Facturas preparadas para VERI*FACTU, gastos con una foto y, al cerrar el trimestre, todo en un ZIP: PDFs, Excel y resumen del 303 y el 130. Menos tiques sueltos y menos llamadas.
           </p>

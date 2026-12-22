@@ -16,6 +16,10 @@ export const LANDING_FAQ = [
     a: `Pedirle lo que necesites, escribiendo o dictando: emails, respuestas a clientes y reseñas, correcciones, traducciones, resúmenes, planes paso a paso, ideas para redes o recetas. Con un toque conviertes su respuesta en tareas o la guardas en tus notas. Está incluido en tu suscripción, sin coste extra, con hasta ${LIMITE_DIA} mensajes al día. Revisa siempre lo importante: la IA puede equivocarse.`,
   },
   {
+    q: "¿Qué es «Hazle una foto»?",
+    a: "Le haces una foto a una factura, un seguro, una multa o un contrato y te decimos qué es, qué te juegas, hasta cuándo y qué hacer, con la respuesta ya escrita. Tienes 3 gratis sin registrarte; con la suscripción entra en tus usos de IA. La foto la lee una IA y Masquedf no la guarda. Puede equivocarse: comprueba el original y, en asuntos serios, consulta con un profesional.",
+  },
+  {
     q: "¿Hay prueba gratis?",
     a: `Sí: ${TRIAL_DAYS} días gratis la primera vez que te suscribes. Pones tu tarjeta en el pago seguro de Stripe, pero no se cobra nada hasta que termina la prueba. Si cancelas antes desde «Mi cuenta», no pagas nada.`,
   },

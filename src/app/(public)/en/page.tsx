@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getPlanPrice } from "@/lib/billing/price";
@@ -70,10 +71,7 @@ export default async function EnglishPage() {
         <p className="inline-flex items-center gap-2 rounded-full bg-amber-100 px-3 py-1 text-sm font-bold text-amber-800 ring-1 ring-amber-200">
           🎁 {TRIAL_DAYS}-day free trial · then {amount}/month
         </p>
-        <h1 className="mx-auto mt-5 max-w-3xl font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-6xl">
-          Your freelance office in Spain,{" "}
-          <span className="bg-gradient-to-r from-brand-600 to-fuchsia-600 bg-clip-text text-transparent">all in one place</span>
-        </h1>
+        <h1 className="mx-auto mt-5 max-w-3xl font-display text-4xl font-bold text-brand-950 sm:text-6xl leading-[1.1]"><Title3D text="Your freelance office in Spain, all in one place" /></h1>
         <p className="mx-auto mt-5 max-w-2xl text-lg text-slate-600">
           Invoices, expenses, Spanish taxes, tasks and an AI assistant for self-employed people (autónomos) in Spain. Stop juggling ten apps: get 20+ tools in your browser, on your phone or computer.
         </p>

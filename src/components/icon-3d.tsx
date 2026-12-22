@@ -2,16 +2,16 @@ import type { ComponentType, SVGProps } from "react";
 
 /** Paletas de los iconos 3D: degradado del azulejo y color del halo. */
 export const TONES = {
-  indigo: ["#818cf8", "#4f46e5", "rgba(79,70,229,.45)"],
-  violet: ["#c4b5fd", "#7c3aed", "rgba(124,58,237,.45)"],
-  fuchsia: ["#f0abfc", "#c026d3", "rgba(192,38,211,.45)"],
-  pink: ["#f9a8d4", "#db2777", "rgba(219,39,119,.45)"],
-  rose: ["#fda4af", "#e11d48", "rgba(225,29,72,.45)"],
-  amber: ["#fcd34d", "#f97316", "rgba(249,115,22,.45)"],
+  indigo: ["#9470ff", "#4b1fc9", "rgba(75,31,201,.4)"],
+  violet: ["#b79cff", "#5a2be0", "rgba(90,43,224,.4)"],
+  fuchsia: ["#a684ff", "#5a2be0", "rgba(90,43,224,.4)"],
+  pink: ["#ffe07a", "#ffb000", "rgba(200,130,0,.4)"],
+  rose: ["#7d4bff", "#2c1280", "rgba(44,18,128,.4)"],
+  amber: ["#ffe07a", "#ffb000", "rgba(200,130,0,.4)"],
   emerald: ["#6ee7b7", "#059669", "rgba(5,150,105,.45)"],
-  teal: ["#5eead4", "#0d9488", "rgba(13,148,136,.45)"],
-  sky: ["#7dd3fc", "#0284c7", "rgba(2,132,199,.45)"],
-  slate: ["#64748b", "#0f172a", "rgba(15,23,42,.45)"],
+  teal: ["#b79cff", "#6a35ee", "rgba(106,53,238,.4)"],
+  sky: ["#7d4bff", "#3a179f", "rgba(58,23,159,.4)"],
+  slate: ["#6d5aa8", "#1b0b4d", "rgba(27,11,77,.4)"],
 } as const;
 export type Tone = keyof typeof TONES;
 

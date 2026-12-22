@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -89,17 +90,14 @@ export default async function FeaturePageView({ params }: PageProps<"/funciones/
           <p className="inline-flex items-center gap-2 rounded-full bg-emerald-100 px-3 py-1 text-sm font-bold text-emerald-800 ring-1 ring-emerald-200">
             <span aria-hidden="true">✨</span> Nuevo en {BRAND.name}
           </p>
-          <h1 className="mt-4 font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
-            <span aria-hidden="true">{f.emoji} </span>
-            {f.h1}
-          </h1>
+          <h1 className="mt-4 font-display text-4xl font-bold text-brand-950 sm:text-5xl leading-[1.1]"><span aria-hidden="true">{f.emoji} </span><Title3D text={f.h1} /></h1>
           <p className="mt-5 text-lg leading-relaxed text-slate-600">{f.intro}</p>
           <div className="mt-7 flex flex-wrap items-center gap-3">
             {open ? (
               <Link
                 href="/registro"
                 data-track={`Empezar prueba (${f.slug})`}
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand-600 to-fuchsia-600 px-6 py-3.5 font-semibold text-white shadow-lg shadow-fuchsia-500/25 transition-transform hover:-translate-y-0.5"
+                className="cta3d"
               >
                 Pruébalo gratis {TRIAL_DAYS} días <span aria-hidden="true">→</span>
               </Link>

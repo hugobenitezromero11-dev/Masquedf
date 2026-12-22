@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -94,7 +95,7 @@ export default async function GuidePage({ params }: PageProps<"/guias/[slug]">) 
       <article className="mt-6">
         <header>
           <p aria-hidden="true" className="text-4xl">{g.emoji}</p>
-          <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{g.title}</h1>
+          <h1 className="mt-3 font-display text-3xl font-bold text-brand-950 sm:text-4xl leading-[1.1]"><Title3D text={g.title} /></h1>
           <p className="mt-3 text-sm text-slate-500">
             Actualizada el {dateFmt.format(new Date(`${g.updated}T00:00:00Z`))} · {g.minutes} min de lectura
           </p>

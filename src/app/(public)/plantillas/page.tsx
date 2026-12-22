@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { TEMPLATES, TEMPLATES_PATH, templateFileUrl } from "@/lib/templates";
@@ -12,8 +13,8 @@ export const metadata: Metadata = {
 export default function TemplatesIndex() {
   return (
     <div className="mx-auto max-w-5xl px-4 pb-20 pt-8">
-      <p className="text-sm font-bold uppercase tracking-[0.18em] text-brand-600">Descargas gratis</p>
-      <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">Plantillas Excel gratis para autónomos</h1>
+      <p className="text-base font-bold text-brand-600">Descargas gratis</p>
+      <h1 className="mt-3 font-display text-4xl font-bold text-brand-950 sm:text-5xl leading-[1.1]"><Title3D text="Plantillas Excel gratis para autónomos" /></h1>
       <p className="mt-4 max-w-2xl text-lg text-slate-600">
         Listas para usar en Excel, Google Sheets, Numbers o LibreOffice. Con las fórmulas ya hechas: tú rellenas las celdas amarillas y
         el resto se calcula solo. Sin registro.

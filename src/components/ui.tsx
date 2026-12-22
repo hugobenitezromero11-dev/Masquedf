@@ -8,7 +8,7 @@ export function cx(...c: Array<string | false | null | undefined>) {
 const buttonBase =
   "inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60";
 export const buttonVariants = {
-  primary: `${buttonBase} bg-gradient-to-r from-brand-600 via-violet-600 to-fuchsia-600 bg-[length:150%_100%] bg-left text-white shadow-[0_6px_20px_-6px_rgba(124,58,237,.65),inset_0_1px_0_rgba(255,255,255,.25)] hover:-translate-y-px hover:bg-right hover:shadow-[0_10px_26px_-6px_rgba(192,38,211,.6),inset_0_1px_0_rgba(255,255,255,.25)] active:translate-y-0`,
+  primary: `${buttonBase} btn3d`,
   secondary: `${buttonBase} border border-slate-200 bg-white/80 text-slate-800 shadow-sm backdrop-blur hover:border-brand-200 hover:bg-white hover:text-brand-800`,
   danger: `${buttonBase} bg-red-600 text-white hover:bg-red-700`,
   ghost: `${buttonBase} text-slate-700 hover:bg-slate-900/5`,

@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BRAND } from "@/lib/brand";
@@ -91,10 +92,7 @@ export default async function TaxCalendarPage() {
           <p className="inline-flex items-center gap-2 rounded-full bg-amber-100 px-3 py-1 text-sm font-bold text-amber-800 ring-1 ring-amber-200">
             <span aria-hidden="true">📅</span> Actualizado el 20 de diciembre de 2026
           </p>
-          <h1 className="mt-4 font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
-            Calendario fiscal del autónomo{" "}
-            <span className="bg-gradient-to-r from-brand-600 to-fuchsia-600 bg-clip-text text-transparent">2027</span>
-          </h1>
+          <h1 className="mt-4 font-display text-4xl font-bold text-brand-950 sm:text-5xl leading-[1.1]"><Title3D text="Calendario fiscal del autónomo 2027" /></h1>
           <p className="mt-5 text-lg leading-relaxed text-slate-600">
             Todos los plazos de Hacienda que te tocan como autónomo en 2027, en orden y con lo que tienes que presentar en cada uno. Si un plazo termina
             en fin de semana, pasa al lunes: ya lo tenemos en cuenta en las fechas.
@@ -104,7 +102,7 @@ export default async function TaxCalendarPage() {
               href="/calendario-fiscal-2027.ics"
               download
               data-track="Descargar calendario fiscal 2027"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand-600 to-fuchsia-600 px-6 py-3.5 font-semibold text-white shadow-lg shadow-fuchsia-500/25 transition-transform hover:-translate-y-0.5"
+              className="cta3d"
             >
               <span aria-hidden="true">🗓️</span> Añadir a mi calendario
             </a>

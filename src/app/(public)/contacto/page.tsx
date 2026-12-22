@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import { ButtonLink, Card } from "@/components/ui";
 import { WhatsAppIcon } from "@/components/whatsapp-button";
@@ -8,7 +9,7 @@ export const metadata: Metadata = { title: "Contacto", description: `Escríbenos
 export default function ContactPage() {
   return (
     <div className="mx-auto max-w-2xl px-4 py-12">
-      <h1 className="text-3xl font-bold tracking-tight">Contacto</h1>
+      <h1 className="text-3xl font-bold leading-[1.1]"><Title3D text="Contacto" /></h1>
       <p className="mt-3 text-slate-600">
         ¿Tienes dudas sobre {BRAND.name}, tu suscripción o un cobro? Escríbenos y te responderemos
         lo antes posible. Por WhatsApp suele ser lo más rápido.

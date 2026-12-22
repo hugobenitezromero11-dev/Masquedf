@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { appUrl } from "@/lib/env";
@@ -26,7 +27,7 @@ export default function ProfessionsPage() {
         }}
       />
       <p className="text-sm font-semibold uppercase tracking-wider text-brand-600">Gratis · sin registro</p>
-      <h1 className="mt-2 font-display text-4xl font-bold tracking-tight text-slate-900">Modelos de factura por profesión</h1>
+      <h1 className="mt-2 font-display text-4xl font-bold text-brand-950 leading-[1.1]"><Title3D text="Modelos de factura por profesión" /></h1>
       <p className="mt-3 max-w-2xl text-lg text-slate-600">
         Elige tu profesión y tendrás la factura lista con el IVA, la retención y la mención legal que te corresponden. Rellena tus datos y descárgala en PDF.
       </p>
