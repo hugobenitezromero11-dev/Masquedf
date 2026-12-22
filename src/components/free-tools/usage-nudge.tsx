@@ -108,7 +108,7 @@ export function UsageNudge({ slug, name, open, children }: { slug: string; name:
                 <Link
                   href="/registro"
                   data-track={`Aviso de uso (${name})`}
-                  className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-3 font-semibold text-white shadow-md transition-transform hover:-translate-y-0.5 hover:bg-brand-700"
+                  className="inline-flex items-center gap-2 btn-3d rounded-xl bg-brand-600 px-5 py-3 font-semibold text-white hover:bg-brand-700"
                 >
                   Probar {TRIAL_DAYS} días gratis <span aria-hidden="true">→</span>
                 </Link>

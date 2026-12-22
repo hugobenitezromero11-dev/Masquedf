@@ -1,5 +1,6 @@
 "use client";
 
+import { Title3D } from "@/components/motion/title-3d";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import type { PointerEvent } from "react";
 import { GOOGLE_REVIEWS, TESTIMONIALS, type Testimonial } from "@/lib/testimonials";
@@ -278,9 +279,9 @@ export function Testimonials() {
         <div className="[perspective:600px]">
           <GoogleBadge reduce={reduce} />
         </div>
-        <h2 id="opiniones" className="mt-4 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+        <Title3D id="opiniones" className="mt-4 font-display text-3xl font-bold tracking-tight sm:text-4xl">
           Lo que dicen otros autónomos
-        </h2>
+        </Title3D>
         <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-slate-200">
           <span className="text-amber-400" aria-hidden="true">★</span>
           {avg.toLocaleString("es-ES", { maximumFractionDigits: 1 })} de media · {TESTIMONIALS.length} opiniones reales en Google

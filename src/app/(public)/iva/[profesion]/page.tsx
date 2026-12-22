@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -48,10 +49,10 @@ export default async function IvaProfessionPage({ params }: PageProps<"/iva/[pro
         </Link>{" "}
         › {p.plural}
       </nav>
-      <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+      <Title3D as="h1" className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-5xl">
         <span aria-hidden="true">{p.emoji} </span>
         {ivaTitle(p)}
-      </h1>
+      </Title3D>
 
       <section aria-label="Respuesta" className="aurora-dark mt-8 rounded-[1.75rem] p-6 sm:p-8">
         <p className="text-sm font-semibold uppercase tracking-[0.16em] text-white/60">IVA habitual de los {p.plural}</p>

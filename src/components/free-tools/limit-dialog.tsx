@@ -152,7 +152,7 @@ export function LimitDialog({ open, limit, onClose }: { open: boolean; limit: nu
 
                 <motion.div initial={reduce ? false : { opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.65, type: "spring", stiffness: 200, damping: 15 }}>
                   <Link ref={cta} href="/registro" data-track="Límite factura gratis → registro"
-                    className="group relative mt-5 block overflow-hidden rounded-xl bg-gradient-to-r from-brand-600 to-fuchsia-600 px-5 py-3.5 font-semibold text-white shadow-lg shadow-brand-500/40 transition-transform hover:-translate-y-0.5">
+                    className="group relative mt-5 block overflow-hidden btn-3d rounded-xl bg-gradient-to-r from-brand-600 to-fuchsia-600 px-5 py-3.5 font-semibold text-white">
                     {!reduce && <span aria-hidden="true" className="animate-shimmer absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/40 to-transparent" />}
                     <span className="relative">Prueba 3 días gratis <span className="inline-block transition-transform group-hover:translate-x-1">→</span></span>
                   </Link>

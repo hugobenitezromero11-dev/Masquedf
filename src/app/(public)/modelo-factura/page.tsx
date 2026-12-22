@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { appUrl } from "@/lib/env";
@@ -26,7 +27,7 @@ export default function ProfessionsPage() {
         }}
       />
       <p className="text-sm font-semibold uppercase tracking-wider text-brand-600">Gratis · sin registro</p>
-      <h1 className="mt-2 font-display text-4xl font-bold tracking-tight text-slate-900">Modelos de factura por profesión</h1>
+      <Title3D as="h1" className="mt-2 font-display text-4xl font-bold tracking-tight">Modelos de factura por profesión</Title3D>
       <p className="mt-3 max-w-2xl text-lg text-slate-600">
         Elige tu profesión y tendrás la factura lista con el IVA, la retención y la mención legal que te corresponden. Rellena tus datos y descárgala en PDF.
       </p>
@@ -36,7 +37,7 @@ export default function ProfessionsPage() {
           <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {PROFESSIONS.filter((p) => p.group === g.id).map((p) => (
               <li key={p.slug}>
-                <Link href={`${PROFESSIONS_PATH}/${p.slug}`} className="group flex h-full items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+                <Link href={`${PROFESSIONS_PATH}/${p.slug}`} className="group flex h-full items-center gap-3 card-3d rounded-2xl border border-slate-200 bg-white p-4">
                   <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-fuchsia-50 to-brand-50 text-2xl ring-1 ring-brand-100">{p.emoji}</span>
                   <span>
                     <span className="block text-sm text-slate-500">Factura para</span>

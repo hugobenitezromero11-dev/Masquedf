@@ -186,7 +186,7 @@ export function InvoiceGenerator({ preset }: { preset?: InvoicePreset } = {}) {
 
   return (
     <div className="grid gap-6 xl:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
-      <div className="no-print space-y-5 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="no-print space-y-5 card-3d rounded-3xl border border-slate-200 bg-white p-5">
         <div className="flex flex-wrap gap-2">
           {(["factura", "presupuesto"] as const).map((k) => (
             <button key={k} type="button" aria-pressed={s.kind === k} className={chip(s.kind === k)}

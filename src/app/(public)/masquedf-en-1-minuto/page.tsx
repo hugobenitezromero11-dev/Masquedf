@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BRAND } from "@/lib/brand";
@@ -46,9 +47,9 @@ export default async function MinutePage() {
         <p className="inline-flex items-center gap-2 rounded-full bg-amber-100 px-3 py-1 text-sm font-bold text-amber-800 ring-1 ring-amber-200">
           <span aria-hidden="true">🎁</span> Prueba gratis · {TRIAL_DAYS} días
         </p>
-        <h1 className="mt-4 font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-6xl">
-          {BRAND.name} <span className="bg-gradient-to-r from-brand-600 to-fuchsia-600 bg-clip-text text-transparent">en 1 minuto</span>
-        </h1>
+        <Title3D as="h1" className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-6xl">
+          {BRAND.name} <span className="t3d-hl">en 1 minuto</span>
+        </Title3D>
         <p className="mt-4 text-lg text-slate-600">
           Todo lo que necesitas como autónomo, en una sola app. Mira cómo funciona y empieza hoy sin pagar nada.
         </p>
@@ -57,7 +58,7 @@ export default async function MinutePage() {
       <MinuteVideo className="mt-12" />
 
       <div className="mt-14 rounded-[2rem] bg-slate-900 p-8 text-center text-white sm:p-12">
-        <h2 className="font-display text-3xl font-bold sm:text-4xl">¿Te convence? Pruébalo gratis</h2>
+        <Title3D tone="dark" className="font-display text-3xl font-bold sm:text-4xl">¿Te convence? Pruébalo gratis</Title3D>
         <p className="mx-auto mt-3 max-w-xl text-slate-300">
           {TRIAL_DAYS} días con acceso completo. Hoy no pagas nada, sin permanencia. Después, {priceLabel}.
         </p>

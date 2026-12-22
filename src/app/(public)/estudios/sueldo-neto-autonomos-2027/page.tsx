@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BRAND } from "@/lib/brand";
@@ -91,7 +92,7 @@ export default function EstudioPage() {
     <div className="mx-auto max-w-4xl px-4 pb-20 pt-8">
       <JsonLd data={jsonLd} />
       <p className="text-sm font-bold uppercase tracking-[0.18em] text-brand-600">Estudio · Autónomos 2027</p>
-      <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">{TITLE}</h1>
+      <Title3D as="h1" className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">{TITLE}</Title3D>
       <p className="mt-4 text-lg text-slate-600">
         Hemos calculado cuánto se queda limpio un autónomo en 2027 según lo que factura, después de pagar la cuota de autónomos y el
         IRPF. Estas son las cifras.
@@ -228,7 +229,7 @@ export default function EstudioPage() {
             { href: `${FREE_TOOLS_PATH}/calculadora-precio-hora-autonomo`, label: "Cuánto cobrar por hora" },
           ].map((l) => (
             <li key={l.href}>
-              <Link href={l.href} className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 transition-shadow hover:shadow-md">
+              <Link href={l.href} className="flex items-center justify-between gap-3 card-3d rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800">
                 {l.label}
                 <span aria-hidden="true" className="text-brand-600">→</span>
               </Link>

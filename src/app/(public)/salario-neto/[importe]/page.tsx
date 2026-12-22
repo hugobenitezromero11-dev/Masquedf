@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -69,7 +70,7 @@ export default async function SalarioPage({ params }: PageProps<"/salario-neto/[
         </Link>{" "}
         › {fmtInt(n)} € brutos
       </nav>
-      <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl">{fmtInt(n)} € brutos al año: ¿cuánto es en neto?</h1>
+      <Title3D as="h1" className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-5xl">{fmtInt(n)} € brutos al año: ¿cuánto es en neto?</Title3D>
       <p className="mt-4 text-lg text-slate-600">Tu nómina después de la Seguridad Social y el IRPF, con las cifras de {CUOTA_YEAR}, y lo que tendrías que facturar si fueras autónomo.</p>
 
       <section aria-label="Resultado" className="aurora-dark mt-8 rounded-[1.75rem] p-6 sm:p-8">
@@ -113,7 +114,7 @@ export default async function SalarioPage({ params }: PageProps<"/salario-neto/[
           <strong>{fmtEur(s.facturarMes, 0)} al mes</strong> durante 11 meses: un {fmtInt(Math.round(s.extraPct))} % más que tu bruto. Si facturaras solo {fmtEur(s.n.bruto, 0)}, te quedarían{" "}
           {fmtEur(s.mismoBruto.neto, 0)}.
         </p>
-        <Link href={`${FREE_TOOLS_PATH}/autonomo-o-asalariado`} className="mt-4 inline-flex rounded-xl bg-brand-600 px-5 py-3 font-semibold text-white shadow-[0_4px_0_0_#3730a3] hover:bg-brand-700">
+        <Link href={`${FREE_TOOLS_PATH}/autonomo-o-asalariado`} className="mt-4 inline-flex btn-3d rounded-xl bg-brand-600 px-5 py-3 font-semibold text-white hover:bg-brand-700">
           Compáralo con tus cifras →
         </Link>
       </section>

@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -74,9 +75,9 @@ export default async function TemplatePage({ params }: PageProps<"/plantillas/[s
       </nav>
 
       <header className="mt-6 flex items-start gap-4">
-        <span aria-hidden="true" className={`grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br ${t.color} text-2xl text-white shadow-lg`}>{t.emoji}</span>
+        <span aria-hidden="true" className={`grid h-14 w-14 shrink-0 place-items-center tile-3d rounded-2xl bg-gradient-to-br ${t.color} text-2xl text-white`}>{t.emoji}</span>
         <div>
-          <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{t.h1}</h1>
+          <Title3D as="h1" className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{t.h1}</Title3D>
           <p className="mt-2 text-lg text-slate-600">{t.lead}</p>
           <ul className="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
             <li className="rounded-full bg-emerald-50 px-2.5 py-1 text-emerald-700">✓ Gratis</li>
@@ -158,7 +159,7 @@ export default async function TemplatePage({ params }: PageProps<"/plantillas/[s
           <ul className="mt-3 space-y-2">
             {others.map((o) => (
               <li key={o.slug}>
-                <Link href={`${TEMPLATES_PATH}/${o.slug}`} className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3 transition-shadow hover:shadow-md">
+                <Link href={`${TEMPLATES_PATH}/${o.slug}`} className="flex items-center gap-3 card-3d rounded-2xl border border-slate-200 bg-white p-3">
                   <span aria-hidden="true" className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br ${o.color} text-white`}>{o.emoji}</span>
                   <span className="text-sm font-semibold text-slate-800">{o.name}</span>
                 </Link>

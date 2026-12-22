@@ -1,5 +1,7 @@
 "use client";
 
+import { Emoji3D } from "@/components/obj-3d";
+import { Title3D } from "@/components/motion/title-3d";
 import Link from "next/link";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import type { PointerEvent } from "react";
@@ -88,7 +90,7 @@ function Card({ d, i }: { d: Diff; i: number }) {
         onPointerMove={move}
         onPointerLeave={leave}
         style={reduce ? undefined : { rotateX: rx, rotateY: ry }}
-        className="group relative h-full overflow-hidden rounded-3xl bg-white p-6 shadow-[0_20px_60px_-25px_rgba(76,29,149,0.35)] ring-1 ring-slate-200/80"
+        className="group relative h-full overflow-hidden rounded-3xl bg-white p-6 shadow-[inset_0_1px_0_#fff,0_4px_0_#dcdaf6,0_24px_50px_-24px_rgba(76,29,149,0.45)] ring-1 ring-slate-200/80"
       >
         {!reduce && <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" style={{ background: glare }} />}
         <div aria-hidden="true" className={`absolute -right-10 -top-10 h-32 w-32 rounded-full bg-gradient-to-br ${d.tone} opacity-15 blur-2xl`} />
@@ -111,13 +113,13 @@ function Card({ d, i }: { d: Diff; i: number }) {
         <div className="relative mt-5 flex items-center gap-3">
           <motion.span
             aria-hidden="true"
-            className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br ${d.tone} text-2xl shadow-lg`}
+            className="-ml-2 grid h-20 w-20 shrink-0 place-items-center text-4xl"
             initial={reduce ? false : { scale: 0, rotate: -25 }}
             whileInView={{ scale: 1, rotate: 0 }}
             viewport={{ once: true }}
             transition={{ type: "spring", stiffness: 260, damping: 12, delay: 0.7 + (i % 3) * 0.12 }}
           >
-            {d.emoji}
+            <Emoji3D emoji={d.emoji} className="h-20 w-20" />
           </motion.span>
           <h3 className="font-display text-lg font-bold leading-snug text-slate-900">
             <span className="sr-only">En Masquedf: </span>
@@ -135,10 +137,10 @@ export function Differences() {
     <section aria-labelledby="diferentes" className="relative overflow-hidden bg-gradient-to-b from-white via-brand-50/40 to-white">
       <div className="mx-auto max-w-6xl px-4 py-24">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-bold uppercase tracking-[0.18em] text-brand-600">Por qué Masquedf</p>
-          <h2 id="diferentes" className="mt-3 font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
-            Lo que no te da <span className="bg-gradient-to-r from-brand-600 to-fuchsia-600 bg-clip-text text-transparent">otra app de facturas</span>
-          </h2>
+          <Title3D as="p" flat className="text-sm font-bold uppercase tracking-[0.18em] text-brand-600">Por qué Masquedf</Title3D>
+          <Title3D id="diferentes" className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">
+            Lo que no te da <span className="t3d-hl">otra app de facturas</span>
+          </Title3D>
           <p className="mt-4 text-lg text-slate-600">Hecha en España para autónomos que quieren facturar, cobrar y cumplir con Hacienda sin complicarse ni pagar de más.</p>
         </div>
 

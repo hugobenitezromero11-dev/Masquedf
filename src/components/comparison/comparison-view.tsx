@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import Link from "next/link";
 import { BRAND } from "@/lib/brand";
 import { getPlanPrice } from "@/lib/billing/price";
@@ -100,14 +101,14 @@ export async function ComparisonView({ config }: { config: ComparisonPageConfig 
 
       <header className="mt-6 max-w-3xl">
         <p className="text-sm font-semibold uppercase tracking-wider text-brand-600">Comparativa · precios de {checked}</p>
-        <h1 className="mt-2 font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">{config.h1}</h1>
+        <Title3D as="h1" className="mt-2 font-display text-4xl font-bold tracking-tight sm:text-5xl">{config.h1}</Title3D>
         <p className="mt-4 text-lg leading-relaxed text-slate-600">
           {config.lead}{" "}
           <strong className="text-slate-900">{BRAND.name} cuesta {money(ours.monthlyCents)} al mes, con el IVA incluido</strong>. {config.contrast}
         </p>
       </header>
 
-      <section aria-labelledby="precio-anual" className="mt-10 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+      <section aria-labelledby="precio-anual" className="mt-10 card-3d rounded-3xl border border-slate-200 bg-white p-6 sm:p-8">
         <h2 id="precio-anual" className="font-display text-2xl font-bold text-slate-900">Lo que pagas en un año, con IVA</h2>
         <p className="mt-1 text-sm text-slate-500">Plan mensual de entrada de cada programa, sin promociones temporales.</p>
         <ul className="mt-6 space-y-4">

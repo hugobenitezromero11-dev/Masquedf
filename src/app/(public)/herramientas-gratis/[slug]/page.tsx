@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -81,11 +82,11 @@ export default async function FreeToolPage({ params }: PageProps<"/herramientas-
       </nav>
 
       <header className="mt-6 flex items-start gap-4">
-        <span aria-hidden="true" className={`grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br ${tool.color} text-2xl text-white shadow-lg`}>
+        <span aria-hidden="true" className={`grid h-14 w-14 shrink-0 place-items-center tile-3d rounded-2xl bg-gradient-to-br ${tool.color} text-2xl text-white`}>
           {tool.emoji}
         </span>
         <div>
-          <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{tool.h1}</h1>
+          <Title3D as="h1" className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{tool.h1}</Title3D>
           <p className="mt-2 text-lg text-slate-600">{tool.lead}</p>
           <ul className="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
             <li className="rounded-full bg-emerald-50 px-2.5 py-1 text-emerald-700">✓ Gratis</li>
@@ -194,7 +195,7 @@ export default async function FreeToolPage({ params }: PageProps<"/herramientas-
               <ul className="mt-4 grid gap-2 sm:grid-cols-2">
                 {tool.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 transition-shadow hover:shadow-md">
+                    <Link href={l.href} className="flex items-center justify-between gap-3 card-3d rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800">
                       {l.label}
                       <span aria-hidden="true" className="text-brand-600">→</span>
                     </Link>
@@ -211,7 +212,7 @@ export default async function FreeToolPage({ params }: PageProps<"/herramientas-
           <ul className="mt-3 space-y-2">
             {related.map((r) => (
               <li key={r.slug}>
-                <Link href={`${FREE_TOOLS_PATH}/${r.slug}`} className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3 transition-shadow hover:shadow-md">
+                <Link href={`${FREE_TOOLS_PATH}/${r.slug}`} className="flex items-center gap-3 card-3d rounded-2xl border border-slate-200 bg-white p-3">
                   <span aria-hidden="true" className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br ${r.color} text-white`}>{r.emoji}</span>
                   <span className="text-sm font-semibold text-slate-800">{r.name}</span>
                 </Link>

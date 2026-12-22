@@ -1,5 +1,6 @@
 "use client";
 
+import { Title3D } from "@/components/motion/title-3d";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type ComponentType, type PointerEvent, type ReactNode, type SVGProps } from "react";
 import { Icon3D, type Tone } from "@/components/icon-3d";
@@ -32,7 +33,7 @@ function Spotlight({ children, className }: { children: ReactNode; className?: s
   return (
     <div
       onPointerMove={onMove}
-      className={`group relative h-full overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-500/10 sm:p-7 ${className ?? ""}`}
+      className={`group relative h-full overflow-hidden rounded-3xl card-3d card-3d-hover border border-slate-200/80 bg-white p-6 sm:p-7 ${className ?? ""}`}
     >
       <div
         aria-hidden="true"
@@ -50,7 +51,7 @@ function Head({ icon, tint, title, text }: { icon: ComponentType<SVGProps<SVGSVG
       <span className="inline-block transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
         <Icon3D icon={icon} tone={tint} />
       </span>
-      <h3 className="mt-4 font-display text-xl font-bold text-slate-900">{title}</h3>
+      <Title3D as="h3" className="mt-4 font-display text-xl font-bold">{title}</Title3D>
       <p className="mt-2 text-sm leading-relaxed text-slate-600">{text}</p>
     </>
   );

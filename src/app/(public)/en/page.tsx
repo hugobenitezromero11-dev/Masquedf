@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getPlanPrice } from "@/lib/billing/price";
@@ -70,15 +71,15 @@ export default async function EnglishPage() {
         <p className="inline-flex items-center gap-2 rounded-full bg-amber-100 px-3 py-1 text-sm font-bold text-amber-800 ring-1 ring-amber-200">
           🎁 {TRIAL_DAYS}-day free trial · then {amount}/month
         </p>
-        <h1 className="mx-auto mt-5 max-w-3xl font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-6xl">
+        <Title3D as="h1" className="mx-auto mt-5 max-w-3xl font-display text-4xl font-bold tracking-tight sm:text-6xl">
           Your freelance office in Spain,{" "}
-          <span className="bg-gradient-to-r from-brand-600 to-fuchsia-600 bg-clip-text text-transparent">all in one place</span>
-        </h1>
+          <span className="t3d-hl">all in one place</span>
+        </Title3D>
         <p className="mx-auto mt-5 max-w-2xl text-lg text-slate-600">
           Invoices, expenses, Spanish taxes, tasks and an AI assistant for self-employed people (autónomos) in Spain. Stop juggling ten apps: get 20+ tools in your browser, on your phone or computer.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link href={cta} data-track="EN → registro" className="rounded-xl bg-brand-600 px-6 py-3.5 font-semibold text-white shadow-lg shadow-brand-600/25 transition hover:bg-brand-700">
+          <Link href={cta} data-track="EN → registro" className="btn-3d rounded-xl bg-brand-600 px-6 py-3.5 font-semibold text-white hover:bg-brand-700">
             {open ? "Start your free trial" : "Contact us"}
           </Link>
           <Link href="/herramientas-gratis" className="rounded-xl bg-white px-6 py-3.5 font-semibold text-slate-800 ring-1 ring-slate-200 transition hover:bg-slate-50">
@@ -89,7 +90,7 @@ export default async function EnglishPage() {
       </section>
 
       <section aria-labelledby="features" className="mt-24">
-        <h2 id="features" className="text-center font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Everything you can do</h2>
+        <Title3D id="features" className="text-center font-display text-3xl font-bold tracking-tight sm:text-4xl">Everything you can do</Title3D>
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((f) => (
             <li key={f.title} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -130,7 +131,7 @@ export default async function EnglishPage() {
       </section>
 
       <section aria-labelledby="faq-en" className="mx-auto mt-20 max-w-3xl">
-        <h2 id="faq-en" className="text-center font-display text-3xl font-bold tracking-tight text-slate-900">Questions</h2>
+        <Title3D id="faq-en" className="text-center font-display text-3xl font-bold tracking-tight">Questions</Title3D>
         <div className="mt-8 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
           {FAQ.map((f) => (
             <details key={f.q} className="group px-5 py-4">

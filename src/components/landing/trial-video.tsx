@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import Link from "next/link";
 import { TRIAL_DAYS } from "@/lib/billing/trial";
 import { LazyVideo } from "./lazy-video";
@@ -48,18 +49,16 @@ export function TrialVideo({ open, priceLabel }: { open: boolean; priceLabel: st
           <Reveal as="p" className="inline-flex items-center gap-2 rounded-full bg-amber-100 px-3 py-1 text-sm font-bold text-amber-800 ring-1 ring-amber-200">
             <span aria-hidden="true">🎁</span> Prueba gratis · {TRIAL_DAYS} días
           </Reveal>
-          <Reveal as="h2" delay={0.08} className="mt-4 font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
-            <span id="prueba-titulo">
-              Pruébalo todo <span className="bg-gradient-to-r from-brand-600 to-fuchsia-600 bg-clip-text text-transparent">gratis</span>
-            </span>
-          </Reveal>
+          <Title3D id="prueba-titulo" className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">
+            Pruébalo todo <span className="t3d-hl">gratis</span>
+          </Title3D>
           <Reveal as="p" delay={0.14} className="mt-4 max-w-xl text-lg text-slate-600">
             Durante {TRIAL_DAYS} días tienes acceso completo a todas las herramientas. Hoy no pagas nada y puedes cancelar cuando quieras.
           </Reveal>
 
           <ul className="mt-8 grid gap-3 sm:grid-cols-2">
             {TOOLS.map((t, i) => (
-              <Reveal as="li" key={t.name} delay={0.05 * i} y={18} className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm">
+              <Reveal as="li" key={t.name} delay={0.05 * i} y={18} className="flex items-start gap-3 card-3d rounded-2xl border border-slate-200 bg-white p-3.5">
                 <Icon3D icon={t.icon} tone={t.tone} float={false} />
                 <span>
                   <span className="block font-semibold text-slate-900">{t.name}</span>
@@ -74,7 +73,7 @@ export function TrialVideo({ open, priceLabel }: { open: boolean; priceLabel: st
               <Link
                 href="/registro"
                 data-track="Empezar prueba (vídeo)"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand-600 to-fuchsia-600 px-6 py-3.5 font-semibold text-white shadow-lg shadow-brand-600/30 transition-transform duration-300 hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 btn-3d rounded-xl bg-gradient-to-r from-brand-600 to-fuchsia-600 px-6 py-3.5 font-semibold text-white"
               >
                 Empezar prueba gratis <span aria-hidden="true">→</span>
               </Link>

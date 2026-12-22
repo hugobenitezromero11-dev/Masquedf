@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FREE_TOOLS_PATH } from "@/lib/free-tools";
@@ -15,7 +16,7 @@ export default function SalarioIndexPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 pb-20 pt-8">
       <p className="text-sm font-bold uppercase tracking-[0.18em] text-brand-600">Nómina · {CUOTA_YEAR}</p>
-      <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">Salario neto: de bruto a neto</h1>
+      <Title3D as="h1" className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">Salario neto: de bruto a neto</Title3D>
       <p className="mt-4 text-lg text-slate-600">
         Lo que te queda de tu sueldo bruto anual después de la Seguridad Social y el IRPF, y lo que tendrías que facturar si te hicieras autónomo. Pulsa tu sueldo para ver el desglose.
       </p>

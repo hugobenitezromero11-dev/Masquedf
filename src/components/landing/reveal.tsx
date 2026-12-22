@@ -10,7 +10,7 @@ export function LandingMotion({ children }: { children: ReactNode }) {
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-/** Aparece suavemente (sube y se enfoca) cuando entra en pantalla. */
+/** Aparece suavemente (sube y se endereza en 3D) cuando entra en pantalla. */
 export function Reveal({
   children,
   delay = 0,
@@ -28,8 +28,8 @@ export function Reveal({
   return (
     <Tag
       className={className}
-      initial={{ opacity: 0, y, filter: "blur(6px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      initial={{ opacity: 0, y, rotateX: -16, transformPerspective: 900 }}
+      whileInView={{ opacity: 1, y: 0, rotateX: 0, transformPerspective: 900 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.8, ease: EASE, delay }}
     >

@@ -1,3 +1,5 @@
+import { Emoji3D } from "@/components/obj-3d";
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BRAND } from "@/lib/brand";
@@ -39,10 +41,10 @@ export default async function FuncionesPage() {
       <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]">
         <div>
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-brand-600">Funciones</p>
-          <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-6xl">
+          <Title3D as="h1" className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-6xl">
             Todo lo que hace{" "}
-            <span className="bg-gradient-to-r from-brand-600 to-fuchsia-600 bg-clip-text text-transparent">{BRAND.name}</span> por ti
-          </h1>
+            <span className="t3d-hl">{BRAND.name}</span> por ti
+          </Title3D>
           <p className="mt-5 text-lg text-slate-600">
             Facturas que se emiten solas, clientes que pagan con un botón y la tranquilidad de saber cuánto apartar para Hacienda. Todo en una app, por {priceLabel}.
           </p>
@@ -52,9 +54,9 @@ export default async function FuncionesPage() {
               <li key={f.slug}>
                 <Link
                   href={`${FEATURES_PATH}/${f.slug}`}
-                  className="group flex gap-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-lg"
+                  className="group flex gap-4 card-3d rounded-3xl border border-slate-200 bg-white p-5"
                 >
-                  <span aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-50 text-2xl">{f.emoji}</span>
+                  <span aria-hidden="true" className="grid h-16 w-16 shrink-0 place-items-center text-3xl"><Emoji3D emoji={f.emoji} className="h-16 w-16" /></span>
                   <span>
                     <span className="block font-display text-lg font-bold text-slate-900 group-hover:text-brand-700">{f.name} →</span>
                     <span className="mt-1 block text-sm text-slate-600">{f.description}</span>
@@ -63,7 +65,7 @@ export default async function FuncionesPage() {
               </li>
             ))}
             <li>
-              <Link href="/#ahorra-luz" className="group flex gap-4 rounded-3xl border border-amber-200 bg-amber-50 p-5 shadow-sm transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-lg">
+              <Link href="/#ahorra-luz" className="group flex gap-4 card-3d rounded-3xl border border-amber-200 bg-amber-50 p-5">
                 <span aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white text-2xl">⚡</span>
                 <span>
                   <span className="block font-display text-lg font-bold text-slate-900">Revisa gratis tu factura de luz y gas →</span>
@@ -79,12 +81,12 @@ export default async function FuncionesPage() {
       </div>
 
       <section aria-labelledby="incluido" className="mt-20">
-        <h2 id="incluido" className="font-display text-3xl font-bold tracking-tight text-slate-900">Y todo lo que ya incluye</h2>
+        <Title3D id="incluido" className="font-display text-3xl font-bold tracking-tight">Y todo lo que ya incluye</Title3D>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {CORE_FEATURES.map((c) => (
             <li key={c.name}>
-              <Link href={c.href} className="block h-full rounded-3xl border border-slate-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
-                <span aria-hidden="true" className="text-3xl">{c.emoji}</span>
+              <Link href={c.href} className="group block h-full card-3d rounded-3xl border border-slate-200 bg-white p-5">
+                <span aria-hidden="true" className="flex h-16 items-end text-4xl"><Emoji3D emoji={c.emoji} className="h-16 w-16" /></span>
                 <span className="mt-3 block font-semibold text-slate-900">{c.name}</span>
                 <span className="mt-1 block text-sm text-slate-600">{c.text}</span>
               </Link>

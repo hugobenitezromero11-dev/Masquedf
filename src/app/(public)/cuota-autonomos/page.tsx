@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FREE_TOOLS_PATH } from "@/lib/free-tools";
@@ -14,9 +15,9 @@ export default function CuotaIndexPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 pb-20 pt-8">
       <p className="text-sm font-bold uppercase tracking-[0.18em] text-brand-600">Seguridad Social · {CUOTA_YEAR}</p>
-      <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+      <Title3D as="h1" className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">
         Cuota de autónomos {CUOTA_YEAR} según lo que ganas
-      </h1>
+      </Title3D>
       <p className="mt-4 text-lg text-slate-600">
         Busca lo que ganas al mes (ingresos menos gastos) y mira cuánto pagas de cuota, tu tramo y lo que te queda limpio. Si acabas de darte de alta, los primeros 12 meses
         pagas la tarifa plana de {fmtEur(TARIFA_PLANA_CENTS, 0)}.

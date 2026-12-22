@@ -13,3 +13,6 @@
 /llms.txt
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=3600
+
+/img/3d/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800

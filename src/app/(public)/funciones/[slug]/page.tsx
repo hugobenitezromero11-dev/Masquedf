@@ -1,3 +1,5 @@
+import { Emoji3D } from "@/components/obj-3d";
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -89,17 +91,16 @@ export default async function FeaturePageView({ params }: PageProps<"/funciones/
           <p className="inline-flex items-center gap-2 rounded-full bg-emerald-100 px-3 py-1 text-sm font-bold text-emerald-800 ring-1 ring-emerald-200">
             <span aria-hidden="true">✨</span> Nuevo en {BRAND.name}
           </p>
-          <h1 className="mt-4 font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
-            <span aria-hidden="true">{f.emoji} </span>
+          <Title3D as="h1" className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">
             {f.h1}
-          </h1>
+          </Title3D>
           <p className="mt-5 text-lg leading-relaxed text-slate-600">{f.intro}</p>
           <div className="mt-7 flex flex-wrap items-center gap-3">
             {open ? (
               <Link
                 href="/registro"
                 data-track={`Empezar prueba (${f.slug})`}
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand-600 to-fuchsia-600 px-6 py-3.5 font-semibold text-white shadow-lg shadow-fuchsia-500/25 transition-transform hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 btn-3d rounded-xl bg-gradient-to-r from-brand-600 to-fuchsia-600 px-6 py-3.5 font-semibold text-white"
               >
                 Pruébalo gratis {TRIAL_DAYS} días <span aria-hidden="true">→</span>
               </Link>
@@ -122,17 +123,17 @@ export default async function FeaturePageView({ params }: PageProps<"/funciones/
               className="w-full rounded-3xl border border-slate-200 bg-white shadow-2xl shadow-slate-900/20"
             />
           </Float3D>
-          <span aria-hidden="true" className="absolute -right-3 -top-4 grid h-14 w-14 place-items-center rounded-2xl bg-white text-3xl shadow-xl shadow-fuchsia-500/20 ring-1 ring-slate-200 motion-safe:animate-bounce">
-            {f.emoji}
+          <span aria-hidden="true" className="absolute -right-3 -top-4 obj3d-float grid h-28 w-28 place-items-center text-6xl">
+            <Emoji3D emoji={f.emoji} hover={false} className="h-28 w-28 drop-shadow-xl" />
           </span>
         </div>
       </div>
 
       <section aria-labelledby="ventajas" className="mt-20">
-        <h2 id="ventajas" className="font-display text-3xl font-bold tracking-tight text-slate-900">Qué hace por ti</h2>
+        <Title3D id="ventajas" className="font-display text-3xl font-bold tracking-tight">Qué hace por ti</Title3D>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2">
           {f.points.map((p, i) => (
-            <Rise3D as="li" key={p.t} delay={i * 0.08} className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+            <Rise3D as="li" key={p.t} delay={i * 0.08} className="relative overflow-hidden card-3d rounded-3xl border border-slate-200 bg-white p-6">
               <span aria-hidden="true" className="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-gradient-to-br from-brand-100 to-fuchsia-100 opacity-70" />
               <span aria-hidden="true" className="relative grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-fuchsia-500 text-sm font-bold text-white shadow-lg shadow-fuchsia-500/30">{i + 1}</span>
               <h3 className="relative mt-3 font-display text-lg font-bold text-slate-900">{p.t}</h3>
@@ -144,7 +145,7 @@ export default async function FeaturePageView({ params }: PageProps<"/funciones/
 
       <section aria-labelledby="pasos" className="mt-20 grid items-start gap-10 lg:grid-cols-2">
         <div>
-          <h2 id="pasos" className="font-display text-3xl font-bold tracking-tight text-slate-900">Cómo se usa</h2>
+          <Title3D id="pasos" className="font-display text-3xl font-bold tracking-tight">Cómo se usa</Title3D>
           <ol className="mt-6 space-y-4">
             {f.steps.map((s, i) => (
               <Rise3D as="li" key={s} delay={i * 0.1} hover={false} className="flex gap-4">
@@ -166,7 +167,7 @@ export default async function FeaturePageView({ params }: PageProps<"/funciones/
         <section aria-labelledby="video" className="mt-20 grid items-center gap-8 rounded-3xl border border-slate-200 bg-gradient-to-br from-brand-50 via-white to-fuchsia-50 p-6 sm:grid-cols-[1fr_auto] sm:p-10">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-fuchsia-600">En vídeo · {GESTION_VIDEO.seconds} segundos</p>
-            <h2 id="video" className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900">Míralo en acción</h2>
+            <Title3D id="video" className="mt-2 font-display text-3xl font-bold tracking-tight">Míralo en acción</Title3D>
             <p className="mt-3 max-w-md text-slate-600">
               Las cuatro funciones nuevas (proyectos y horas, clientes, stock y equipo) con capturas reales de la app.
             </p>
@@ -176,7 +177,7 @@ export default async function FeaturePageView({ params }: PageProps<"/funciones/
       )}
 
       <section aria-labelledby="faq" className="mt-20 max-w-3xl">
-        <h2 id="faq" className="font-display text-3xl font-bold tracking-tight text-slate-900">Preguntas frecuentes</h2>
+        <Title3D id="faq" className="font-display text-3xl font-bold tracking-tight">Preguntas frecuentes</Title3D>
         <div className="mt-6 divide-y divide-slate-200 rounded-3xl border border-slate-200 bg-white">
           {f.faqs.map((q) => (
             <details key={q.q} className="group p-5 sm:p-6">
@@ -195,8 +196,8 @@ export default async function FeaturePageView({ params }: PageProps<"/funciones/
         <ul className="mt-5 grid gap-4 sm:grid-cols-2">
           {others.map((o) => (
             <li key={o.slug}>
-              <Link href={`${FEATURES_PATH}/${o.slug}`} className="flex h-full gap-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
-                <span aria-hidden="true" className="text-3xl">{o.emoji}</span>
+              <Link href={`${FEATURES_PATH}/${o.slug}`} className="group flex h-full gap-4 card-3d rounded-3xl border border-slate-200 bg-white p-5">
+                <span aria-hidden="true" className="shrink-0 text-4xl"><Emoji3D emoji={o.emoji} className="h-16 w-16" /></span>
                 <span>
                   <span className="block font-semibold text-slate-900">{o.name}</span>
                   <span className="mt-1 block text-sm text-slate-600">{o.description}</span>

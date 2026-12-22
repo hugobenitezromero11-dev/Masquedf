@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BRAND } from "@/lib/brand";
@@ -35,10 +36,10 @@ export default function EmbedLandingPage() {
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-emerald-300 shadow-[0_0_8px_#6ee7b7]" />
               Para webs, blogs y gestorías
             </p>
-            <h1 className="mt-5 font-display text-4xl font-bold tracking-tight sm:text-6xl">
+            <Title3D as="h1" tone="dark" className="mt-5 font-display text-4xl font-bold tracking-tight sm:text-6xl">
               Calculadoras gratis{" "}
-              <span className="bg-gradient-to-r from-amber-200 via-fuchsia-300 to-sky-300 bg-clip-text text-transparent">para tu web</span>
-            </h1>
+              <span className="t3d-hl">para tu web</span>
+            </Title3D>
             <p className="mt-5 max-w-xl text-lg text-white/70">
               IVA, factura con IRPF, modelos 303 y 130, cuota de autónomos y más. Insértalas en tu web con un código: gratis, sin registro y siempre actualizadas.
             </p>
@@ -61,7 +62,7 @@ export default function EmbedLandingPage() {
       <section className="mx-auto max-w-6xl px-4 pt-16">
         <ul className="grid gap-5 md:grid-cols-3">
           {WHY.map((w) => (
-            <li key={w.t} className="rounded-3xl border border-slate-200 bg-white/80 p-6 shadow-sm">
+            <li key={w.t} className="card-3d rounded-3xl border border-slate-200 bg-white p-6">
               <Icon3D icon={w.icon} tone={w.tone} />
               <h2 className="mt-4 font-display text-xl font-bold text-slate-900">{w.t}</h2>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">{w.d}</p>
@@ -71,9 +72,9 @@ export default function EmbedLandingPage() {
       </section>
 
       <section id="calculadoras" aria-labelledby="lista" className="mx-auto max-w-6xl scroll-mt-24 px-4 pt-16">
-        <h2 id="lista" className="font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+        <Title3D id="lista" className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
           Elige y copia el código
-        </h2>
+        </Title3D>
         <p className="mt-2 text-slate-600">Pégalo en tu web. En WordPress, usa el bloque «HTML personalizado».</p>
         <ul className="mt-8 grid gap-4 md:grid-cols-2">
           {tools.map(({ tool, height }) => (

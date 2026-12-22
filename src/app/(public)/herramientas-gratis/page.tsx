@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { formatPlanPrice, getPlanPrice } from "@/lib/billing/price";
@@ -33,7 +34,7 @@ export default async function FreeToolsIndex() {
       <JsonLd data={jsonLd} />
       <header className="mx-auto max-w-2xl text-center">
         <p className="text-sm font-bold uppercase tracking-[0.18em] text-brand-600">Gratis · Sin registro</p>
-        <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">{TITLE}</h1>
+        <Title3D as="h1" className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">{TITLE}</Title3D>
         <p className="mt-4 text-lg text-slate-600">
           Calculadoras y utilidades que funcionan al momento en tu navegador. Sin anuncios, sin instalar nada y sin darnos tu email.
         </p>
@@ -43,9 +44,9 @@ export default async function FreeToolsIndex() {
           <li key={t.slug}>
             <Link
               href={`${FREE_TOOLS_PATH}/${t.slug}`}
-              className="group flex h-full gap-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-500/10"
+              className="group flex h-full gap-4 card-3d rounded-3xl border border-slate-200 bg-white p-5"
             >
-              <span aria-hidden="true" className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br ${t.color} text-xl text-white shadow-md transition-transform group-hover:-rotate-6`}>
+              <span aria-hidden="true" className={`grid h-12 w-12 shrink-0 place-items-center tile-3d rounded-2xl bg-gradient-to-br ${t.color} text-xl text-white transition-transform group-hover:-rotate-6`}>
                 {t.emoji}
               </span>
               <span>
@@ -69,7 +70,7 @@ export default async function FreeToolsIndex() {
             { href: "/alternativa-holded-quipu", emoji: "⚖️", title: "Masquedf frente a Holded y Quipu", text: "Comparativa de precios para autónomos, con el IVA incluido." },
           ].map((n) => (
             <li key={n.href}>
-              <Link href={n.href} className="group flex h-full gap-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-500/10">
+              <Link href={n.href} className="group flex h-full gap-4 card-3d rounded-3xl border border-slate-200 bg-white p-5">
                 <span aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-slate-50 text-xl">{n.emoji}</span>
                 <span>
                   <span className="block font-semibold text-slate-900 group-hover:text-brand-700">{n.title}</span>

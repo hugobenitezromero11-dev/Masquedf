@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { appUrl } from "@/lib/env";
@@ -25,7 +26,7 @@ export default function GuidesPage() {
         }}
       />
       <p className="text-sm font-semibold uppercase tracking-wider text-brand-600">Guías</p>
-      <h1 className="mt-2 font-display text-4xl font-bold tracking-tight text-slate-900">Guías para autónomos</h1>
+      <Title3D as="h1" className="mt-2 font-display text-4xl font-bold tracking-tight">Guías para autónomos</Title3D>
       <p className="mt-3 max-w-2xl text-lg text-slate-600">
         Impuestos, facturas y trámites explicados sin tecnicismos. Con calculadoras gratis para pasar de la teoría a los números.
       </p>
@@ -42,7 +43,7 @@ export default function GuidesPage() {
       <ul className="mt-6 grid gap-4 sm:grid-cols-2">
         {GUIDES.map((g) => (
           <li key={g.slug}>
-            <Link href={`${GUIDES_PATH}/${g.slug}`} className="group flex h-full gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+            <Link href={`${GUIDES_PATH}/${g.slug}`} className="group flex h-full gap-4 card-3d rounded-2xl border border-slate-200 bg-white p-5">
               <span aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand-50 to-fuchsia-50 text-2xl ring-1 ring-brand-100">{g.emoji}</span>
               <span>
                 <span className="block font-semibold text-slate-900 group-hover:text-brand-700">{g.title}</span>

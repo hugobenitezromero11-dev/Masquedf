@@ -1,5 +1,7 @@
 "use client";
 
+import { Obj3D } from "@/components/obj-3d";
+import { Title3D } from "@/components/motion/title-3d";
 import Link from "next/link";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import { useId, useRef, useState } from "react";
@@ -96,6 +98,8 @@ export function PricingCard({ open, priceLabel, planName }: { open: boolean; pri
   const [amount, per] = priceLabel.split("/");
   return (
     <Reveal className="relative mx-auto mt-12 max-w-md">
+      <Obj3D name="regalo" float className="absolute -left-24 -top-10 z-10 hidden h-36 w-36 lg:block" />
+      <Obj3D name="hucha" float delay={-3} className="absolute -bottom-6 -right-28 z-10 hidden h-44 w-44 lg:block" />
       <div aria-hidden="true" className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-gradient-to-br from-brand-400/30 via-fuchsia-400/20 to-amber-300/30 blur-2xl" />
       <motion.div
         whileHover={{ y: -6 }}
@@ -137,7 +141,7 @@ export function PricingCard({ open, priceLabel, planName }: { open: boolean; pri
           <Link
             href="/registro"
             data-track="Empezar (precio)"
-            className="group relative mt-8 flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-brand-600 px-6 py-3.5 font-semibold text-white transition-colors hover:bg-brand-700"
+            className="group relative mt-8 flex w-full items-center justify-center gap-2 btn-3d overflow-hidden rounded-xl bg-brand-600 px-6 py-3.5 font-semibold text-white hover:bg-brand-700"
           >
             <span className="animate-shimmer absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/30 to-transparent" aria-hidden="true" />
             <span className="relative">Probar {TRIAL_DAYS} días gratis</span>
@@ -168,7 +172,7 @@ export function Faq() {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
   const base = useId();
   return (
-    <div className="mx-auto mt-12 max-w-3xl divide-y divide-slate-200 rounded-3xl border border-slate-200 bg-white px-2 shadow-sm">
+    <div className="mx-auto mt-12 max-w-3xl divide-y divide-slate-200 card-3d rounded-3xl border border-slate-200 bg-white px-2">
       {FAQ.map((f, i) => {
         const open = openIdx === i;
         return (
@@ -223,15 +227,15 @@ export function FinalCta({ open }: { open: boolean }) {
     <section className="px-2 pb-2 sm:px-3 sm:pb-3" aria-labelledby="cta-titulo">
       <div className="relative isolate overflow-hidden rounded-[2rem] bg-brand-950 px-6 py-20 text-center text-white sm:py-24">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-          <div className="animate-aurora absolute -left-20 top-0 h-80 w-80 rounded-full bg-fuchsia-500/35 blur-[100px]" />
-          <div className="animate-aurora absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-brand-500/45 blur-[100px] [animation-delay:-8s]" />
+          <div className="animate-aurora absolute -left-48 -top-32 h-[40rem] w-[40rem] bg-[radial-gradient(closest-side,rgb(217_70_239/.42),transparent)]" />
+          <div className="animate-aurora absolute -bottom-32 -right-48 h-[40rem] w-[40rem] bg-[radial-gradient(closest-side,rgb(99_102_241/.55),transparent)] [animation-delay:-8s]" />
           <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]" />
         </div>
-        <Reveal>
-          <h2 id="cta-titulo" className="mx-auto max-w-2xl font-display text-4xl font-bold tracking-tight sm:text-5xl">
-            Menos aplicaciones. Más tiempo para tu negocio.
-          </h2>
-        </Reveal>
+        <Obj3D name="cohete" float className="mx-auto mb-6 h-32 w-32 sm:absolute sm:left-[6%] sm:top-1/2 sm:mb-0 sm:h-40 sm:w-40 sm:-translate-y-1/2 lg:h-52 lg:w-52" />
+        <Obj3D name="grafica" float delay={-3} className="absolute right-[6%] top-1/2 hidden h-52 w-52 -translate-y-1/2 lg:block" />
+        <Title3D tone="dark" id="cta-titulo" className="mx-auto max-w-2xl font-display text-4xl font-bold tracking-tight sm:text-5xl">
+            Menos aplicaciones. <span className="t3d-hl">Más tiempo para tu negocio.</span>
+          </Title3D>
         <Reveal delay={0.15}>
           <p className="mx-auto mt-5 max-w-xl text-lg text-brand-100/80">
             Empieza hoy y ten tus tareas, facturas, finanzas, notas y tu asistente con IA en un solo sitio.
@@ -243,7 +247,7 @@ export function FinalCta({ open }: { open: boolean }) {
               <Link
                 href="/registro"
                 data-track="Empezar (final)"
-                className="relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-white px-7 py-4 text-base font-semibold text-brand-950 shadow-[0_10px_50px_-10px_rgba(236,72,153,0.7)] focus-visible:outline-white"
+                className="btn-3d btn-3d-white relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-white px-7 py-4 text-base font-semibold text-brand-950 focus-visible:outline-white"
               >
                 <span className="animate-shimmer absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-fuchsia-200/70 to-transparent" aria-hidden="true" />
                 <span className="relative">Crear mi cuenta</span>

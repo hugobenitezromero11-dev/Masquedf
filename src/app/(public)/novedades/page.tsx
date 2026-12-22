@@ -1,3 +1,5 @@
+import { Emoji3D } from "@/components/obj-3d";
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BRAND } from "@/lib/brand";
@@ -23,7 +25,7 @@ export default async function NovedadesPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 pb-20 pt-10 sm:pt-14">
       <p className="text-sm font-bold uppercase tracking-[0.18em] text-brand-600">Novedades</p>
-      <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">Lo último en {BRAND.name}</h1>
+      <Title3D as="h1" className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">Lo último en {BRAND.name}</Title3D>
       <p className="mt-4 text-lg text-slate-600">Todo lo que hemos añadido para que factures y cumplas con Hacienda sin complicarte.</p>
 
       <JsonLd
@@ -35,7 +37,7 @@ export default async function NovedadesPage() {
       <section aria-labelledby="video-gestion" className="mt-10 grid items-center gap-8 rounded-3xl border border-slate-200 bg-gradient-to-br from-indigo-50 via-white to-sky-50 p-6 sm:grid-cols-[1fr_auto] sm:p-8">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-fuchsia-600">Lo más nuevo · en vídeo</p>
-          <h2 id="video-gestion" className="mt-2 font-display text-2xl font-bold text-slate-900 sm:text-3xl">Proyectos, clientes, stock y equipo</h2>
+          <Title3D id="video-gestion" className="mt-2 font-display text-2xl font-bold sm:text-3xl">Proyectos, clientes, stock y equipo</Title3D>
           <ul className="mt-4 space-y-2 text-slate-700">
             <li>⏱️ <Link href={`${FEATURES_PATH}/proyectos-y-horas`} className="font-semibold hover:underline">Proyectos y horas</Link>: factúralas en un clic</li>
             <li>🤝 <Link href={`${FEATURES_PATH}/crm-clientes`} className="font-semibold hover:underline">CRM</Link>: del primer contacto al «sí»</li>
@@ -50,7 +52,7 @@ export default async function NovedadesPage() {
       <section aria-labelledby="video-novedades" className="mt-6 grid items-center gap-8 rounded-3xl border border-slate-200 bg-gradient-to-br from-brand-50 via-white to-fuchsia-50 p-6 sm:grid-cols-[1fr_auto] sm:p-8">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-fuchsia-600">Nuevo · en vídeo</p>
-          <h2 id="video-novedades" className="mt-2 font-display text-2xl font-bold text-slate-900 sm:text-3xl">4 novedades en 1 minuto</h2>
+          <Title3D id="video-novedades" className="mt-2 font-display text-2xl font-bold sm:text-3xl">4 novedades en 1 minuto</Title3D>
           <ul className="mt-4 space-y-2 text-slate-700">
             <li>🔁 <Link href={`${FEATURES_PATH}/facturas-recurrentes`} className="font-semibold hover:underline">Facturas recurrentes</Link> que se emiten solas</li>
             <li>💳 <Link href={`${FEATURES_PATH}/enlace-de-pago`} className="font-semibold hover:underline">Enlace de pago</Link>: tu cliente paga con un botón</li>
@@ -64,7 +66,7 @@ export default async function NovedadesPage() {
 
       <section aria-labelledby="vf" className="mt-10 rounded-3xl bg-slate-900 p-6 text-white sm:p-8">
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-amber-300">{listo ? "Ya disponible" : "Preparado para VERI*FACTU"}</p>
-        <h2 id="vf" className="mt-2 font-display text-2xl font-bold sm:text-3xl">🛡️ {BRAND.name} y VERI*FACTU</h2>
+        <Title3D tone="dark" id="vf" className="mt-2 font-display text-2xl font-bold sm:text-3xl">🛡️ {BRAND.name} y VERI*FACTU</Title3D>
         <p className="mt-3 text-slate-300">
           El Reglamento de sistemas de facturación obliga a que los programas de facturas registren cada factura con una huella, lleven un código QR y
           no permitan cambiarlas a escondidas. {BRAND.name} {listo ? "ya lo hace" : "está preparado para ello"}: registro encadenado, QR tributario en la cabecera, envío a la Agencia
@@ -82,9 +84,9 @@ export default async function NovedadesPage() {
 
       <ol className="mt-10 space-y-4">
         {NOVEDADES.map((n) => (
-          <li key={n.id} id={n.id} className="scroll-mt-24 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+          <li key={n.id} id={n.id} className="scroll-mt-24 card-3d rounded-3xl border border-slate-200 bg-white p-5 sm:p-6">
             <div className="flex gap-4">
-              <span aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-slate-50 text-2xl">{n.emoji}</span>
+              <span aria-hidden="true" className="grid h-14 w-14 shrink-0 place-items-center text-3xl"><Emoji3D emoji={n.emoji} /></span>
               <div>
                 <p className="text-xs font-medium text-slate-500">{formatDate(n.fecha)}</p>
                 <h2 className="font-display text-xl font-bold text-slate-900">{n.titulo}</h2>

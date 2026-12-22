@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BRAND, whatsappUrl } from "@/lib/brand";
@@ -37,10 +38,10 @@ export default function GestoriasPage() {
             <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-teal-300 shadow-[0_0_8px_#5eead4]" />
             Para gestorías y asesorías
           </p>
-          <h1 className="mt-5 font-display text-4xl font-bold tracking-tight sm:text-6xl">
+          <Title3D as="h1" tone="dark" className="mt-5 font-display text-4xl font-bold tracking-tight sm:text-6xl">
             Tus clientes autónomos te mandan{" "}
-            <span className="bg-gradient-to-r from-teal-200 via-sky-300 to-fuchsia-300 bg-clip-text text-transparent">el trimestre ordenado</span>
-          </h1>
+            <span className="t3d-hl">el trimestre ordenado</span>
+          </Title3D>
           <p className="mx-auto mt-5 max-w-2xl text-lg text-white/70">
             Facturas preparadas para VERI*FACTU, gastos con una foto y, al cerrar el trimestre, todo en un ZIP: PDFs, Excel y resumen del 303 y el 130. Menos tiques sueltos y menos llamadas.
           </p>
@@ -62,12 +63,12 @@ export default function GestoriasPage() {
       </section>
 
       <section aria-labelledby="ventajas" className="mx-auto max-w-6xl px-4 pt-20">
-        <h2 id="ventajas" className="text-center font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+        <Title3D id="ventajas" className="text-center font-display text-3xl font-bold tracking-tight sm:text-4xl">
           Lo que ganas tú (y tus clientes)
-        </h2>
+        </Title3D>
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((f) => (
-            <li key={f.t} className="rounded-3xl border border-slate-200 bg-white/80 p-6 shadow-sm">
+            <li key={f.t} className="card-3d rounded-3xl border border-slate-200 bg-white p-6">
               <Icon3D icon={f.icon} tone={f.tone} />
               <h3 className="mt-4 font-display text-xl font-bold text-slate-900">{f.t}</h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">{f.d}</p>
@@ -77,12 +78,12 @@ export default function GestoriasPage() {
       </section>
 
       <section aria-labelledby="como" className="mx-auto max-w-6xl px-4 pt-20">
-        <h2 id="como" className="text-center font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+        <Title3D id="como" className="text-center font-display text-3xl font-bold tracking-tight sm:text-4xl">
           Cómo funciona
-        </h2>
+        </Title3D>
         <ol className="mt-10 grid gap-5 md:grid-cols-3">
           {STEPS.map((s, i) => (
-            <li key={s.t} className="rounded-3xl border border-slate-200 bg-white/80 p-6 shadow-sm">
+            <li key={s.t} className="card-3d rounded-3xl border border-slate-200 bg-white p-6">
               <span className="grid h-11 w-11 place-items-center rounded-[14px] bg-gradient-to-br from-teal-400 to-sky-600 font-display text-lg font-bold text-white shadow-[inset_0_-3px_6px_rgba(0,0,0,.2),inset_0_2px_2px_rgba(255,255,255,.5),0_8px_18px_-6px_rgba(2,132,199,.5)]">
                 {i + 1}
               </span>
@@ -92,7 +93,7 @@ export default function GestoriasPage() {
           ))}
         </ol>
         <div className="aurora-dark mt-14 rounded-[2rem] px-6 py-12 text-center">
-          <h2 className="font-display text-3xl font-bold">¿Hablamos?</h2>
+          <Title3D tone="dark" className="font-display text-3xl font-bold">¿Hablamos?</Title3D>
           <p className="mx-auto mt-3 max-w-xl text-white/70">Te contamos cómo encaja {BRAND.name} en tu despacho y qué condiciones podemos ofrecer a tus clientes.</p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <a href={wa} target="_blank" rel="noopener noreferrer" data-track="Gestorías (WhatsApp final)" className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 font-semibold text-slate-900">

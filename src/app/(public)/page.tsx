@@ -1,3 +1,6 @@
+import type { ReactNode } from "react";
+import { Emoji3D } from "@/components/obj-3d";
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import { EnergyPartnerCard } from "@/components/panel/energy-partner";
 import Link from "next/link";
@@ -19,15 +22,15 @@ import { Differences } from "@/components/landing/differences";
 
 export const metadata: Metadata = { alternates: { canonical: "/", languages: { es: "/", en: "/en", "x-default": "/" } } };
 
-function SectionTitle({ id, kicker, title, text, dark }: { id: string; kicker: string; title: string; text?: string; dark?: boolean }) {
+function SectionTitle({ id, kicker, title, text, dark }: { id: string; kicker: string; title: ReactNode; text?: string; dark?: boolean }) {
   return (
     <div className="mx-auto max-w-2xl text-center">
-      <Reveal as="p" className={`text-sm font-bold uppercase tracking-[0.18em] ${dark ? "text-fuchsia-300" : "text-brand-600"}`}>
+      <Title3D as="p" flat className={`text-sm font-bold uppercase tracking-[0.18em] ${dark ? "text-fuchsia-300" : "text-brand-600"}`}>
         {kicker}
-      </Reveal>
-      <Reveal as="h2" delay={0.08} className={`mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl ${dark ? "text-white" : "text-slate-900"}`}>
-        <span id={id}>{title}</span>
-      </Reveal>
+      </Title3D>
+      <Title3D id={id} tone={dark ? "dark" : "light"} className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">
+        {title}
+      </Title3D>
       {text && (
         <Reveal as="p" delay={0.16} className={`mt-4 text-lg ${dark ? "text-white/70" : "text-slate-600"}`}>
           {text}
@@ -78,7 +81,7 @@ export default async function LandingPage() {
         <SectionTitle
           id="modulos"
           kicker="Más de 20 herramientas"
-          title="Todo lo que usas a diario, en una sola cuenta"
+          title={<>Todo lo que usas a diario, <span className="t3d-hl">en una sola cuenta</span></>}
           text={`Deja de saltar entre aplicaciones. ${BRAND.name} reúne lo esencial para tu negocio y para tu día a día: facturas preparadas para VERI*FACTU, envío a tu gestoría y un asistente de inteligencia artificial incluido.`}
         />
         <Features verifactuListo={envioDisponible()} />
@@ -98,9 +101,9 @@ export default async function LandingPage() {
                 <Link
                   href={`${FEATURES_PATH}/${f.slug}`}
                   data-track={`Función ${f.slug}`}
-                  className="group block h-full rounded-3xl border border-slate-200 bg-white p-5 shadow-sm transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-lg"
+                  className="card-3d group block h-full rounded-3xl border border-slate-200 bg-white p-5"
                 >
-                  <span aria-hidden="true" className="text-3xl">{f.emoji}</span>
+                  <span aria-hidden="true" className="block text-3xl"><Emoji3D emoji={f.emoji} className="h-20 w-20" /></span>
                   <span className="mt-2 block font-display text-lg font-bold text-slate-900 group-hover:text-brand-700">{f.name}</span>
                   <span className="mt-1 block text-sm text-slate-600">{f.teaser}</span>
                 </Link>
@@ -111,11 +114,11 @@ export default async function LandingPage() {
       </section>
 
       <section aria-labelledby="gratis" className="mx-auto max-w-6xl px-4 pb-24">
-        <div className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
+        <div className="card-3d rounded-[2rem] border border-slate-200 bg-white p-6 sm:p-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl">
               <p className="text-sm font-bold uppercase tracking-[0.18em] text-emerald-600">Gratis · Sin registro</p>
-              <h2 id="gratis" className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Pruébalas ahora, sin crear cuenta</h2>
+              <Title3D id="gratis" className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">Pruébalas ahora, sin crear cuenta</Title3D>
               <p className="mt-2 text-slate-600">Calculadoras y utilidades que puedes usar gratis, ahora mismo, en el móvil o el ordenador.</p>
             </div>
             <Link href={FREE_TOOLS_PATH} data-track="Ver herramientas gratis" className="font-semibold text-brand-700 hover:underline">
@@ -127,7 +130,7 @@ export default async function LandingPage() {
               <li key={t.slug}>
                 <Link
                   href={`${FREE_TOOLS_PATH}/${t.slug}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:border-brand-300 hover:bg-brand-50 hover:text-brand-800"
+                  className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 chip-3d px-4 py-2 text-sm font-semibold text-slate-700 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-800"
                 >
                   <span aria-hidden="true">{t.emoji}</span>
                   {t.name}
@@ -140,7 +143,7 @@ export default async function LandingPage() {
 
       <section aria-labelledby="como" className="aurora-dark">
         <div className="mx-auto max-w-6xl px-4 py-24">
-          <SectionTitle id="como" kicker="Cómo funciona" title="Empieza en menos de dos minutos" dark />
+          <SectionTitle id="como" kicker="Cómo funciona" title={<>Empieza en <span className="t3d-hl">menos de dos minutos</span></>} dark />
           <Steps />
         </div>
       </section>
@@ -150,7 +153,7 @@ export default async function LandingPage() {
       <Differences />
 
       <section id="precio" aria-labelledby="precio-titulo" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-24">
-        <SectionTitle id="precio-titulo" kicker="Precio" title="Un único plan, sin sorpresas" />
+        <SectionTitle id="precio-titulo" kicker="Precio" title={<>Un único plan, <span className="t3d-hl">sin sorpresas</span></>} />
         <PricingCard open={open} priceLabel={priceLabel} planName={BRAND.name} />
       </section>
 

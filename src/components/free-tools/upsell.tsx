@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import Link from "next/link";
 import { BRAND } from "@/lib/brand";
 import { TRIAL_DAYS } from "@/lib/billing/trial";
@@ -27,7 +28,7 @@ export function Upsell({ open, priceLabel, from }: { open: boolean; priceLabel: 
         <div className="absolute -bottom-20 -left-10 h-64 w-64 rounded-full bg-brand-500/45 blur-[90px]" />
       </div>
       <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-200">{BRAND.name}</p>
-      <h2 className="mt-2 font-display text-2xl font-bold sm:text-3xl">Esto y más de 20 herramientas, en un solo sitio</h2>
+      <Title3D tone="dark" className="mt-2 font-display text-2xl font-bold sm:text-3xl">Esto y más de 20 herramientas, en un solo sitio</Title3D>
       <p className="mt-2 max-w-2xl text-brand-100/85">
         Guarda tus cálculos, haz facturas preparadas para VERI*FACTU, controla tus gastos y pídele lo que quieras al asistente con IA. En el móvil y en el ordenador.
       </p>

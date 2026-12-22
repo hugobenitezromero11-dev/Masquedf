@@ -10,14 +10,15 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
-import { useEffect, useState, type PointerEvent } from "react";
+import { type CSSProperties, useEffect, useState, type PointerEvent } from "react";
 import { IconChart, IconCheck, IconHome, IconInvoice, IconNote, IconTable } from "@/components/icons";
+import { Title3D } from "@/components/motion/title-3d";
+import { Obj3D } from "@/components/obj-3d";
 import { CountUp } from "./count-up";
 import { TRIAL_DAYS } from "@/lib/billing/trial";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const WORDS = ["tareas", "facturas", "finanzas", "notas", "citas", "archivos", "gastos"];
-const TITLE = ["Tu", "oficina", "de", "autónomo,", "en", "un", "solo", "sitio."];
 
 function RotatingWord() {
   const reduce = useReducedMotion();
@@ -28,19 +29,12 @@ function RotatingWord() {
     return () => clearInterval(t);
   }, [reduce]);
   return (
-    <span className="relative inline-grid h-[1.625em] overflow-hidden align-top" aria-hidden="true">
-      <AnimatePresence mode="popLayout" initial={false}>
-        <motion.span
-          key={WORDS[i]}
-          initial={{ y: "100%", opacity: 0, filter: "blur(4px)" }}
-          animate={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
-          exit={{ y: "-100%", opacity: 0, filter: "blur(4px)" }}
-          transition={{ duration: 0.55, ease: EASE }}
-          className="col-start-1 row-start-1 leading-[1.625] bg-gradient-to-r from-amber-200 via-fuchsia-300 to-sky-300 bg-clip-text font-semibold text-transparent"
-        >
-          {WORDS[i]}
-        </motion.span>
-      </AnimatePresence>
+    <span key={i} className="t3d t3d-dark t3d-go t3d-w font-bold" style={{ "--step": "38ms" } as CSSProperties} aria-hidden="true">
+      <span className="t3d-hl">
+        {Array.from(WORDS[i]).map((ch, k) => (
+          <i key={k} style={{ "--i": k } as CSSProperties}>{ch}</i>
+        ))}
+      </span>
     </span>
   );
 }
@@ -71,71 +65,42 @@ export function Hero({ open, priceLabel }: { open: boolean; priceLabel: string }
       >
         {/* Fondo: auroras de color + rejilla */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-          <div className="animate-aurora absolute -left-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-brand-500/50 blur-[110px]" />
-          <div className="animate-aurora absolute -right-32 top-10 h-[30rem] w-[30rem] rounded-full bg-fuchsia-500/35 blur-[110px] [animation-delay:-6s]" />
-          <div className="animate-aurora absolute -bottom-48 left-1/3 h-[30rem] w-[30rem] rounded-full bg-sky-400/30 blur-[120px] [animation-delay:-12s]" />
+          <div className="animate-aurora absolute -left-72 -top-72 h-[56rem] w-[56rem] bg-[radial-gradient(closest-side,rgb(99_102_241/.55),transparent)]" />
+          <div className="animate-aurora absolute -right-64 -top-32 h-[52rem] w-[52rem] bg-[radial-gradient(closest-side,rgb(217_70_239/.42),transparent)] [animation-delay:-6s]" />
+          <div className="animate-aurora absolute -bottom-80 left-1/4 h-[50rem] w-[50rem] bg-[radial-gradient(closest-side,rgb(56_189_248/.34),transparent)] [animation-delay:-12s]" />
           <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
         </div>
 
         <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-16 sm:px-8 sm:pt-20 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:pb-28 lg:pt-24">
           <div>
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: EASE }}
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-brand-100 backdrop-blur"
+            <p style={{ "--d": "0s" } as CSSProperties} className="rise-3d inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-brand-100 backdrop-blur"
             >
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
               </span>
               <Link href="/novedades" className="hover:text-white">Nuevo: facturas preparadas para VERI*FACTU →</Link>
-            </motion.p>
+            </p>
 
-            <h1
-              id="hero-titulo"
-              className="mt-6 font-display text-[2.6rem] font-bold leading-[1.02] tracking-tight sm:text-6xl lg:text-[4.1rem]"
-            >
-              {TITLE.map((w, i) => (
-                <motion.span
-                  key={i}
-                  className="inline-block"
-                  initial={{ opacity: 0, y: "0.6em", filter: "blur(8px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  transition={{ duration: 0.8, ease: EASE, delay: 0.1 + i * 0.06 }}
-                >
-                  {i >= 4 ? (
-                    <span className="bg-gradient-to-br from-white via-brand-100 to-brand-300 bg-clip-text text-transparent">{w}</span>
-                  ) : (
-                    w
-                  )}
-                </motion.span>
-              )).flatMap((el, i) => (i === 0 ? [el] : [" ", el]))}
-            </h1>
+            <Title3D as="h1" id="hero-titulo" tone="dark" className="mt-6 font-display text-[2.6rem] font-bold leading-[1.06] tracking-tight sm:text-6xl lg:text-[4.1rem]">
+              Tu oficina de autónomo, <span className="t3d-hl">en un solo sitio.</span>
+            </Title3D>
 
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: EASE, delay: 0.65 }}
-              className="mt-6 max-w-xl text-lg leading-relaxed text-brand-100/85"
+            <p className="rise-soft mt-6 max-w-xl text-lg leading-relaxed text-brand-100/85"
             >
               <span className="sr-only">Organiza tus tareas, facturas, finanzas, notas, citas, archivos y gastos sin saltar de una app a otra. Más de 20 herramientas y un asistente con inteligencia artificial, con una sola suscripción.</span>
               <span aria-hidden="true">
                 Organiza tus <RotatingWord /> sin saltar de una app a otra. Más de 20 herramientas y un asistente con IA, con una sola suscripción.
               </span>
-            </motion.p>
+            </p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: EASE, delay: 0.8 }}
-              className="mt-9 flex flex-wrap items-center gap-3"
+            <div style={{ "--d": ".45s" } as CSSProperties} className="rise-3d mt-9 flex flex-wrap items-center gap-3"
             >
               {open ? (
                 <Link
                   href="/registro"
                   data-track="Empezar (portada)"
-                  className="group relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-white px-6 py-3.5 text-base font-semibold text-brand-950 shadow-[0_10px_40px_-10px_rgba(167,139,250,0.8)] transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-white"
+                  className="btn-3d btn-3d-white group relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-white px-6 py-3.5 text-base font-semibold text-brand-950 focus-visible:outline-white"
                 >
                   <span className="animate-shimmer absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-brand-200/70 to-transparent" aria-hidden="true" />
                   <span className="relative">Prueba {TRIAL_DAYS} días gratis</span>
@@ -160,13 +125,9 @@ export function Hero({ open, priceLabel }: { open: boolean; priceLabel: string }
               >
                 ¿Solo necesitas una factura? Hazla gratis sin registrarte →
               </Link>
-            </motion.div>
+            </div>
 
-            <motion.ul
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 1, delay: 1.05 }}
-              className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm text-brand-100/75"
+            <ul style={{ "--d": ".6s" } as CSSProperties} className="rise-3d mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm text-brand-100/75"
             >
               {[`${TRIAL_DAYS} días gratis`, priceLabel + " · IVA incluido", "IA incluida", "Sin permanencia", "Pago seguro con Stripe"].map((t) => (
                 <li key={t} className="flex items-center gap-1.5">
@@ -174,7 +135,7 @@ export function Hero({ open, priceLabel }: { open: boolean; priceLabel: string }
                   {t}
                 </li>
               ))}
-            </motion.ul>
+            </ul>
           </div>
 
           <HeroDashboard sx={sx} sy={sy} />
@@ -214,7 +175,7 @@ function HeroDashboard({ sx, sy }: { sx: MotionValue<number>; sy: MotionValue<nu
         className="relative [transform-style:preserve-3d]"
       >
         {/* Ventana principal */}
-        <div className="overflow-hidden rounded-2xl border border-white/15 bg-white/[0.07] shadow-[0_40px_120px_-30px_rgba(0,0,0,0.7)] backdrop-blur-xl">
+        <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#2b2670]/90 shadow-[inset_0_1px_0_rgb(255_255_255/.35),0_10px_0_-2px_#1a1550,0_50px_90px_-30px_rgba(0,0,0,0.75)]">
           <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-3">
             <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
             <span className="h-2.5 w-2.5 rounded-full bg-amber-300/80" />
@@ -291,6 +252,17 @@ function HeroDashboard({ sx, sy }: { sx: MotionValue<number>; sy: MotionValue<nu
             </div>
           </div>
         </div>
+
+        {/* Objetos 3D flotando alrededor, a distinta profundidad */}
+        <motion.div style={{ x: nearX, y: nearY }} className="absolute -left-3 -top-8 sm:-left-16 sm:-top-20">
+          <Obj3D name="moneda" priority float className="h-16 w-16 sm:h-32 sm:w-32" />
+        </motion.div>
+        <motion.div style={{ x: farX, y: farY }} className="absolute -bottom-16 -right-2 sm:-right-14">
+          <Obj3D name="robot" priority float delay={-2.2} className="h-28 w-28 sm:h-44 sm:w-44" />
+        </motion.div>
+        <motion.div style={{ x: farX, y: nearY }} className="absolute -left-20 top-1/2 hidden xl:block">
+          <Obj3D name="cohete" priority float delay={-4} className="h-28 w-28" />
+        </motion.div>
 
         {/* Tarjeta flotante: factura */}
         <motion.div

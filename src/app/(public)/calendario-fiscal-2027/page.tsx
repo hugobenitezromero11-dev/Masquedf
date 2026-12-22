@@ -1,3 +1,4 @@
+import { Title3D } from "@/components/motion/title-3d";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BRAND } from "@/lib/brand";
@@ -91,10 +92,10 @@ export default async function TaxCalendarPage() {
           <p className="inline-flex items-center gap-2 rounded-full bg-amber-100 px-3 py-1 text-sm font-bold text-amber-800 ring-1 ring-amber-200">
             <span aria-hidden="true">📅</span> Actualizado el 20 de diciembre de 2026
           </p>
-          <h1 className="mt-4 font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+          <Title3D as="h1" className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">
             Calendario fiscal del autónomo{" "}
-            <span className="bg-gradient-to-r from-brand-600 to-fuchsia-600 bg-clip-text text-transparent">2027</span>
-          </h1>
+            <span className="t3d-hl">2027</span>
+          </Title3D>
           <p className="mt-5 text-lg leading-relaxed text-slate-600">
             Todos los plazos de Hacienda que te tocan como autónomo en 2027, en orden y con lo que tienes que presentar en cada uno. Si un plazo termina
             en fin de semana, pasa al lunes: ya lo tenemos en cuenta en las fechas.
@@ -104,7 +105,7 @@ export default async function TaxCalendarPage() {
               href="/calendario-fiscal-2027.ics"
               download
               data-track="Descargar calendario fiscal 2027"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand-600 to-fuchsia-600 px-6 py-3.5 font-semibold text-white shadow-lg shadow-fuchsia-500/25 transition-transform hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 btn-3d rounded-xl bg-gradient-to-r from-brand-600 to-fuchsia-600 px-6 py-3.5 font-semibold text-white"
             >
               <span aria-hidden="true">🗓️</span> Añadir a mi calendario
             </a>
@@ -129,13 +130,13 @@ export default async function TaxCalendarPage() {
       </Rise3D>
 
       <section aria-labelledby="plazos" className="mt-16">
-        <h2 id="plazos" className="font-display text-3xl font-bold tracking-tight text-slate-900">Todos los plazos de 2027</h2>
+        <Title3D id="plazos" className="font-display text-3xl font-bold tracking-tight">Todos los plazos de 2027</Title3D>
         <ol className="mt-8 space-y-5">
           {TAX_DEADLINES.map((d, i) => {
             const day = realDate(d);
             const moved = day !== d.nominal;
             return (
-              <Rise3D as="li" key={d.id} delay={Math.min(i, 4) * 0.05} className="flex gap-5 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+              <Rise3D as="li" key={d.id} delay={Math.min(i, 4) * 0.05} className="flex gap-5 card-3d rounded-3xl border border-slate-200 bg-white p-5 sm:p-6">
                 <Tilt3D className="shrink-0">
                   <div className={`grid h-20 w-20 place-items-center rounded-2xl bg-gradient-to-br text-white shadow-lg sm:h-24 sm:w-24 ${TONES[d.tone]}`}>
                     <div className="text-center leading-none">
@@ -180,13 +181,13 @@ export default async function TaxCalendarPage() {
       </section>
 
       <section aria-labelledby="sin-sustos" className="mt-20 grid gap-5 sm:grid-cols-3">
-        <h2 id="sin-sustos" className="font-display text-3xl font-bold tracking-tight text-slate-900 sm:col-span-3">Llega a cada plazo sin sustos</h2>
+        <Title3D id="sin-sustos" className="font-display text-3xl font-bold tracking-tight sm:col-span-3">Llega a cada plazo sin sustos</Title3D>
         {[
           { e: "🐷", t: "Sabes cuánto apartar", d: "La hucha de impuestos de tu panel calcula el IVA y el IRPF del trimestre con tus facturas y gastos.", href: "/funciones/hucha-de-impuestos" },
           { e: "🔔", t: "Te avisamos antes", d: `${BRAND.name} te manda un recordatorio por email unos días antes de cada plazo trimestral.`, href: "/funciones" },
           { e: "📦", t: "Tu gestoría lo tiene todo", d: "Facturas, Excel y resumen del 303 y el 130 en un ZIP, con un clic.", href: "/gestorias" },
         ].map((c, i) => (
-          <Rise3D key={c.t} delay={i * 0.08} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+          <Rise3D key={c.t} delay={i * 0.08} className="card-3d rounded-3xl border border-slate-200 bg-white p-6">
             <span aria-hidden="true" className="text-4xl">{c.e}</span>
             <h3 className="mt-3 font-display text-lg font-bold text-slate-900">{c.t}</h3>
             <p className="mt-2 text-slate-600">{c.d}</p>
@@ -196,7 +197,7 @@ export default async function TaxCalendarPage() {
       </section>
 
       <section aria-labelledby="faq" className="mt-20 max-w-3xl">
-        <h2 id="faq" className="font-display text-3xl font-bold tracking-tight text-slate-900">Preguntas frecuentes</h2>
+        <Title3D id="faq" className="font-display text-3xl font-bold tracking-tight">Preguntas frecuentes</Title3D>
         <div className="mt-6 divide-y divide-slate-200 rounded-3xl border border-slate-200 bg-white">
           {TAX_CALENDAR_FAQS.map((q) => (
             <details key={q.q} className="group p-5 sm:p-6">
